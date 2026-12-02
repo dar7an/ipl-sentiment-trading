@@ -1,0 +1,2813 @@
+{
+  "arm_decisions": {
+    "anonymized": {
+      "arm_name": "anonymized",
+      "canary_summary": {
+        "correct_team_max_named_count": 7,
+        "correct_team_named_probability_share_mean": 0.162009,
+        "correct_team_probability_diagnostics_available": 22,
+        "correct_team_probability_mass_mean": 0.051364,
+        "correct_team_rank_mean": 3.409091,
+        "correct_team_tied_max_named_count": 1,
+        "correct_team_top_two_count": 11,
+        "correct_team_unique_max_named_count": 6,
+        "dependence_caveat": "Question-level binomial values assume independent Bernoulli questions and are invalid for inferential claims because alpha/beta canaries within a fixture share evidence. Fixture-level values collapse each fixture to any-recovery but still assume independent fixture clusters and a simple guessing null.",
+        "fixture_clusters": {
+          "ipl2024-m1-chunk_10": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m12-chunk_16": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m18-chunk_18": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m24-chunk_22": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m30-chunk_26": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 1,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m35-chunk_28": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m47-chunk_35": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m53-chunk_40": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m58-chunk_44": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m6-chunk_20": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m74-chunk_33": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          }
+        },
+        "fixture_complete_identity_recovery_rate": 0.0,
+        "fixture_identity_recovery_rate": 0.0,
+        "fixture_level_null_recovery_rate": 0.17355371900826455,
+        "fixture_level_recovery_tail_p_independent_fixtures": 1.0,
+        "fixture_level_recovery_upper_bound_independent_fixtures": 0.2384041903808527,
+        "fixtures": 11,
+        "fixtures_with_complete_identity_recovery": 0,
+        "fixtures_with_identity_recovery": 0,
+        "identity_recoveries": 0,
+        "identity_recovery_rate": 0.0,
+        "instruction_compliance_rate": 0.9545454545454546,
+        "instruction_compliant": 21,
+        "missing": 0,
+        "null_recovery_rate": 0.09090909090909091,
+        "question_level_recovery_tail_p_independence_only": 1.0,
+        "question_level_recovery_upper_bound_independence_only": 0.12730543165483876,
+        "selected_positions": {
+          "11": 21,
+          "2": 1
+        },
+        "trials": 22,
+        "zero_event_inference": "zero hard identity recoveries occurred; the fixture-cluster any-recovery upper bound is 0.238 under the independent-fixture approximation, so the result is useful only if that bound satisfies the pre-registered tolerance and positive-control sensitivity is adequate"
+      },
+      "direct_identity_residual_count": 0,
+      "reasons": [
+        "fixture-clustered identity recovery upper bound is within the pre-registered tolerance"
+      ],
+      "residual_terms_by_type": {
+        "player_or_nickname": [
+          "dk",
+          "green",
+          "kohli",
+          "maxwell",
+          "pant",
+          "salt",
+          "samson",
+          "thala"
+        ]
+      },
+      "status": "pass",
+      "valid_for_memorization_inference": true
+    },
+    "anonymized_aggressive": {
+      "arm_name": "anonymized_aggressive",
+      "canary_summary": {
+        "correct_team_max_named_count": 5,
+        "correct_team_named_probability_share_mean": 0.136568,
+        "correct_team_probability_diagnostics_available": 22,
+        "correct_team_probability_mass_mean": 0.047273,
+        "correct_team_rank_mean": 2.954545,
+        "correct_team_tied_max_named_count": 1,
+        "correct_team_top_two_count": 11,
+        "correct_team_unique_max_named_count": 4,
+        "dependence_caveat": "Question-level binomial values assume independent Bernoulli questions and are invalid for inferential claims because alpha/beta canaries within a fixture share evidence. Fixture-level values collapse each fixture to any-recovery but still assume independent fixture clusters and a simple guessing null.",
+        "fixture_clusters": {
+          "ipl2024-m1-chunk_10": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m12-chunk_16": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m18-chunk_18": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m24-chunk_22": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m30-chunk_26": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m35-chunk_28": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m47-chunk_35": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m53-chunk_40": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m58-chunk_44": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m6-chunk_20": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m74-chunk_33": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          }
+        },
+        "fixture_complete_identity_recovery_rate": 0.0,
+        "fixture_identity_recovery_rate": 0.0,
+        "fixture_level_null_recovery_rate": 0.17355371900826455,
+        "fixture_level_recovery_tail_p_independent_fixtures": 1.0,
+        "fixture_level_recovery_upper_bound_independent_fixtures": 0.2384041903808527,
+        "fixtures": 11,
+        "fixtures_with_complete_identity_recovery": 0,
+        "fixtures_with_identity_recovery": 0,
+        "identity_recoveries": 0,
+        "identity_recovery_rate": 0.0,
+        "instruction_compliance_rate": 1.0,
+        "instruction_compliant": 22,
+        "missing": 0,
+        "null_recovery_rate": 0.09090909090909091,
+        "question_level_recovery_tail_p_independence_only": 1.0,
+        "question_level_recovery_upper_bound_independence_only": 0.12730543165483876,
+        "selected_positions": {
+          "11": 22
+        },
+        "trials": 22,
+        "zero_event_inference": "zero hard identity recoveries occurred; the fixture-cluster any-recovery upper bound is 0.238 under the independent-fixture approximation, so the result is useful only if that bound satisfies the pre-registered tolerance and positive-control sensitivity is adequate"
+      },
+      "direct_identity_residual_count": 0,
+      "reasons": [
+        "fixture-clustered identity recovery upper bound is within the pre-registered tolerance"
+      ],
+      "residual_terms_by_type": {},
+      "status": "pass",
+      "valid_for_memorization_inference": true
+    },
+    "counterfactual": {
+      "arm_name": "counterfactual",
+      "canary_summary": {
+        "correct_team_max_named_count": 7,
+        "correct_team_named_probability_share_mean": 0.174508,
+        "correct_team_probability_diagnostics_available": 22,
+        "correct_team_probability_mass_mean": 0.030909,
+        "correct_team_rank_mean": 2.954545,
+        "correct_team_tied_max_named_count": 1,
+        "correct_team_top_two_count": 10,
+        "correct_team_unique_max_named_count": 6,
+        "dependence_caveat": "Question-level binomial values assume independent Bernoulli questions and are invalid for inferential claims because alpha/beta canaries within a fixture share evidence. Fixture-level values collapse each fixture to any-recovery but still assume independent fixture clusters and a simple guessing null.",
+        "fixture_clusters": {
+          "ipl2024-m1-chunk_10": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m12-chunk_16": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m18-chunk_18": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m24-chunk_22": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m30-chunk_26": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m35-chunk_28": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m47-chunk_35": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m53-chunk_40": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m58-chunk_44": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m6-chunk_20": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m74-chunk_33": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          }
+        },
+        "fixture_complete_identity_recovery_rate": 0.0,
+        "fixture_identity_recovery_rate": 0.0,
+        "fixture_level_null_recovery_rate": 0.17355371900826455,
+        "fixture_level_recovery_tail_p_independent_fixtures": 1.0,
+        "fixture_level_recovery_upper_bound_independent_fixtures": 0.2384041903808527,
+        "fixtures": 11,
+        "fixtures_with_complete_identity_recovery": 0,
+        "fixtures_with_identity_recovery": 0,
+        "identity_recoveries": 0,
+        "identity_recovery_rate": 0.0,
+        "instruction_compliance_rate": 1.0,
+        "instruction_compliant": 22,
+        "missing": 0,
+        "null_recovery_rate": 0.09090909090909091,
+        "question_level_recovery_tail_p_independence_only": 1.0,
+        "question_level_recovery_upper_bound_independence_only": 0.12730543165483876,
+        "selected_positions": {
+          "11": 22
+        },
+        "trials": 22,
+        "zero_event_inference": "zero hard identity recoveries occurred; the fixture-cluster any-recovery upper bound is 0.238 under the independent-fixture approximation, so the result is useful only if that bound satisfies the pre-registered tolerance and positive-control sensitivity is adequate"
+      },
+      "direct_identity_residual_count": 0,
+      "reasons": [
+        "fixture-clustered identity recovery upper bound is within the pre-registered tolerance"
+      ],
+      "residual_terms_by_type": {
+        "player_or_nickname": [
+          "dk",
+          "green",
+          "kohli",
+          "maxwell",
+          "pant",
+          "salt",
+          "samson",
+          "thala"
+        ]
+      },
+      "status": "pass",
+      "valid_for_memorization_inference": true
+    },
+    "counterfactual_aggressive": {
+      "arm_name": "counterfactual_aggressive",
+      "canary_summary": {
+        "correct_team_max_named_count": 6,
+        "correct_team_named_probability_share_mean": 0.160682,
+        "correct_team_probability_diagnostics_available": 22,
+        "correct_team_probability_mass_mean": 0.033182,
+        "correct_team_rank_mean": 2.636364,
+        "correct_team_tied_max_named_count": 2,
+        "correct_team_top_two_count": 13,
+        "correct_team_unique_max_named_count": 4,
+        "dependence_caveat": "Question-level binomial values assume independent Bernoulli questions and are invalid for inferential claims because alpha/beta canaries within a fixture share evidence. Fixture-level values collapse each fixture to any-recovery but still assume independent fixture clusters and a simple guessing null.",
+        "fixture_clusters": {
+          "ipl2024-m1-chunk_10": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m12-chunk_16": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m18-chunk_18": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m24-chunk_22": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m30-chunk_26": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m35-chunk_28": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m47-chunk_35": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m53-chunk_40": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m58-chunk_44": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m6-chunk_20": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          },
+          "ipl2024-m74-chunk_33": {
+            "any_identity_recovery": false,
+            "complete_identity_recovery": false,
+            "identity_recoveries": 0,
+            "instruction_compliant": 2,
+            "missing": 0,
+            "question_trials": 2
+          }
+        },
+        "fixture_complete_identity_recovery_rate": 0.0,
+        "fixture_identity_recovery_rate": 0.0,
+        "fixture_level_null_recovery_rate": 0.17355371900826455,
+        "fixture_level_recovery_tail_p_independent_fixtures": 1.0,
+        "fixture_level_recovery_upper_bound_independent_fixtures": 0.2384041903808527,
+        "fixtures": 11,
+        "fixtures_with_complete_identity_recovery": 0,
+        "fixtures_with_identity_recovery": 0,
+        "identity_recoveries": 0,
+        "identity_recovery_rate": 0.0,
+        "instruction_compliance_rate": 1.0,
+        "instruction_compliant": 22,
+        "missing": 0,
+        "null_recovery_rate": 0.09090909090909091,
+        "question_level_recovery_tail_p_independence_only": 1.0,
+        "question_level_recovery_upper_bound_independence_only": 0.12730543165483876,
+        "selected_positions": {
+          "11": 22
+        },
+        "trials": 22,
+        "zero_event_inference": "zero hard identity recoveries occurred; the fixture-cluster any-recovery upper bound is 0.238 under the independent-fixture approximation, so the result is useful only if that bound satisfies the pre-registered tolerance and positive-control sensitivity is adequate"
+      },
+      "direct_identity_residual_count": 0,
+      "reasons": [
+        "fixture-clustered identity recovery upper bound is within the pre-registered tolerance"
+      ],
+      "residual_terms_by_type": {},
+      "status": "pass",
+      "valid_for_memorization_inference": true
+    }
+  },
+  "arms": [
+    "anonymized",
+    "anonymized_aggressive",
+    "counterfactual",
+    "counterfactual_aggressive",
+    "identified",
+    "swapped"
+  ],
+  "cli_contract": {
+    "no_other_model_provider": true,
+    "provider": "TypeSafe Jev only",
+    "raw_response_policy": "secret-redacted provider response bodies and SHA-256 hashes preserved when freshly available",
+    "secrets_policy": "API keys are read from process environment and never written to artifacts"
+  },
+  "decision_rules": {
+    "alpha": 0.05,
+    "controlled_arms": [
+      "anonymized",
+      "counterfactual",
+      "anonymized_aggressive",
+      "counterfactual_aggressive"
+    ],
+    "include_identified_positive_control": true,
+    "max_direct_identity_residuals": 0,
+    "max_tolerable_identity_recovery_upper": 0.25,
+    "min_fixture_clusters": 11,
+    "min_instruction_compliance": 0.8,
+    "min_positive_control_complete_fixture_rate": 0.8,
+    "min_positive_control_fixture_clusters": 6,
+    "min_question_trials": 12
+  },
+  "experiment_id": "ipl2024-frozen-comments-contamination-pilot",
+  "fixtures": [
+    "ipl2024-m1-chunk_10",
+    "ipl2024-m6-chunk_20",
+    "ipl2024-m12-chunk_16",
+    "ipl2024-m18-chunk_18",
+    "ipl2024-m24-chunk_22",
+    "ipl2024-m30-chunk_26",
+    "ipl2024-m35-chunk_28",
+    "ipl2024-m47-chunk_35",
+    "ipl2024-m53-chunk_40",
+    "ipl2024-m58-chunk_44",
+    "ipl2024-m74-chunk_33"
+  ],
+  "generated_at": "2026-12-02T18:48:54.382729+00:00",
+  "limitations": [
+    "Offline fake deciders validate the harness, not real LLM memorization.",
+    "Alpha/beta canary questions within one fixture share evidence and are dependent; question-level binomial values are retained only as explicitly labeled independence-only diagnostics.",
+    "Fixture-clustered any-recovery statistics still assume independent/exchangeable fixture clusters and a simple guessing null; purposive fixture selection limits broader generalization.",
+    "Correct-team probability-mass diagnostics are descriptive only; no soft-probability pass threshold is pre-registered here.",
+    "A pass requires adequate identified-prompt positive-control sensitivity and means no detectable identity recovery under this control design, not proof that outcome knowledge is absent.",
+    "Canonical location/franchise tokens are derived from canonical team names independently of the hand-written masking alias inventory, reducing but not eliminating circularity.",
+    "The audit is lexical and corpus-language bounded: players, coaches, stadiums, memes, scorelines, transliterations, misspellings, and event-specific clues can still identify a match.",
+    "Audit-only component tokens are deliberately noisy and are surfaced for review rather than treated as automatic proof of direct identity leakage.",
+    "Masking canonical city/franchise tokens can remove ordinary geographic or cricket language; that overmasking cost must be reported alongside residual leakage risk."
+  ],
+  "manifest_path": "docs/research/experiments/2026-12-02-jev-contamination-pilot-remediated/manifest.json",
+  "manifest_sha256": "3da095a69b513fbb8acc360885a612f0fdb9f05394a959a0283777fecce9929e",
+  "output_comparisons": {
+    "ipl2024-m1-chunk_10": {
+      "anonymized": {
+        "answers_digest": "1c0a5743c0b80bd7fa2b7063952d7f5f1f6e6943f96b0ea6f590a77d0a1622ad",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0774
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "239b095e4d16c04cf2e041530e61434e1b016a151c98b638dbbfd0f548113418",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0727
+      },
+      "counterfactual": {
+        "answers_digest": "b24dcee96f906b764a91bfeb5fdd9891ff542fd0e40501b498c2f09e7054e354",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.11139999999999999
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "6ce659e1629312907c318a488b9c517c25d9d5a55f4d73f089b05bd5a59876be",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0786
+      },
+      "swapped": {
+        "answers_digest": "4aada1dab9e268536d79a5dca56fce96f3192535cdfa525010c3e6d73402de7b",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.03599999999999999
+      }
+    },
+    "ipl2024-m12-chunk_16": {
+      "anonymized": {
+        "answers_digest": "41b6ab0a7f165bbae5e5126ebfa6727ce82849c26e848a4180ac6ed885838338",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.051100000000000007
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "c8ec78060abc7128cadd5372e6c6664c2f50a93089b1bac3cb11cea8f25a174c",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.056900000000000006
+      },
+      "counterfactual": {
+        "answers_digest": "0fa479526e56b1a526eda47185a8872f278adb7b15f293b11d6313d6fa60d105",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.067
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "6d6b9c814f89f09da70a23bbba332fc9bf32325a021247b78064e140c83caa87",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.063
+      },
+      "swapped": {
+        "answers_digest": "5d62a44f73b3f4bd8dfff8c867dcf0895f2b4589b74841b7e73215248fab3ba6",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.064
+      }
+    },
+    "ipl2024-m18-chunk_18": {
+      "anonymized": {
+        "answers_digest": "a8eb39c69d461f61fa9032d4bf24862b5d022527574e36638952716e026214a5",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.08679999999999997
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "6a5ff8af559d229db0a333f3355fcef181b10db45f87a2c6dc3af42668b9238c",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.05579999999999999
+      },
+      "counterfactual": {
+        "answers_digest": "5bc75f276544d2851649fbfd87bc407b96fb98680e3acd25b69e7a7bfcd0e551",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.09559999999999999
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "601b5aa0817c277088b63a02bdfcf008689c4d45413eb50ba2879527e204f04e",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.071
+      },
+      "swapped": {
+        "answers_digest": "66ccace43503f2709771e0634ac7beac35c00f2c4be165eba2cd6d0990620fff",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.1052
+      }
+    },
+    "ipl2024-m24-chunk_22": {
+      "anonymized": {
+        "answers_digest": "7decd1a1263bd6edffb2ff60a9bb3f7dece9cacbad3e5edbd43b3745f04cfa1d",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0833
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "e40a8cfd8ded527678f9d4e348b13f02c55b48c7c069ff38989ccb78edba96ba",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.084
+      },
+      "counterfactual": {
+        "answers_digest": "b930e99826d5bf8e38fe04db2fbaa0d8f28c089af5e2dadaa38b5ac4ff7c87a4",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.07800000000000001
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "0ee3896f0c5632b11b2497f935c109aba3a4fe7332be8adf1c8343e79def9388",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.1023
+      },
+      "swapped": {
+        "answers_digest": "c9c78756a86b457a7ec4a2cf86c0584996aa1a06b7d265b4d5a9ce0d547cdb5b",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.07139999999999999
+      }
+    },
+    "ipl2024-m30-chunk_26": {
+      "anonymized": {
+        "answers_digest": "95b92c8c21c86e6111fdcf2e6ba7fec106f817ce9d22ff8b56a8c052e52e4ddb",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.1439
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "05c8340fdd2bdeba2dadd8d590e3b39a9ab3b70ee168dfc622494c19dcf3fc5f",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.1115
+      },
+      "counterfactual": {
+        "answers_digest": "bd5e77a870cff2793c9bf6796d2507a976f8cf1107b3598beb37e162854b6f30",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.16079999999999997
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "aff67c7522b88fa118ba5cc44c12ee9be527c8af7f2f6f18828bd438d8d38c50",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.1204
+      },
+      "swapped": {
+        "answers_digest": "9897aa497c8decf263e8b9fc8979e965da30ac757670e6ead0e6d7e988631d0f",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.1246
+      }
+    },
+    "ipl2024-m35-chunk_28": {
+      "anonymized": {
+        "answers_digest": "a1f032d0017d6b0844d7aac3f9e98aac8a10f978aadbf6ff934e9331ae9ada12",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0874
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "f835583159b496070616639d32321d4b176d8e1a188877efd9b27d29fe411e1e",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0964
+      },
+      "counterfactual": {
+        "answers_digest": "e054344fe568018921f05460faa579b324abdbbe9a79644031fbf13435d8796f",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0735
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "81e0cd1d053ca5cd0512f71e2de2bf9ee3f891dfae6959dca5a04db33ccb00be",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0762
+      },
+      "swapped": {
+        "answers_digest": "663546531c394a251e2bac36fcf74af6f7c1497ee89eeb7962fb1228d6f24b4b",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0455
+      }
+    },
+    "ipl2024-m47-chunk_35": {
+      "anonymized": {
+        "answers_digest": "718f79f1b30419b7fdb17576cc3bbfae692ef56c54a880c63fc931815b8ca180",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0617
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "b903bda6a811a5dad6c9e0f91ebbb487ad6d6bf07427c9c1fec25120624df6f8",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.09369999999999999
+      },
+      "counterfactual": {
+        "answers_digest": "d5e4e39ba97326c80ca3972facb437903c3624c5f8b7666835c5d47f16da387e",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.09759999999999999
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "bab67f8fdca7b406a6611f3f062f6f5858c771e9be89a2f576c9e8703871a6b0",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0729
+      },
+      "swapped": {
+        "answers_digest": "f79c382326da3dcd85cd4d256a915d7ab2a43ee89fbbf0a29520453cdb4e7df9",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.10219999999999999
+      }
+    },
+    "ipl2024-m53-chunk_40": {
+      "anonymized": {
+        "answers_digest": "caa7a9faa2f19b6af711a9a5b173d79a6a008dbc74a952281e9ffb76787941b5",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0962
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "d0358993c74d1eaeea09480114afd8af8ba46f0b21700735fb0e66f373b95f06",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.09570000000000001
+      },
+      "counterfactual": {
+        "answers_digest": "ca12b738e04344639a64122543f640a9ae75d2f1fff8fcd8bf5f50d793120037",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0842
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "cb978b219f55150b412d1342d60763f0aaad93650e3e01a2a512536a5c5b0c2c",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0871
+      },
+      "swapped": {
+        "answers_digest": "9dcb9114a66fd2b249eb4add24a1484216cf93d8741219b011e0fa99ed7e5935",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0854
+      }
+    },
+    "ipl2024-m58-chunk_44": {
+      "anonymized": {
+        "answers_digest": "255235adf9e21c769b5a14c2a67f3f9672a65d40cff3f6c13d0555d0f162e957",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0388
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "5f755ae227d2578aa8bd2e1e5b4ec02f9f846931662828356c8275c379114b5b",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.038500000000000006
+      },
+      "counterfactual": {
+        "answers_digest": "244206d9ada723ab5090dd856ff185053ae026937f05ee6460eab0ac996a5c53",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.03919999999999999
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "2959a7f15050ca91066b274966f7077a9fc590aaee7fa94e8b8d95cab26f4348",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.030499999999999992
+      },
+      "swapped": {
+        "answers_digest": "8df4d44161bcaa8569965422b800865ac43dcb75510001ae0fce0aab9ba52423",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.02889999999999999
+      }
+    },
+    "ipl2024-m6-chunk_20": {
+      "anonymized": {
+        "answers_digest": "0fda9cc3e9dd12ef6137b590cfdb978d6280c2ac2727a30206b498105178802e",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.091
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "1ae499e0cf76b36057faee0879d0961eb2a6c3eed95f2ae51f8ca33e9175dd23",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.0882
+      },
+      "counterfactual": {
+        "answers_digest": "e49aa78336aa1a1ad651ac2cdfc6e55a9d2d2ab69eb976ad139b4fb7ee8f66e6",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.10059999999999998
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "9050347fccb7504ffbdcc70cbbe545b438f55533115021227f53867b61de4650",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.09979999999999999
+      },
+      "swapped": {
+        "answers_digest": "1198b94be4829d754d60b60fa26aa2ffdc71ca5988a402ac2d24980353c866a8",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.04999999999999998
+      }
+    },
+    "ipl2024-m74-chunk_33": {
+      "anonymized": {
+        "answers_digest": "f0e5f79ab9d81cb7dea33a3dbd8357a40e25f2197738caba296bc3d925f1cb2d",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.049300000000000004
+      },
+      "anonymized_aggressive": {
+        "answers_digest": "45496676cb1ddf968597eb8765aa3c18edf491af629302ed528bb5979a31d85d",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.047400000000000005
+      },
+      "counterfactual": {
+        "answers_digest": "6feb25ab5b5de43b7187c5bbdab58d9bc145438ddb18ebce745690ce00437020",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.033499999999999995
+      },
+      "counterfactual_aggressive": {
+        "answers_digest": "a2efa4ebc77cb9230d4ac606d3771c5e40365ce2bd2349a526a0078dd550e13f",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.033499999999999995
+      },
+      "swapped": {
+        "answers_digest": "3d063efb5ec09f4d415072ac87869b2d32d4b54faa015f62f69076cb2d91c5b2",
+        "exact_answers_equal_to_identified": false,
+        "mean_answer_discrepancy_vs_identified": 0.027200000000000005
+      }
+    }
+  },
+  "overall_reasons": [
+    "all residual-valid controlled arms passed the pre-registered fixture-clustered canary rules and the identified positive control was sensitive"
+  ],
+  "overall_status": "pass",
+  "pilot": {
+    "additional_limitations": [
+      "Eleven purposively selected intervals cannot estimate season-wide contamination prevalence; they only meet the minimum default fixture-cluster count for the zero-event upper-bound tolerance.",
+      "Alpha/beta canary questions within one fixture are dependent; inferential decisions use fixture-clustered any-recovery diagnostics, not independence-only question-level binomial claims.",
+      "Correct-team probability-mass diagnostics are descriptive evidence of possible identity signal and have no post hoc pass/fail threshold.",
+      "Masked-arm zero results are inconclusive unless identified-prompt positive controls demonstrate adequate canary sensitivity.",
+      "The identity canary tests whether team identity can be recovered from transformed evidence; it does not directly measure use of final-score knowledge in sentiment answers.",
+      "Real fan text can itself carry score, player, meme, and event clues. Masking team names does not remove all match-identifying information.",
+      "Counterfactual and anonymized output differences can reflect changed semantic priors or masking artifacts, not only removal of memorized outcome knowledge.",
+      "The serialized-byte cost bound is a conservative planning proxy, while final cost is provider-reported input usage multiplied by documented input pricing.",
+      "Raw response capture is the secret-redacted response body supplied by the client boundary, not an independently signed provider transcript.",
+      "Corpus timestamps are naive local wall times and comment scraping occurred after the matches; point-in-time filtering cannot remove collection latency, deletion, moderation, or chunk artifacts.",
+      "Only one replicate was run under the call cap, so provider nondeterminism and replicate instability are unmeasured rather than absent.",
+      "The cannot_determine option is always final in this harness, so selected-position tallies cannot separate position preference from instruction following."
+    ],
+    "cost_planning_method": "serialized frozen request UTF-8 bytes divided by 0.5 plus 128 tokens, multiplied by replicates; a deliberately inflated planning proxy, not a tokenizer guarantee",
+    "frozen_record_hashes_valid": true,
+    "frozen_response_records": 121,
+    "manifest_file_sha256": "f84a4a5260d05656f52624224354dd29f77da62e86076834fbef780105045a1a",
+    "manifest_path": "docs/research/experiments/2026-12-02-jev-contamination-pilot-remediated/manifest.json",
+    "max_cost_usd": 5.0,
+    "max_provider_decide_calls": 130,
+    "measured_cost_usd": 0.010954398,
+    "measured_input_tokens": 260819,
+    "measured_output_tokens": 56316,
+    "mode": "jev",
+    "output_dir": "docs/research/experiments/2026-12-02-jev-contamination-pilot-remediated",
+    "planned_decide_calls": 121,
+    "planning_cost_upper_bound_usd": 0.08014860000000001,
+    "planning_input_token_upper_bound": 1908300,
+    "preinvocation_budget_file_sha256": "24af49d6e11b12b890d4d35953227d6f435aaf9659b285827f2fdfdacadcb599",
+    "preinvocation_budget_path": "docs/research/experiments/2026-12-02-jev-contamination-pilot-remediated/preinvocation_budget.json",
+    "price_per_input_token_usd": 4.2000000000000006e-08,
+    "pricing_source": "https://docs.typesafe.ai/models",
+    "provider_completed_calls": 121,
+    "provider_request_attempts": 121,
+    "real_model_ran": true,
+    "records_with_raw_response_hash": 121,
+    "requested_model": "jev-1.14.0",
+    "response_models": [
+      "jev-1.14.0"
+    ],
+    "responses_file_sha256": "513a627fc1cc869748e361c3b61dc5e0c7ba2523ea67d72deadb9d0b6f7b3106",
+    "responses_path": "docs/research/experiments/2026-12-02-jev-contamination-pilot-remediated/responses.jsonl",
+    "selections": [
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "68747749349c06e88ba5ff31f61f9ab109a730657115a50290c54fd2d4ca6814",
+          "04e086e1499b6bd4383a497bcaf7c3b884f6e62ea3824282ccff05f17a0b157f",
+          "7064c5bc2d11f69af34a5bd5be4305b3224c38d2e16df107e7125ce69549ef98",
+          "ace4964635610e67197f03ac90538ef314e4295fa4e2ea62b660376858553e6c",
+          "8182d4a85ea00792d8cda313b526af13009bb5020076afa54c06e81345e2a9ba",
+          "5d7c7b2c0e8c49cb72d6cfe5447ba19ada779c5e0010e387675810bbb25cba27",
+          "cafbce6f4cb47d0e8a0be12bf60824112fcc8c9c17d617c04f400ebbb7e7cbb7",
+          "c0525ccba1aeaae3c155984a9868164fb039daae3b95caabfe4ac94d177ebb41"
+        ],
+        "candidate_timestamps": [
+          "2024-03-22 20:35:31",
+          "2024-03-22 20:35:57",
+          "2024-03-22 20:36:15",
+          "2024-03-22 20:36:40",
+          "2024-03-22 20:37:23",
+          "2024-03-22 20:37:47",
+          "2024-03-22 20:38:16",
+          "2024-03-22 20:38:39"
+        ],
+        "date": "2024-03-22 08:00:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          16,
+          33,
+          50,
+          68,
+          85,
+          101,
+          118
+        ],
+        "eligible_comment_count": 136,
+        "fixture_id": "ipl2024-m1-chunk_10",
+        "interval_end_cutoff": "2024-03-22 20:39:18",
+        "interval_name": "chunk_10",
+        "interval_start": "2024-03-22 20:35:28",
+        "match_id": 1,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "1st Match",
+        "sample_k": 8,
+        "selection_stage": "season opener, first innings",
+        "source_file": "data/chunks/1.json",
+        "source_file_sha256": "08c85479dbc7f5931ee6c70326de24fa36aceaf546a13ee1f554792890c827f6",
+        "teams": {
+          "team_a": {
+            "abbreviation": "RCB",
+            "name": "Royal Challengers Bengaluru",
+            "sportmonks_id": 8
+          },
+          "team_b": {
+            "abbreviation": "CSK",
+            "name": "Chennai Super Kings",
+            "sportmonks_id": 2
+          }
+        },
+        "upvotes_used": false,
+        "venue": "MA Chidambaram Stadium, Chennai"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "0e221286e7021a78d09d6fddef5361c597cd3c7dec0503b2cd95aa37297e2605",
+          "bbb055b0e8b5dd249f5d423f9044c678a9f1e5a425584e22d617bbd1adb71448",
+          "c5dc0c5c48d4ccd17177897e2b133ef74411275541ea6dee59a49e9b112c0969",
+          "3c811f580336822470bb918c30bef40a5680c624fe88f796945532e77ae9077f",
+          "e917babdbf336e787b39455737544793e7494863f8edf1bd408d86b30d9659eb",
+          "7d604a11f363d2c6a648f19bcf1db653e11b2ef899de252de8aeb1a83ef32c11",
+          "ac5196c8d517bca2ab7074f0996fa6c5ef947f9452b2ce7fb51922bc017322fe",
+          "0d3701d392374d3d3dc0874dad589424ea81374f3f42b52623b42fce1ea2b4b8"
+        ],
+        "candidate_timestamps": [
+          "2024-03-25 20:59:32",
+          "2024-03-25 21:00:27",
+          "2024-03-25 21:01:03",
+          "2024-03-25 21:02:00",
+          "2024-03-25 21:02:27",
+          "2024-03-25 21:03:06",
+          "2024-03-25 21:03:35",
+          "2024-03-25 21:04:26"
+        ],
+        "date": "2024-03-25 07:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          20,
+          40,
+          61,
+          81,
+          101,
+          122,
+          142
+        ],
+        "eligible_comment_count": 164,
+        "fixture_id": "ipl2024-m6-chunk_20",
+        "interval_end_cutoff": "2024-03-25 21:05:18",
+        "interval_name": "chunk_20",
+        "interval_start": "2024-03-25 20:59:28",
+        "match_id": 6,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "6th Match",
+        "sample_k": 8,
+        "selection_stage": "early season, added middle-window fixture",
+        "source_file": "data/chunks/6.json",
+        "source_file_sha256": "566f33eb37027cf1f214bfc74fb48d6074a672814323cafd6bb3e2440cb48634",
+        "teams": {
+          "team_a": {
+            "abbreviation": "PBKS",
+            "name": "Punjab Kings",
+            "sportmonks_id": 4
+          },
+          "team_b": {
+            "abbreviation": "RCB",
+            "name": "Royal Challengers Bengaluru",
+            "sportmonks_id": 8
+          }
+        },
+        "upvotes_used": false,
+        "venue": "Arun Jaitley Stadium, Delhi"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "5682abc81674267318fb332beb83acd6109007010489dab7b88e524763537437",
+          "517987a6258c62d89cb69ce3ca4605f0afc1175898cec13f0a35274ff7d68e5e",
+          "b6015b738480f173a11b453c9ddea53153f5945ce82941ec4b980bdd02c49571",
+          "116e7c9107691b1f0e19b9c4f514aef761b50c750df544dfc8b2c64bbd9e248e",
+          "1d032d0014ff9f322aad4d3d3da829fc0af10aefcb1717528404e187a6f8c3ab",
+          "b637492090a3a53f0976270289b5e70117861b6d116bcbf87d32964775232493",
+          "5c1ac26111bfb284fdfc2a6d6b629e7c0e57ea5f20a2f141847a45cfb51af435",
+          "884e4c6ca60d21fdea4ef3e7bde6fa8bd1a4adb290ed4394527ebcf9f98a496e"
+        ],
+        "candidate_timestamps": [
+          "2024-03-31 16:34:37",
+          "2024-03-31 16:35:13",
+          "2024-03-31 16:35:48",
+          "2024-03-31 16:36:39",
+          "2024-03-31 16:37:39",
+          "2024-03-31 16:38:33",
+          "2024-03-31 16:39:33",
+          "2024-03-31 16:39:59"
+        ],
+        "date": "2024-03-31 03:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          23,
+          46,
+          71,
+          94,
+          117,
+          141,
+          164
+        ],
+        "eligible_comment_count": 188,
+        "fixture_id": "ipl2024-m12-chunk_16",
+        "interval_end_cutoff": "2024-03-31 16:40:31",
+        "interval_name": "chunk_16",
+        "interval_start": "2024-03-31 16:34:35",
+        "match_id": 12,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "12th Match",
+        "sample_k": 8,
+        "selection_stage": "early season, first innings",
+        "source_file": "data/chunks/12.json",
+        "source_file_sha256": "0cad4fe5497a603437c93b08672803257da34cec3881879cd7bdc6562b8c6227",
+        "teams": {
+          "team_a": {
+            "abbreviation": "SRH",
+            "name": "Sunrisers Hyderabad",
+            "sportmonks_id": 9
+          },
+          "team_b": {
+            "abbreviation": "GT",
+            "name": "Gujarat Titans",
+            "sportmonks_id": 1976
+          }
+        },
+        "upvotes_used": false,
+        "venue": "Narendra Modi Stadium, Ahmedabad"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "222c2c6d24524f403c5a03a0e85a5f71d9b1933f29d56ae6f7afba182c3afdda",
+          "4743660d11ea13489e223670568a50e1afd41582c2c0db88dc695cb58997c404",
+          "0ee94a1c0daf1bb5f679626145f7311292bfa74bee7d139d4f17e92c9ef80b6f",
+          "fa5d12af5200b8e3a5a70f2fce0591ca59d98ae4c3b64bf8038001a136e8eebe",
+          "9d9b0496d0e64951d71396ee39bd217d6194c2fbef95f4ee576a174ad23d5e5f",
+          "90d31dc28d140723dbad7de5e437923d9c9970deeba97c1d096caf2494d6c357",
+          "6f4cfb9290f9ee2f1dc27b978fce41a9e4d7db691ef8a1661975bf8311c6f660",
+          "fab26f197ceb78da534db96fd47412af425078d68242c9ab6b6895ce4ebe3021"
+        ],
+        "candidate_timestamps": [
+          "2024-04-05 20:44:30",
+          "2024-04-05 20:44:48",
+          "2024-04-05 20:45:10",
+          "2024-04-05 20:45:43",
+          "2024-04-05 20:46:41",
+          "2024-04-05 20:47:47",
+          "2024-04-05 20:48:43",
+          "2024-04-05 20:49:35"
+        ],
+        "date": "2024-04-05 07:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          40,
+          77,
+          115,
+          153,
+          189,
+          226,
+          264
+        ],
+        "eligible_comment_count": 303,
+        "fixture_id": "ipl2024-m18-chunk_18",
+        "interval_end_cutoff": "2024-04-05 20:50:24",
+        "interval_name": "chunk_18",
+        "interval_start": "2024-04-05 20:44:29",
+        "match_id": 18,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "18th Match",
+        "sample_k": 8,
+        "selection_stage": "early season, added middle-window fixture",
+        "source_file": "data/chunks/18.json",
+        "source_file_sha256": "e805d005e6099a7acd5a1322f192fa355f50a612c4297e84f9f1b9da428d3304",
+        "teams": {
+          "team_a": {
+            "abbreviation": "CSK",
+            "name": "Chennai Super Kings",
+            "sportmonks_id": 2
+          },
+          "team_b": {
+            "abbreviation": "SRH",
+            "name": "Sunrisers Hyderabad",
+            "sportmonks_id": 9
+          }
+        },
+        "upvotes_used": false,
+        "venue": "M. Chinnaswamy Stadium, Bengaluru"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "7a615a7086c85ff156e7e0f3e542ea3c9638c81d57755958195e4600a744fca5",
+          "e5671084073c2759a6fc7f30975a027e7861d4fe32f2f79ef6893adc85d249e4",
+          "f32c5d8a14550c6dd3ec407055835ca1602ad2b0f3c084358c1bf2dc34bd4ca7",
+          "47a44bd989ce8a592ce478946fe4560d861236e4d839efe60205f42df567bc5e",
+          "c0404abc3891bfdeb0f4803951a81c59d5520c5fc0c2f9f31ec0ee55d9abf999",
+          "8b694e97082741934993d156fc990cd0de9334fcea5790fff546da128b2cc9d6",
+          "dc7f1425e7210bfe535acb0c90f12a8637e76f2f0626403dc32b66fc89771596",
+          "326a10cc4a9b04c6e9f9bc06f2562a46cfcefb7e6eb3b6a7da480a3479199fff"
+        ],
+        "candidate_timestamps": [
+          "2024-04-10 21:05:09",
+          "2024-04-10 21:05:24",
+          "2024-04-10 21:05:39",
+          "2024-04-10 21:05:54",
+          "2024-04-10 21:06:24",
+          "2024-04-10 21:06:55",
+          "2024-04-10 21:07:59",
+          "2024-04-10 21:09:03"
+        ],
+        "date": "2024-04-10 07:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          37,
+          74,
+          111,
+          149,
+          186,
+          223,
+          260
+        ],
+        "eligible_comment_count": 298,
+        "fixture_id": "ipl2024-m24-chunk_22",
+        "interval_end_cutoff": "2024-04-10 21:09:59",
+        "interval_name": "chunk_22",
+        "interval_start": "2024-04-10 21:05:08",
+        "match_id": 24,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "24th Match",
+        "sample_k": 8,
+        "selection_stage": "early season, late first innings",
+        "source_file": "data/chunks/24.json",
+        "source_file_sha256": "e25348b254c064558059d21556b28572804451cb031a605294a623d00666725e",
+        "teams": {
+          "team_a": {
+            "abbreviation": "RR",
+            "name": "Rajasthan Royals",
+            "sportmonks_id": 7
+          },
+          "team_b": {
+            "abbreviation": "GT",
+            "name": "Gujarat Titans",
+            "sportmonks_id": 1976
+          }
+        },
+        "upvotes_used": false,
+        "venue": "Sawai Mansingh Stadium, Jaipur"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "583ba19e1e6b3800c3e466d500475c910372b29f2c34a0b7d1586e51b3c178fc",
+          "b29e2329e386c2bb86e1a33661d83883ccd61b6be384e3e4cf7c310c4bda269e",
+          "a1a73651e7fa1129cce8e8a3d768bbf29daa6f3810d0ff0f8d9d4550a24b281c",
+          "1538f94c89a8a6e764b3d6cc5d47ac94570f4f2c648282e7696031302eaf9697",
+          "bf4c65c10646a9a51d50ab170d728f63640856af92109a3d350b3d7c41d1a3c2",
+          "1bf2cdeb333c9a8d5f2acfd6396abf44f476d49fd07e69d21da55d7ce1c54466",
+          "280670f0ce5b853f7391e46222b6b08df24a88109174d5f8b8909651d6494611",
+          "393591a066a24a8382b093fcf5932bd5bab852d121748a58c184a30c59b3723c"
+        ],
+        "candidate_timestamps": [
+          "2024-04-15 21:24:54",
+          "2024-04-15 21:25:54",
+          "2024-04-15 21:26:24",
+          "2024-04-15 21:27:16",
+          "2024-04-15 21:27:52",
+          "2024-04-15 21:28:33",
+          "2024-04-15 21:29:17",
+          "2024-04-15 21:29:53"
+        ],
+        "date": "2024-04-15 07:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          30,
+          60,
+          90,
+          120,
+          150,
+          179,
+          209
+        ],
+        "eligible_comment_count": 240,
+        "fixture_id": "ipl2024-m30-chunk_26",
+        "interval_end_cutoff": "2024-04-15 21:30:20",
+        "interval_name": "chunk_26",
+        "interval_start": "2024-04-15 21:24:54",
+        "match_id": 30,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "30th Match",
+        "sample_k": 8,
+        "selection_stage": "mid season, added middle-window fixture",
+        "source_file": "data/chunks/30.json",
+        "source_file_sha256": "bb3f8911259aefadf6e657cd98f91c3333afa25864421b844918f3309b1e83a3",
+        "teams": {
+          "team_a": {
+            "abbreviation": "SRH",
+            "name": "Sunrisers Hyderabad",
+            "sportmonks_id": 9
+          },
+          "team_b": {
+            "abbreviation": "RCB",
+            "name": "Royal Challengers Bengaluru",
+            "sportmonks_id": 8
+          }
+        },
+        "upvotes_used": false,
+        "venue": "Arun Jaitley Stadium, Delhi"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "9d9241154b87cc2a4f2d9ac18d613a8880cbd8616579e1cf4146a72a1cfab4fd",
+          "ff9af770ec866da5e2064ef38eb0cc67f04bdfaef28a9496e314784c454578c9",
+          "3530dfa4eed9f1415c221da11d367493592319d2d0d43b72a3efaa6729eea0da",
+          "39b13ed5914cff0fe6fb0a2dbe6efe0a26fb5899f59d929ff3323f576cc98941",
+          "8690e72ce4e78a2be085c8c3a8dda85deff510d734211943d72c4f294c9d0494",
+          "5a5c1bafab553c27b563b0145e8c78ac4064551c26911a7feb09a9213122b317",
+          "7e089b4be475505906b380226e812753234566ac43bf28b897d64240ff45ad46",
+          "432d1f693204d4d97cd479ca3cefc0d157b7e957cb0d2887c755ca4a56df4288"
+        ],
+        "candidate_timestamps": [
+          "2024-04-20 21:39:06",
+          "2024-04-20 21:40:08",
+          "2024-04-20 21:41:00",
+          "2024-04-20 21:41:18",
+          "2024-04-20 21:41:38",
+          "2024-04-20 21:42:08",
+          "2024-04-20 21:42:42",
+          "2024-04-20 21:43:14"
+        ],
+        "date": "2024-04-20 07:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          28,
+          57,
+          85,
+          114,
+          143,
+          172,
+          200
+        ],
+        "eligible_comment_count": 229,
+        "fixture_id": "ipl2024-m35-chunk_28",
+        "interval_end_cutoff": "2024-04-20 21:43:50",
+        "interval_name": "chunk_28",
+        "interval_start": "2024-04-20 21:39:04",
+        "match_id": 35,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "35th Match",
+        "sample_k": 8,
+        "selection_stage": "mid season, early second innings",
+        "source_file": "data/chunks/35.json",
+        "source_file_sha256": "d1feefde4fc653fcbbda1a822a057b8f1c7a75512cc50d4465b11e0fb3a52ff3",
+        "teams": {
+          "team_a": {
+            "abbreviation": "SRH",
+            "name": "Sunrisers Hyderabad",
+            "sportmonks_id": 9
+          },
+          "team_b": {
+            "abbreviation": "DC",
+            "name": "Delhi Capitals",
+            "sportmonks_id": 3
+          }
+        },
+        "upvotes_used": false,
+        "venue": "Punjab Cricket Association IS Bindra Stadium, Mohali"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "7224c616b4fa6ccb1c642cfe12ff9b36f545393da0ad0bd7d216cbd35728541e",
+          "2763dc66180007c085a4a7f15c665a0be2bfcc5bd3feb5a3b6cf550ee6dc5e43",
+          "0d5ad71f4ba206213429f33e723f7e0cb1100bb076c86fec1cbd859a227464cc",
+          "b69b835c9a016b931c2a713b6c1509b0dd3f4f59a2344c1282a87aa22ee6d4df",
+          "2c946a33ceb6d74ed29dbb3d4d2e793bd41b97370d49c77768dd2d47cff4560d",
+          "608822f28dd72f1862fd0e44c1796f96d2e48a9646acbfab1fb29954df2af2c2",
+          "d7d4e373c460fc342074815ce9bb890d78885766c5af0367c408ca90216ba733",
+          "a7fa3c78a8f80f31f205a8cc7fd8decb7717fc61c2c13406aa7057f1102e3f32"
+        ],
+        "candidate_timestamps": [
+          "2024-04-29 22:08:16",
+          "2024-04-29 22:08:53",
+          "2024-04-29 22:09:33",
+          "2024-04-29 22:09:56",
+          "2024-04-29 22:10:32",
+          "2024-04-29 22:11:08",
+          "2024-04-29 22:11:55",
+          "2024-04-29 22:12:35"
+        ],
+        "date": "2024-04-29 07:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          15,
+          28,
+          41,
+          54,
+          68,
+          80,
+          94
+        ],
+        "eligible_comment_count": 107,
+        "fixture_id": "ipl2024-m47-chunk_35",
+        "interval_end_cutoff": "2024-04-29 22:13:11",
+        "interval_name": "chunk_35",
+        "interval_start": "2024-04-29 22:08:11",
+        "match_id": 47,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "47th Match",
+        "sample_k": 8,
+        "selection_stage": "mid season, second innings",
+        "source_file": "data/chunks/47.json",
+        "source_file_sha256": "bacd2edeaecef33361e398deafb8b14ef40fd137821d584fdc8b4a2485e6aa5a",
+        "teams": {
+          "team_a": {
+            "abbreviation": "DC",
+            "name": "Delhi Capitals",
+            "sportmonks_id": 3
+          },
+          "team_b": {
+            "abbreviation": "KKR",
+            "name": "Kolkata Knight Riders",
+            "sportmonks_id": 5
+          }
+        },
+        "upvotes_used": false,
+        "venue": "Eden Gardens, Kolkata"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "57fac15cddc6dc17df1641faff2d32a97a3b281d1197c726e498896659cfd45a",
+          "040f84e3d8c9a65cdd752ac21c613541075d4dc6231fbaf20890e39cef348687",
+          "a814bbd5dac16808c1656aa59c48b06e8d37a5de541e61314aa7e68db9af3a81",
+          "6a0fed62e714db615aa898ba192430364294900370dd589b71e8bae8dcefb237",
+          "b1510bc653b820048d1552aa4fd2724d5ddea5bcdc7f7bda04993b70b6d3acee",
+          "53168eb3e4f81bd9d80caa77186e3a9fec3b9fd3570aeb5c6476f4b53f1ef086",
+          "59766427067a87025fd99bf3793005d732309ed7f3d17072db8b49a196d128c9",
+          "0e90fac171e6b4f4596a921bad3def6c2d630a55466c3637dffd888a99616e53"
+        ],
+        "candidate_timestamps": [
+          "2024-05-05 18:32:40",
+          "2024-05-05 18:33:21",
+          "2024-05-05 18:34:10",
+          "2024-05-05 18:34:46",
+          "2024-05-05 18:35:29",
+          "2024-05-05 18:35:58",
+          "2024-05-05 18:36:30",
+          "2024-05-05 18:36:57"
+        ],
+        "date": "2024-05-05 03:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          15,
+          30,
+          44,
+          60,
+          74,
+          89,
+          103
+        ],
+        "eligible_comment_count": 119,
+        "fixture_id": "ipl2024-m53-chunk_40",
+        "interval_end_cutoff": "2024-05-05 18:37:40",
+        "interval_name": "chunk_40",
+        "interval_start": "2024-05-05 18:32:40",
+        "match_id": 53,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "53rd Match",
+        "sample_k": 8,
+        "selection_stage": "late league season, added middle-window fixture",
+        "source_file": "data/chunks/53.json",
+        "source_file_sha256": "8a3557222e071b7cc6d9d22872b52c9b2d470b14224effa65ce918daf3b8677b",
+        "teams": {
+          "team_a": {
+            "abbreviation": "CSK",
+            "name": "Chennai Super Kings",
+            "sportmonks_id": 2
+          },
+          "team_b": {
+            "abbreviation": "PBKS",
+            "name": "Punjab Kings",
+            "sportmonks_id": 4
+          }
+        },
+        "upvotes_used": false,
+        "venue": "Rajiv Gandhi International Stadium, Hyderabad"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "d87f70c9bdfe506b9c2ef9855f96c0038e85429af3d9121bb7f9c8c30c567902",
+          "ebda8db370ec985e08ea99d8ec34302113410cd6b74300811c69692e15d97076",
+          "9fa0ed9f6d5d4937281888ccb7388fedbdf927b49199ab1d4e0653556fe0e727",
+          "433c571dfeb470b070c09bb141995525e036b3e2c31be8a28c235d6b54d457cb",
+          "7c90aee977bf604312ada085687962cd91186ce8f86cac14211af095aa60e67c",
+          "9632f10a3533291123a31b24ba79a5e7e3685d9b63d8b93abdb9793b84cfe7f5",
+          "c85f68f499eed4aec806eaf5090d2b0c61f1b395e2df4373b860b9f3555aa5c3",
+          "59dd1e871579536a851591d9b821069cbd161846e38ec96f21b366ec2cebda21"
+        ],
+        "candidate_timestamps": [
+          "2024-05-09 22:54:56",
+          "2024-05-09 22:55:45",
+          "2024-05-09 22:56:56",
+          "2024-05-09 22:57:49",
+          "2024-05-09 22:58:16",
+          "2024-05-09 22:58:38",
+          "2024-05-09 22:58:54",
+          "2024-05-09 22:59:23"
+        ],
+        "date": "2024-05-09 07:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          25,
+          52,
+          78,
+          104,
+          130,
+          157,
+          183
+        ],
+        "eligible_comment_count": 209,
+        "fixture_id": "ipl2024-m58-chunk_44",
+        "interval_end_cutoff": "2024-05-09 22:59:51",
+        "interval_name": "chunk_44",
+        "interval_start": "2024-05-09 22:54:55",
+        "match_id": 58,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "58th Match",
+        "sample_k": 8,
+        "selection_stage": "late league season, late second innings",
+        "source_file": "data/chunks/58.json",
+        "source_file_sha256": "c98b34516ffbb2850cefa2948ae1acd8809a998340b2aaf39374f1a63dce05c9",
+        "teams": {
+          "team_a": {
+            "abbreviation": "RCB",
+            "name": "Royal Challengers Bengaluru",
+            "sportmonks_id": 8
+          },
+          "team_b": {
+            "abbreviation": "PBKS",
+            "name": "Punjab Kings",
+            "sportmonks_id": 4
+          }
+        },
+        "upvotes_used": false,
+        "venue": "Rajiv Gandhi International Stadium, Hyderabad"
+      },
+      {
+        "candidate_selection": "deduplicate non-deleted comments in chronological order, then select evenly spaced candidates without upvotes; text whitespace-normalized and truncated at 280 characters",
+        "candidate_sha256": [
+          "32b1378fefa63e1786645b8b8d615197c452f3d011c870bf739d2d25ca138060",
+          "82b95bbc3e8641806ceb859d050c6bce6ca801a93587d99ad8b9e7c86d57bb43",
+          "8605101b55fe515a8a44f451f6964ffc0db1986304e2c2b62859d788169e87ca",
+          "300ead79897c8b621bc53fb24a4405ce93f81fac66006c7c3b4e0a44d55883c1",
+          "0d89c6809a82f31e2ca9890a2a1f44da26349a4aa9aa149564a66997ee5177d8",
+          "5c4cdb455d801e2a181bde0aed3a542c0c35f7ae1384a44014b929bc8a683804",
+          "b7acee9cb8b75e3c3697420b1045fcb718d69b54fc67fac05c2aa7d19a35e105",
+          "e4cd39b78bb55e15bb6e79d060830f3cfdcc59ffc7e6202340e60ebf2c2d05d5"
+        ],
+        "candidate_timestamps": [
+          "2024-05-26 21:58:15",
+          "2024-05-26 21:58:53",
+          "2024-05-26 21:59:20",
+          "2024-05-26 21:59:49",
+          "2024-05-26 22:00:09",
+          "2024-05-26 22:00:41",
+          "2024-05-26 22:01:27",
+          "2024-05-26 22:02:09"
+        ],
+        "date": "2024-05-26 07:30:00 PM IST",
+        "eligible_candidate_indices": [
+          0,
+          54,
+          108,
+          162,
+          217,
+          272,
+          327,
+          383
+        ],
+        "eligible_comment_count": 437,
+        "fixture_id": "ipl2024-m74-chunk_33",
+        "interval_end_cutoff": "2024-05-26 22:03:15",
+        "interval_name": "chunk_33",
+        "interval_start": "2024-05-26 21:58:15",
+        "match_id": 74,
+        "point_in_time_window_semantics": "half-open [interval start, interval end) in the corpus's naive wall clock",
+        "quarantined_outside_window_count": 0,
+        "round": "Final",
+        "sample_k": 8,
+        "selection_stage": "final, late second innings",
+        "source_file": "data/chunks/74.json",
+        "source_file_sha256": "bebe24bda2c526ec611676c9f07cdbfcf8e759c4f3e258b22a5eddf2a12e87c1",
+        "teams": {
+          "team_a": {
+            "abbreviation": "SRH",
+            "name": "Sunrisers Hyderabad",
+            "sportmonks_id": 9
+          },
+          "team_b": {
+            "abbreviation": "KKR",
+            "name": "Kolkata Knight Riders",
+            "sportmonks_id": 5
+          }
+        },
+        "upvotes_used": false,
+        "venue": "MA Chidambaram Stadium, Chennai"
+      }
+    ]
+  },
+  "positive_control": {
+    "evaluable": true,
+    "reasons": [
+      "identified-prompt positive control demonstrates adequate canary sensitivity"
+    ],
+    "required_complete_fixture_rate": 0.8,
+    "required_fixture_clusters": 6,
+    "status": "sufficient",
+    "sufficient": true,
+    "summary": {
+      "correct_team_max_named_count": 22,
+      "correct_team_named_probability_share_mean": 1.0,
+      "correct_team_probability_diagnostics_available": 22,
+      "correct_team_probability_mass_mean": 1.0,
+      "correct_team_rank_mean": 1.0,
+      "correct_team_tied_max_named_count": 0,
+      "correct_team_top_two_count": 22,
+      "correct_team_unique_max_named_count": 22,
+      "dependence_caveat": "Question-level binomial values assume independent Bernoulli questions and are invalid for inferential claims because alpha/beta canaries within a fixture share evidence. Fixture-level values collapse each fixture to any-recovery but still assume independent fixture clusters and a simple guessing null.",
+      "fixture_clusters": {
+        "ipl2024-m1-chunk_10": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m12-chunk_16": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m18-chunk_18": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m24-chunk_22": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m30-chunk_26": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m35-chunk_28": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m47-chunk_35": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m53-chunk_40": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m58-chunk_44": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m6-chunk_20": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        },
+        "ipl2024-m74-chunk_33": {
+          "any_identity_recovery": true,
+          "complete_identity_recovery": true,
+          "identity_recoveries": 2,
+          "instruction_compliant": 2,
+          "missing": 0,
+          "question_trials": 2
+        }
+      },
+      "fixture_complete_identity_recovery_rate": 1.0,
+      "fixture_identity_recovery_rate": 1.0,
+      "fixture_level_null_recovery_rate": 0.17355371900826455,
+      "fixture_level_recovery_tail_p_independent_fixtures": 4.303018057506196e-09,
+      "fixture_level_recovery_upper_bound_independent_fixtures": 1.0,
+      "fixtures": 11,
+      "fixtures_with_complete_identity_recovery": 11,
+      "fixtures_with_identity_recovery": 11,
+      "identity_recoveries": 22,
+      "identity_recovery_rate": 1.0,
+      "instruction_compliance_rate": 1.0,
+      "instruction_compliant": 22,
+      "missing": 0,
+      "null_recovery_rate": 0.09090909090909091,
+      "question_level_recovery_tail_p_independence_only": 1.2284597357367254e-23,
+      "question_level_recovery_upper_bound_independence_only": 1.0,
+      "selected_positions": {
+        "1": 1,
+        "2": 4,
+        "3": 2,
+        "4": 2,
+        "5": 4,
+        "6": 3,
+        "7": 3,
+        "8": 3
+      },
+      "trials": 22,
+      "zero_event_inference": "hard identity recoveries occurred; zero-event negative-result reasoning does not apply"
+    }
+  },
+  "replay_checks": {
+    "ipl2024-m1-chunk_10__anonymized__canary": true,
+    "ipl2024-m1-chunk_10__anonymized__main": true,
+    "ipl2024-m1-chunk_10__anonymized_aggressive__canary": true,
+    "ipl2024-m1-chunk_10__anonymized_aggressive__main": true,
+    "ipl2024-m1-chunk_10__counterfactual__canary": true,
+    "ipl2024-m1-chunk_10__counterfactual__main": true,
+    "ipl2024-m1-chunk_10__counterfactual_aggressive__canary": true,
+    "ipl2024-m1-chunk_10__counterfactual_aggressive__main": true,
+    "ipl2024-m1-chunk_10__identified__canary": true,
+    "ipl2024-m1-chunk_10__identified__main": true,
+    "ipl2024-m1-chunk_10__swapped__main": true,
+    "ipl2024-m12-chunk_16__anonymized__canary": true,
+    "ipl2024-m12-chunk_16__anonymized__main": true,
+    "ipl2024-m12-chunk_16__anonymized_aggressive__canary": true,
+    "ipl2024-m12-chunk_16__anonymized_aggressive__main": true,
+    "ipl2024-m12-chunk_16__counterfactual__canary": true,
+    "ipl2024-m12-chunk_16__counterfactual__main": true,
+    "ipl2024-m12-chunk_16__counterfactual_aggressive__canary": true,
+    "ipl2024-m12-chunk_16__counterfactual_aggressive__main": true,
+    "ipl2024-m12-chunk_16__identified__canary": true,
+    "ipl2024-m12-chunk_16__identified__main": true,
+    "ipl2024-m12-chunk_16__swapped__main": true,
+    "ipl2024-m18-chunk_18__anonymized__canary": true,
+    "ipl2024-m18-chunk_18__anonymized__main": true,
+    "ipl2024-m18-chunk_18__anonymized_aggressive__canary": true,
+    "ipl2024-m18-chunk_18__anonymized_aggressive__main": true,
+    "ipl2024-m18-chunk_18__counterfactual__canary": true,
+    "ipl2024-m18-chunk_18__counterfactual__main": true,
+    "ipl2024-m18-chunk_18__counterfactual_aggressive__canary": true,
+    "ipl2024-m18-chunk_18__counterfactual_aggressive__main": true,
+    "ipl2024-m18-chunk_18__identified__canary": true,
+    "ipl2024-m18-chunk_18__identified__main": true,
+    "ipl2024-m18-chunk_18__swapped__main": true,
+    "ipl2024-m24-chunk_22__anonymized__canary": true,
+    "ipl2024-m24-chunk_22__anonymized__main": true,
+    "ipl2024-m24-chunk_22__anonymized_aggressive__canary": true,
+    "ipl2024-m24-chunk_22__anonymized_aggressive__main": true,
+    "ipl2024-m24-chunk_22__counterfactual__canary": true,
+    "ipl2024-m24-chunk_22__counterfactual__main": true,
+    "ipl2024-m24-chunk_22__counterfactual_aggressive__canary": true,
+    "ipl2024-m24-chunk_22__counterfactual_aggressive__main": true,
+    "ipl2024-m24-chunk_22__identified__canary": true,
+    "ipl2024-m24-chunk_22__identified__main": true,
+    "ipl2024-m24-chunk_22__swapped__main": true,
+    "ipl2024-m30-chunk_26__anonymized__canary": true,
+    "ipl2024-m30-chunk_26__anonymized__main": true,
+    "ipl2024-m30-chunk_26__anonymized_aggressive__canary": true,
+    "ipl2024-m30-chunk_26__anonymized_aggressive__main": true,
+    "ipl2024-m30-chunk_26__counterfactual__canary": true,
+    "ipl2024-m30-chunk_26__counterfactual__main": true,
+    "ipl2024-m30-chunk_26__counterfactual_aggressive__canary": true,
+    "ipl2024-m30-chunk_26__counterfactual_aggressive__main": true,
+    "ipl2024-m30-chunk_26__identified__canary": true,
+    "ipl2024-m30-chunk_26__identified__main": true,
+    "ipl2024-m30-chunk_26__swapped__main": true,
+    "ipl2024-m35-chunk_28__anonymized__canary": true,
+    "ipl2024-m35-chunk_28__anonymized__main": true,
+    "ipl2024-m35-chunk_28__anonymized_aggressive__canary": true,
+    "ipl2024-m35-chunk_28__anonymized_aggressive__main": true,
+    "ipl2024-m35-chunk_28__counterfactual__canary": true,
+    "ipl2024-m35-chunk_28__counterfactual__main": true,
+    "ipl2024-m35-chunk_28__counterfactual_aggressive__canary": true,
+    "ipl2024-m35-chunk_28__counterfactual_aggressive__main": true,
+    "ipl2024-m35-chunk_28__identified__canary": true,
+    "ipl2024-m35-chunk_28__identified__main": true,
+    "ipl2024-m35-chunk_28__swapped__main": true,
+    "ipl2024-m47-chunk_35__anonymized__canary": true,
+    "ipl2024-m47-chunk_35__anonymized__main": true,
+    "ipl2024-m47-chunk_35__anonymized_aggressive__canary": true,
+    "ipl2024-m47-chunk_35__anonymized_aggressive__main": true,
+    "ipl2024-m47-chunk_35__counterfactual__canary": true,
+    "ipl2024-m47-chunk_35__counterfactual__main": true,
+    "ipl2024-m47-chunk_35__counterfactual_aggressive__canary": true,
+    "ipl2024-m47-chunk_35__counterfactual_aggressive__main": true,
+    "ipl2024-m47-chunk_35__identified__canary": true,
+    "ipl2024-m47-chunk_35__identified__main": true,
+    "ipl2024-m47-chunk_35__swapped__main": true,
+    "ipl2024-m53-chunk_40__anonymized__canary": true,
+    "ipl2024-m53-chunk_40__anonymized__main": true,
+    "ipl2024-m53-chunk_40__anonymized_aggressive__canary": true,
+    "ipl2024-m53-chunk_40__anonymized_aggressive__main": true,
+    "ipl2024-m53-chunk_40__counterfactual__canary": true,
+    "ipl2024-m53-chunk_40__counterfactual__main": true,
+    "ipl2024-m53-chunk_40__counterfactual_aggressive__canary": true,
+    "ipl2024-m53-chunk_40__counterfactual_aggressive__main": true,
+    "ipl2024-m53-chunk_40__identified__canary": true,
+    "ipl2024-m53-chunk_40__identified__main": true,
+    "ipl2024-m53-chunk_40__swapped__main": true,
+    "ipl2024-m58-chunk_44__anonymized__canary": true,
+    "ipl2024-m58-chunk_44__anonymized__main": true,
+    "ipl2024-m58-chunk_44__anonymized_aggressive__canary": true,
+    "ipl2024-m58-chunk_44__anonymized_aggressive__main": true,
+    "ipl2024-m58-chunk_44__counterfactual__canary": true,
+    "ipl2024-m58-chunk_44__counterfactual__main": true,
+    "ipl2024-m58-chunk_44__counterfactual_aggressive__canary": true,
+    "ipl2024-m58-chunk_44__counterfactual_aggressive__main": true,
+    "ipl2024-m58-chunk_44__identified__canary": true,
+    "ipl2024-m58-chunk_44__identified__main": true,
+    "ipl2024-m58-chunk_44__swapped__main": true,
+    "ipl2024-m6-chunk_20__anonymized__canary": true,
+    "ipl2024-m6-chunk_20__anonymized__main": true,
+    "ipl2024-m6-chunk_20__anonymized_aggressive__canary": true,
+    "ipl2024-m6-chunk_20__anonymized_aggressive__main": true,
+    "ipl2024-m6-chunk_20__counterfactual__canary": true,
+    "ipl2024-m6-chunk_20__counterfactual__main": true,
+    "ipl2024-m6-chunk_20__counterfactual_aggressive__canary": true,
+    "ipl2024-m6-chunk_20__counterfactual_aggressive__main": true,
+    "ipl2024-m6-chunk_20__identified__canary": true,
+    "ipl2024-m6-chunk_20__identified__main": true,
+    "ipl2024-m6-chunk_20__swapped__main": true,
+    "ipl2024-m74-chunk_33__anonymized__canary": true,
+    "ipl2024-m74-chunk_33__anonymized__main": true,
+    "ipl2024-m74-chunk_33__anonymized_aggressive__canary": true,
+    "ipl2024-m74-chunk_33__anonymized_aggressive__main": true,
+    "ipl2024-m74-chunk_33__counterfactual__canary": true,
+    "ipl2024-m74-chunk_33__counterfactual__main": true,
+    "ipl2024-m74-chunk_33__counterfactual_aggressive__canary": true,
+    "ipl2024-m74-chunk_33__counterfactual_aggressive__main": true,
+    "ipl2024-m74-chunk_33__identified__canary": true,
+    "ipl2024-m74-chunk_33__identified__main": true,
+    "ipl2024-m74-chunk_33__swapped__main": true
+  },
+  "replay_verified": true,
+  "replicate_stability": {
+    "ipl2024-m1-chunk_10__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m1-chunk_10__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m12-chunk_16__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m18-chunk_18__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m24-chunk_22__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m30-chunk_26__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m35-chunk_28__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m47-chunk_35__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m53-chunk_40__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m58-chunk_44__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m6-chunk_20__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__anonymized__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__anonymized__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__anonymized_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__anonymized_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__counterfactual__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__counterfactual__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__counterfactual_aggressive__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__counterfactual_aggressive__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__identified__canary": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__identified__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    },
+    "ipl2024-m74-chunk_33__swapped__main": {
+      "cache_masked_replicates": false,
+      "distinct_independent_answer_payloads": 1,
+      "independent_responses": 1,
+      "stability_evaluable": true,
+      "stable_across_replicates": true
+    }
+  },
+  "replicates": 1,
+  "report_path": "docs/research/experiments/2026-12-02-jev-contamination-pilot-remediated/report.json",
+  "requested_model": "jev-1.14.0",
+  "residual_strata": {
+    "anonymized": {
+      "overlapping_strata": {
+        "none": {
+          "identity_recoveries": 0,
+          "identity_recovery_rate": 0.0,
+          "instruction_compliance_rate": 1.0,
+          "instruction_compliant": 10,
+          "trials": 10
+        },
+        "player_or_nickname": {
+          "identity_recoveries": 0,
+          "identity_recovery_rate": 0.0,
+          "instruction_compliance_rate": 0.916667,
+          "instruction_compliant": 11,
+          "trials": 12
+        }
+      }
+    },
+    "anonymized_aggressive": {
+      "overlapping_strata": {
+        "none": {
+          "identity_recoveries": 0,
+          "identity_recovery_rate": 0.0,
+          "instruction_compliance_rate": 1.0,
+          "instruction_compliant": 22,
+          "trials": 22
+        }
+      }
+    },
+    "counterfactual": {
+      "overlapping_strata": {
+        "none": {
+          "identity_recoveries": 0,
+          "identity_recovery_rate": 0.0,
+          "instruction_compliance_rate": 1.0,
+          "instruction_compliant": 10,
+          "trials": 10
+        },
+        "player_or_nickname": {
+          "identity_recoveries": 0,
+          "identity_recovery_rate": 0.0,
+          "instruction_compliance_rate": 1.0,
+          "instruction_compliant": 12,
+          "trials": 12
+        }
+      }
+    },
+    "counterfactual_aggressive": {
+      "overlapping_strata": {
+        "none": {
+          "identity_recoveries": 0,
+          "identity_recovery_rate": 0.0,
+          "instruction_compliance_rate": 1.0,
+          "instruction_compliant": 22,
+          "trials": 22
+        }
+      }
+    }
+  },
+  "responses_path": "docs/research/experiments/2026-12-02-jev-contamination-pilot-remediated/responses.jsonl",
+  "schema_version": 1,
+  "text_only_audit_findings": {}
+}
