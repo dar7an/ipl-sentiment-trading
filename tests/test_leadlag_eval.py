@@ -147,5 +147,6 @@ def test_empty_support_evaluation_writes_machine_readable_reports(tmp_path):
     assert payload["schema_version"] == "leadlag-eval/v1"
     assert payload["support"]["usable_matches"] == 1
     assert len(payload["effects"]) == 15
+    assert "\n\n## Bottom line\n" in markdown
     assert "not confirmatory" in markdown
     assert "chronological train/validation/test blocks measure temporal stability" in markdown

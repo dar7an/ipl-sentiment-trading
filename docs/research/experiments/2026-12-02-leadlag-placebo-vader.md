@@ -20,7 +20,7 @@ Status: **exploratory and not confirmatory**. This scan measures interval-resolu
 | Match files | 71 |
 | Structurally usable matches | 67 |
 | Walk-forward test matches pooled | 40 |
-| Interval rows | 3221 |
+| Interval rows in usable matches | 3221 |
 | In-scope rows after pregame/terminal exclusions | 2988 |
 | Terminal intervals censored | 99 |
 | Point-in-time comments used in usable matches | 531389 |
@@ -54,6 +54,7 @@ Effects are mean within-match correlations. Positive market/run/wicket targets a
 | team-A-favorable wickets | +0 | simultaneous | 40 | 1383 | +0.1228 [+0.0788, +0.1683] | 0.0030 | +0.0106 | +0.1122 [+0.0661, +0.1606] | — | same-interval association; ordering is deliberately unresolved |
 | team-A-favorable wickets | +1 | lead/predictive | 40 | 1323 | -0.0282 [-0.0851, +0.0302] | 1.0000 | +0.0201 | -0.0483 [-0.1114, +0.0148] | — [—, —] | association with later target intervals, consistent with a leading pattern only if robust and placebo-discordant |
 | team-A-favorable wickets | +2 | lead/predictive | 39 | 1271 | -0.0008 [-0.0602, +0.0621] | 1.0000 | -0.0074 | +0.0066 [-0.0435, +0.0600] | -0.0008 [-0.0640, +0.0618] | association with later target intervals, consistent with a leading pattern only if robust and placebo-discordant |
+
 ## Bottom line
 
 - No positive-offset arm passes the joint nominal, placebo-discordance, and boundary-guarded criteria. This scan therefore provides no statistically defensible evidence that VADER sentiment leads later market or cricket intervals.

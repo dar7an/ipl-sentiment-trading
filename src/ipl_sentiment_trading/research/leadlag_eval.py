@@ -894,10 +894,12 @@ def evaluate_corpus_panels(
 
 
 def corpus_support(panels, *, test_match_ids: set[int] | None = None) -> dict:
-    all_rows = [row for panel in panels for row in panel.rows]
-    scoped = [row for row in all_rows if row.in_scope]
-    exact = sum(row.market_boundary_exact for row in all_rows)
-    opportunities = len(all_rows)
+    # Raw comment counts are a pre-exclusion census, while row/target support is
+    # restricted to structurally usable matches so invalid panels do not masquerade as analysis support.
+    usable_rows = [row for panel in panels if panel.usable for row in panel.rows]
+    scoped = [row for row in usable_rows if row.in_scope]
+    exact = sum(row.market_boundary_exact for row in usable_rows)
+    opportunities = len(usable_rows)
     return {
         "match_files": len(panels),
         "usable_matches": sum(panel.usable for panel in panels),
@@ -905,21 +907,21 @@ def corpus_support(panels, *, test_match_ids: set[int] | None = None) -> dict:
             str(panel.match_id): list(panel.exclusion_reasons) for panel in panels if panel.exclusion_reasons
         },
         "walkforward_test_matches": len(test_match_ids or set()),
-        "interval_rows": len(all_rows),
+        "interval_rows": len(usable_rows),
         "in_scope_rows": len(scoped),
-        "pregame_rows": sum(row.is_pregame for row in all_rows),
-        "innings_break_rows": sum(row.is_innings_break for row in all_rows),
+        "pregame_rows": sum(row.is_pregame for row in usable_rows),
+        "innings_break_rows": sum(row.is_innings_break for row in usable_rows),
         "terminal_intervals_censored": sum(panel.terminal_intervals_censored for panel in panels),
-        "comments_used": sum(row.comments_used for row in all_rows),
-        "comments_quarantined": sum(row.comments_quarantined for row in all_rows),
+        "comments_used": sum(row.comments_used for row in usable_rows),
+        "comments_quarantined": sum(row.comments_quarantined for row in usable_rows),
         "raw_comments": sum(panel.raw_comments for panel in panels),
         "raw_comments_outside_windows": sum(panel.raw_comments_outside_windows for panel in panels),
-        "rows_with_minimum_sentiment": sum(row.sentiment_balance is not None for row in all_rows),
+        "rows_with_minimum_sentiment": sum(row.sentiment_balance is not None for row in usable_rows),
         "exact_boundary_odds": exact,
         "boundary_opportunities": opportunities,
         "exact_boundary_odds_share": exact / opportunities if opportunities else None,
-        "rows_with_market_revision": sum(row.targets.get("market_revision") is not None for row in all_rows),
-        "rows_with_cricket_events": sum(row.targets.get("pro_a_runs") is not None for row in all_rows),
+        "rows_with_market_revision": sum(row.targets.get("market_revision") is not None for row in usable_rows),
+        "rows_with_cricket_events": sum(row.targets.get("pro_a_runs") is not None for row in usable_rows),
     }
 
 
@@ -975,7 +977,7 @@ def _bottom_line(effects: tuple[ArmEffect, ...]) -> list[str]:
         if effect.offset == 0 and real_significant:
             simultaneous.append(effect)
 
-    lines = ["## Bottom line", ""]
+    lines = ["", "## Bottom line", ""]
     if not robust_leads:
         lines.append(
             "- No positive-offset arm passes the joint nominal, placebo-discordance, "
@@ -1068,7 +1070,7 @@ def markdown_report(evaluation: LeadLagEvaluation) -> str:
         f"| Match files | {support['match_files']} |",
         f"| Structurally usable matches | {support['usable_matches']} |",
         f"| Walk-forward test matches pooled | {support['walkforward_test_matches']} |",
-        f"| Interval rows | {support['interval_rows']} |",
+        f"| Interval rows in usable matches | {support['interval_rows']} |",
         f"| In-scope rows after pregame/terminal exclusions | {support['in_scope_rows']} |",
         f"| Terminal intervals censored | {support['terminal_intervals_censored']} |",
         f"| Point-in-time comments used in usable matches | {support['comments_used']} |",
