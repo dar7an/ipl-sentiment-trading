@@ -484,6 +484,13 @@ def test_pipeline_records_execution_diagnostics_and_summary():
     assert summary["profiles"] == ["instant"]
     assert summary["intervals_with_execution_features"] == len(result.intervals)
     assert summary["status_counts"].get("filled", 0) == result.n_fills
+    assert summary["filled_order_count"] == result.n_fills
+    assert summary["non_fill_order_count"] == summary["status_counts"].get("no_fill", 0)
+    assert summary["price_cost_bps_values"] == [0.0]
+    assert summary["market_overround_mean"] is not None
+    assert summary["market_overround_observations"] >= result.n_fills
+    assert summary["effective_quote_age_observations"] >= result.n_fills
+    assert summary["capacity_reduced_order_count"] == 0
     assert summary["separation_note"].startswith("These are simulated trading economics")
     payload = analysis_payload(result)
     assert "quoted_decimal_odds" in payload["fills"][0]
