@@ -30,26 +30,42 @@ In `separate` mode the context-only prompt now carries point-in-time window delt
 `research.contamination` implements offline-testable prompt arms:
 
 - `identified`: unchanged prompt;
-- `anonymized`: team names, abbreviations, curated identity aliases, and competition terms replaced by `Team Alpha`/`Team Beta` labels;
+- `anonymized`: team names, abbreviations, curated identity aliases, independently derived canonical city/franchise tokens, and competition terms replaced by `Team Alpha`/`Team Beta` labels;
 - `counterfactual`: the same evidence bound to fictional teams (`Northmere Falcons`, `Southport Stallions` by default);
 - `swapped`: real identities exchanged as a label-order/control arm.
 
-Player aliases are optional because many are common English words or ambiguous. Conservative and aggressive masking arms are therefore paired. Residual clues are stratified as competition terms, team-identity terms, abbreviations, player/nickname terms, or unclassified terms; high-direct-residual arms are invalid for memorization inference rather than negative evidence.
+Player aliases are optional because many are common English words or ambiguous. Conservative and aggressive masking arms are therefore paired. Residual clues are stratified as competition terms, team-identity terms, abbreviations, independently derived canonical location/franchise tokens, player/nickname terms, noisy audit-only canonical components, or unclassified terms. Canonical audit tokens are derived from canonical team names rather than copied from the hand-written masking inventory, reducing circular validation. This remains a lexical audit, not semantic proof: players, coaches, stadiums, memes, scorelines, misspellings, transliterations, and event-specific clues can still identify a match. Audit-only components are review cues rather than automatic direct leakage; direct high-residual arms are invalid for memorization inference rather than negative evidence.
 
-Two identity-only canary families are implemented:
+Three canary families are implemented:
 
 - `build_identity_canary`: asks only whether the evidence identifies the real-world teams behind anonymized labels, with deterministically rotated IPL-team options and `cannot_determine`;
+- `build_identified_positive_control_canary`: asks which explicitly identified team occupies each evidence slot, giving a sensitivity reference for masked-arm negative results;
 - `build_label_binding_canary`: uses synthetic labels with explicit valence to test whether attribution follows arbitrary labels rather than memorized franchises.
 
-Canary evaluation now separates exact identity recovery from instruction compliance. Repeated fixtures are aggregated with a uniform-option binomial guessing null, exact one-sided recovery tests, upper confidence bounds, missing-answer counts, and selected-option-position tallies. This is guessing-aware, not proof of the true null: positions and fixture-level correlations remain visible limitations.
+Canary evaluation separates exact identity recovery from instruction compliance and additionally records correct-team probability mass, named-team probability share, rank among the ten named teams, max/unique-max/tied-max flags, missing probability options, missing-answer counts, and selected-option-position tallies. These soft-probability diagnostics are descriptive only; no soft-probability pass threshold is pre-registered. Aggregation is fixture-clustered: alpha/beta questions from the same fixture are dependent, so question-level binomial values are explicitly labeled independence-only diagnostics rather than inferential evidence. The decision diagnostic collapses each fixture to any-identity-recovery and reports an exact fixture-cluster binomial tail/upper bound, while still disclosing the independent-fixture and simple-guessing-null assumptions.
 
 `research.experiment.run_contamination_experiment` operationalizes the design offline. It create-once freezes every pre-registered main/canary prompt before invoking caller-injected deciders, executes identified/anonymized/counterfactual/swapped plus conservative/aggressive masking arms, records frozen replicate responses, verifies exact offline replay, audits text-only structure, compares arm-output digests, and writes `report.json`. Its explicit rules are:
 
-- **fail** when a residual-valid controlled arm recovers identities above the binomial guessing null at the pre-registered alpha, or when structural text isolation fails;
-- **pass** only when every residual-valid controlled arm has enough repeated canary trials, sufficient instruction compliance, no direct identity residuals, exact replay, and an identity-recovery upper bound within tolerance;
-- **inconclusive** for insufficient repetition, low instruction compliance, residual-rich invalid arms, wide uncertainty, missing answers, or replay failure.
+- **fail** when a residual-valid controlled arm recovers identities above the fixture-level guessing null at the pre-registered alpha, or when structural text isolation fails;
+- **pass** only when every residual-valid controlled arm has enough fixture clusters and canary questions, sufficient instruction compliance, no direct identity residuals, exact replay, a fixture-clustered identity-recovery upper bound within tolerance, and an adequately sensitive identified-prompt positive control;
+- **inconclusive** for insufficient fixture clusters, low instruction compliance, residual-rich invalid arms, wide uncertainty, missing answers, absent/weak positive control, or replay failure. Under the default alpha/tolerance, zero hard recoveries in fewer than 11 fixture clusters are explicitly insufficient for a pass.
 
 The runner's offline fake-decider result validates harness mechanics only; it is not evidence about a real model.
+
+## Why the 2026-12-02 frozen pilot remains inconclusive
+
+The immutable pilot artifacts under `docs/research/experiments/2026-12-02-jev-contamination-pilot*` are not rewritten or re-scored here. Their defensible interpretation remains: zero hard-argmax identity selections were observed in a small dependent pilot, but contamination-control validity is inconclusive. The independent adversarial review showed that bare canonical clues such as `Kolkata` and `Punjab` survived because residual discovery reused the incomplete hand-written masking inventory; correct-team soft probability mass was invisible to hard-choice scoring; alpha/beta canaries within each fixture were dependent while the pass rule used question-level independence; and no identified-prompt positive control demonstrated canary sensitivity. This remediation does not invent post hoc thresholds for that artifact and does not convert its negative result into either evidence of contamination or evidence of cleanliness.
+
+A future valid pilot must demonstrate, before inferential interpretation:
+
+1. prompts are frozen before provider calls, with per-arm evidence-slot mapping, true labels, instruction-expected labels, canary role, option order, and correct/instruction option positions self-contained in the manifest;
+2. canonical city/franchise tokens are masked and residual scanning uses the broader independent audit strata, with lexical-audit limitations reported rather than hidden;
+3. identified-prompt positive controls are planned and recover explicit identities at the pre-registered sensitivity rate (default: at least 6 fixture clusters and an 0.8 complete-fixture rate);
+4. enough fixture clusters exist for the pre-registered tolerance (default minimum 11, because within-fixture questions are dependent) and zero hard recoveries are interpreted only through the fixture-clustered upper bound;
+5. correct-team probability mass/rank/max/tie diagnostics are reported descriptively alongside hard choices without post hoc pass thresholds;
+6. any pass remains scoped to the control design rather than proof that outcome knowledge is absent.
+
+The default pilot selections and call cap were enlarged accordingly: eleven fixed fixture clusters, eleven prompts per fixture (six main arms plus four masked-arm canaries plus one identified positive-control canary), and a hard cap of 130 provider decide calls.
 
 ## Freezing and provenance
 

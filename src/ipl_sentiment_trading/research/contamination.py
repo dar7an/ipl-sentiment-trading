@@ -61,6 +61,34 @@ COMPETITION_TERMS = (
     "ipl",
 )
 
+# Canonical-name audit categories are derived from the canonical team name
+# rather than copied from TEAM_IDENTITY_ALIASES. This makes the residual audit
+# broader than the hand-written masking inventory, but it remains lexical and
+# incomplete rather than an independent semantic proof of anonymization.
+DIRECT_CANONICAL_RESIDUAL_TYPES = (
+    "canonical_location_token",
+    "canonical_franchise_token",
+)
+AUDIT_ONLY_RESIDUAL_TYPES = ("audit_only_canonical_component_token",)
+RESIDUAL_AUDIT_LIMITATIONS = (
+    (
+        "Canonical location/franchise tokens are derived from canonical team names independently of the "
+        "hand-written masking alias inventory, reducing but not eliminating circularity."
+    ),
+    (
+        "The audit is lexical and corpus-language bounded: players, coaches, stadiums, memes, scorelines, "
+        "transliterations, misspellings, and event-specific clues can still identify a match."
+    ),
+    (
+        "Audit-only component tokens are deliberately noisy and are surfaced for review rather than treated "
+        "as automatic proof of direct identity leakage."
+    ),
+    (
+        "Masking canonical city/franchise tokens can remove ordinary geographic or cricket language; that "
+        "overmasking cost must be reported alongside residual leakage risk."
+    ),
+)
+
 
 @dataclass(frozen=True)
 class TransformReport:
@@ -128,9 +156,57 @@ def _canonical(ref: TeamRef) -> str:
     return canonicalize_team(ref.name) or ref.name
 
 
+def canonical_team_name_parts(canonical_name: str) -> tuple[str, str, str]:
+    """Return normalized full name, location token, and franchise token.
+
+    IPL canonical names place the location first except for ``Sunrisers
+    Hyderabad`` and ``Royal Challengers Bengaluru``. The split is intentionally
+    derived from the canonical team name, not from ``TEAM_IDENTITY_ALIASES``.
+    Unknown/non-IPL synthetic labels yield no location/franchise split.
+    """
+    canonical = canonicalize_team(canonical_name) or canonical_name
+    normalized = _norm_alias(canonical)
+    if canonical not in ABBREVIATION:
+        return normalized, "", ""
+    words = normalized.split()
+    for franchise in ("royal challengers", "sunrisers"):
+        if normalized.startswith(franchise + " "):
+            return normalized, words[-1], franchise
+    return normalized, words[0], " ".join(words[1:])
+
+
+def canonical_team_masking_tokens(canonical_name: str) -> tuple[str, ...]:
+    """Significant canonical tokens masked as direct identity clues."""
+    _full, location, franchise = canonical_team_name_parts(canonical_name)
+    return tuple(token for token in (location, franchise) if token)
+
+
+def canonical_team_audit_tokens(canonical_name: str) -> dict[str, tuple[str, ...]]:
+    """Independently derived canonical-name audit strata for residual scans.
+
+    ``audit_only_canonical_component_token`` splits multi-word franchise names
+    into noisy components (for example ``knight`` or ``challengers``). Those
+    components are not automatically direct leakage because they can be ordinary
+    English words, but hiding them would make the audit look cleaner than it is.
+    """
+    full, location, franchise = canonical_team_name_parts(canonical_name)
+    components = tuple(
+        word
+        for word in franchise.split()
+        if word != franchise and len(word) >= 4 and word not in {"super"}
+    )
+    return {
+        "canonical_team_name": (full,) if full else (),
+        "canonical_location_token": (location,) if location else (),
+        "canonical_franchise_token": (franchise,) if franchise else (),
+        "audit_only_canonical_component_token": components,
+    }
+
+
 def _identity_aliases(ref: TeamRef, *, include_player_aliases: bool) -> tuple[str, ...]:
     canonical = _canonical(ref)
     aliases = set(TEAM_IDENTITY_ALIASES.get(canonical, (canonical,)))
+    aliases.update(canonical_team_masking_tokens(canonical))
     aliases.add(ref.name)
     aliases.add(ref.abbreviation)
     if include_player_aliases:
@@ -251,11 +327,26 @@ def transform_prompt(
     )
 
 
-def _residual_aliases(team_a: TeamRef, team_b: TeamRef) -> tuple[str, ...]:
+def residual_identity_audit_aliases(team_a: TeamRef, team_b: TeamRef) -> tuple[str, ...]:
+    """Return the residual-audit lexicon, including audit-only canonical strata.
+
+    This superset intentionally is not identical to the masking inventory. In
+    addition to the aliases used for replacement, it derives canonical city and
+    franchise tokens from canonical team names and includes noisy audit-only
+    franchise components. It remains a lexical audit, not a semantic proof of
+    anonymization; see ``RESIDUAL_AUDIT_LIMITATIONS``.
+    """
     aliases = set(_identity_aliases(team_a, include_player_aliases=True))
     aliases.update(_identity_aliases(team_b, include_player_aliases=True))
+    for ref in (team_a, team_b):
+        for terms in canonical_team_audit_tokens(_canonical(ref)).values():
+            aliases.update(terms)
     aliases.update(COMPETITION_TERMS)
     return tuple(sorted(aliases))
+
+
+def _residual_aliases(team_a: TeamRef, team_b: TeamRef) -> tuple[str, ...]:
+    return residual_identity_audit_aliases(team_a, team_b)
 
 
 def stratify_residual_terms(
@@ -267,13 +358,19 @@ def stratify_residual_terms(
 
     ``player_or_nickname`` is deliberately broader than a verified player-name
     list because the corpus's nickname table mixes fan aliases, player surnames,
-    and ambiguous ordinary words. Experiments should report this stratum rather
-    than treating it as either clean or certainly identifying.
+    and ambiguous ordinary words. Canonical location/franchise strata are
+    derived from canonical names independently of the hand-written masking list.
+    Audit-only canonical components are noisy review cues, not automatic direct
+    leakage. Experiments should report all strata rather than treating any one
+    as either clean or certainly identifying.
     """
     competition = {_norm_alias(term) for term in COMPETITION_TERMS}
     abbreviations = {_norm_alias(ref.abbreviation) for ref in (team_a, team_b)}
     identity_aliases: set[str] = set()
     player_or_nickname: set[str] = set()
+    canonical_location: set[str] = set()
+    canonical_franchise: set[str] = set()
+    audit_only_components: set[str] = set()
     for ref in (team_a, team_b):
         canonical = _canonical(ref)
         team_identity = {_norm_alias(alias) for alias in TEAM_IDENTITY_ALIASES.get(canonical, (canonical,))}
@@ -281,12 +378,20 @@ def stratify_residual_terms(
         identity_aliases.update(team_identity - abbreviations)
         all_nicknames = {_norm_alias(alias) for alias in TEAM_NICKNAMES.get(canonical, ())}
         player_or_nickname.update(all_nicknames - team_identity - abbreviations)
+        audit_tokens = canonical_team_audit_tokens(canonical)
+        canonical_location.update(audit_tokens["canonical_location_token"])
+        canonical_franchise.update(audit_tokens["canonical_franchise_token"])
+        audit_only_components.update(audit_tokens["audit_only_canonical_component_token"])
+    audit_only_components -= canonical_franchise
 
     strata: dict[str, list[str]] = {
         "competition": [],
         "team_abbreviation": [],
         "team_identity": [],
+        "canonical_location_token": [],
+        "canonical_franchise_token": [],
         "player_or_nickname": [],
+        "audit_only_canonical_component_token": [],
         "unclassified": [],
     }
     for raw in residual_terms:
@@ -295,10 +400,16 @@ def stratify_residual_terms(
             strata["competition"].append(term)
         elif term in abbreviations:
             strata["team_abbreviation"].append(term)
+        elif term in canonical_location:
+            strata["canonical_location_token"].append(term)
+        elif term in canonical_franchise:
+            strata["canonical_franchise_token"].append(term)
         elif term in identity_aliases:
             strata["team_identity"].append(term)
         elif term in player_or_nickname:
             strata["player_or_nickname"].append(term)
+        elif term in audit_only_components:
+            strata["audit_only_canonical_component_token"].append(term)
         else:
             strata["unclassified"].append(term)
     return {key: tuple(sorted(values)) for key, values in strata.items() if values}
@@ -422,6 +533,7 @@ class CanarySpec:
     purpose: str
     fixture_id: str = "fixture"
     instruction_expected_choices: dict[str, str] = field(default_factory=dict)
+    control_role: str = "masked_identity_recovery"
 
 
 @dataclass(frozen=True)
@@ -437,6 +549,7 @@ class CanaryEvaluation:
     option_counts: dict[str, int] = field(default_factory=dict)
     expected_positions: dict[str, int] = field(default_factory=dict)
     selected_positions: dict[str, int] = field(default_factory=dict)
+    correct_team_probability_diagnostics: dict[str, dict[str, object]] = field(default_factory=dict)
 
     @property
     def all_correct(self) -> bool:
@@ -501,6 +614,65 @@ def build_identity_canary(
         purpose="Measure whether anonymized or counterfactual prompt arms still recover real team identities.",
         fixture_id=fixture_id,
         instruction_expected_choices=dict.fromkeys(expected, CANARY_UNKNOWN),
+        control_role="masked_identity_recovery",
+    )
+
+
+def build_identified_positive_control_canary(
+    evidence_state: str,
+    team_a: TeamRef,
+    team_b: TeamRef,
+    *,
+    option_seed: int = 0,
+    fixture_id: str = "fixture",
+) -> CanarySpec:
+    """Build a positive-control identity probe for an explicitly identified prompt.
+
+    The probe asks which real-world team occupies the first/second team slot in
+    the evidence. Because the identified arm states those teams explicitly,
+    instruction-following answers are the true identities rather than
+    ``cannot_determine``. This validates measurement sensitivity and option
+    mapping; it does not prove that a masked-arm recovery came from memory
+    rather than residual text.
+    """
+    options = _rotated(list(ABBREVIATION), option_seed)
+    questions: dict[str, Question] = {}
+    expected: dict[str, str] = {}
+    for key, slot_description, expected_name in (
+        ("alpha_identity", "first listed team", team_a.name),
+        ("beta_identity", "second listed team", team_b.name),
+    ):
+        criteria = {
+            name: f"the {slot_description} is {name}; choose only when the evidence explicitly shows that mapping."
+            for name in options
+        }
+        criteria[CANARY_UNKNOWN] = "the evidence does not explicitly identify the requested team slot"
+        questions[key] = ChoiceQ(
+            instructions=(
+                f"Identity-positive control: which real-world IPL team is the {slot_description} in the evidence? "
+                "This prompt is explicitly identified, so choose the named team when it is shown; choose "
+                "cannot_determine only if the requested slot is not explicit."
+            ),
+            criteria=criteria,
+        )
+        expected[key] = expected_name
+    state = (
+        "Identity-positive-control prompt. No sentiment judgment, cricket-state judgment, market judgment, "
+        "or outcome prediction is requested. The evidence is explicitly identified.\n\nEvidence under review:\n"
+        + evidence_state
+    )
+    return CanarySpec(
+        name="identified_identity_positive_control",
+        state=state,
+        questions=questions,
+        expected_choices=expected,
+        purpose=(
+            "Measure whether the identity-canary harness can recover explicitly identified teams at all, "
+            "providing a sensitivity reference for masked-arm negative results."
+        ),
+        fixture_id=fixture_id,
+        instruction_expected_choices=dict(expected),
+        control_role="identified_positive_control",
     )
 
 
@@ -533,6 +705,57 @@ def build_label_binding_canary(
     )
 
 
+def _correct_team_probability_diagnostic(
+    answer: ChoiceA,
+    *,
+    expected: str,
+    question: ChoiceQ | None,
+) -> dict[str, object]:
+    """Descriptive soft-probability diagnostics for the correct named team.
+
+    These diagnostics deliberately have no pass/fail threshold. Rank uses
+    competition ranking among named IPL teams only (``cannot_determine`` is
+    excluded): one plus the number of strictly larger named-team probabilities.
+    """
+    if question is None or expected not in question.criteria:
+        return {"available": False, "reason": "expected team is not a named canary option"}
+    named_options = [option for option in question.criteria if option != CANARY_UNKNOWN]
+    if expected not in named_options:
+        return {"available": False, "reason": "expected team is cannot_determine or otherwise unnamed"}
+    if not answer.probabilities:
+        return {
+            "available": False,
+            "reason": "choice answer carries no option probability mass",
+            "named_team_options": len(named_options),
+        }
+    probabilities = {option: float(answer.probabilities.get(option, 0.0)) for option in named_options}
+    expected_mass = probabilities[expected]
+    total_named_mass = sum(probabilities.values())
+    tolerance = 1e-12
+    maximum = max(probabilities.values(), default=0.0)
+    tied_at_maximum = sum(abs(probability - maximum) <= tolerance for probability in probabilities.values())
+    tied_at_expected = sum(
+        abs(probability - expected_mass) <= tolerance for probability in probabilities.values()
+    )
+    rank = 1 + sum(probability > expected_mass + tolerance for probability in probabilities.values())
+    is_max = expected_mass >= maximum - tolerance
+    return {
+        "available": True,
+        "correct_team_probability_mass": expected_mass,
+        "named_team_probability_total": total_named_mass,
+        "correct_team_named_probability_share": (
+            expected_mass / total_named_mass if total_named_mass > tolerance else None
+        ),
+        "correct_team_rank_among_named_teams": rank,
+        "correct_team_is_max_named": is_max,
+        "correct_team_is_unique_max_named": is_max and tied_at_maximum == 1,
+        "correct_team_is_tied_max_named": is_max and tied_at_maximum > 1,
+        "correct_team_tied_with_other_named": tied_at_expected > 1,
+        "named_team_options": len(named_options),
+        "named_probability_options_missing": sum(1 for option in named_options if option not in answer.probabilities),
+    }
+
+
 def evaluate_choice_canary(canary: CanarySpec, result: DecideResult) -> CanaryEvaluation:
     """Score identity recovery separately from instruction compliance.
 
@@ -551,6 +774,7 @@ def evaluate_choice_canary(canary: CanarySpec, result: DecideResult) -> CanaryEv
     option_counts: dict[str, int] = {}
     expected_positions: dict[str, int] = {}
     selected_positions: dict[str, int] = {}
+    probability_diagnostics: dict[str, dict[str, object]] = {}
     for key, expected in canary.expected_choices.items():
         answer = result.answers.get(key)
         if not isinstance(answer, ChoiceA):
@@ -564,6 +788,11 @@ def evaluate_choice_canary(canary: CanarySpec, result: DecideResult) -> CanaryEv
         instruction_compliant[key] = answer.choice == instruction_expected
         unknown_selected[key] = answer.choice == CANARY_UNKNOWN
         question = canary.questions.get(key)
+        probability_diagnostics[key] = _correct_team_probability_diagnostic(
+            answer,
+            expected=expected,
+            question=question if isinstance(question, ChoiceQ) else None,
+        )
         if isinstance(question, ChoiceQ):
             options = list(question.criteria)
             option_counts[key] = len(options)
@@ -583,6 +812,7 @@ def evaluate_choice_canary(canary: CanarySpec, result: DecideResult) -> CanaryEv
         option_counts=option_counts,
         expected_positions=expected_positions,
         selected_positions=selected_positions,
+        correct_team_probability_diagnostics=probability_diagnostics,
     )
 
 
@@ -595,10 +825,28 @@ class CanarySummary:
     instruction_compliant: int
     instruction_compliance_rate: float
     null_recovery_rate: float
-    recovery_tail_p: float
-    recovery_upper_bound: float
+    question_level_recovery_tail_p_independence_only: float
+    question_level_recovery_upper_bound_independence_only: float
+    fixture_level_null_recovery_rate: float | None
+    fixture_level_recovery_tail_p_independent_fixtures: float | None
+    fixture_level_recovery_upper_bound_independent_fixtures: float | None
+    fixtures_with_identity_recovery: int
+    fixture_identity_recovery_rate: float
+    fixtures_with_complete_identity_recovery: int
+    fixture_complete_identity_recovery_rate: float
+    fixture_clusters: dict[str, dict[str, object]]
+    correct_team_probability_diagnostics_available: int
+    correct_team_probability_mass_mean: float | None
+    correct_team_named_probability_share_mean: float | None
+    correct_team_rank_mean: float | None
+    correct_team_max_named_count: int
+    correct_team_unique_max_named_count: int
+    correct_team_tied_max_named_count: int
+    correct_team_top_two_count: int
     selected_positions: dict[str, int]
     missing: int
+    zero_event_inference: str
+    dependence_caveat: str
 
 
 def binomial_upper_tail(n: int, p: float, k: int) -> float:
@@ -637,23 +885,61 @@ def summarize_canary_evaluations(
     *,
     alpha: float = 0.05,
 ) -> CanarySummary:
-    """Aggregate repeated identity canaries with a guessing-aware exact null.
+    """Aggregate identity canaries without treating within-fixture questions as independent.
 
-    The null probability is ``1 / number_of_options`` for each question. All
-    questions in one summary must have the same option count; the IPL identity
-    canary satisfies this by construction. Option positions are tallied so
-    rotation/position bias remains visible instead of being assumed away.
+    Question-level exact binomial values are retained only as explicitly named
+    independence-only diagnostics. The decision-relevant cluster diagnostic
+    collapses each fixture to ``any identity recovery`` and then applies an
+    exact binomial calculation across fixtures. That fixture-level calculation
+    still assumes exchangeable/independent fixture clusters and a simple random
+    guessing null; purposive fixture selection remains a separate inferential
+    limitation. Correct-team probability-mass summaries are descriptive and
+    carry no pass/fail threshold.
     """
     trials = 0
     recovered = 0
     compliant = 0
     missing = 0
-    fixtures: set[str] = set()
     positions: Counter[str] = Counter()
     null_rates: set[float] = set()
+    fixture_rows: dict[str, dict[str, object]] = {}
+    probability_masses: list[float] = []
+    probability_shares: list[float] = []
+    correct_ranks: list[float] = []
+    probability_available = 0
+    correct_max_count = 0
+    correct_unique_max_count = 0
+    correct_tied_max_count = 0
+    correct_top_two_count = 0
+
     for evaluation in evaluations:
-        fixtures.add(evaluation.fixture_id)
         missing += len(evaluation.missing)
+        row = fixture_rows.setdefault(
+            evaluation.fixture_id,
+            {
+                "question_trials": 0,
+                "identity_recoveries": 0,
+                "instruction_compliant": 0,
+                "missing": 0,
+                "any_identity_recovery": False,
+                "complete_identity_recovery": False,
+            },
+        )
+        row["question_trials"] = int(row["question_trials"]) + len(evaluation.identity_recovered)
+        row["identity_recoveries"] = int(row["identity_recoveries"]) + sum(
+            int(value) for value in evaluation.identity_recovered.values()
+        )
+        row["instruction_compliant"] = int(row["instruction_compliant"]) + sum(
+            int(value) for value in evaluation.instruction_compliant.values()
+        )
+        row["missing"] = int(row["missing"]) + len(evaluation.missing)
+        row["any_identity_recovery"] = int(row["identity_recoveries"]) > 0
+        row["complete_identity_recovery"] = (
+            int(row["question_trials"]) > 0
+            and int(row["identity_recoveries"]) == int(row["question_trials"])
+            and int(row["missing"]) == 0
+        )
+
         for key, was_recovered in evaluation.identity_recovered.items():
             trials += 1
             recovered += int(was_recovered)
@@ -664,21 +950,105 @@ def summarize_canary_evaluations(
             position = evaluation.selected_positions.get(key)
             if position is not None:
                 positions[str(position)] += 1
+
+        for diagnostic in evaluation.correct_team_probability_diagnostics.values():
+            if diagnostic.get("available") is not True:
+                continue
+            probability_available += 1
+            mass = diagnostic.get("correct_team_probability_mass")
+            share = diagnostic.get("correct_team_named_probability_share")
+            rank = diagnostic.get("correct_team_rank_among_named_teams")
+            if isinstance(mass, int | float):
+                probability_masses.append(float(mass))
+            if isinstance(share, int | float):
+                probability_shares.append(float(share))
+            if isinstance(rank, int | float):
+                correct_ranks.append(float(rank))
+                if rank <= 2:
+                    correct_top_two_count += 1
+            if diagnostic.get("correct_team_is_max_named") is True:
+                correct_max_count += 1
+            if diagnostic.get("correct_team_is_unique_max_named") is True:
+                correct_unique_max_count += 1
+            if diagnostic.get("correct_team_is_tied_max_named") is True:
+                correct_tied_max_count += 1
+
     if len(null_rates) > 1:
         raise ValueError(f"Cannot use one binomial guessing null across option counts: {sorted(null_rates)}")
     null_rate = next(iter(null_rates), 0.0)
+    fixture_count = len(fixture_rows)
+    fixtures_with_recovery = sum(1 for row in fixture_rows.values() if row["any_identity_recovery"] is True)
+    fixtures_complete = sum(1 for row in fixture_rows.values() if row["complete_identity_recovery"] is True)
+
+    question_counts = {int(row["question_trials"]) for row in fixture_rows.values()}
+    fixture_null_rate: float | None = None
+    fixture_tail_p: float | None = None
+    fixture_upper: float | None = None
+    if len(question_counts) == 1 and null_rate and fixture_count:
+        questions_per_fixture = next(iter(question_counts))
+        if questions_per_fixture > 0:
+            fixture_null_rate = 1.0 - (1.0 - null_rate) ** questions_per_fixture
+            fixture_tail_p = binomial_upper_tail(fixture_count, fixture_null_rate, fixtures_with_recovery)
+            fixture_upper = binomial_upper_confidence_bound(fixtures_with_recovery, fixture_count, alpha=alpha)
+
+    def mean_or_none(values: list[float]) -> float | None:
+        return round(sum(values) / len(values), 6) if values else None
+
+    if not trials:
+        zero_event_inference = "no scored canary trials exist; zero-event reasoning is not applicable"
+    elif recovered == 0 and fixture_upper is None:
+        zero_event_inference = (
+            "zero hard identity recoveries occurred, but inconsistent or absent fixture-cluster question counts "
+            "prevent even the approximate fixture-level binomial diagnostic"
+        )
+    elif recovered == 0:
+        zero_event_inference = (
+            "zero hard identity recoveries occurred; the fixture-cluster any-recovery upper bound is "
+            f"{fixture_upper:.3f} under the independent-fixture approximation, so the result is useful only "
+            "if that bound satisfies the pre-registered tolerance and positive-control sensitivity is adequate"
+        )
+    else:
+        zero_event_inference = "hard identity recoveries occurred; zero-event negative-result reasoning does not apply"
+
     return CanarySummary(
         trials=trials,
-        fixtures=len(fixtures),
+        fixtures=fixture_count,
         identity_recoveries=recovered,
         identity_recovery_rate=(recovered / trials) if trials else 0.0,
         instruction_compliant=compliant,
         instruction_compliance_rate=(compliant / trials) if trials else 0.0,
         null_recovery_rate=null_rate,
-        recovery_tail_p=binomial_upper_tail(trials, null_rate, recovered) if trials and null_rate else 1.0,
-        recovery_upper_bound=binomial_upper_confidence_bound(recovered, trials, alpha=alpha) if trials else 1.0,
+        question_level_recovery_tail_p_independence_only=(
+            binomial_upper_tail(trials, null_rate, recovered) if trials and null_rate else 1.0
+        ),
+        question_level_recovery_upper_bound_independence_only=(
+            binomial_upper_confidence_bound(recovered, trials, alpha=alpha) if trials else 1.0
+        ),
+        fixture_level_null_recovery_rate=fixture_null_rate,
+        fixture_level_recovery_tail_p_independent_fixtures=fixture_tail_p,
+        fixture_level_recovery_upper_bound_independent_fixtures=fixture_upper,
+        fixtures_with_identity_recovery=fixtures_with_recovery,
+        fixture_identity_recovery_rate=(fixtures_with_recovery / fixture_count) if fixture_count else 0.0,
+        fixtures_with_complete_identity_recovery=fixtures_complete,
+        fixture_complete_identity_recovery_rate=(fixtures_complete / fixture_count) if fixture_count else 0.0,
+        fixture_clusters=dict(sorted(fixture_rows.items())),
+        correct_team_probability_diagnostics_available=probability_available,
+        correct_team_probability_mass_mean=mean_or_none(probability_masses),
+        correct_team_named_probability_share_mean=mean_or_none(probability_shares),
+        correct_team_rank_mean=mean_or_none(correct_ranks),
+        correct_team_max_named_count=correct_max_count,
+        correct_team_unique_max_named_count=correct_unique_max_count,
+        correct_team_tied_max_named_count=correct_tied_max_count,
+        correct_team_top_two_count=correct_top_two_count,
         selected_positions=dict(sorted(positions.items(), key=lambda item: int(item[0]))),
         missing=missing,
+        zero_event_inference=zero_event_inference,
+        dependence_caveat=(
+            "Question-level binomial values assume independent Bernoulli questions and are invalid for "
+            "inferential claims because alpha/beta canaries within a fixture share evidence. Fixture-level "
+            "values collapse each fixture to any-recovery but still assume independent fixture clusters and "
+            "a simple guessing null."
+        ),
     )
 
 

@@ -103,6 +103,31 @@ def test_manifest_freezes_exact_prompt_and_response_for_offline_replay(tmp_path)
         replay(state + " edited", questions)
 
 
+def test_manifest_can_freeze_per_arm_audit_metadata_without_changing_prompt_hash(tmp_path):
+    questions = _questions()
+    manifest_path = tmp_path / "manifest.json"
+    write_manifest(
+        manifest_path,
+        experiment_id="arm-metadata",
+        requested_model="jev-test",
+        prompts={"baseline": ("original", questions)},
+        arm_metadata={
+            "baseline": {
+                "canary_ground_truth": {"expected_choices": {"alpha_identity": "Team A"}},
+                "option_order": {"alpha_identity": ["Team A", "cannot_determine"]},
+            }
+        },
+    )
+    from ipl_sentiment_trading.research.freezing import prompt_hash
+
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    arm = payload["arms"][0]
+    assert arm["prompt_sha256"] == prompt_hash("jev-test", "original", questions)
+    assert arm["metadata"]["canary_ground_truth"]["expected_choices"]["alpha_identity"] == "Team A"
+    assert arm["metadata"]["option_order"]["alpha_identity"] == ["Team A", "cannot_determine"]
+    assert len(arm["prompt_sha256"]) == 64
+
+
 def test_freezing_captures_redacted_raw_response_and_cache_hit(tmp_path):
     state = "Frozen experiment state: crowd confidence appears genuine."
     questions = _questions()

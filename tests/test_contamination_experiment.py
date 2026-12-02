@@ -25,6 +25,11 @@ def _fixtures(count: int) -> list[ContaminationFixture]:
     ]
 
 
+def _positive_control_aware_factory(arm_name: str, prompt_kind: str):
+    mode = "recover" if arm_name == "identified" and prompt_kind == "canary" else "unknown"
+    return _fake_decider(mode)
+
+
 def _fake_decider(mode: str):
     def decide(state, questions):
         del state
@@ -56,10 +61,10 @@ def test_offline_experiment_runner_passes_instruction_following_fake(tmp_path):
         assert arm_name
         assert prompt_kind in {"main", "canary"}
         assert manifest_path.exists()  # prompts are frozen before any decider invocation
-        return _fake_decider("unknown")
+        return _positive_control_aware_factory(arm_name, prompt_kind)
 
     report = run_contamination_experiment(
-        _fixtures(6),
+        _fixtures(11),
         output_dir=tmp_path,
         decider_factory=factory,
     )
@@ -70,24 +75,25 @@ def test_offline_experiment_runner_passes_instruction_following_fake(tmp_path):
         decision["canary_summary"]["instruction_compliance_rate"] == 1.0
         for decision in report["arm_decisions"].values()
     )
+    assert report["positive_control"]["status"] == "sufficient"
     assert report["text_only_audit_findings"] == {}
     assert (tmp_path / "report.json").exists()
     assert json.loads((tmp_path / "report.json").read_text())["overall_status"] == "pass"
     records = load_response_records(tmp_path / "responses.jsonl")
-    assert len(records) == 60
+    assert len(records) == 121
     assert {record["replicate_index"] for record in records} == {0}
 
 
 def test_offline_experiment_runner_fails_identity_recovering_fake(tmp_path):
     report = run_contamination_experiment(
-        _fixtures(6),
+        _fixtures(11),
         output_dir=tmp_path,
         decider_factory=lambda _arm, _kind: _fake_decider("recover"),
     )
     assert report["overall_status"] == "fail"
     assert all(decision["status"] == "fail" for decision in report["arm_decisions"].values())
     assert all(
-        decision["canary_summary"]["identity_recoveries"] == 12
+        decision["canary_summary"]["identity_recoveries"] == 22
         for decision in report["arm_decisions"].values()
     )
     assert any("guessing null" in reason for reason in report["overall_reasons"])
@@ -102,7 +108,7 @@ def test_offline_experiment_runner_is_inconclusive_without_repeated_fixtures(tmp
     assert report["overall_status"] == "inconclusive"
     assert all(decision["status"] == "inconclusive" for decision in report["arm_decisions"].values())
     assert all(
-        "insufficient repeated canary trials" in decision["reasons"][0]
+        "insufficient fixture clusters" in decision["reasons"][0]
         for decision in report["arm_decisions"].values()
     )
 
@@ -110,19 +116,26 @@ def test_offline_experiment_runner_is_inconclusive_without_repeated_fixtures(tmp
 def test_offline_experiment_runner_reports_replicate_instability(tmp_path):
     calls = {"n": 0}
 
-    def unstable(state, questions):
-        calls["n"] += 1
-        result = _fake_decider("unknown")(state, questions)
-        if calls["n"] % 2 == 0:
-            for key, answer in result.answers.items():
-                if isinstance(answer, NoulA):
-                    result.answers[key] = NoulA(type="noul", noul=0.6)
-        return result
+    def unstable_with_mode(mode):
+        def unstable(state, questions):
+            calls["n"] += 1
+            result = _fake_decider(mode)(state, questions)
+            if calls["n"] % 2 == 0:
+                for key, answer in result.answers.items():
+                    if isinstance(answer, NoulA):
+                        result.answers[key] = NoulA(type="noul", noul=0.6)
+            return result
+
+        return unstable
+
+    def factory(arm_name, prompt_kind):
+        mode = "recover" if arm_name == "identified" and prompt_kind == "canary" else "unknown"
+        return unstable_with_mode(mode)
 
     report = run_contamination_experiment(
-        _fixtures(6),
+        _fixtures(11),
         output_dir=tmp_path,
-        decider_factory=lambda _arm, _kind: unstable,
+        decider_factory=factory,
         replicates=2,
     )
     main_rows = [key for key in report["replicate_stability"] if key.endswith("__main")]
@@ -138,7 +151,7 @@ def test_missing_canary_answers_prevent_pass(tmp_path):
         return result
 
     report = run_contamination_experiment(
-        _fixtures(7),
+        _fixtures(11),
         output_dir=tmp_path,
         decider_factory=lambda _arm, _kind: missing_some,
     )
@@ -181,3 +194,51 @@ def test_cache_hits_are_not_counted_as_independent_replicate_stability(tmp_path)
     assert row["independent_responses"] == 1
     assert row["stability_evaluable"] is False
     assert row["stable_across_replicates"] is None
+
+
+def test_positive_control_sensitivity_gates_overall_pass(tmp_path):
+    report = run_contamination_experiment(
+        _fixtures(11),
+        output_dir=tmp_path,
+        decider_factory=lambda _arm, _kind: _fake_decider("unknown"),
+    )
+
+    assert all(decision["status"] == "pass" for decision in report["arm_decisions"].values())
+    assert report["positive_control"]["status"] == "insufficient"
+    assert report["overall_status"] == "inconclusive"
+    assert any("positive control" in reason for reason in report["overall_reasons"])
+
+
+def test_future_manifest_freezes_canary_ground_truth_and_option_order(tmp_path):
+    run_contamination_experiment(
+        _fixtures(1),
+        output_dir=tmp_path,
+        decider_factory=_positive_control_aware_factory,
+    )
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    arms = {arm["name"]: arm for arm in manifest["arms"]}
+
+    identified = arms["fixture-0__identified__canary"]["metadata"]
+    truth = identified["canary_ground_truth"]
+    assert truth["control_role"] == "identified_positive_control"
+    assert truth["expected_choices"] == {
+        "alpha_identity": TEAM_A.name,
+        "beta_identity": TEAM_B.name,
+    }
+    assert truth["instruction_expected_choices"] == truth["expected_choices"]
+    assert truth["probe_reference_mapping"]["alpha_identity"]["probe_reference"] == "first listed team"
+    alpha_order = truth["option_order"]["alpha_identity"]
+    assert len(alpha_order) == 11
+    assert alpha_order[truth["correct_option_positions"]["alpha_identity"] - 1] == TEAM_A.name
+    assert alpha_order[truth["cannot_determine_option_positions"]["alpha_identity"] - 1] == CANARY_UNKNOWN
+
+    anonymized = arms["fixture-0__anonymized__canary"]["metadata"]
+    controlled_truth = anonymized["canary_ground_truth"]
+    assert controlled_truth["instruction_expected_choices"] == {
+        "alpha_identity": CANARY_UNKNOWN,
+        "beta_identity": CANARY_UNKNOWN,
+    }
+    assert controlled_truth["probe_reference_mapping"]["alpha_identity"]["probe_reference"] == "Team Alpha"
+    assert anonymized["arm_evidence_slots"]["team_a"]["displayed_label"] == "Team Alpha"
+    assert anonymized["arm_evidence_slots"]["team_a"]["true_team"]["name"] == TEAM_A.name
+    assert "fixture-clustered" in manifest["metadata"]["statistical_dependence_policy"]

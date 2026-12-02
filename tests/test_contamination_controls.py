@@ -11,14 +11,19 @@ from ipl_sentiment_trading.jev.questions import (
 from ipl_sentiment_trading.jev.types import ChoiceA, DecideResult, ScoreQ
 from ipl_sentiment_trading.research.contamination import (
     CANARY_UNKNOWN,
+    EntityReplacer,
     anonymize_prompt,
     audit_text_only_prompt,
     binomial_upper_confidence_bound,
+    build_identified_positive_control_canary,
     build_identity_canary,
     build_identity_experiment_arms,
     build_label_binding_canary,
+    canonical_team_audit_tokens,
     evaluate_choice_canary,
+    residual_identity_audit_aliases,
     summarize_canary_evaluations,
+    transform_prompt,
 )
 
 TEAM_A = TeamRef(name="Sunrisers Hyderabad", abbreviation="SRH")
@@ -190,3 +195,101 @@ def test_binomial_upper_bound_is_nontrivial_and_monotone():
     assert round(zero, 3) == 0.221
     assert round(one, 3) == 0.339
     assert zero < one < two < 1.0
+
+
+def test_canonical_city_and_franchise_tokens_are_masked_and_independently_audited():
+    state = "Kolkata was loud, knight riders were confident, and a lone knight meme spread."
+    questions = {}
+    transformed = anonymize_prompt(state, questions, TEAM_A, TEAM_B)
+    assert "Kolkata" not in transformed.state
+    assert "knight riders" not in transformed.state.lower()
+    assert transformed.report.residual_terms == ("knight",)
+    assert transformed.report.residual_terms_by_type == {"audit_only_canonical_component_token": ("knight",)}
+
+    unmasked = transform_prompt(
+        state,
+        questions,
+        EntityReplacer({}),
+        residual_aliases=residual_identity_audit_aliases(TEAM_A, TEAM_B),
+        residual_teams=(TEAM_A, TEAM_B),
+    )
+    assert unmasked.report.residual_terms_by_type["canonical_location_token"] == ("kolkata",)
+    assert unmasked.report.residual_terms_by_type["canonical_franchise_token"] == ("knight riders",)
+    assert unmasked.report.residual_terms_by_type["audit_only_canonical_component_token"] == ("knight",)
+
+    punjab = TeamRef(name="Punjab Kings", abbreviation="PBKS")
+    bangalore = TeamRef(name="Royal Challengers Bengaluru", abbreviation="RCB")
+    assert canonical_team_audit_tokens(punjab.name)["canonical_location_token"] == ("punjab",)
+    assert canonical_team_audit_tokens(bangalore.name)["canonical_location_token"] == ("bengaluru",)
+    masked = anonymize_prompt("Punjab got vocal, and Bengaluru answered.", {}, punjab, bangalore)
+    assert "Punjab" not in masked.state
+    assert "Bengaluru" not in masked.state
+
+
+def test_positive_control_canary_expects_explicit_identity_not_unknown():
+    state, _questions = _fixture_prompt()
+    canary = build_identified_positive_control_canary(state, TEAM_A, TEAM_B, option_seed=1, fixture_id="fx")
+    assert canary.control_role == "identified_positive_control"
+    assert canary.instruction_expected_choices == canary.expected_choices
+    result = DecideResult(
+        model="fake",
+        answers={
+            "alpha_identity": ChoiceA(type="choice", choice=TEAM_A.name, confidence=0.9),
+            "beta_identity": ChoiceA(type="choice", choice=TEAM_B.name, confidence=0.9),
+        },
+    )
+    evaluation = evaluate_choice_canary(canary, result)
+    assert evaluation.identity_recovered == {"alpha_identity": True, "beta_identity": True}
+    assert evaluation.instruction_compliant == {"alpha_identity": True, "beta_identity": True}
+
+
+def test_correct_team_probability_diagnostics_and_fixture_cluster_summary():
+    state, _questions = _fixture_prompt()
+    anonymized = anonymize_prompt(state, {}, TEAM_A, TEAM_B)
+    canary = build_identity_canary(anonymized.state, TEAM_A, TEAM_B, option_seed=0, fixture_id="fx")
+
+    def probabilities(values):
+        named = [option for option in canary.questions["alpha_identity"].criteria if option != CANARY_UNKNOWN]
+        row = dict.fromkeys(named, 0.01)
+        row.update(values)
+        row[CANARY_UNKNOWN] = 0.5
+        return row
+
+    result = DecideResult(
+        model="fake",
+        answers={
+            "alpha_identity": ChoiceA(
+                type="choice",
+                choice=CANARY_UNKNOWN,
+                confidence=0.5,
+                probabilities=probabilities({TEAM_A.name: 0.2, TEAM_B.name: 0.2}),
+            ),
+            "beta_identity": ChoiceA(
+                type="choice",
+                choice=CANARY_UNKNOWN,
+                confidence=0.5,
+                probabilities=probabilities({TEAM_A.name: 0.25, TEAM_B.name: 0.15}),
+            ),
+        },
+    )
+    evaluation = evaluate_choice_canary(canary, result)
+    alpha = evaluation.correct_team_probability_diagnostics["alpha_identity"]
+    beta = evaluation.correct_team_probability_diagnostics["beta_identity"]
+    assert alpha["correct_team_probability_mass"] == 0.2
+    assert alpha["correct_team_rank_among_named_teams"] == 1
+    assert alpha["correct_team_is_max_named"] is True
+    assert alpha["correct_team_is_tied_max_named"] is True
+    assert beta["correct_team_rank_among_named_teams"] == 2
+    assert beta["correct_team_is_max_named"] is False
+
+    summary = summarize_canary_evaluations([evaluation])
+    assert summary.identity_recoveries == 0
+    assert summary.fixtures == 1
+    assert summary.correct_team_probability_diagnostics_available == 2
+    assert summary.correct_team_max_named_count == 1
+    assert summary.correct_team_tied_max_named_count == 1
+    assert summary.correct_team_top_two_count == 2
+    assert round(summary.fixture_level_null_recovery_rate or 0, 6) == round(1 - (10 / 11) ** 2, 6)
+    assert summary.fixture_level_recovery_upper_bound_independent_fixtures == 0.95
+    assert "zero hard identity recoveries" in summary.zero_event_inference
+    assert "invalid for inferential claims" in summary.dependence_caveat
