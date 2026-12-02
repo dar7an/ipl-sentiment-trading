@@ -66,6 +66,7 @@ class EvaluationMatch(BaseModel):
     team_a: str
     team_b: str
     outcome_a: Literal[0, 1] | None
+    result_available_time: datetime | None = None
     intervals: list[EvaluationInterval]
     source_notes: list[str] = Field(default_factory=list)
 
@@ -181,11 +182,18 @@ def evaluation_match_from_analysis(result: AnalysisResult) -> EvaluationMatch:
                 match_id=result.match_id,
                 name=interval.name,
                 end_time=interval.end_time,
-                features=dict(interval.live_features),
+                features={
+                    key: value
+                    for key, value in interval.live_features.items()
+                    if key != "execution"
+                },
                 comments_used=interval.sentiment.total_comments,
                 comments_quarantined=interval.sentiment.excluded_comments,
                 market_available=interval.market is not None,
-                text_available=interval.sentiment.total_comments > 0,
+                text_available=(
+                    interval.sentiment.total_comments > 0
+                    and interval.sentiment.source != "none"
+                ),
                 cricket_available=interval.cricket.innings > 0,
             )
         )
@@ -195,6 +203,7 @@ def evaluation_match_from_analysis(result: AnalysisResult) -> EvaluationMatch:
         team_a=result.team_a,
         team_b=result.team_b,
         outcome_a=outcome,
+        result_available_time=max(iv.end_time for iv in result.intervals),
         intervals=intervals,
         source_notes=["converted from AnalysisResult; trading fields intentionally excluded"],
     )
@@ -223,6 +232,16 @@ def censor_intervals_at_or_after(
             "source_notes": [*match.source_notes, note],
         }
     )
+
+
+def result_available_time(match: EvaluationMatch) -> datetime:
+    """Best available time at which a match outcome could be known."""
+
+    if match.result_available_time is not None:
+        return match.result_available_time
+    if match.intervals:
+        return max(iv.end_time for iv in match.intervals)
+    return match.start_time
 
 
 def assert_match_disjoint(*groups: tuple[EvaluationMatch, ...]) -> None:
@@ -308,9 +327,19 @@ def walk_forward_splits(
     while train_end + validation_matches + test_matches <= len(ordered):
         validation_end = train_end + validation_matches
         test_end = validation_end + test_matches
+        evaluation_block = ordered[train_end:validation_end] or ordered[validation_end:test_end]
+        evaluation_start = min(match.start_time for match in evaluation_block)
+        train = tuple(
+            match
+            for match in ordered[:train_end]
+            if result_available_time(match) < evaluation_start
+        )
+        if len(train) < min_train_matches:
+            train_end += step
+            continue
         fold = WalkForwardFold(
             index=index,
-            train=tuple(ordered[:train_end]),
+            train=train,
             validation=tuple(ordered[train_end:validation_end]),
             test=tuple(ordered[validation_end:test_end]),
         )

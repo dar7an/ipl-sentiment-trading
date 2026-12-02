@@ -143,11 +143,13 @@ def _fit_warnings(model_key: str, diagnostics: dict[str, Any]) -> list[str]:
 
 
 def _comparison_jobs(model_keys: list[str]) -> list[tuple[str, str]]:
-    jobs = [
-        (key, "market-only")
-        for key in model_keys
-        if key != "market-only"
-    ]
+    jobs = []
+    if "market-only" in model_keys:
+        jobs.extend(
+            (key, "market-only")
+            for key in model_keys
+            if key != "market-only"
+        )
     if "cricket+market" in model_keys and "calibrated-market-only" in model_keys:
         jobs.append(("cricket+market", "calibrated-market-only"))
     if "cricket+market+text" in model_keys and "cricket+market" in model_keys:

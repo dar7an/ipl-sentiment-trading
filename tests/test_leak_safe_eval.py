@@ -24,6 +24,7 @@ from ipl_sentiment_trading.eval.leak_safe import (
     EvaluationMatch,
     censor_intervals_at_or_after,
     chronological_match_split,
+    evaluation_match_from_analysis,
     validate_leak_safe_matches,
     walk_forward_splits,
 )
@@ -121,6 +122,44 @@ def test_terminal_prediction_occasions_are_censored_explicitly():
     censored = censor_intervals_at_or_after(match, cutoff, reason="test terminal cutoff")
     assert len(censored.intervals) == len(match.intervals) - 1
     assert "censored 1 terminal interval" in censored.source_notes[-1]
+
+
+def test_overlapping_match_results_are_not_used_for_training():
+    overlapping = tiny_matches(3)
+    overlapping[1].start_time = overlapping[0].start_time + timedelta(minutes=30)
+    for index, interval in enumerate(overlapping[1].intervals):
+        interval.end_time = overlapping[1].start_time + timedelta(hours=index + 1)
+    overlapping[2].start_time = overlapping[0].start_time + timedelta(hours=3)
+    with pytest.raises(ValueError, match="not enough matches"):
+        walk_forward_splits(
+            overlapping,
+            min_train_matches=1,
+            validation_matches=1,
+            test_matches=1,
+        )
+
+
+def test_analysis_adapter_removes_execution_and_disabled_text():
+    from ipl_sentiment_trading.pipeline.analyze import analyze_match
+
+    result = analyze_match(74, sentiment="none")
+    converted = evaluation_match_from_analysis(result)
+    row = next(iv for iv in converted.intervals if iv.comments_used > 0)
+    assert row.text_available is False
+    assert "execution" not in row.features
+
+
+def test_experiment_runs_without_raw_market_control_selected():
+    result = run_walk_forward_experiment(
+        tiny_matches(8),
+        model_keys=["cricket-state-only", "text-only"],
+        min_train_matches=3,
+        validation_matches=1,
+        test_matches=2,
+        bootstrap_replicates=100,
+    )
+    assert result.models
+    assert all(comp.reference_key != "market-only" for comp in result.comparisons)
 
 
 def test_chronological_split_keeps_whole_matches_together():
