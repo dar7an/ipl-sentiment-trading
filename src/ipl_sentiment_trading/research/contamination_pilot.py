@@ -693,6 +693,10 @@ def _base_pilot_payload(
                 "remove all match-identifying information."
             ),
             (
+                "Counterfactual and anonymized output differences can reflect changed semantic priors or masking "
+                "artifacts, not only removal of memorized outcome knowledge."
+            ),
+            (
                 "The serialized-byte cost bound is a conservative planning proxy, while final cost is "
                 "provider-reported input usage multiplied by documented input pricing."
             ),

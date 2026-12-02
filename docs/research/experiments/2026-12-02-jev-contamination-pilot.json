@@ -367,6 +367,7 @@
       "Seven purposively selected intervals cannot estimate season-wide contamination prevalence; fixture-level dependence and selection bias remain.",
       "The identity canary tests whether team identity can be recovered from transformed evidence; it does not directly measure use of final-score knowledge in sentiment answers.",
       "Real fan text can itself carry score, player, meme, and event clues. Masking team names does not remove all match-identifying information.",
+      "Counterfactual and anonymized output differences can reflect changed semantic priors or masking artifacts, not only removal of memorized outcome knowledge.",
       "The serialized-byte cost bound is a conservative planning proxy, while final cost is provider-reported input usage multiplied by documented input pricing.",
       "Raw response capture is the secret-redacted response body supplied by the client boundary, not an independently signed provider transcript.",
       "Corpus timestamps are naive local wall times and comment scraping occurred after the matches; point-in-time filtering cannot remove collection latency, deletion, moderation, or chunk artifacts.",
