@@ -543,6 +543,19 @@ def build_parser() -> argparse.ArgumentParser:
     ll.add_argument("--min-team-volume", type=int, default=5)
     ll.set_defaults(func=_cmd_leadlag)
 
+    ex = sub.add_parser(
+        "execution-experiment",
+        help="Offline corpus-wide comparison of instant-reference and conservative simulated execution",
+    )
+    ex.add_argument("--output-dir", type=Path, default=Path("docs/research/experiments"))
+    ex.add_argument("--stem", default="simulated-execution-vader")
+    ex.add_argument("--sentiment", choices=("vader", "none"), default="vader")
+    ex.add_argument("--jobs", type=int, default=4)
+    ex.add_argument("--bankroll", type=float, default=1000.0)
+    ex.add_argument("--bootstrap-replicates", type=int, default=2000)
+    ex.add_argument("--seed", type=int, default=20261202)
+    ex.set_defaults(func=_cmd_execution_experiment)
+
     return parser
 
 
@@ -645,6 +658,54 @@ def _cmd_leadlag(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_execution_experiment(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.execution.corpus_experiment import (
+        build_execution_artifact,
+        run_corpus_execution_pairs,
+        write_execution_experiment_reports,
+    )
+
+    data_root = args.data_dir or _data_root_from_env()
+    try:
+        run = run_corpus_execution_pairs(
+            data_root=data_root,
+            sentiment=args.sentiment,
+            starting_bankroll=args.bankroll,
+            jobs=args.jobs,
+        )
+        resolved_data = resolve_corpus_data_root(data_root)
+    except (FileNotFoundError, MatchLoadError, ValueError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    artifact = build_execution_artifact(
+        run,
+        sentiment=args.sentiment,
+        starting_bankroll=args.bankroll,
+        jobs=args.jobs,
+        bootstrap_replicates=args.bootstrap_replicates,
+        seed=args.seed,
+        reproducibility=_git_reproducibility_metadata(
+            output_dir=args.output_dir,
+            data_dir=resolved_data,
+        ),
+    )
+    paths = write_execution_experiment_reports(artifact, args.output_dir, stem=args.stem)
+    instant = artifact["profiles"]["instant"]
+    conservative = artifact["profiles"]["conservative"]
+    comparison = artifact["paired_comparison"]
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['json']}")
+    print(
+        "instant_reference: "
+        f"fills={instant['fills']} mean_pnl={instant['mean_realized_pnl_per_match']:.2f}; "
+        "conservative: "
+        f"fills={conservative['fills']} mean_pnl={conservative['mean_realized_pnl_per_match']:.2f}; "
+        f"paired_delta_mean={comparison['mean_realized_pnl_difference_per_match']:.3f}; "
+        f"errors={len(artifact['errors'])}"
+    )
+    return 0 if not artifact["errors"] else 1
+
+
 def _cmd_eval(args: argparse.Namespace) -> int:
     from ipl_sentiment_trading.eval.ab import compare_engines
     from ipl_sentiment_trading.eval.report import brier_report, cost_report
@@ -730,7 +791,7 @@ def main(argv: list[str] | None = None) -> None:
         argv
         and argv[0] not in {
             "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
-            "walkforward", "leadlag", "-h", "--help",
+            "walkforward", "leadlag", "execution-experiment", "-h", "--help",
         }
         and not argv[0].startswith("-")
     ):
