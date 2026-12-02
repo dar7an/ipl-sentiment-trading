@@ -307,9 +307,15 @@ def build_season_panel(
         )
 
     all_missingness = tuple(missingness_records) + tuple(generated_missingness)
+    core_sufficiency_payload = (
+        {facet.value: count for facet, count in sorted(core_sufficiency.items(), key=lambda item: item[0].value)}
+        if core_sufficiency is not None
+        else None
+    )
     summary_payload = {
         "season": season,
         "match_count": denominator,
+        "core_sufficiency": core_sufficiency_payload,
         "coverage_by_facet": {
             facet.value: summary.model_dump(mode="json") for facet, summary in coverage_by_facet.items()
         },
@@ -325,6 +331,7 @@ def build_season_panel(
             "missingness": sorted(
                 record.model_dump_json() for record in all_missingness
             ),
+            "core_sufficiency": core_sufficiency_payload,
         },
         sort_keys=True,
     )

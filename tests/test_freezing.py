@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from ipl_sentiment_trading.jev.types import DecideResult, NoulA, NoulQ
+from ipl_sentiment_trading.jev.types import ChoiceQ, DecideResult, NoulA, NoulQ
 from ipl_sentiment_trading.research.freezing import (
     FreezingDecide,
     FrozenReplayDecide,
@@ -223,3 +223,34 @@ def test_endpoint_logging_strips_userinfo_query_and_fragment():
         == "https://example.test:8443/v1/decide"
     )
     assert sanitize_endpoint("user:secret@example.test/v1/decide?api_key=abc") == "example.test/v1/decide"
+
+
+def test_choice_option_order_changes_frozen_prompt_hash():
+    from ipl_sentiment_trading.research.freezing import prompt_hash
+
+    first = {"canary": ChoiceQ(instructions="identify", criteria={"a": "Alpha", "b": "Beta"})}
+    reordered = {"canary": ChoiceQ(instructions="identify", criteria={"b": "Beta", "a": "Alpha"})}
+    assert prompt_hash("model", "state", first) != prompt_hash("model", "state", reordered)
+
+
+def test_freezing_rejects_wrong_wrapped_model_before_provider_call(tmp_path):
+    questions = _questions()
+    manifest_path = tmp_path / "manifest.json"
+    write_manifest(
+        manifest_path,
+        experiment_id="model-binding",
+        requested_model="jev-test",
+        prompts={"baseline": ("original", questions)},
+    )
+    fake = _fake_decide()
+    freezing = FreezingDecide(
+        fake,
+        responses_path=tmp_path / "responses.jsonl",
+        manifest_path=manifest_path,
+        arm_name="baseline",
+        requested_model="jev-test",
+        provider=ProviderMetadata(provider="offline-fake", requested_model="other-model"),
+    )
+    with pytest.raises(ValueError, match="not frozen model"):
+        freezing("original", questions)
+    assert not fake.calls

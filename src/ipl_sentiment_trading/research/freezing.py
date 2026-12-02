@@ -39,7 +39,16 @@ def sha256_json(value: Any) -> str:
 
 
 def questions_payload(questions: dict[str, Question]) -> dict[str, dict[str, Any]]:
-    return {key: question.model_dump(mode="json") for key, question in sorted(questions.items())}
+    payload = {}
+    for key, question in sorted(questions.items()):
+        row = question.model_dump(mode="json")
+        if question.type == "choice":
+            row["criteria"] = [
+                {"key": option, "meaning": meaning}
+                for option, meaning in question.criteria.items()
+            ]
+        payload[key] = row
+    return payload
 
 
 def prompt_payload(requested_model: str, state: str, questions: dict[str, Question]) -> dict[str, Any]:
@@ -215,6 +224,11 @@ class FreezingDecide:
         self.provider = provider or metadata_from_decide(inner)
 
     def validate_prompt(self, state: str, questions: dict[str, Question]) -> None:
+        if self.provider.requested_model and self.provider.requested_model != self.requested_model:
+            raise ValueError(
+                f"Wrapped provider requests {self.provider.requested_model!r}, "
+                f"not frozen model {self.requested_model!r}"
+            )
         manifest = load_manifest(self.manifest_path)
         if not verify_manifest(manifest):
             raise ValueError(f"Frozen manifest failed integrity verification: {self.manifest_path}")
