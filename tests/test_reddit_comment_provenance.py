@@ -317,3 +317,71 @@ def test_missing_schema_fields_are_flags_and_exclusions(tmp_path: Path):
     assert "missing-edit-indicator" in record.schema_flags
     assert "missing-score" in record.schema_flags
     assert record.parent_relationship.value == "top-level"
+
+
+def test_request_spacing_is_not_skipped_after_failed_probes(tmp_path: Path):
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, json={"data": None, "error": "Too many requests"})
+
+    sleeps: list[float] = []
+    http_client = httpx.Client(transport=httpx.MockTransport(handler))
+    client = TransientCommentHttpClient(client=http_client, budget=RequestBudget(2), clock=lambda: FIXED_AT)
+    windows = build_probe_windows(
+        first_start=datetime.fromisoformat("2024-03-22T13:03:00+00:00"),
+        count=2,
+        window_seconds=60,
+        step_seconds=900,
+    )
+    result = run_comment_provenance_pilot(
+        thread=thread_ref(),
+        windows=windows,
+        client=client,
+        frozen_path=frozen_file(tmp_path),
+        generated_at=GENERATED_AT,
+        comment_limit=5,
+        vader_scorer=polarity,
+        hmac_key=HMAC_KEY,
+        request_spacing_seconds=5.0,
+        sleeper=sleeps.append,
+    )
+    http_client.close()
+
+    assert len(result.probes) == 2
+    assert sleeps == [5.0]
+
+
+def test_payloads_outside_intended_half_open_window_are_not_derived(tmp_path: Path):
+    inside = comment("inside001", epoch("2024-03-22", "13:03:59"), "inside window", parent=f"t3_{THREAD_ID}")
+    at_end = comment("outside001", epoch("2024-03-22", "13:04:00"), "outside window", parent=f"t3_{THREAD_ID}")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"data": [inside, at_end], "error": None})
+
+    http_client = httpx.Client(transport=httpx.MockTransport(handler))
+    client = TransientCommentHttpClient(client=http_client, budget=RequestBudget(1), clock=lambda: FIXED_AT)
+    windows = build_probe_windows(
+        first_start=datetime.fromisoformat("2024-03-22T13:03:00+00:00"),
+        count=1,
+        window_seconds=60,
+        step_seconds=900,
+    )
+    result = run_comment_provenance_pilot(
+        thread=thread_ref(),
+        windows=windows,
+        client=client,
+        frozen_path=frozen_file(tmp_path),
+        generated_at=GENERATED_AT,
+        comment_limit=5,
+        vader_scorer=polarity,
+        hmac_key=HMAC_KEY,
+    )
+    http_client.close()
+
+    assert len(result.comments) == 1
+    assert result.comments[0].created_utc == datetime.fromisoformat("2024-03-22T13:03:59+00:00")
+
+
+def test_probe_endpoint_default_matches_default_arctic_source():
+    from ipl_sentiment_trading.provenance.reddit_comment_provenance import CommentRetrievalProbe
+
+    assert CommentRetrievalProbe.model_fields["endpoint_kind"].default == "arctic-shift-comments-search"

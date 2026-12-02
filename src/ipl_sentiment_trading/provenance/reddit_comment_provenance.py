@@ -104,7 +104,7 @@ class CommentRetrievalProbe(ProvenanceModel):
     schema_version: int = 1
     probe_id: str
     purpose: str
-    endpoint_kind: str = "reddit-comments-search"
+    endpoint_kind: str = "arctic-shift-comments-search"
     source_id: str = COMMENT_SOURCE_ID
     season: int
     match_key: str
@@ -1015,24 +1015,31 @@ def run_comment_provenance_pilot(
         except RequestBudgetExhausted:
             break
         probes.append(probe)
+        stop_for_consecutive_failures = False
         if not probe.ok:
             consecutive_failures += 1
-            if max_consecutive_failures is not None and consecutive_failures >= max_consecutive_failures:
-                break
-            continue
-        consecutive_failures = 0
-        for payload in payloads:
-            records.append(
-                derive_comment_record(
-                    payload=payload,
-                    probe=probe,
-                    thread=thread,
-                    hasher=hasher,
-                    vader_scorer=vader_scorer,
-                )
+            stop_for_consecutive_failures = (
+                max_consecutive_failures is not None and consecutive_failures >= max_consecutive_failures
             )
-        if request_spacing_seconds > 0 and index < len(windows):
+        else:
+            consecutive_failures = 0
+            for payload in payloads:
+                created = _timestamp_from_epoch(payload.get("created_utc"))
+                if created is not None and not (window.start <= created < window.end):
+                    continue
+                records.append(
+                    derive_comment_record(
+                        payload=payload,
+                        probe=probe,
+                        thread=thread,
+                        hasher=hasher,
+                        vader_scorer=vader_scorer,
+                    )
+                )
+        if request_spacing_seconds > 0 and index < len(windows) and not stop_for_consecutive_failures:
             sleeper(request_spacing_seconds)
+        if stop_for_consecutive_failures:
+            break
 
     successful_windows = tuple(
         ProbeWindow(start=probe.window_start, end=probe.window_end) for probe in probes if probe.ok

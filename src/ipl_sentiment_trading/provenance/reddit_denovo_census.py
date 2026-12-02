@@ -718,7 +718,14 @@ def assess_candidate_against_fixture(
     assessment_id = sha256_text(
         ("denovo-assessment", candidate.candidate_id, fixture.match_key, fixture.spine_payload_sha256)
     )
-    derivation_id = sha256_text(("denovo-assessment-derivation", assessment_id, derived_at.isoformat()))
+    derivation_id = _lineage_derivation_id(
+        output_type="candidate-assessment",
+        output_id=assessment_id,
+        probe_ids=candidate.discovery_probe_ids,
+        candidate_ids=(candidate.candidate_id,),
+        assessment_ids=(assessment_id,),
+        spine_hashes=(fixture.spine_payload_sha256,),
+    )
     return CandidateAssessment(
         assessment_id=assessment_id,
         candidate_id=candidate.candidate_id,
@@ -868,6 +875,32 @@ def _missingness(
     )
 
 
+def _lineage_derivation_id(
+    *,
+    output_type: str,
+    output_id: str,
+    probe_ids: Iterable[str] = (),
+    candidate_ids: Iterable[str] = (),
+    assessment_ids: Iterable[str] = (),
+    spine_hashes: Iterable[str] = (),
+) -> str:
+    probe_tuple = tuple(sorted(set(probe_ids)))
+    candidate_tuple = tuple(sorted(set(candidate_ids)))
+    assessment_tuple = tuple(sorted(set(assessment_ids)))
+    spine_tuple = tuple(sorted(set(spine_hashes)))
+    return sha256_text(
+        (
+            "denovo-lineage",
+            output_type,
+            output_id,
+            ",".join(probe_tuple),
+            ",".join(candidate_tuple),
+            ",".join(assessment_tuple),
+            ",".join(spine_tuple),
+        )
+    )
+
+
 def _lineage(
     *,
     output_type: str,
@@ -885,16 +918,13 @@ def _lineage(
     assessment_tuple = tuple(sorted(set(assessment_ids)))
     spine_tuple = tuple(sorted(set(spine_hashes)))
     artifact_tuple = tuple(sorted(set(artifact_ids)))
-    derivation_id = sha256_text(
-        (
-            "denovo-lineage",
-            output_type,
-            output_id,
-            ",".join(probe_tuple),
-            ",".join(candidate_tuple),
-            ",".join(assessment_tuple),
-            ",".join(spine_tuple),
-        )
+    derivation_id = _lineage_derivation_id(
+        output_type=output_type,
+        output_id=output_id,
+        probe_ids=probe_tuple,
+        candidate_ids=candidate_tuple,
+        assessment_ids=assessment_tuple,
+        spine_hashes=spine_tuple,
     )
     return DerivationLineageRecord(
         derivation_id=derivation_id,
