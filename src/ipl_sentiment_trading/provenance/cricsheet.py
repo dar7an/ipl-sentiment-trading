@@ -54,6 +54,7 @@ from ipl_sentiment_trading.provenance.schemas import (
 
 CRICSHEET_IPL_JSON_URL = "https://cricsheet.org/downloads/ipl_json.zip"
 CRICSHEET_SOURCE_ID = "cricsheet.ipl_json"
+IPL_EVENT_NAME = "Indian Premier League"
 TARGET_SEASONS: tuple[int, ...] = tuple(range(2016, 2027))
 EXPECTED_LEAGUE_MATCHES: dict[int, int] = {
     **dict.fromkeys(range(2016, 2022), 56),
@@ -305,7 +306,7 @@ def _raw_observation(
 ) -> RawObservation:
     member_stem = Path(zip_member).stem
     return RawObservation(
-        observation_id=f"cricsheet-ipl-json-{member_stem}",
+        observation_id=f"cricsheet-ipl-json-{member_stem}-{payload_sha256[:12]}",
         source_id=CRICSHEET_SOURCE_ID,
         artifact=artifact,
         season=season,
@@ -375,6 +376,12 @@ def inspect_cricsheet_archive(
             if not isinstance(payload, dict) or not isinstance(payload.get("info"), dict):
                 raise CricsheetIngestionError(f"{member}: expected top-level object with object info")
             info = payload["info"]
+            event = info.get("event") if isinstance(info.get("event"), dict) else {}
+            if event.get("name") != IPL_EVENT_NAME:
+                raise CricsheetIngestionError(
+                    f"{member}: expected event.name {IPL_EVENT_NAME!r}, "
+                    f"got {event.get('name')!r}; refusing to count non-IPL matches as IPL coverage"
+                )
             meta = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
             if meta.get("data_version") is not None:
                 data_versions.add(str(meta.get("data_version")))
@@ -463,6 +470,12 @@ def inspect_cricsheet_archive(
                 delivery_count=accumulator["delivery_count"],
                 super_over_innings_count=accumulator["super_over_innings_count"],
             )
+        )
+
+    if not envelopes:
+        raise CricsheetIngestionError(
+            "archive contains no match JSON for the requested IPL target seasons; "
+            "refusing to report zero coverage as observed IPL missingness"
         )
 
     inspection = CricsheetArchiveInspection(
@@ -987,9 +1000,10 @@ def ingest_cricsheet_zip(
             raise ArtifactStoreError(
                 f"artifact sha256 {actual_sha256} does not match expected {pinned_sha256}"
             )
+    artifact_store_dir = output_dir / "raw" / "artifacts"
     artifact = store_immutable_artifact(
         source_path=zip_path,
-        store_dir=output_dir / "raw" / "artifacts",
+        store_dir=artifact_store_dir,
         source_id=CRICSHEET_SOURCE_ID,
         source_uri=CRICSHEET_IPL_JSON_URL,
         retrieved_at=retrieved_at,
@@ -997,9 +1011,12 @@ def ingest_cricsheet_zip(
         artifact_id_prefix="cricsheet-ipl-json",
         retrieval_notes=retrieval_notes,
     )
+    stored_zip_path = artifact_store_dir / f"{artifact.sha256}{zip_path.suffix or '.bin'}"
+    if sha256_file(stored_zip_path) != artifact.sha256:
+        raise ArtifactStoreError(f"stored artifact hash mismatch: {stored_zip_path}")
     generated_at = datetime.now(UTC)
     result = build_cricsheet_ingestion(
-        zip_path=zip_path,
+        zip_path=stored_zip_path,
         artifact=artifact,
         generated_at=generated_at,
         target_seasons=target_seasons,

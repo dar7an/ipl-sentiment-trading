@@ -204,3 +204,74 @@ def test_scripted_download_fails_closed_on_html_response(tmp_path: Path):
     with pytest.raises(CricsheetAccessError, match="does not bypass access verification"):
         download_cricsheet_zip(destination_dir=tmp_path, client=client)
     client.close()
+
+
+def test_non_ipl_match_json_is_rejected_instead_of_counted(tmp_path: Path):
+    foreign = synthetic_match(season=2017, match_date="2017-04-05", match_number=1)
+    foreign["info"]["event"]["name"] = "Another T20 League"
+    zip_path = tmp_path / "foreign.zip"
+    write_synthetic_zip(zip_path, {"1001.json": foreign})
+    with pytest.raises(Exception, match="refusing to count non-IPL matches"):
+        ingest_cricsheet_zip(
+            zip_path=zip_path,
+            output_dir=tmp_path / "out",
+            retrieved_at=RETRIEVED_AT,
+            target_seasons=(2017,),
+        )
+
+
+def test_empty_target_season_archive_is_rejected_instead_of_false_coverage(tmp_path: Path):
+    zip_path = tmp_path / "empty.zip"
+    write_synthetic_zip(zip_path, {})
+    with pytest.raises(Exception, match="no match JSON"):
+        ingest_cricsheet_zip(
+            zip_path=zip_path,
+            output_dir=tmp_path / "out",
+            retrieved_at=RETRIEVED_AT,
+            target_seasons=(2017,),
+        )
+
+
+def test_same_filename_revisions_get_content_distinct_observation_ids(tmp_path: Path):
+    first = synthetic_match(season=2017, match_date="2017-04-05", match_number=1)
+    second = synthetic_match(season=2017, match_date="2017-04-05", match_number=1)
+    second["info"]["venue"] = "Revised Ground"
+    observations = []
+    for label, payload in (("first", first), ("second", second)):
+        zip_path = tmp_path / f"{label}.zip"
+        write_synthetic_zip(zip_path, {"1001.json": payload})
+        result, _ = ingest_cricsheet_zip(
+            zip_path=zip_path,
+            output_dir=tmp_path / label,
+            retrieved_at=RETRIEVED_AT,
+            target_seasons=(2017,),
+        )
+        observations.append(result.envelopes[0].observation.observation_id)
+    assert observations[0] != observations[1]
+    assert all(observation.startswith("cricsheet-ipl-json-1001-") for observation in observations)
+
+
+def test_ingestion_reads_immutable_stored_zip_bytes(tmp_path: Path, monkeypatch):
+    zip_path = tmp_path / "synthetic-ipl.zip"
+    write_synthetic_zip(
+        zip_path,
+        {"1001.json": synthetic_match(season=2017, match_date="2017-04-05", match_number=1)},
+    )
+    seen = {}
+    from ipl_sentiment_trading.provenance import cricsheet
+
+    original = cricsheet.build_cricsheet_ingestion
+
+    def capture_build(**kwargs):
+        seen["zip_path"] = kwargs["zip_path"]
+        return original(**kwargs)
+
+    monkeypatch.setattr(cricsheet, "build_cricsheet_ingestion", capture_build)
+    result, _ = ingest_cricsheet_zip(
+        zip_path=zip_path,
+        output_dir=tmp_path / "out",
+        retrieved_at=RETRIEVED_AT,
+        target_seasons=(2017,),
+    )
+    assert seen["zip_path"].name == f"{result.artifact.sha256}.zip"
+    assert seen["zip_path"] != zip_path
