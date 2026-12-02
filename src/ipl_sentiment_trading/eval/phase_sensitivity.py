@@ -340,6 +340,9 @@ def build_phase_sensitivity_result_from_labels(
     if min_matches_for_inference < 2:
         raise ValueError("min_matches_for_inference must be at least 2")
     observed_phases = set(labels.values())
+    unknown_phases = sorted(observed_phases - {*CANONICAL_PHASES, PHASE_UNCLASSIFIED})
+    if unknown_phases:
+        raise ValueError(f"unknown causal phase labels: {unknown_phases}")
     phases = list(CANONICAL_PHASES)
     if PHASE_UNCLASSIFIED in observed_phases:
         phases.append(PHASE_UNCLASSIFIED)
