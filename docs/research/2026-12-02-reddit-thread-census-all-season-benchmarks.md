@@ -1,6 +1,6 @@
 # Reddit/Arctic Shift all-season opening/final benchmark census
 
-**Date:** 2026-12-02  
+**Date:** 2026-12-02
 **Scope:** opening and final benchmark threads for IPL seasons 2016-2026 only. This is not full-match sentiment coverage.
 
 ## Result

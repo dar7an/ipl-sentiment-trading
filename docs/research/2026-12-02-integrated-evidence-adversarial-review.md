@@ -1,9 +1,9 @@
 # Integrated-evidence adversarial review — research-foundation branch
 
-Date: 2026-12-02  
-Reviewed base: `origin/devin/1796187718-research-foundation` at `2861b9a190e9a870488f442f6b8a3f31f2758c16`  
-Reviewer branch: `devin/1796237135-adversarial-research-review`  
-Scope delta: evidence and implementation integrated after the prior independent review at `fcd149affcd16e30de593fdea8a1d94239f5e274`, especially the causal team-strength sensitivity, corpus-wide simulated execution experiment, all-season Reddit benchmark census, research-summary endpoint/UI panel, and contamination-pilot remediation design.  
+Date: 2026-12-02
+Reviewed base: `origin/devin/1796187718-research-foundation` at `2861b9a190e9a870488f442f6b8a3f31f2758c16`
+Reviewer branch: `devin/1796237135-adversarial-research-review`
+Scope delta: evidence and implementation integrated after the prior independent review at `fcd149affcd16e30de593fdea8a1d94239f5e274`, especially the causal team-strength sensitivity, corpus-wide simulated execution experiment, all-season Reddit benchmark census, research-summary endpoint/UI panel, and contamination-pilot remediation design.
 External calls: none. All validation was offline.
 
 ## Bottom line
