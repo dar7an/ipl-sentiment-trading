@@ -21,6 +21,8 @@ export default function ResearchPanel({ summary }) {
   const incremental = predictive.incremental_text_brier ?? {}
   const cricketVsMarket = predictive.cricket_market_vs_market_brier ?? {}
   const teamStrength = predictive.team_strength_incremental_brier ?? {}
+  const playerLagged = predictive.player_lagged_incremental_brier ?? {}
+  const playerFirstball = predictive.player_firstball_incremental_brier ?? {}
   const phase = summary.phase_heterogeneity ?? {}
   const phaseText = phase.second_innings_incremental_text_brier ?? {}
   const phaseMarket = phase.second_innings_cricket_market_vs_market_brier ?? {}
@@ -47,6 +49,8 @@ export default function ResearchPanel({ summary }) {
           <Row label="incremental text ΔBrier (+ worse)" value={`${signed(incremental.mean_difference)} [${signed(incremental.ci_lower)}, ${signed(incremental.ci_upper)}]`} />
           <Row label="cricket+market vs market (+ worse)" value={`${signed(cricketVsMarket.mean_difference)} [${signed(cricketVsMarket.ci_lower)}, ${signed(cricketVsMarket.ci_upper)}]`} />
           <Row label="team-strength increment (+ worse)" value={`${signed(teamStrength.mean_difference)} [${signed(teamStrength.ci_lower)}, ${signed(teamStrength.ci_upper)}]`} />
+          <Row label="lagged-player increment (+ worse)" value={`${signed(playerLagged.mean_difference)}, Holm p ${fmt(playerLagged.p_value_holm, 2)}`} />
+          <Row label="first-ball roster scenario" value={`${signed(playerFirstball.mean_difference)}, Holm p ${fmt(playerFirstball.p_value_holm, 2)}`} />
           <Row label="phase text effect" value={`second innings ${signed(phaseText.mean_difference)}, Holm p ${fmt(phaseText.p_value_holm, 2)}`} />
           <Row label="phase market effect" value={`second innings ${signed(phaseMarket.mean_difference)}, Holm p ${fmt(phaseMarket.p_value_holm, 2)}`} />
         </div>
@@ -66,6 +70,7 @@ export default function ResearchPanel({ summary }) {
           <Row label="odds" value="no verified all-season source" />
           <Row label="ball clocks" value="Cricsheet quarantined" />
           <Row label="denominator evidence" value={`${summary.denominator_evidence?.captured_sources ?? '—'} captured / ${summary.denominator_evidence?.failed_sources ?? '—'} failed`} />
+          <Row label="player-list joins" value={`${predictive.player_validated_joins ?? '—'}/${predictive.player_join_frozen_matches ?? '—'} validated`} />
           <Row label="instant baseline PnL/match" value={fmt(summary.execution?.instant_mean_pnl_per_match, 2)} />
           <Row label="conservative fills" value={String(summary.execution?.conservative_fills ?? '—')} />
         </div>
@@ -74,7 +79,7 @@ export default function ResearchPanel({ summary }) {
         {(summary.limitations ?? []).map(item => <span key={item} {...stylex.props(st.limitation)}>{item}</span>)}
       </div>
       <div {...stylex.props(st.artifacts)}>
-        Evidence artifacts: {[summary.predictive?.artifact, summary.predictive?.team_strength_artifact, summary.phase_heterogeneity?.artifact, summary.timing?.artifact, summary.execution?.artifact, summary.reddit_all_season_census?.artifact].filter(Boolean).map(path => <code key={path} {...stylex.props(st.artifact)}>{path}</code>)}
+        Evidence artifacts: {[summary.predictive?.artifact, summary.predictive?.team_strength_artifact, summary.predictive?.player_strength_artifact, summary.phase_heterogeneity?.artifact, summary.timing?.artifact, summary.execution?.artifact, summary.reddit_all_season_census?.artifact].filter(Boolean).map(path => <code key={path} {...stylex.props(st.artifact)}>{path}</code>)}
       </div>
       <div {...stylex.props(st.note)}>
         Positive score differences mean the candidate is worse. Scores are out-of-sample match-level walk-forward summaries from the compromised frozen corpus. Missing inputs are abstentions; trading economics remain simulated paper accounting and are separate from forecast quality.

@@ -70,4 +70,9 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert phase["second_innings_incremental_text_brier"]["p_value_holm"] == 1.0
     assert phase["second_innings_cricket_market_vs_market_brier"]["mean_difference"] > 0
     assert phase["second_innings_cricket_market_vs_market_brier"]["p_value_holm"] < 0.05
+    assert payload["predictive"]["player_validated_joins"] == 71
+    assert payload["predictive"]["player_join_frozen_matches"] == 71
+    assert payload["predictive"]["player_lagged_incremental_brier"]["mean_difference"] > 0
+    assert payload["predictive"]["player_lagged_incremental_brier"]["p_value_holm"] > 0.05
+    assert payload["predictive"]["player_firstball_incremental_brier"]["p_value_holm"] == 1.0
     assert payload["missing_artifacts"] == []

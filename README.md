@@ -87,7 +87,7 @@ Restart the app only after the updated environment passes its checks.
 
 ## Research integrity
 
-The saved 2024 data is useful for development, but it is **not yet clean enough to prove or disprove a predictive edge**. The audit shows wrong or unverifiable timestamps in parts of the corpus, retrospective Reddit upvotes, missing playing XIs, mixed bookmakers, and prices whose exact availability time is not proven.
+The saved 2024 data is useful for development, but it is **not yet clean enough to prove or disprove a predictive edge**. The audit shows wrong or unverifiable timestamps in parts of the corpus, retrospective Reddit upvotes, missing XI-publication times, mixed bookmakers, and prices whose exact availability time is not proven.
 
 The replay therefore makes conservative choices by default:
 
@@ -104,8 +104,12 @@ Reproduce the main offline experiment artifacts with:
 .venv/bin/ipl-analyze walkforward --team-strength --output-dir research-output --stem walkforward-team-strength
 .venv/bin/ipl-analyze leadlag --output-dir research-output --stem leadlag-vader
 .venv/bin/ipl-analyze execution-experiment --output-dir research-output --stem simulated-execution-vader
+.venv/bin/ipl-analyze player-xi-sensitivity --output-dir research-output --stem cricsheet-player-strength-sensitivity --linkage-stem cricsheet-player-linkage
 .venv/bin/ipl-analyze phase-sensitivity-from-artifact --input docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json --reference-artifact docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json --output-dir research-output --stem phase-heterogeneity-vader
+.venv/bin/ipl-analyze verify-artifact-index
 ```
+
+Large machine-readable research artifacts may be stored as deterministic `.json.gz` or `.jsonl.gz` files with `.integrity.json` sidecars. The commands above use the logical uncompressed paths; repository readers transparently verify and decompress the compressed storage.
 
 Read `docs/research/SCIENTIFIC_FINDINGS_2026-12-02.md` for the current evidence synthesis, `docs/research/RESEARCH_LEDGER.md` for the running research record, `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline, and `research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json` for hash-pinned season-denominator evidence.
 

@@ -13,6 +13,8 @@ WALKFORWARD_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkf
 LEADLAG_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-leadlag-placebo-vader.json"
 REDDIT_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-pilot/reddit-thread-census-summary.json"
 TEAM_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-team-strength.json"
+PLAYER_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricsheet-player-strength-sensitivity.json"
+PLAYER_LINKAGE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricsheet-player-linkage.json"
 EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
 PHASE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json"
 PHASE_PREDICTIONS_ARTIFACT = (
@@ -113,6 +115,8 @@ def research_summary() -> dict[str, Any]:
     reddit = _load_json(REDDIT_CENSUS_ARTIFACT) or {}
     reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
     team_strength = _load_json(TEAM_STRENGTH_ARTIFACT) or {}
+    player_strength = _load_json(PLAYER_STRENGTH_ARTIFACT) or {}
+    player_linkage = _load_json(PLAYER_LINKAGE_ARTIFACT) or {}
     execution = _load_json(EXECUTION_ARTIFACT) or {}
     phase = _load_json(PHASE_ARTIFACT) or {}
     phase_predictions = _load_json(PHASE_PREDICTIONS_ARTIFACT) or {}
@@ -142,6 +146,8 @@ def research_summary() -> dict[str, Any]:
             (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
             (EXECUTION_ARTIFACT, execution),
             (TEAM_STRENGTH_ARTIFACT, team_strength),
+            (PLAYER_STRENGTH_ARTIFACT, player_strength),
+            (PLAYER_LINKAGE_ARTIFACT, player_linkage),
             (PHASE_ARTIFACT, phase),
             (PHASE_PREDICTIONS_ARTIFACT, phase_predictions),
             (DENOMINATOR_EVIDENCE_ARTIFACT, denominator_evidence),
@@ -178,6 +184,22 @@ def research_summary() -> dict[str, Any]:
                 for row in team_strength.get("models", [])
                 if "team strength" in str(row.get("label", "")).lower()
             ],
+            "player_strength_artifact": str(PLAYER_STRENGTH_ARTIFACT.relative_to(ROOT)),
+            "player_linkage_artifact": str(PLAYER_LINKAGE_ARTIFACT.relative_to(ROOT)),
+            "player_validated_joins": (player_linkage.get("validation") or {}).get("validated_joins"),
+            "player_join_frozen_matches": (player_linkage.get("validation") or {}).get("frozen_matches"),
+            "player_lagged_incremental_brier": _comparison(
+                player_strength.get("comparisons", []),
+                "cricket+market+player-lagged",
+                "cricket+market",
+                "brier",
+            ),
+            "player_firstball_incremental_brier": _comparison(
+                player_strength.get("comparisons", []),
+                "cricket+market+player-firstball",
+                "cricket+market",
+                "brier",
+            ),
         },
         "phase_heterogeneity": {
             "artifact": str(PHASE_ARTIFACT.relative_to(ROOT)),
@@ -284,9 +306,13 @@ def research_summary() -> dict[str, Any]:
         "limitations": [
             "Frozen 2024 data are a development/sabotage corpus, not confirmatory evidence.",
             "Multi-season odds and timestamped sentiment remain absent.",
-            ("Quote receipt times, ball clocks, playing XIs, and official reduced-over/DLS targets "
-                 "are unreliable or missing."),
+            ("Quote receipt times, ball clocks, XI announcement instants, and official reduced-over/DLS "
+                 "targets are unreliable or missing."),
             "Trading output is simulated paper accounting only and is evaluated separately from forecast quality.",
+            ("Cricsheet player lists include replacements and lack publication times; the first-ball roster "
+                 "configuration is a sensitivity scenario, not causal proof."),
+            ("Phase-text inference is conditioned on informative joint coverage; five held-out matches "
+                 "contribute zero paired rows and match 32 has impossible chronology."),
             "Reddit rediscovery is benchmark-conditioned and lacks independent team-spine validation.",
             ("Execution fill-rate-by-requested-stake is not comparable across profiles; "
                  "order counts are the robust evidence."),
