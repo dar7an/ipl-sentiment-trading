@@ -1,8 +1,8 @@
 # Independent adversarial review — research-foundation integration branch
 
-Date: 2026-12-02  
-Reviewed base: `origin/devin/1796187718-research-foundation` at `fcd149affcd16e30de593fdea8a1d94239f5e274`  
-Reviewer branch: `devin/1796233230-adversarial-research-review`  
+Date: 2026-12-02
+Reviewed base: `origin/devin/1796187718-research-foundation` at `fcd149affcd16e30de593fdea8a1d94239f5e274`
+Reviewer branch: `devin/1796233230-adversarial-research-review`
 External calls: none. All validation was offline.
 
 ## Bottom line

@@ -1,7 +1,7 @@
 # Provenance-first multi-season architecture prototype
 
-Date: 2026-12-02  
-Branch: `devin/1796222428-provenance-architecture`  
+Date: 2026-12-02
+Branch: `devin/1796222428-provenance-architecture`
 Status: architecture prototype, not an empirical multi-season dataset
 
 ## Executive result

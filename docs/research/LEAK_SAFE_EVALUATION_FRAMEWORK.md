@@ -1,8 +1,8 @@
 # Leak-safe evaluation framework prototype
 
-**Branch:** `devin/1796222425-leak-safe-evaluation`  
-**Base:** `devin/1796187718-research-foundation`  
-**Head commit:** `cd7b5c8` (`Add calibrated market control baseline`)  
+**Branch:** `devin/1796222425-leak-safe-evaluation`
+**Base:** `devin/1796187718-research-foundation`
+**Head commit:** `cd7b5c8` (`Add calibrated market control baseline`)
 **Status:** implemented on branch `devin/1796222425-leak-safe-evaluation` and integrated into `devin/1796187718-research-foundation`.
 
 ## Delivered

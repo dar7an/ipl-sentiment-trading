@@ -1,6 +1,6 @@
 # Independent methodological red-team review
 
-**Target:** `devin/1796222411-llm-contamination-controls` at `940df84` (`Verify frozen replay integrity`)  
+**Target:** `devin/1796222411-llm-contamination-controls` at `940df84` (`Verify frozen replay integrity`)
 **Method:** static review plus offline tests and local adversarial probes. No files modified, no PR opened, no paid/external APIs called. `pytest -q` completed: **75 passed in 25.61s**. Exploration was stopped on request; incomplete lines are listed at the end.
 
 ## Verdict
