@@ -42,6 +42,7 @@ The economics test is separately unfavorable. Under identical point-in-time repl
 
 ## Principal limitations
 
+- Walk-forward predictions are chronological, but feature choices, sensitivity analyses, execution assumptions, and follow-up experiments were iteratively designed using the same IPL 2024 frozen corpus. Holm correction applies within comparison families, not across the entire adaptive research program; results are hypothesis-refining evidence, not a confirmatory multi-season test.
 - The frozen corpus is contaminated by timing and provenance defects: 30,289 comments fall outside assigned windows; matches 32 and 68 are severely malformed; matches 69 and 71 have no comments; match 31's odds file is for the wrong match; no playing XIs are available.
 - Boundary quotes are not proven visible at decision boundaries because archived capture times are later than bookmaker `last_update` values.
 - Ball timestamps are update times rather than verified event times. Causal-prefix handling avoids some false precision but can discard large portions of a match.
