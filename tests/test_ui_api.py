@@ -59,4 +59,7 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["execution"]["instant_mean_pnl_per_match"] < 0
     assert payload["execution"]["conservative_fills"] == 0
     assert payload["predictive"]["team_strength_incremental_brier"]["p_value_holm"] == 1.0
+    assert payload["denominator_evidence"]["request_count"] == 46
+    assert payload["denominator_evidence"]["captured_sources"] == 27
+    assert payload["denominator_evidence"]["failed_sources"] == 19
     assert payload["missing_artifacts"] == []

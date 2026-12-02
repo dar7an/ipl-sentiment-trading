@@ -59,6 +59,7 @@ export default function ResearchPanel({ summary }) {
           <Row label="not scanned" value={String(redditAll.coverage_state_counts?.['not-scanned'] ?? summary.reddit_census?.coverage_state_counts?.['not-scanned'] ?? 'not scanned')} />
           <Row label="odds" value="no verified all-season source" />
           <Row label="ball clocks" value="Cricsheet quarantined" />
+          <Row label="denominator evidence" value={`${summary.denominator_evidence?.captured_sources ?? '—'} captured / ${summary.denominator_evidence?.failed_sources ?? '—'} failed`} />
           <Row label="instant baseline PnL/match" value={fmt(summary.execution?.instant_mean_pnl_per_match, 2)} />
           <Row label="conservative fills" value={String(summary.execution?.conservative_fills ?? '—')} />
         </div>

@@ -12,6 +12,7 @@ LEADLAG_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-leadlag-placebo-
 REDDIT_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-pilot/reddit-thread-census-summary.json"
 TEAM_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-team-strength.json"
 EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
+DENOMINATOR_EVIDENCE_ARTIFACT = ROOT / "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json"
 REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
     ROOT / "docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json"
 )
@@ -79,6 +80,7 @@ def research_summary() -> dict[str, Any]:
     reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
     team_strength = _load_json(TEAM_STRENGTH_ARTIFACT) or {}
     execution = _load_json(EXECUTION_ARTIFACT) or {}
+    denominator_evidence = _load_json(DENOMINATOR_EVIDENCE_ARTIFACT) or {}
     execution_profiles = execution.get("profiles", {})
     instant_profile = execution_profiles.get("instant", {})
     conservative_profile = execution_profiles.get("conservative", {})
@@ -104,6 +106,7 @@ def research_summary() -> dict[str, Any]:
             (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
             (EXECUTION_ARTIFACT, execution),
             (TEAM_STRENGTH_ARTIFACT, team_strength),
+            (DENOMINATOR_EVIDENCE_ARTIFACT, denominator_evidence),
         )
         if not payload
     ]
@@ -163,6 +166,20 @@ def research_summary() -> dict[str, Any]:
                 "residual clues, circular residual detection, probability-mass signal, dependent "
                 "canary trials, and missing positive controls invalidate calling it a pass."
             ),
+        },
+        "denominator_evidence": {
+            "artifact": str(DENOMINATOR_EVIDENCE_ARTIFACT.relative_to(ROOT)),
+            "request_count": denominator_evidence.get("request_count"),
+            "max_requests": denominator_evidence.get("max_requests"),
+            "captured_sources": sum(
+                source.get("access_status") == "captured"
+                for source in denominator_evidence.get("sources", [])
+            ),
+            "failed_sources": sum(
+                source.get("access_status") != "captured"
+                for source in denominator_evidence.get("sources", [])
+            ),
+            "sources_payload_sha256": denominator_evidence.get("sources_payload_sha256"),
         },
         "execution": {
             "artifact": str(EXECUTION_ARTIFACT.relative_to(ROOT)),
