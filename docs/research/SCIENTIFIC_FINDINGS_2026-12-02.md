@@ -6,7 +6,7 @@ This report synthesizes the current evidence. It is deliberately conservative: t
 
 **Does crowd sentiment, combined with cricket statistics and market data, currently provide a measurable predictive advantage over the market itself?**
 
-**No such advantage has been demonstrated.** The strongest defensible answer today is narrower: in the frozen, partially compromised IPL 2024 replay corpus, incremental VADER text does not show statistically defensible predictive value over cricket+market features, and feature-based models do not beat raw market prices, and causal team-strength features do not add statistically defensible value. Timing tests suggest sentiment is simultaneous or reactive rather than clearly leading, but coarse boundary-aligned data cannot settle that question.
+**No such advantage has been demonstrated.** The strongest defensible answer today is narrower: in the frozen, partially compromised IPL 2024 replay corpus, incremental VADER text does not show statistically defensible predictive value over cricket+market features, and feature-based models do not beat raw market prices, and causal team-strength features do not add statistically defensible value. Timing tests suggest sentiment is simultaneous or reactive rather than clearly leading, but coarse boundary-aligned data cannot settle that question. Phase-stratified analysis likewise finds no statistically defensible incremental text effect in any estimable phase.
 
 This is not proof that sentiment can never contain information. It is a defensible null/inconclusive result under the currently available evidence. The limiting factor is often data integrity rather than model sophistication.
 
@@ -14,7 +14,7 @@ This is not proof that sentiment can never contain information. It is a defensib
 
 | Question | Current evidence | Interpretation |
 |---|---|---|
-| Does incremental text improve match-outcome forecasts? | Cricket+market+text versus cricket+market: Brier difference +0.0013 [−0.0027,+0.0058], log-loss difference +0.0024 [−0.0061,+0.0119], Holm p=1.0 | Null in this corpus; no statistically defensible incremental benefit |
+| Does incremental text improve match-outcome forecasts? | Overall cricket+market+text versus cricket+market: Brier difference +0.0013 [−0.0027,+0.0058], log-loss difference +0.0024 [−0.0061,+0.0119], Holm p=1.0 | Null in this corpus; no statistically defensible incremental benefit |
 | Do feature models beat raw market probabilities? | Cricket+market versus raw market: Brier difference +0.0290 [+0.0058,+0.0501], log-loss difference +0.0772 [+0.0173,+0.1299]. Adding causal team strength to cricket+market worsened mean Brier by +0.0056 [−0.0141,+0.0283], Holm p=1.0 | Feature models are descriptively worse or null; no statistically defensible advantage |
 | Does sentiment lead later market or cricket movement? | No positive-offset arm passes nominal, placebo, and boundary-ordering criteria. Strongest directed association is reaction-direction market revision at offset −1: mean r +0.1627 [+0.1045,+0.2208], placebo-adjusted +0.1349 [+0.0680,+0.2026], Holm p=0.0030 | Simultaneous/reactive association is plausible; leading behavior is not demonstrated; exact ordering is unknowable because adjacent boundaries are contiguous |
 | Can LLM outcome contamination be controlled? | A bounded real-model pilot completed 70/70 planned provider calls at about $0.0066 and recorded zero hard-argmax identity recoveries. Independent adversarial review found explicit residual team clues, circular residual detection, correct-team probability-mass signal, dependent canary trials, and no positive control | Inconclusive. The pilot is a data-generating pilot only and neither proves nor rules out memorization |
@@ -23,6 +23,8 @@ This is not proof that sentiment can never contain information. It is a defensib
 | Can historical odds be reconstructed? | No verified free/public research-grade in-play odds source covers every 2016–2026 IPL season. Betfair cricket streams are verified as a product since 2016, but a 24-request probe found no IPL-specific catalog/event/market/file evidence; every season remains plausible but unverified | Multi-season market inference is blocked. No purchase is justified before a zero-price one-month Basic Cricket probe in a permitted jurisdiction |
 
 ## Forecast-quality detail
+
+Phase heterogeneity does not rescue the text hypothesis. Pregame feature models abstain because cricket state is unavailable. In estimable phases, incremental-text Brier/log-loss differences were adverse but statistically null: first innings +0.0014/+0.0027, break/mixed +0.0026/+0.0046, second innings +0.0014/+0.0028, all Holm p=1.0. Cricket+market was significantly worse than market-only in the second innings (+0.0371 Brier, Holm p=0.0220; +0.1144 log loss, Holm p=0.0072), while cross-phase heterogeneity contrasts were not statistically defensible after correction.
 
 Out-of-sample scores reinforce the caution rather than rescue the feature models. Raw market-only had match-mean Brier/log loss 0.1728/0.5155 with mean absolute calibration gap 0.0663 over 2,009 scored intervals. Cricket+market was worse at 0.1981/0.5843 with calibration gap 0.1455 over 1,888 intervals. Adding text gave 0.2002/0.5883 with calibration gap 0.1256 over 1,744 intervals. Coverage declines as modalities are added because missing inputs are abstentions rather than silently imputed values. These are interval-level scores aggregated to equal-weight match means; they are not independent interval samples. In the causal team-strength sensitivity, team-strength-only was worse (Brier/log loss 0.2558/0.7055), team-strength+market was worse than raw market (0.2157/0.6200), and cricket+market+team-strength (0.2037/0.5935) did not improve on cricket+market after Holm correction.
 
@@ -63,6 +65,7 @@ The product should remain a research workbench rather than a tip dashboard. Its 
 | Walk-forward forecast comparison | `docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json` |
 | Team-strength sensitivity | `docs/research/experiments/2026-12-02-frozen-walkforward-vader-team-strength.json` |
 | Lead/lag and placebo timing scan | `docs/research/experiments/2026-12-02-leadlag-placebo-vader.json` |
+| Phase-heterogeneity sensitivity | `docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json` |
 | Corpus-wide execution economics | `docs/research/experiments/2026-12-02-simulated-execution-vader.json` |
 | First contamination pilot and invalidation context | `docs/research/experiments/2026-12-02-jev-contamination-pilot.md` |
 | All-season Reddit benchmark census | `docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json` |
