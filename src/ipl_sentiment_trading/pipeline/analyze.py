@@ -43,7 +43,7 @@ def _resolve_decide(decide: DecideFn | None):
 
 
 def _build_sentiment_engine(
-    sentiment: str, decide, team_a, team_b, sample_k, *, use_upvotes: bool
+    sentiment: str, decide, team_a, team_b, sample_k, *, use_upvotes: bool, jev_context: str
 ):
     if sentiment == "none":
         return "none", None
@@ -61,6 +61,7 @@ def _build_sentiment_engine(
         team_b,
         max_candidates=sample_k,
         use_upvotes=use_upvotes,
+        context_mode=jev_context,  # type: ignore[arg-type]
     )
 
 
@@ -91,6 +92,7 @@ def analyze_match(
     decide: DecideFn | None = None,
     use_upvotes: bool = False,
     trade_gate: bool = False,
+    jev_context: str = "separate",
 ) -> AnalysisResult:
     params = params or TradingParams()
     m: CorpusMatch = (
@@ -104,7 +106,13 @@ def analyze_match(
     if trade_gate and decide_fn is None:
         raise ValueError("trade_gate=True requires a Jev client or injected DecideFn")
     engine_kind, engine = _build_sentiment_engine(
-        sentiment, decide_fn, team_a, team_b, sample_k, use_upvotes=use_upvotes
+        sentiment,
+        decide_fn,
+        team_a,
+        team_b,
+        sample_k,
+        use_upvotes=use_upvotes,
+        jev_context=jev_context,
     )
     book = PaperBook(params)
     tracker = CricketTracker(team_a.name, team_b.name)

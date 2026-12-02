@@ -206,6 +206,7 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
             decide=decide,
             use_upvotes=args.use_upvotes,
             trade_gate=args.trade_gate,
+            jev_context=args.jev_context,
         )
     except (MissingMatchError, MatchLoadError, FileNotFoundError) as exc:
         print(exc, file=sys.stderr)
@@ -257,6 +258,10 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Legacy replication only: frozen-corpus upvotes are retrospective")
     an.add_argument("--trade-gate", action="store_true",
                     help="Ask Jev to veto proposed paper fills (disabled by default)")
+    an.add_argument(
+        "--jev-context", choices=("text_only", "separate", "legacy_joint"), default="separate",
+        help="Jev context handling: text-only sentiment, separate market-aware judgments, or legacy joint prompts",
+    )
     an.set_defaults(func=_cmd_analyze)
 
     ev = sub.add_parser("eval", help="A/B + cost + Brier report for one match")
@@ -271,6 +276,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Legacy replication only: frozen-corpus upvotes are retrospective")
     ev.add_argument("--trade-gate", action="store_true",
                     help="Ask Jev to veto proposed paper fills (disabled by default)")
+    ev.add_argument("--jev-context", choices=("text_only", "separate", "legacy_joint"), default="separate",
+                    help="Jev context handling for sentiment extraction")
     ev.set_defaults(func=_cmd_eval)
 
     audit = sub.add_parser("audit-data", help="Audit frozen corpus integrity and coverage")
@@ -312,6 +319,7 @@ def _cmd_eval(args: argparse.Namespace) -> int:
             decide=decide,
             use_upvotes=args.use_upvotes,
             trade_gate=args.trade_gate,
+            jev_context=args.jev_context,
         )
     except (MissingMatchError, MatchLoadError, FileNotFoundError) as exc:
         print(exc, file=sys.stderr)

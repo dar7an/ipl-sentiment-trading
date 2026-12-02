@@ -91,7 +91,25 @@ def comment_questions(
     return questions
 
 
-def interval_questions(team_a: TeamRef, team_b: TeamRef) -> dict[str, Question]:
+def text_only_interval_questions() -> dict[str, Question]:
+    """Interval-level judgments answerable from the comment text alone."""
+    return {
+        "signal_quality": ScoreQ(
+            instructions=(
+                "How informative is this window's comment sample for judging "
+                "which side the crowd believes will win? Use only the comments "
+                "themselves, not outside cricket state, odds, or prior results."
+            ),
+            criteria=list(_SIGNAL_LEVELS),
+        ),
+    }
+
+
+def market_context_questions(team_a: TeamRef, team_b: TeamRef) -> dict[str, Question]:
+    """Interval-level judgments that require cricket/market context.
+
+    These must stay out of a supposedly text-only sentiment extraction call.
+    """
     return {
         "regime": ChoiceQ(
             instructions=(
@@ -99,13 +117,6 @@ def interval_questions(team_a: TeamRef, team_b: TeamRef) -> dict[str, Question]:
                 f"{team_a.abbreviation} vs {team_b.abbreviation}."
             ),
             criteria=dict(_REGIMES),
-        ),
-        "signal_quality": ScoreQ(
-            instructions=(
-                "How informative is this window's comment sample for judging "
-                "which side the crowd believes will win?"
-            ),
-            criteria=list(_SIGNAL_LEVELS),
         ),
         "odds_stale": NoulQ(
             instructions=(
@@ -121,6 +132,14 @@ def interval_questions(team_a: TeamRef, team_b: TeamRef) -> dict[str, Question]:
                 "worth a sentence of prose?"
             )
         ),
+    }
+
+
+def interval_questions(team_a: TeamRef, team_b: TeamRef) -> dict[str, Question]:
+    """Legacy joint question set retained for explicit replication runs."""
+    return {
+        **text_only_interval_questions(),
+        **market_context_questions(team_a, team_b),
     }
 
 
