@@ -1,7 +1,7 @@
 {
   "schema_version": "phase-heterogeneity/v1",
   "experiment_name": "frozen IPL 2024 phase-heterogeneity sensitivity analysis (VADER, terminal-censored walk-forward)",
-  "generated_at": "2026-12-02T19:10:56.488579Z",
+  "generated_at": "2026-12-02T19:29:40.778842Z",
   "source_experiment_name": "frozen IPL 2024 walk-forward predictive baseline comparison (vader, terminal-censored=True)",
   "n_matches": 71,
   "n_walkforward_folds": 9,
@@ -599,6 +599,9 @@
   ],
   "model_keys": [
     "market-only",
+    "calibrated-market-only",
+    "cricket-state-only",
+    "text-only",
     "cricket+market",
     "cricket+market+text"
   ],
@@ -693,6 +696,54 @@
     },
     {
       "phase": "pregame",
+      "model_key": "calibrated-market-only",
+      "summary": {
+        "total_matches": 45,
+        "scored_matches": 44,
+        "total_intervals": 86,
+        "scored_intervals": 44,
+        "abstained_intervals": 42,
+        "coverage": 0.5116279069767442,
+        "interval_brier": 0.2511685705611825,
+        "interval_log_loss": 0.6954708429733273,
+        "match_mean_brier": 0.2511685705611825,
+        "match_mean_log_loss": 0.6954708429733273
+      }
+    },
+    {
+      "phase": "pregame",
+      "model_key": "cricket-state-only",
+      "summary": {
+        "total_matches": 45,
+        "scored_matches": 0,
+        "total_intervals": 86,
+        "scored_intervals": 0,
+        "abstained_intervals": 86,
+        "coverage": 0.0,
+        "interval_brier": null,
+        "interval_log_loss": null,
+        "match_mean_brier": null,
+        "match_mean_log_loss": null
+      }
+    },
+    {
+      "phase": "pregame",
+      "model_key": "text-only",
+      "summary": {
+        "total_matches": 45,
+        "scored_matches": 41,
+        "total_intervals": 86,
+        "scored_intervals": 81,
+        "abstained_intervals": 5,
+        "coverage": 0.9418604651162791,
+        "interval_brier": 0.26378789877707504,
+        "interval_log_loss": 0.7214992881178838,
+        "match_mean_brier": 0.264073382624061,
+        "match_mean_log_loss": 0.7220623803609258
+      }
+    },
+    {
+      "phase": "pregame",
       "model_key": "cricket+market",
       "summary": {
         "total_matches": 45,
@@ -737,6 +788,54 @@
         "interval_log_loss": 0.6091410311245071,
         "match_mean_brier": 0.2069898753686116,
         "match_mean_log_loss": 0.601160653121791
+      }
+    },
+    {
+      "phase": "first_innings",
+      "model_key": "calibrated-market-only",
+      "summary": {
+        "total_matches": 45,
+        "scored_matches": 44,
+        "total_intervals": 1064,
+        "scored_intervals": 1041,
+        "abstained_intervals": 23,
+        "coverage": 0.9783834586466166,
+        "interval_brier": 0.2344444152353333,
+        "interval_log_loss": 0.6615444325089899,
+        "match_mean_brier": 0.23276095563662835,
+        "match_mean_log_loss": 0.6581291503590357
+      }
+    },
+    {
+      "phase": "first_innings",
+      "model_key": "cricket-state-only",
+      "summary": {
+        "total_matches": 45,
+        "scored_matches": 44,
+        "total_intervals": 1064,
+        "scored_intervals": 987,
+        "abstained_intervals": 77,
+        "coverage": 0.9276315789473685,
+        "interval_brier": 0.24749713745362747,
+        "interval_log_loss": 0.6880739250398852,
+        "match_mean_brier": 0.24730221074384956,
+        "match_mean_log_loss": 0.6876737409801174
+      }
+    },
+    {
+      "phase": "first_innings",
+      "model_key": "text-only",
+      "summary": {
+        "total_matches": 45,
+        "scored_matches": 41,
+        "total_intervals": 1064,
+        "scored_intervals": 938,
+        "abstained_intervals": 126,
+        "coverage": 0.881578947368421,
+        "interval_brier": 0.2579317154938658,
+        "interval_log_loss": 0.7092673316590854,
+        "match_mean_brier": 0.2563227757314697,
+        "match_mean_log_loss": 0.7060053466256683
       }
     },
     {
@@ -789,6 +888,54 @@
     },
     {
       "phase": "innings_break_mixed",
+      "model_key": "calibrated-market-only",
+      "summary": {
+        "total_matches": 44,
+        "scored_matches": 43,
+        "total_intervals": 139,
+        "scored_intervals": 135,
+        "abstained_intervals": 4,
+        "coverage": 0.9712230215827338,
+        "interval_brier": 0.21957136514073425,
+        "interval_log_loss": 0.6310540942286336,
+        "match_mean_brier": 0.21786847044003047,
+        "match_mean_log_loss": 0.6275280820072994
+      }
+    },
+    {
+      "phase": "innings_break_mixed",
+      "model_key": "cricket-state-only",
+      "summary": {
+        "total_matches": 44,
+        "scored_matches": 44,
+        "total_intervals": 139,
+        "scored_intervals": 139,
+        "abstained_intervals": 0,
+        "coverage": 1.0,
+        "interval_brier": 0.22042685316226837,
+        "interval_log_loss": 0.6327190314066374,
+        "match_mean_brier": 0.21706125301835352,
+        "match_mean_log_loss": 0.6256889020434886
+      }
+    },
+    {
+      "phase": "innings_break_mixed",
+      "model_key": "text-only",
+      "summary": {
+        "total_matches": 44,
+        "scored_matches": 41,
+        "total_intervals": 139,
+        "scored_intervals": 129,
+        "abstained_intervals": 10,
+        "coverage": 0.9280575539568345,
+        "interval_brier": 0.25363427577617753,
+        "interval_log_loss": 0.7007673695982158,
+        "match_mean_brier": 0.25371123706253573,
+        "match_mean_log_loss": 0.700946326798585
+      }
+    },
+    {
+      "phase": "innings_break_mixed",
       "model_key": "cricket+market",
       "summary": {
         "total_matches": 44,
@@ -833,6 +980,54 @@
         "interval_log_loss": 0.39680815579024187,
         "match_mean_brier": 0.11909529674805926,
         "match_mean_log_loss": 0.3796050559264031
+      }
+    },
+    {
+      "phase": "second_innings",
+      "model_key": "calibrated-market-only",
+      "summary": {
+        "total_matches": 44,
+        "scored_matches": 43,
+        "total_intervals": 834,
+        "scored_intervals": 789,
+        "abstained_intervals": 45,
+        "coverage": 0.9460431654676259,
+        "interval_brier": 0.183034041936759,
+        "interval_log_loss": 0.5541766492306982,
+        "match_mean_brier": 0.17788260990598992,
+        "match_mean_log_loss": 0.5430405710316704
+      }
+    },
+    {
+      "phase": "second_innings",
+      "model_key": "cricket-state-only",
+      "summary": {
+        "total_matches": 44,
+        "scored_matches": 44,
+        "total_intervals": 834,
+        "scored_intervals": 834,
+        "abstained_intervals": 0,
+        "coverage": 1.0,
+        "interval_brier": 0.20340652304236273,
+        "interval_log_loss": 0.5979536079569602,
+        "match_mean_brier": 0.20069683300065447,
+        "match_mean_log_loss": 0.5922671970585254
+      }
+    },
+    {
+      "phase": "second_innings",
+      "model_key": "text-only",
+      "summary": {
+        "total_matches": 44,
+        "scored_matches": 41,
+        "total_intervals": 834,
+        "scored_intervals": 772,
+        "abstained_intervals": 62,
+        "coverage": 0.9256594724220624,
+        "interval_brier": 0.2503180007942036,
+        "interval_log_loss": 0.6940429542996817,
+        "match_mean_brier": 0.25294931290797706,
+        "match_mean_log_loss": 0.6993701465126629
       }
     },
     {
@@ -1944,12 +2139,12 @@
     "Bootstrap intervals resample held-out match statistics without refitting models.",
     "The sign-flip test assumes exchangeable signs of match-level differences under the null.",
     "Paired comparisons condition on jointly scored intervals; coverage selection can be informative.",
+    "Cricket target and chase features use only cumulative state visible at the interval boundary; because official reduced-over allocations are absent from the frozen feed, legal balls remaining is a regulation upper bound; targets are nominal first-innings-plus-one because official DLS/revised targets are absent, and required run rate is a nominal lower bound under regulation continuation. Team-A-signed features are positive when favorable to team A, except required-run-rate pressure, which is positive when adverse. Opening/middle/late phases are fixed ball-count phases (<36, 36-89, >=90 legal balls), not official reduced-over phase allocations.",
     "Phase labels use only interval-boundary flags and cumulative cricket state already present in live features.",
     "The innings_break_mixed phase pools pure innings-break rows and boundary rows that span the innings change.",
     "Phase filtering occurs only after the chronological train/validation/test walk-forward predictions are fixed.",
     "Paired phase comparisons condition on intervals where both models scored; coverage selection can therefore be informative and is reported separately.",
-    "Cross-phase contrasts condition on matches with estimable paired effects in both phases; match-overlap counts are reported because that intersection can also be informative.",
-    "Cricket target and chase features use only cumulative state visible at the interval boundary; because official reduced-over allocations are absent from the frozen feed, legal balls remaining is a regulation upper bound; targets are nominal first-innings-plus-one because official DLS/revised targets are absent, and required run rate is a nominal lower bound under regulation continuation. Team-A-signed features are positive when favorable to team A, except required-run-rate pressure, which is positive when adverse. Opening/middle/late phases are fixed ball-count phases (<36, 36-89, >=90 legal balls), not official reduced-over phase allocations."
+    "Cross-phase contrasts condition on matches with estimable paired effects in both phases; match-overlap counts are reported because that intersection can also be informative."
   ],
   "limitations": [
     "This is a sensitivity analysis of one 71-match IPL season, not a confirmatory multi-season estimate.",
@@ -1959,12 +2154,16 @@
     "The analysis does not estimate interactions in a single regression model; it stratifies frozen out-of-sample predictions by causal boundary phase.",
     "Under the frozen modality rule, cricket-based models abstain on pregame rows because cricket availability requires a visible innings; pregame incremental comparisons are therefore structurally inconclusive unless that baseline definition is changed.",
     "Phases contribute different numbers of intervals and missingness patterns, so per-match phase effects have different precision; the unweighted cross-phase contrast is a match-clustered sensitivity estimand, not a fully efficient interaction regression.",
-    "Innings-0 non-pregame rows reflect ball-feed visibility lag and are grouped with first innings by elimination; they do not prove that the first delivery had already occurred."
+    "Innings-0 non-pregame rows reflect ball-feed visibility lag and are grouped with first innings by elimination; they do not prove that the first delivery had already occurred.",
+    "The aggregate frozen walk-forward JSON does not contain interval-level predictions; regeneration without refitting requires the companion frozen prediction-panel artifact, which is reconciled against the aggregate experiment before use."
   ],
   "configuration": {
     "walkforward": {
       "model_keys": [
         "market-only",
+        "calibrated-market-only",
+        "cricket-state-only",
+        "text-only",
         "cricket+market",
         "cricket+market+text"
       ],
@@ -1986,7 +2185,7 @@
         "corpus_fingerprint_algorithm": "sha256-over-relative-path-file-sha256-size-v1",
         "corpus_file_count": 213,
         "corpus_byte_size": 130832736,
-        "git_commit": "91ab11f080b228ed85d8b48e837cb88dac4e8898",
+        "git_commit": "8ab9ee5597d8e2ae4c65c241d6ef42f0191bf0e2",
         "git_dirty": false,
         "git_dirty_scope": "worktree excluding experiment output directory",
         "cli_argv": [
@@ -1996,6 +2195,8 @@
           "docs/research/experiments",
           "--stem",
           "2026-12-02-phase-heterogeneity-vader",
+          "--predictions-output",
+          "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json",
           "--jobs",
           "4"
         ],
@@ -2048,6 +2249,11 @@
         "second_innings"
       ]
     ],
-    "effect_contrast_holm_family_size": 12
+    "effect_contrast_holm_family_size": 12,
+    "regeneration_method": "frozen interval-level walk-forward predictions; no model refitting",
+    "regeneration_command": "ipl-analyze phase-sensitivity-from-artifact --input docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json --reference-artifact docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json --output-dir docs/research/experiments --stem 2026-12-02-phase-heterogeneity-vader",
+    "input_prediction_artifact": "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json",
+    "reference_experiment_artifact": "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json",
+    "source_experiment_sha256": "7cccfbc4ec5bd17b1e20f37abae46260c8902a4c2c2bab2d5fdf3ecffba65444"
   }
 }
