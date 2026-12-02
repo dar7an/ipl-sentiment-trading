@@ -71,6 +71,30 @@ Reason: Sportmonks `updated_at` is an update time, not a proven delivery time, a
 
 Status: implemented. Match 74 still uses all 184 balls; match 48 now places the late 18th-over correction rows before over 19 and uses all rows by the final boundary; match 16 uses only 38 of 244 because a single early correction timestamp makes the later causal sequence unavailable at match-time cutoffs.
 
+### 2026-12-02 — Adopt a provenance-first season-panel contract
+
+Decision: multi-season construction must start from explicit denominators, source manifests, immutable raw artifacts, retrieval-versus-event timestamps, field-level temporal provenance, additive quarantine decisions, and typed missingness records. Absence is never zero, and no missing odds/comment/score/statistic may be manufactured.
+
+Reason: the 2024 corpus showed that file presence and later convenience fields are not evidence of point-in-time availability. The first prototype and source feasibility matrix are in [`PROVENANCE_ARCHITECTURE_PROTOTYPE.md`](PROVENANCE_ARCHITECTURE_PROTOTYPE.md).
+
+Status: implemented as an additive architecture prototype. It is not yet an empirical multi-season dataset. Cricsheet structure is verified for all eleven requested seasons, but it lacks ball wall-clock times; Betfair IPL coverage and Reddit thread/provenance mapping remain unresolved.
+
+### 2026-12-02 — Keep predictive evaluation match-level and walk-forward
+
+Decision: the first leak-safe evaluation framework treats the match as the statistical unit, validates outcome-like feature leakage, creates chronological train/validation/test and expanding walk-forward folds, reports paired Brier/log-loss differences with match-cluster uncertainty, tracks coverage/abstention, applies Holm control for multiple comparisons, and keeps calibrated market-only as a distinct control.
+
+Reason: interval rows inside a match are correlated, raw-market improvement can reflect recalibration rather than new information, and economically motivated trading fields must not contaminate predictive evaluation.
+
+Status: implemented as a framework prototype in `ipl_sentiment_trading.eval`; details are in [`LEAK_SAFE_EVALUATION_FRAMEWORK.md`](LEAK_SAFE_EVALUATION_FRAMEWORK.md). No confirmatory IPL experiment has yet been run with it.
+
+### 2026-12-02 — Separate forecast probability from executable paper price
+
+Decision: simulated execution now has explicit conservative assumptions for decision latency, effective quote age, price cost, minimum post-cost edge, capacity, suspension/missingness, partial fills, and no-fill outcomes. The instant no-added-cost mode remains only as a labeled legacy baseline. No real-money execution exists.
+
+Reason: a forecast probability is not a tradable price. Instant unlimited fills at displayed odds would overstate implementability even if the forecast were correct.
+
+Status: implemented in `ipl_sentiment_trading.execution`; details and limitations are in [`SIMULATED_EXECUTION_WORKBENCH.md`](SIMULATED_EXECUTION_WORKBENCH.md). The assumptions are scenario controls, not calibrated microstructure measurements.
+
 ### 2026-12-02 — Treat existing performance numbers as exploratory only
 
 Decision: no Brier improvement, paper PnL, veto example, or final-match narrative from the current corpus may be presented as evidence of predictive advantage.
