@@ -153,10 +153,11 @@ def build_live_features(
     extra = set(features) - set(LIVE_FEATURE_KEYS)
     if extra:
         raise RuntimeError(f"live_features leaked unexpected keys: {extra}")
-    blob = " ".join(str(v).lower() for v in features.values())
+    key_blob = " ".join(features.keys()).lower()
+    value_blob = " ".join(str(v).lower() for v in features.values())
     for needle in FORBIDDEN_FEATURE_SUBSTR:
-        if needle in features or needle in "".join(features.keys()).lower():
+        if needle in key_blob:
             raise RuntimeError(f"live_features contained forbidden token {needle!r}")
-    if "won by" in blob or "forecast" in blob:
-        raise RuntimeError("live_features values look like a result leak")
+        if needle in value_blob:
+            raise RuntimeError("live_features values look like a result leak")
     return features

@@ -83,3 +83,30 @@ def test_no_lookahead_in_live_features():
             assert "margin" not in text
     m = load_match(74)
     assert m.summary.winner == "Kolkata Knight Riders"  # frozen, eval only
+
+
+def test_live_feature_guard_scans_every_forbidden_value_token():
+    from datetime import datetime
+
+    import pytest
+
+    from ipl_sentiment_trading.pipeline.features import build_live_features
+
+    result = analyze_match(74, sentiment="none")
+    row = result.intervals[0]
+    kwargs = {
+        "interval_name": "i",
+        "start": datetime(2024, 1, 1),
+        "end": datetime(2024, 1, 1, 0, 5),
+        "is_pregame": False,
+        "is_innings_break": False,
+        "team_a": "A",
+        "team_b": "B",
+        "cricket": row.cricket,
+        "window": row.window,
+        "market": None,
+        "sentiment": row.sentiment,
+        "signal": row.signal.model_copy(update={"reason": "winner momentum artifact"}),
+    }
+    with pytest.raises(RuntimeError, match="result leak"):
+        build_live_features(**kwargs)
