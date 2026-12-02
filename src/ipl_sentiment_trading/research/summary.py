@@ -25,6 +25,7 @@ REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
     ROOT / "docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json"
 )
 REDDIT_DENOVO_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-denovo-2016-2026/summary.json"
+REDDIT_COMMENT_PILOT_ARTIFACT = ROOT / "docs/research/reddit-comment-provenance-pilot-2024-opening/summary.json"
 
 
 def _load_json(path: Path) -> dict[str, Any] | None:
@@ -116,6 +117,7 @@ def research_summary() -> dict[str, Any]:
     reddit = _load_json(REDDIT_CENSUS_ARTIFACT) or {}
     reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
     reddit_denovo = _load_json(REDDIT_DENOVO_CENSUS_ARTIFACT) or {}
+    reddit_comment = _load_json(REDDIT_COMMENT_PILOT_ARTIFACT) or {}
     team_strength = _load_json(TEAM_STRENGTH_ARTIFACT) or {}
     player_strength = _load_json(PLAYER_STRENGTH_ARTIFACT) or {}
     player_linkage = _load_json(PLAYER_LINKAGE_ARTIFACT) or {}
@@ -147,6 +149,7 @@ def research_summary() -> dict[str, Any]:
             (REDDIT_CENSUS_ARTIFACT, reddit),
             (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
             (REDDIT_DENOVO_CENSUS_ARTIFACT, reddit_denovo),
+            (REDDIT_COMMENT_PILOT_ARTIFACT, reddit_comment),
             (EXECUTION_ARTIFACT, execution),
             (TEAM_STRENGTH_ARTIFACT, team_strength),
             (PLAYER_STRENGTH_ARTIFACT, player_strength),
@@ -319,6 +322,14 @@ def research_summary() -> dict[str, Any]:
             "fixture_spine_rows": reddit_denovo.get("fixture_spine_rows"),
             "candidate_count": reddit_denovo.get("candidate_count"),
         },
+        "reddit_comment_provenance_pilot": {
+            "artifact": str(REDDIT_COMMENT_PILOT_ARTIFACT.relative_to(ROOT)),
+            "planned_probe_count": reddit_comment.get("planned_probe_count"),
+            "completed_probe_count": reddit_comment.get("completed_probe_count"),
+            "comparison": reddit_comment.get("comparison"),
+            "point_in_time_assessment": reddit_comment.get("point_in_time_assessment"),
+            "privacy": reddit_comment.get("privacy"),
+        },
         "limitations": [
             "Frozen 2024 data are a development/sabotage corpus, not confirmatory evidence.",
             "Multi-season odds and timestamped sentiment remain absent.",
@@ -330,7 +341,8 @@ def research_summary() -> dict[str, Any]:
             ("Phase-text inference is conditioned on informative joint coverage; five held-out matches "
                  "contribute zero paired rows and match 32 has impossible chronology."),
             ("Reddit thread metadata coverage remains partial: de novo discovery validated containers for "
-                 "198/730 structural rows but did not ingest comments or prove complete thread coverage."),
+                 "198/730 structural rows; the bounded comment pilot found exact mirror-survival overlaps "
+                 "but no complete archive ingestion-time provenance or point-in-time original-text proof."),
             ("Execution order-level rates are descriptive over signal-generated proposals only; "
                  "the conditional requested-stake ratio is explicitly not cross-profile participation evidence."),
             "The provider-backed remediated pilot is only a data-generating pilot; contamination remains inconclusive.",

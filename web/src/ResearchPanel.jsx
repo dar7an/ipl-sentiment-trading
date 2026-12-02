@@ -68,6 +68,7 @@ export default function ResearchPanel({ summary }) {
           <Row label="Reddit benchmark threads" value={`${benchmarks.rediscovered ?? '—'}/${benchmarks.rows ?? 6} benchmark-conditioned rediscoveries`} />
           <Row label="de novo benchmark threads" value={`${denovoBenchmarks.benchmark_validated ?? '—'}/${denovoBenchmarks.rows ?? '—'} independently validated`} />
           <Row label="de novo validated containers" value={`${redditDenovo.coverage_state_counts?.['validated-thread-observed'] ?? '—'}/${redditDenovo.denominator_match_count ?? '—'} structural rows`} />
+          <Row label="comment-provenance overlap" value={`${summary.reddit_comment_provenance_pilot?.comparison?.overlap_rows_clean_top_level_archive ?? '—'}/${summary.reddit_comment_provenance_pilot?.comparison?.frozen_rows_in_successful_sample_windows ?? '—'} sampled frozen rows`} />
           <Row label="all-season structural denominator" value={`${redditAll.denominator_match_count ?? reddit.denominator_match_count ?? '—'} matches`} />
           <Row label="not scanned" value={String(redditAll.coverage_state_counts?.['not-scanned'] ?? summary.reddit_census?.coverage_state_counts?.['not-scanned'] ?? 'not scanned')} />
           <Row label="odds" value="no verified all-season source" />
@@ -83,7 +84,7 @@ export default function ResearchPanel({ summary }) {
         {(summary.limitations ?? []).map(item => <span key={item} {...stylex.props(st.limitation)}>{item}</span>)}
       </div>
       <div {...stylex.props(st.artifacts)}>
-        Evidence artifacts: {[summary.predictive?.artifact, summary.predictive?.team_strength_artifact, summary.predictive?.player_strength_artifact, summary.phase_heterogeneity?.artifact, summary.timing?.artifact, summary.execution?.artifact, summary.reddit_all_season_census?.artifact, summary.reddit_denovo_census?.artifact].filter(Boolean).map(path => <code key={path} {...stylex.props(st.artifact)}>{path}</code>)}
+        Evidence artifacts: {[summary.predictive?.artifact, summary.predictive?.team_strength_artifact, summary.predictive?.player_strength_artifact, summary.phase_heterogeneity?.artifact, summary.timing?.artifact, summary.execution?.artifact, summary.reddit_all_season_census?.artifact, summary.reddit_denovo_census?.artifact, summary.reddit_comment_provenance_pilot?.artifact].filter(Boolean).map(path => <code key={path} {...stylex.props(st.artifact)}>{path}</code>)}
       </div>
       <div {...stylex.props(st.note)}>
         Positive score differences mean the candidate is worse. Scores are out-of-sample match-level walk-forward summaries from the compromised frozen corpus. Missing inputs are abstentions; trading economics remain simulated paper accounting and are separate from forecast quality.
