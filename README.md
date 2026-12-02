@@ -101,7 +101,9 @@ Reproduce the main offline experiment artifacts with:
 
 ```bash
 .venv/bin/ipl-analyze walkforward --output-dir research-output --stem walkforward-vader
+.venv/bin/ipl-analyze walkforward --team-strength --output-dir research-output --stem walkforward-team-strength
 .venv/bin/ipl-analyze leadlag --output-dir research-output --stem leadlag-vader
+.venv/bin/ipl-analyze execution-experiment --output-dir research-output --stem simulated-execution-vader
 ```
 
 Read `docs/research/SCIENTIFIC_FINDINGS_2026-12-02.md` for the current evidence synthesis, `docs/research/RESEARCH_LEDGER.md` for the running research record, and `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline.
