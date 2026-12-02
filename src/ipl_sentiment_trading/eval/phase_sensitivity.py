@@ -24,6 +24,12 @@ from ipl_sentiment_trading.eval.experiment import (
     run_walk_forward_experiment_with_predictions,
 )
 from ipl_sentiment_trading.eval.leak_safe import EvaluationMatch
+from ipl_sentiment_trading.eval.prediction_artifact import (
+    WalkForwardPredictionArtifact,
+    outcomes_from_artifact,
+    phase_labels_from_artifact,
+    pooled_predictions_from_artifact,
+)
 from ipl_sentiment_trading.eval.stats import (
     ClusterInference,
     PairedComparison,
@@ -313,20 +319,20 @@ def _jointly_scored(
     return len(common_keys), outcomes
 
 
-def build_phase_sensitivity_result(
+def build_phase_sensitivity_result_from_labels(
     experiment: ExperimentResult,
     pooled_predictions: dict[str, list[PredictionRecord]],
-    matches: list[EvaluationMatch],
+    labels: dict[tuple[int, str], str],
+    outcome_by_id: dict[int, int | None],
     *,
     min_matches_for_inference: int = 12,
     comparison_pairs: tuple[tuple[str, str], ...] = PHASE_COMPARISON_PAIRS,
     sentiment_label: str = "VADER",
 ) -> PhaseSensitivityResult:
-    """Stratify pooled walk-forward test predictions by causal match phase."""
+    """Stratify pooled test predictions using explicit causal labels and outcomes."""
 
     if min_matches_for_inference < 2:
         raise ValueError("min_matches_for_inference must be at least 2")
-    labels = phase_labels_for_matches(matches)
     observed_phases = set(labels.values())
     phases = list(CANONICAL_PHASES)
     if PHASE_UNCLASSIFIED in observed_phases:
@@ -336,7 +342,6 @@ def build_phase_sensitivity_result(
     if missing_models:
         raise ValueError(f"comparison models absent from experiment: {missing_models}")
 
-    match_by_id = {match.match_id: match for match in matches}
     prediction_match_ids = {
         prediction.match_id
         for rows in pooled_predictions.values()
@@ -353,7 +358,7 @@ def build_phase_sensitivity_result(
         }
         outcome_counts = {"0": 0, "1": 0, "unknown": 0}
         for match_id in phase_match_ids:
-            outcome = match_by_id[match_id].outcome_a
+            outcome = outcome_by_id.get(match_id)
             outcome_counts["unknown" if outcome is None else str(outcome)] += 1
         phase_interval_count = sum(
             1
@@ -493,7 +498,7 @@ def build_phase_sensitivity_result(
                     else:
                         common_matches = sorted(set(effects_a) & set(effects_b))
                         paired_matches = len(common_matches)
-                        outcome_classes = {match_by_id[match_id].outcome_a for match_id in common_matches}
+                        outcome_classes = {outcome_by_id.get(match_id) for match_id in common_matches}
                         if paired_matches < min_matches_for_inference:
                             status = "insufficient_matches"
                             reason = (
@@ -631,6 +636,92 @@ def build_phase_sensitivity_result(
     )
 
 
+def build_phase_sensitivity_result(
+    experiment: ExperimentResult,
+    pooled_predictions: dict[str, list[PredictionRecord]],
+    matches: list[EvaluationMatch],
+    *,
+    min_matches_for_inference: int = 12,
+    comparison_pairs: tuple[tuple[str, str], ...] = PHASE_COMPARISON_PAIRS,
+    sentiment_label: str = "VADER",
+) -> PhaseSensitivityResult:
+    """Stratify pooled walk-forward test predictions by causal match phase."""
+
+    return build_phase_sensitivity_result_from_labels(
+        experiment,
+        pooled_predictions,
+        phase_labels_for_matches(matches),
+        {match.match_id: match.outcome_a for match in matches},
+        min_matches_for_inference=min_matches_for_inference,
+        comparison_pairs=comparison_pairs,
+        sentiment_label=sentiment_label,
+    )
+
+
+def build_phase_sensitivity_from_prediction_artifact(
+    artifact: WalkForwardPredictionArtifact,
+    *,
+    min_matches_for_inference: int = 12,
+    comparison_pairs: tuple[tuple[str, str], ...] = PHASE_COMPARISON_PAIRS,
+    sentiment_label: str = "VADER",
+) -> PhaseSensitivityResult:
+    """Regenerate phase sensitivity from frozen predictions without refitting models."""
+
+    return build_phase_sensitivity_result_from_labels(
+        artifact.experiment,
+        pooled_predictions_from_artifact(artifact),
+        phase_labels_from_artifact(artifact),
+        outcomes_from_artifact(artifact),
+        min_matches_for_inference=min_matches_for_inference,
+        comparison_pairs=comparison_pairs,
+        sentiment_label=sentiment_label,
+    )
+
+
+def run_phase_sensitivity_with_predictions(
+    matches: list[EvaluationMatch],
+    *,
+    experiment_name: str = (
+        "frozen IPL 2024 walk-forward predictive baseline comparison (vader, terminal-censored=True)"
+    ),
+    model_keys: list[str] | None = None,
+    min_train_matches: int = 20,
+    validation_matches: int = 5,
+    test_matches: int = 5,
+    bootstrap_replicates: int = 1000,
+    confidence_level: float = 0.95,
+    seed: int = 202412,
+    calibration_bins: int = 10,
+    min_matches_for_inference: int = 12,
+    sentiment_label: str = "VADER",
+    limitations: list[str] | None = None,
+) -> tuple[PhaseSensitivityResult, ExperimentResult, dict[str, list[PredictionRecord]]]:
+    """Run walk-forward machinery and expose the fixed predictions it stratifies."""
+
+    experiment, pooled_predictions = run_walk_forward_experiment_with_predictions(
+        matches,
+        experiment_name=experiment_name,
+        model_keys=list(model_keys or PHASE_MODEL_KEYS),
+        min_train_matches=min_train_matches,
+        validation_matches=validation_matches,
+        test_matches=test_matches,
+        bootstrap_replicates=bootstrap_replicates,
+        confidence_level=confidence_level,
+        seed=seed,
+        calibration_bins=calibration_bins,
+        include_comparisons=False,
+        limitations=limitations,
+    )
+    result = build_phase_sensitivity_result(
+        experiment,
+        pooled_predictions,
+        matches,
+        min_matches_for_inference=min_matches_for_inference,
+        sentiment_label=sentiment_label,
+    )
+    return result, experiment, pooled_predictions
+
+
 def run_phase_sensitivity(
     matches: list[EvaluationMatch],
     *,
@@ -651,10 +742,10 @@ def run_phase_sensitivity(
 ) -> PhaseSensitivityResult:
     """Run the existing walk-forward machinery, then stratify its test predictions."""
 
-    experiment, pooled_predictions = run_walk_forward_experiment_with_predictions(
+    result, _experiment, _pooled_predictions = run_phase_sensitivity_with_predictions(
         matches,
         experiment_name=experiment_name,
-        model_keys=list(model_keys or PHASE_MODEL_KEYS),
+        model_keys=model_keys,
         min_train_matches=min_train_matches,
         validation_matches=validation_matches,
         test_matches=test_matches,
@@ -662,16 +753,11 @@ def run_phase_sensitivity(
         confidence_level=confidence_level,
         seed=seed,
         calibration_bins=calibration_bins,
-        include_comparisons=False,
-        limitations=limitations,
-    )
-    return build_phase_sensitivity_result(
-        experiment,
-        pooled_predictions,
-        matches,
         min_matches_for_inference=min_matches_for_inference,
         sentiment_label=sentiment_label,
+        limitations=limitations,
     )
+    return result
 
 
 def _format_float(value: float | None, digits: int = 4) -> str:
@@ -941,8 +1027,18 @@ def phase_sensitivity_markdown(result: PhaseSensitivityResult) -> str:
         lines.extend(["", "## Limitations", ""])
         lines.extend(f"- {limitation}" for limitation in result.limitations)
     reproducibility = result.configuration.get("walkforward", {}).get("reproducibility", {})
-    if isinstance(reproducibility, dict) and reproducibility:
+    regeneration_command = result.configuration.get("regeneration_command")
+    if (isinstance(reproducibility, dict) and reproducibility) or regeneration_command:
         lines.extend(["", "## Reproducibility", ""])
+        if regeneration_command:
+            lines.extend(
+                [
+                    "Regenerate this derived artifact without refitting models:",
+                    "",
+                    f"```bash\n{regeneration_command}\n```",
+                    "",
+                ]
+            )
         for key in (
             "git_commit",
             "git_dirty",
@@ -950,7 +1046,7 @@ def phase_sensitivity_markdown(result: PhaseSensitivityResult) -> str:
             "corpus_file_count",
             "corpus_byte_size",
         ):
-            if key in reproducibility:
+            if isinstance(reproducibility, dict) and key in reproducibility:
                 lines.append(f"- `{key}`: `{reproducibility[key]}`")
     lines.extend(
         [
