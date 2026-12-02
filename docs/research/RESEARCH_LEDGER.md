@@ -123,6 +123,22 @@ Status: standing decision.
 | H6 | LLM historical-memory contamination materially changes Jev decisions. | Untested | Risk identified; no canary experiment yet. |
 | H7 | Upvote-weighted crowd signals outperform unweighted text volume/stance. | Rejected for frozen 2024 as primary evidence | Stored upvotes are retrospective. A future point-in-time dataset could reopen this. |
 
+### 2026-12-02 — Separate text extraction from market/cricket context
+
+Decision: Jev comment attribution defaults to a separated text-only extraction call, with market/cricket judgments isolated in a second context-only call. `text_only` is available for stricter extraction; `legacy_joint` is retained only as an explicitly labeled replication/contamination arm.
+
+Reason: otherwise supposedly incremental text features can circularly reuse the cricket state and market prices they are meant to outperform. Prompt freezing, anonymization, counterfactual identities, canaries, provider metadata, and uncertainty-aware lead/lag utilities are implemented as offline-testable controls.
+
+Status: implemented. Residual memorization through players, scorelines, memes, venues, or distinctive events cannot be ruled out; see [`LLM_CONTAMINATION_CONTROLS.md`](LLM_CONTAMINATION_CONTROLS.md).
+
+### 2026-12-02 — Adversarial remediation of temporal and attribution defects
+
+Decision: strict `< t` availability is now enforced for market snapshots and ball updates; provenance `core_ready` requires explicit sufficiency thresholds rather than mere presence; Jev team attribution uses probability mass; one-match uncertainty intervals are not estimable; sizing uses marked equity; cross-innings correction rows are grouped with their owning innings.
+
+Reason: independent adversarial review showed that simultaneous timestamps dominated the frozen corpus and that several implementation details contradicted the written research protocol.
+
+Status: critical and high-severity findings fixed. A latency-aware pending-order state machine remains an unresolved medium-severity execution limitation. Full disposition is in [`ADVERSARIAL_REVIEW_2026-12-02.md`](ADVERSARIAL_REVIEW_2026-12-02.md).
+
 ## Experiment register
 
 | Date | Experiment | Result | Interpretation | Reuse |
@@ -132,8 +148,8 @@ Status: standing decision.
 | 2026-12-02 | Comment timestamp census | 30,289 comments outside assigned windows; severe corruption in matches 32 and 68 | Confirmed data-integrity defect | Regression-tested by data audit |
 | 2026-12-02 | Point-in-time comment quarantine | Match 68 chunk_56 uses 0 eligible comments instead of 27,087 stored comments | Prevents direct future-comment use without editing raw files | Regression-tested |
 | 2026-12-02 | Post-quarantine corpus-wide VADER sabotage replay | 66 of 71 matches produced paired rows; pooled Brier change −0.000128; mean per-match change −0.000250 with match-bootstrap interval [−0.001922, +0.001489]; paper PnL −83.63 | No demonstrated edge; uncertainty includes zero and the corpus is compromised, so neither confirmation nor rejection | Superseded pre-ball-causality baseline; see `experiments/2026-12-02-vader-frozen-corpus.md` |
-| 2026-12-02 | Terminal-censored match-level walk-forward baseline comparison | 71 matches, 9 folds. Incremental VADER text over cricket+market: Brier difference +0.0013 [−0.0026, +0.0060], log-loss difference +0.0023 [−0.0058, +0.0119], Holm p=1.0. Text-only was worse than market-only. | No statistically defensible incremental text benefit in this compromised development corpus; uncertainty is wide and model features are simple, so this is not a season-general rejection | Exploratory evidence; see `experiments/2026-12-02-frozen-walkforward-vader.md` |
-| 2026-12-02 | Post-completion inclusion sensitivity | Keeping terminal prediction occasions changed the incremental-text result only slightly: Brier +0.0012 [−0.0027, +0.0057], log-loss +0.0021 [−0.0060, +0.0115] | The null incremental result is not created by terminal censoring, but post-completion rows remain invalid and are excluded from the primary run | Sensitivity only; see `experiments/2026-12-02-frozen-walkforward-vader-include-postcompletion.md` |
+| 2026-12-02 | Terminal-censored match-level walk-forward baseline comparison | 71 matches, 9 folds. Incremental VADER text over cricket+market: Brier difference +0.0011 [−0.0029, +0.0057], log-loss difference +0.0018 [−0.0064, +0.0116], Holm p=1.0. Text-only was worse than market-only. | No statistically defensible incremental text benefit in this compromised development corpus; uncertainty is wide and model features are simple, so this is not a season-general rejection | Exploratory evidence; see `experiments/2026-12-02-frozen-walkforward-vader.md` |
+| 2026-12-02 | Post-completion inclusion sensitivity | Keeping terminal prediction occasions changed the incremental-text result only slightly: Brier/log-loss remained statistically indefensible after the strict-boundary correction; exact current values are preserved in the linked report | The null incremental result is not created by terminal censoring, but post-completion rows remain invalid and are excluded from the primary run | Sensitivity only; see `experiments/2026-12-02-frozen-walkforward-vader-include-postcompletion.md` |
 
 ## Methodological threats under active investigation
 

@@ -1,6 +1,6 @@
 # frozen IPL 2024 walk-forward predictive baseline comparison (vader, terminal-censored=True)
 
-Generated: 2026-12-02T15:36:23.490139+00:00  
+Generated: 2026-12-02T15:52:10.411552+00:00  
 Schema: `leak-safe-eval/v1`  
 Split method: `expanding_match_level_walk_forward`
 
@@ -17,12 +17,14 @@ A confidence interval crossing zero or a non-significant adjusted p-value is rep
 | Matches | 71 |
 | Intervals | 3321 |
 | Matches missing binary outcome | 0 |
-| Intervals missing market | 83 |
+| Intervals missing market | 147 |
 | Intervals missing text | 207 |
 | Intervals missing cricket state | 221 |
 | Point-in-time comments used | 508340 |
 | Comments quarantined | 30285 |
 | Matches with quarantined comments | 4 |
+| Terminal intervals censored | 102 |
+| Matches with terminal censoring | 70 |
 
 ## Pooled out-of-sample predictive results
 
@@ -30,12 +32,12 @@ Scores are computed only on rows where each model did not abstain. `Match-mean` 
 
 | Model | Coverage | Scored intervals | Abstentions | Match-mean Brier | Match-mean log loss | Mean abs calibration gap |
 |---|---:|---:|---:|---:|---:|---:|
-| Market only | 0.963 | 2048 | 79 | 0.1705 | 0.5092 | 0.0651 (n=2048) |
-| Calibrated market only | 0.963 | 2048 | 79 | 0.2101 | 0.6107 | 0.1241 (n=2048) |
-| Cricket state only | 0.921 | 1960 | 167 | 0.2467 | 0.6865 | 0.0243 (n=1960) |
+| Market only | 0.945 | 2009 | 118 | 0.1728 | 0.5155 | 0.0663 (n=2009) |
+| Calibrated market only | 0.945 | 2009 | 118 | 0.2114 | 0.6134 | 0.1180 (n=2009) |
+| Cricket state only | 0.921 | 1960 | 167 | 0.2467 | 0.6867 | 0.0257 (n=1960) |
 | Text only | 0.903 | 1920 | 207 | 0.2546 | 0.7026 | 0.0559 (n=1920) |
-| Cricket + market | 0.885 | 1883 | 244 | 0.2028 | 0.5962 | 0.1556 (n=1883) |
-| Cricket + market + text | 0.818 | 1739 | 388 | 0.2044 | 0.5991 | 0.1463 (n=1739) |
+| Cricket + market | 0.888 | 1888 | 239 | 0.2054 | 0.6016 | 0.1518 (n=1888) |
+| Cricket + market + text | 0.820 | 1744 | 383 | 0.2068 | 0.6041 | 0.1407 (n=1744) |
 
 ## Paired statistical comparisons
 
@@ -43,20 +45,20 @@ Differences use common non-abstained intervals, aggregate to one mean difference
 
 | Comparison | Metric | Matches | Paired intervals | Mean difference | CI | Raw p | Holm p | Interpretation |
 |---|---|---:|---:|---:|---|---:|---:|---|
-| calibrated-market-only vs market-only | brier | 44 | 2048 | 0.0396 | [0.0154, 0.0616] | 0.0040 | 0.0320 | Candidate worse than reference |
-| calibrated-market-only vs market-only | log_loss | 44 | 2048 | 0.1015 | [0.0392, 0.1554] | 0.0030 | 0.0300 | Candidate worse than reference |
-| cricket-state-only vs market-only | brier | 43 | 1883 | 0.0798 | [0.0419, 0.1151] | 0.0006 | 0.0084 | Candidate worse than reference |
-| cricket-state-only vs market-only | log_loss | 43 | 1883 | 0.1861 | [0.0943, 0.2696] | 0.0006 | 0.0084 | Candidate worse than reference |
-| text-only vs market-only | brier | 40 | 1841 | 0.0811 | [0.0399, 0.1185] | 0.0014 | 0.0168 | Candidate worse than reference |
-| text-only vs market-only | log_loss | 40 | 1841 | 0.1860 | [0.0890, 0.2715] | 0.0016 | 0.0176 | Candidate worse than reference |
-| cricket+market vs market-only | brier | 43 | 1883 | 0.0381 | [0.0139, 0.0602] | 0.0042 | 0.0320 | Candidate worse than reference |
-| cricket+market vs market-only | log_loss | 43 | 1883 | 0.1001 | [0.0372, 0.1571] | 0.0030 | 0.0300 | Candidate worse than reference |
-| cricket+market+text vs market-only | brier | 40 | 1739 | 0.0353 | [0.0095, 0.0601] | 0.0126 | 0.0630 | No statistically defensible difference |
-| cricket+market+text vs market-only | log_loss | 40 | 1739 | 0.0921 | [0.0292, 0.1520] | 0.0092 | 0.0552 | No statistically defensible difference |
-| cricket+market vs calibrated-market-only | brier | 43 | 1883 | -0.0045 | [-0.0110, 0.0034] | 0.2314 | 0.9254 | No statistically defensible difference |
-| cricket+market vs calibrated-market-only | log_loss | 43 | 1883 | -0.0088 | [-0.0225, 0.0080] | 0.2715 | 0.9254 | No statistically defensible difference |
-| cricket+market+text vs cricket+market | brier | 40 | 1739 | 0.0013 | [-0.0026, 0.0060] | 0.5539 | 1.0000 | No statistically defensible difference |
-| cricket+market+text vs cricket+market | log_loss | 40 | 1739 | 0.0023 | [-0.0058, 0.0119] | 0.6153 | 1.0000 | No statistically defensible difference |
+| calibrated-market-only vs market-only | brier | 44 | 2009 | 0.0386 | [0.0140, 0.0608] | 0.0058 | 0.0414 | Candidate worse than reference |
+| calibrated-market-only vs market-only | log_loss | 44 | 2009 | 0.0979 | [0.0354, 0.1516] | 0.0048 | 0.0414 | Candidate worse than reference |
+| cricket-state-only vs market-only | brier | 43 | 1888 | 0.0756 | [0.0384, 0.1107] | 0.0008 | 0.0112 | Candidate worse than reference |
+| cricket-state-only vs market-only | log_loss | 43 | 1888 | 0.1754 | [0.0864, 0.2587] | 0.0010 | 0.0130 | Candidate worse than reference |
+| text-only vs market-only | brier | 40 | 1806 | 0.0787 | [0.0371, 0.1163] | 0.0018 | 0.0216 | Candidate worse than reference |
+| text-only vs market-only | log_loss | 40 | 1806 | 0.1795 | [0.0816, 0.2650] | 0.0020 | 0.0220 | Candidate worse than reference |
+| cricket+market vs market-only | brier | 43 | 1888 | 0.0364 | [0.0126, 0.0585] | 0.0046 | 0.0414 | Candidate worse than reference |
+| cricket+market vs market-only | log_loss | 43 | 1888 | 0.0945 | [0.0327, 0.1504] | 0.0038 | 0.0380 | Candidate worse than reference |
+| cricket+market+text vs market-only | brier | 40 | 1744 | 0.0334 | [0.0082, 0.0581] | 0.0162 | 0.0810 | No statistically defensible difference |
+| cricket+market+text vs market-only | log_loss | 40 | 1744 | 0.0863 | [0.0242, 0.1463] | 0.0122 | 0.0732 | No statistically defensible difference |
+| cricket+market vs calibrated-market-only | brier | 43 | 1888 | -0.0042 | [-0.0108, 0.0037] | 0.2653 | 1.0000 | No statistically defensible difference |
+| cricket+market vs calibrated-market-only | log_loss | 43 | 1888 | -0.0082 | [-0.0220, 0.0085] | 0.3075 | 1.0000 | No statistically defensible difference |
+| cricket+market+text vs cricket+market | brier | 40 | 1744 | 0.0012 | [-0.0028, 0.0059] | 0.6015 | 1.0000 | No statistically defensible difference |
+| cricket+market+text vs cricket+market | log_loss | 40 | 1744 | 0.0021 | [-0.0061, 0.0119] | 0.6581 | 1.0000 | No statistically defensible difference |
 
 ## Walk-forward folds
 
@@ -76,60 +78,60 @@ Differences use common non-abstained intervals, aggregate to one mean difference
 
 | Fold | Model | Test coverage | Test match-mean Brier | Test match-mean log loss | Fit warnings |
 |---:|---|---:|---:|---:|---:|
-| 0 | Market only | 0.748 | 0.1187 | 0.3865 | 0 |
-| 0 | Calibrated market only | 0.748 | 0.1911 | 0.5706 | 1 |
-| 0 | Cricket state only | 0.957 | 0.2653 | 0.7240 | 1 |
+| 0 | Market only | 0.739 | 0.1196 | 0.3889 | 0 |
+| 0 | Calibrated market only | 0.739 | 0.1913 | 0.5709 | 1 |
+| 0 | Cricket state only | 0.957 | 0.2654 | 0.7241 | 1 |
 | 0 | Text only | 1.000 | 0.2798 | 0.7548 | 0 |
-| 0 | Cricket + market | 0.714 | 0.1878 | 0.5638 | 1 |
-| 0 | Cricket + market + text | 0.714 | 0.1994 | 0.5857 | 1 |
-| 1 | Market only | 1.000 | 0.1459 | 0.4548 | 0 |
-| 1 | Calibrated market only | 1.000 | 0.2038 | 0.5990 | 1 |
-| 1 | Cricket state only | 0.744 | 0.2325 | 0.6579 | 1 |
+| 0 | Cricket + market | 0.722 | 0.1904 | 0.5690 | 1 |
+| 0 | Cricket + market + text | 0.722 | 0.2022 | 0.5917 | 1 |
+| 1 | Market only | 0.980 | 0.1469 | 0.4579 | 0 |
+| 1 | Calibrated market only | 0.980 | 0.2043 | 0.5999 | 1 |
+| 1 | Cricket state only | 0.744 | 0.2324 | 0.6576 | 1 |
 | 1 | Text only | 0.776 | 0.2504 | 0.6940 | 0 |
-| 1 | Cricket + market | 0.744 | 0.1805 | 0.5508 | 1 |
-| 1 | Cricket + market + text | 0.744 | 0.1811 | 0.5519 | 1 |
-| 2 | Market only | 0.979 | 0.2309 | 0.6511 | 0 |
-| 2 | Calibrated market only | 0.979 | 0.2276 | 0.6467 | 1 |
-| 2 | Cricket state only | 0.959 | 0.2389 | 0.6708 | 1 |
+| 1 | Cricket + market | 0.744 | 0.1821 | 0.5542 | 1 |
+| 1 | Cricket + market + text | 0.744 | 0.1828 | 0.5557 | 1 |
+| 2 | Market only | 0.963 | 0.2325 | 0.6556 | 0 |
+| 2 | Calibrated market only | 0.963 | 0.2286 | 0.6488 | 1 |
+| 2 | Cricket state only | 0.959 | 0.2388 | 0.6707 | 1 |
 | 2 | Text only | 0.971 | 0.2406 | 0.6742 | 0 |
-| 2 | Cricket + market | 0.938 | 0.2191 | 0.6291 | 1 |
-| 2 | Cricket + market + text | 0.909 | 0.2171 | 0.6243 | 1 |
-| 3 | Market only | 1.000 | 0.2588 | 0.7232 | 0 |
-| 3 | Calibrated market only | 1.000 | 0.2369 | 0.6662 | 1 |
-| 3 | Cricket state only | 0.957 | 0.2568 | 0.7067 | 1 |
+| 2 | Cricket + market | 0.942 | 0.2206 | 0.6323 | 1 |
+| 2 | Cricket + market + text | 0.913 | 0.2182 | 0.6267 | 1 |
+| 3 | Market only | 0.979 | 0.2643 | 0.7370 | 0 |
+| 3 | Calibrated market only | 0.979 | 0.2396 | 0.6717 | 1 |
+| 3 | Cricket state only | 0.957 | 0.2567 | 0.7066 | 1 |
 | 3 | Text only | 0.996 | 0.2480 | 0.6892 | 1 |
-| 3 | Cricket + market | 0.957 | 0.2489 | 0.6923 | 1 |
-| 3 | Cricket + market + text | 0.957 | 0.2490 | 0.6916 | 1 |
-| 4 | Market only | 0.970 | 0.2136 | 0.6039 | 0 |
-| 4 | Calibrated market only | 0.970 | 0.2170 | 0.6238 | 1 |
-| 4 | Cricket state only | 0.957 | 0.2547 | 0.7035 | 1 |
+| 3 | Cricket + market | 0.957 | 0.2518 | 0.6984 | 1 |
+| 3 | Cricket + market + text | 0.957 | 0.2519 | 0.6977 | 1 |
+| 4 | Market only | 0.953 | 0.2147 | 0.6069 | 0 |
+| 4 | Calibrated market only | 0.953 | 0.2174 | 0.6246 | 1 |
+| 4 | Cricket state only | 0.957 | 0.2548 | 0.7037 | 1 |
 | 4 | Text only | 1.000 | 0.2382 | 0.6695 | 1 |
-| 4 | Cricket + market | 0.927 | 0.2201 | 0.6309 | 1 |
-| 4 | Cricket + market + text | 0.927 | 0.2122 | 0.6144 | 1 |
-| 5 | Market only | 0.968 | 0.1454 | 0.4515 | 0 |
-| 5 | Calibrated market only | 0.968 | 0.2064 | 0.6034 | 1 |
-| 5 | Cricket state only | 0.955 | 0.2355 | 0.6639 | 1 |
+| 4 | Cricket + market | 0.932 | 0.2221 | 0.6347 | 1 |
+| 4 | Cricket + market + text | 0.932 | 0.2137 | 0.6174 | 1 |
+| 5 | Market only | 0.950 | 0.1473 | 0.4573 | 0 |
+| 5 | Calibrated market only | 0.950 | 0.2080 | 0.6069 | 1 |
+| 5 | Cricket state only | 0.955 | 0.2354 | 0.6637 | 1 |
 | 5 | Text only | 1.000 | 0.2669 | 0.7271 | 1 |
-| 5 | Cricket + market | 0.923 | 0.1905 | 0.5709 | 1 |
-| 5 | Cricket + market + text | 0.923 | 0.2025 | 0.5956 | 1 |
-| 6 | Market only | 1.000 | 0.1329 | 0.4215 | 0 |
-| 6 | Calibrated market only | 1.000 | 0.2010 | 0.5921 | 1 |
-| 6 | Cricket state only | 0.871 | 0.2376 | 0.6684 | 1 |
+| 5 | Cricket + market | 0.927 | 0.1931 | 0.5763 | 1 |
+| 5 | Cricket + market + text | 0.927 | 0.2051 | 0.6011 | 1 |
+| 6 | Market only | 0.979 | 0.1354 | 0.4287 | 0 |
+| 6 | Calibrated market only | 0.979 | 0.2027 | 0.5957 | 1 |
+| 6 | Cricket state only | 0.871 | 0.2375 | 0.6681 | 1 |
 | 6 | Text only | 1.000 | 0.2570 | 0.7076 | 1 |
-| 6 | Cricket + market | 0.871 | 0.1841 | 0.5580 | 1 |
-| 6 | Cricket + market + text | 0.871 | 0.1829 | 0.5553 | 1 |
-| 7 | Market only | 0.996 | 0.1428 | 0.4500 | 0 |
-| 7 | Calibrated market only | 0.996 | 0.2118 | 0.6153 | 1 |
-| 7 | Cricket state only | 0.960 | 0.2494 | 0.6920 | 1 |
+| 6 | Cricket + market | 0.871 | 0.1875 | 0.5650 | 1 |
+| 6 | Cricket + market + text | 0.871 | 0.1857 | 0.5613 | 1 |
+| 7 | Market only | 0.976 | 0.1454 | 0.4572 | 0 |
+| 7 | Calibrated market only | 0.976 | 0.2136 | 0.6190 | 1 |
+| 7 | Cricket state only | 0.960 | 0.2504 | 0.6941 | 1 |
 | 7 | Text only | 0.779 | 0.2517 | 0.6965 | 1 |
-| 7 | Cricket + market | 0.957 | 0.2014 | 0.5941 | 1 |
-| 7 | Cricket + market + text | 0.743 | 0.2040 | 0.5992 | 1 |
-| 8 | Market only | 1.000 | 0.1352 | 0.4160 | 0 |
-| 8 | Calibrated market only | 1.000 | 0.1914 | 0.5714 | 1 |
+| 7 | Cricket + market | 0.957 | 0.2051 | 0.6017 | 1 |
+| 7 | Cricket + market + text | 0.743 | 0.2073 | 0.6061 | 1 |
+| 8 | Market only | 0.977 | 0.1382 | 0.4245 | 0 |
+| 8 | Calibrated market only | 0.977 | 0.1930 | 0.5746 | 1 |
 | 8 | Cricket state only | 0.945 | 0.2464 | 0.6855 | 1 |
 | 8 | Text only | 0.605 | 0.2590 | 0.7112 | 1 |
-| 8 | Cricket + market | 0.945 | 0.1854 | 0.5602 | 1 |
-| 8 | Cricket + market + text | 0.568 | 0.1735 | 0.5367 | 1 |
+| 8 | Cricket + market | 0.945 | 0.1887 | 0.5672 | 1 |
+| 8 | Cricket + market + text | 0.568 | 0.1768 | 0.5437 | 1 |
 
 ## Warnings
 

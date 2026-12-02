@@ -17,8 +17,8 @@ Implemented on branch `devin/1796222421-simulated-execution-workbench` and integ
 - Offline synthetic fixtures show the intended separation: the same 68% forecast uses decimal 1.80 under instant assumptions but approximately 1.74 after the conservative 100bp implied-probability cost; in the capacity scenario a requested 50.00 stake is reduced to a 20.00 partial fill (`fill_ratio` 0.40).
 - Conservative execution can reject positive raw-edge proposals when post-cost edge is negative or below the uncertainty buffer. Missing and stale quotes produce `no_fill` without inventing prices.
 - Frozen-corpus match 74 with offline VADER:
-  - conservative execution: ending equity 997.48, settled PnL -2.52, maximum drawdown 0.5%, 2 fills;
-  - instant no-added-cost baseline: ending equity 993.75, settled PnL -6.25, 2 fills.
+  - conservative execution: ending equity 1000.00, settled PnL 0.00, maximum drawdown 0.0%, 0 fills after strict timestamp and cost gates;
+  - instant no-added-cost baseline: ending equity 991.22, settled PnL -8.78, maximum drawdown 1.1%, 2 fills.
 - The UI distinguishes predictive probabilities from simulated trading economics and displays the conservative assumptions in the footer. Screenshots attached separately.
 
 ## Data-quality observations surfaced
