@@ -190,6 +190,30 @@ def test_panel_leaves_missing_values_absent_and_counts_explicit_denominator():
     assert panel.coverage_by_facet[ObservationFacet.MARKET_ODDS].coverage_ratio == 0.5
 
 
+def test_weighted_sentiment_ready_requires_text_and_weight_score():
+    expected = [ExpectedMatch(season=2099, match_key="m1")]
+    score_only = build_season_panel(
+        season=2099,
+        expected_matches=expected,
+        observations=[
+            observation("score-m1", "m1", (ObservationFacet.SENTIMENT_SCORE,)),
+        ],
+        built_at=BUILT_AT,
+    )
+    assert score_only.matches[0].weighted_sentiment_ready is False
+
+    text_and_score = build_season_panel(
+        season=2099,
+        expected_matches=expected,
+        observations=[
+            observation("text-m1", "m1", (ObservationFacet.SENTIMENT_TEXT,)),
+            observation("score-m1", "m1", (ObservationFacet.SENTIMENT_SCORE,)),
+        ],
+        built_at=BUILT_AT,
+    )
+    assert text_and_score.matches[0].weighted_sentiment_ready is True
+
+
 def test_supplied_missingness_reason_overrides_unexplained_absence():
     supplied = MissingnessRecord(
         missingness_id="missing-odds-m1",

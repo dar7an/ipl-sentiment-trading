@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from ipl_sentiment_trading.jev.types import DecideCall, DecideResult, NoulQ, Usage
+from ipl_sentiment_trading.jev.types import DecideCall, DecideResult, NoulA, NoulQ, Usage
 from ipl_sentiment_trading.research.contamination_pilot import (
     BudgetedDeciderFactory,
     BudgetMeter,
@@ -16,7 +16,8 @@ from ipl_sentiment_trading.research.contamination_pilot import (
     run_pilot,
     verify_frozen_run,
 )
-from ipl_sentiment_trading.research.freezing import write_manifest
+from ipl_sentiment_trading.research.freezing import append_frozen_response, write_manifest
+from ipl_sentiment_trading.research.provenance import ProviderMetadata
 
 
 def test_pilot_fixture_uses_real_point_in_time_comments_without_upvotes():
@@ -141,3 +142,39 @@ def test_offline_pilot_run_is_replayable_and_not_real_model_evidence(tmp_path, m
     written = json.loads(report_prefix.with_suffix(".json").read_text())
     assert written["pilot"]["selections"][0]["upvotes_used"] is False
     assert written["pilot"]["selections"][0]["candidate_timestamps"]
+
+
+def test_verify_frozen_run_replays_every_replicate_record(tmp_path):
+    state = "small replicated prompt"
+    questions = {"q": NoulQ(instructions="Is this cricket?")}
+    manifest_path = tmp_path / "manifest.json"
+    responses_path = tmp_path / "responses.jsonl"
+    write_manifest(
+        manifest_path,
+        experiment_id="verify-replicates",
+        requested_model="jev-test",
+        prompts={"arm": (state, questions)},
+    )
+    provider = ProviderMetadata(provider="offline-fake", requested_model="jev-test")
+    for replicate in range(2):
+        result = DecideResult(
+            model="offline-fake",
+            answers={"q": NoulA(type="noul", noul=0.5 + replicate * 0.1)},
+        )
+        append_frozen_response(
+            responses_path,
+            manifest_path=manifest_path,
+            arm_name="arm",
+            requested_model="jev-test",
+            state=state,
+            questions=questions,
+            result=result,
+            provider=provider,
+        )
+
+    verification = verify_frozen_run(tmp_path, requested_model="jev-test")
+
+    assert verification["valid"] is True
+    assert verification["response_records"] == 2
+    assert verification["replayed_response_records"] == 2
+    assert verification["replayed_arms"] == 1

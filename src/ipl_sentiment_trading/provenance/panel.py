@@ -286,7 +286,8 @@ def build_season_panel(
                 ),
                 insufficient_core_facets=insufficient,
                 weighted_sentiment_ready=(
-                    facet_rows[ObservationFacet.SENTIMENT_SCORE].state is CoverageState.OBSERVED
+                    facet_rows[ObservationFacet.SENTIMENT_TEXT].state is CoverageState.OBSERVED
+                    and facet_rows[ObservationFacet.SENTIMENT_SCORE].state is CoverageState.OBSERVED
                 ),
                 blocking_facets=blocking,
                 quarantined_facets=quarantined_facets,

@@ -1,0 +1,55 @@
+# Scientific findings — 2026-12-02
+
+This report synthesizes the current evidence. It is deliberately conservative: the repository's frozen IPL 2024 corpus is a development and sabotage-test corpus, not a confirmatory multi-season panel. Negative and inconclusive results are reported as findings rather than treated as failures.
+
+## Answer to the central question
+
+**Does crowd sentiment, combined with cricket statistics and market data, currently provide a measurable predictive advantage over the market itself?**
+
+**No such advantage has been demonstrated.** The strongest defensible answer today is narrower: in the frozen, partially compromised IPL 2024 replay corpus, incremental VADER text does not show statistically defensible predictive value over cricket+market features, and feature-based models do not beat raw market prices. Timing tests suggest sentiment is simultaneous or reactive rather than clearly leading, but coarse boundary-aligned data cannot settle that question.
+
+This is not proof that sentiment can never contain information. It is a defensible null/inconclusive result under the currently available evidence. The limiting factor is often data integrity rather than model sophistication.
+
+## Evidence summary
+
+| Question | Current evidence | Interpretation |
+|---|---|---|
+| Does incremental text improve match-outcome forecasts? | Cricket+market+text versus cricket+market: Brier difference +0.0013 [−0.0027,+0.0058], log-loss difference +0.0024 [−0.0061,+0.0119], Holm p=1.0 | Null in this corpus; no statistically defensible incremental benefit |
+| Do feature models beat raw market probabilities? | Cricket+market versus raw market: Brier difference +0.0290 [+0.0058,+0.0501], log-loss difference +0.0772 [+0.0173,+0.1299] | Feature model is descriptively worse, but the comparison does not survive strict multiplicity control as a decisive rejection |
+| Does sentiment lead later market or cricket movement? | No positive-offset arm passes nominal, placebo, and boundary-ordering criteria. Strongest directed association is reaction-direction market revision at offset −1: mean r +0.1627 [+0.1045,+0.2208], placebo-adjusted +0.1349 [+0.0680,+0.2026], Holm p=0.0030 | Simultaneous/reactive association is plausible; leading behavior is not demonstrated; exact ordering is unknowable because adjacent boundaries are contiguous |
+| Can LLM outcome contamination be controlled? | A bounded real-model pilot completed 70/70 planned provider calls at about $0.0066 and recorded zero hard-argmax identity recoveries. Independent adversarial review found explicit residual team clues, circular residual detection, correct-team probability-mass signal, dependent canary trials, and no positive control | Inconclusive. The pilot is not a valid contamination-control pass and neither proves nor rules out memorization |
+| Can the 2016–2026 cricket backbone be reconstructed? | 726 Cricsheet match observations against 730 structural denominator keys. Independent validation corroborated every season shape; the gaps are real zero-ball abandonments | Strong cricket-structure backbone, but not a sentiment/odds panel. Cricsheet lacks delivery clock times, so all observations are quarantined for clock-ordered replay |
+| Can historical sentiment be reconstructed? | Reddit text provenance is partial and uneven. 2024–2026 metadata are strongest; earlier seasons often depend on retrieval days or months later. Upvotes are retrospective in every season | Surviving text can be timestamped in some seasons, but complete point-in-time crowd coverage is not established |
+| Can historical odds be reconstructed? | No verified free/public research-grade in-play odds source covers every 2016–2026 IPL season. Betfair Advanced/Pro is the only plausible all-season route, with unverified IPL catalog coverage | Multi-season market inference is blocked until coverage is verified or an alternative source is proven |
+
+## What the platform now does differently
+
+1. **Point-in-time replay controls.** Market snapshots and ball updates require strict `< t` availability. Future-dated or structurally impossible comments are quarantined rather than repaired.
+2. **Match-level evaluation.** Chronological expanding walk-forward folds use the match as the unit of evidence. Terminal predictions are censored after match completion.
+3. **Conservative causal cricket state.** Ball order is reconstructed causally, mixed-innings intervals use per-delivery attribution, started chases remain visible across boundary artifacts, and completed chases have zero playable balls.
+4. **Leakage controls.** Sentiment placebos cannot reuse target-interval sentiment, negative-duration intervals are excluded, and retrospective upvotes are disabled by default.
+5. **Contamination controls.** Prompt arms, identity canaries, residual-clue stratification, frozen manifests, invocation provenance, exact offline replay, and bounded-cost pilots are implemented.
+6. **Execution separation.** Forecast probability and executable price are distinct. Paper execution accounts for latency, quote age, cost, capacity, partial/no fills, pending orders, and activation-time revalidation.
+7. **Provenance-first ingestion.** Multi-season ingestion records explicit denominators, immutable artifacts, retrieval versus event time, missingness, quarantine decisions, and lineage.
+
+## Principal limitations
+
+- The frozen corpus is contaminated by timing and provenance defects: 30,289 comments fall outside assigned windows; matches 32 and 68 are severely malformed; matches 69 and 71 have no comments; match 31's odds file is for the wrong match; no playing XIs are available.
+- Boundary quotes are not proven visible at decision boundaries because archived capture times are later than bookmaker `last_update` values.
+- Ball timestamps are update times rather than verified event times. Causal-prefix handling avoids some false precision but can discard large portions of a match.
+- Official reduced-over/DLS targets are absent. Chase targets and target completion are nominal regulation approximations.
+- The contamination pilot is small, purposive, single-replicate, and limited to identity-canary recovery. It cannot measure all forms of outcome-memory use.
+- The lead/lag data are boundary-contiguous, so even strong adjacent-interval correlations cannot be ordered reliably.
+- Multi-season odds and sentiment are still absent. Cricsheet validates match structure, not timing, market prices, or crowd text.
+
+## Interpretation for the product
+
+The product should remain a research workbench rather than a tip dashboard. Its useful output is not a confident betting signal; it is an auditable chain showing what was known, when it was known, what was missing, what was quarantined, how the forecast was scored, and why an apparent edge may not be executable or causal.
+
+## Next scientific milestones
+
+1. Verify Betfair IPL catalog coverage and cost before committing to acquisition.
+2. Build a pilot multi-season panel only where market and sentiment provenance are independently defensible; do not synthesize missing seasons.
+3. Redesign contamination pilots with independent residual auditing, positive controls, probability-mass metrics, fixture-level dependence handling, replicates, broader fixtures, and outcome-sensitivity analyses rather than treating identity-canary passes as clearance.
+4. Use genuinely future data or newly collected point-in-time data as a confirmatory test bed once acquisition is defensible.
+5. Keep reporting unsuccessful experiments. The current null result is scientifically meaningful precisely because it survives stricter timing and evaluation controls.
