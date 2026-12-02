@@ -47,6 +47,30 @@ def _strip_unparseable_endpoint(endpoint: str) -> str:
     return re.sub(r"^[^/@\s]+@", "", safe)
 
 
+def _secret_field_name(key: str) -> bool:
+    normalized = key.lower().replace("-", "_")
+    if normalized in {"api_key", "apikey", "secret", "token", "authorization", "password"}:
+        return True
+    return normalized.endswith(("_api_key", "_secret", "_token", "_password"))
+
+
+def redact_secret_fields(value: Any) -> Any:
+    """Recursively redact secret-looking fields while preserving raw JSON shape."""
+    if isinstance(value, dict):
+        redacted = {}
+        for key, item in value.items():
+            if isinstance(key, str) and _secret_field_name(key):
+                redacted[key] = "<redacted>"
+            else:
+                redacted[key] = redact_secret_fields(item)
+        return redacted
+    if isinstance(value, list):
+        return [redact_secret_fields(item) for item in value]
+    if isinstance(value, tuple):
+        return [redact_secret_fields(item) for item in value]
+    return value
+
+
 def infer_provider(endpoint: str) -> str:
     if endpoint == "https://api.typesafe.ai/v1/systemone":
         return "typesafe-systemone"

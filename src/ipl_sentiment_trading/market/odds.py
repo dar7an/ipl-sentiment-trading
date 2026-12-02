@@ -76,3 +76,27 @@ def quote_as_of(
     if prev_snapshot is not None and snap == prev_snapshot:
         quote.is_carry_forward = True
     return quote
+
+
+def quote_history_as_of(
+    snapshots: list[OddsSnapshot],
+    end: datetime,
+    team_a: str,
+    team_b: str,
+    *,
+    limit: int = 5,
+) -> list[MarketQuote]:
+    """Recent point-in-time quote prints strictly before a decision boundary.
+
+    Only observed snapshots are converted; no prices or timestamps are filled in.
+    The result is oldest-to-newest and may be shorter than ``limit`` when the
+    frozen feed has less history.
+    """
+    eligible = [s for s in snapshots if s.last_update < end]
+    eligible.sort(key=lambda s: (s.last_update, s.source_index))
+    quotes: list[MarketQuote] = []
+    for snapshot in eligible[-max(limit, 0) :]:
+        quote = quote_for_teams(snapshot, team_a, team_b)
+        if quote is not None:
+            quotes.append(quote)
+    return quotes

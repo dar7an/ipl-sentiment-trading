@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import json
 
+import httpx
 import pytest
 
+from ipl_sentiment_trading.jev.cache import MemoryCache
+from ipl_sentiment_trading.jev.client import DecideClient
 from ipl_sentiment_trading.jev.types import DecideResult, NoulA, NoulQ
 from ipl_sentiment_trading.research.freezing import (
     FreezingDecide,
@@ -98,6 +101,57 @@ def test_manifest_freezes_exact_prompt_and_response_for_offline_replay(tmp_path)
     assert replay(state, questions).answers["edge_is_real"].noul == 0.73
     with pytest.raises(KeyError, match="No frozen response"):
         replay(state + " edited", questions)
+
+
+def test_freezing_captures_redacted_raw_response_and_cache_hit(tmp_path):
+    state = "Frozen experiment state: crowd confidence appears genuine."
+    questions = _questions()
+    manifest_path = tmp_path / "manifest.json"
+    responses_path = tmp_path / "responses.jsonl"
+    write_manifest(
+        manifest_path,
+        experiment_id="raw-response-capture",
+        requested_model="jev-test",
+        prompts={"baseline": (state, questions)},
+    )
+    payload = {
+        "model": "fake-jev-0",
+        "answers": {"edge_is_real": {"type": "noul", "noul": 0.73}},
+        "usage": {"input_tokens": 11, "output_tokens": 1},
+        "provider_extra": {"api_key": "must-not-be-persisted", "request_id": "raw-1"},
+    }
+    client = DecideClient(
+        api_key="test-key",
+        base_url="https://decide.example.test/v1/decide",
+        model="jev-test",
+        cache=MemoryCache(),
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=payload)),
+    )
+    freezing = FreezingDecide(
+        client.decide,
+        responses_path=responses_path,
+        manifest_path=manifest_path,
+        arm_name="baseline",
+        requested_model="jev-test",
+    )
+    freezing(state, questions)
+    freezing(state, questions)
+    records = load_response_records(responses_path)
+    assert len(records) == 2
+    assert records[0]["cache_hit"] is False
+    assert records[0]["raw_response"]["provider_extra"]["api_key"] == "<redacted>"
+    assert records[0]["raw_response"]["provider_extra"]["request_id"] == "raw-1"
+    assert records[0]["raw_response"]["usage"]["input_tokens"] == 11
+    assert len(records[0]["raw_response_sha256"]) == 64
+    assert records[1]["cache_hit"] is True
+    assert "raw_response" not in records[1]
+    replay = FrozenReplayDecide(
+        responses_path,
+        requested_model="jev-test",
+        arm_name="baseline",
+        manifest_path=manifest_path,
+    )
+    assert replay(state, questions).answers["edge_is_real"].noul == 0.73
 
 
 def test_freezing_rejects_prompts_not_in_preregistered_arm(tmp_path):
