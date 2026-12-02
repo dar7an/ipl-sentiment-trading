@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-cricsheet-player-strength-sensitivity.json.gz",
+  "compressed_sha256": "1b8f19e90107c4261c7bebac456f315c430483c8d658ac044acaa47fedc6241a",
+  "compressed_size_bytes": 55692,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-cricsheet-player-strength-sensitivity.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "266f8f160e8671083359bc5caa777e96d26f5c290e73cbf1d2d068d5bda32520",
+  "uncompressed_size_bytes": 736619
+}

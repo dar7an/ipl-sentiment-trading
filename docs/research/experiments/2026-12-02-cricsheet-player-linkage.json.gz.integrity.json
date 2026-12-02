@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-cricsheet-player-linkage.json.gz",
+  "compressed_sha256": "f8ce446d02556c2dfd998227cc044e87b2d7ff9e6cdabef28e0f3955dd44758d",
+  "compressed_size_bytes": 9588,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-cricsheet-player-linkage.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "a73f219226246b9ddd0e42bd5e76a13abf536147d28694c1ab57a5e8c50c025c",
+  "uncompressed_size_bytes": 107733
+}
