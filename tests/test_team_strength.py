@@ -132,12 +132,31 @@ def _features_by_id(enriched) -> dict[int, dict]:
     return {match.match_id: match.pregame_features for match in enriched.matches}
 
 
+def _mutate_result_observation(match: CorpusMatch, *, winner: str) -> CorpusMatch:
+    """Flip both the synthetic winner and net-run totals for a mutation test."""
+
+    mutated_balls = []
+    for ball in match.balls:
+        mutated_runs = 100 if ball.score.runs == 120 else 120
+        mutated_balls.append(
+            ball.model_copy(
+                update={"score": ball.score.model_copy(update={"runs": mutated_runs})}
+            )
+        )
+    return match.model_copy(
+        update={
+            "summary": match.summary.model_copy(update={"winner": winner}),
+            "balls": mutated_balls,
+        }
+    )
+
+
 def test_current_and_future_match_results_do_not_change_team_strength_features():
     evaluation, corpus = _fixture_triple()
     baseline = _features_by_id(enrich_evaluation_matches_with_team_strength(evaluation, corpus))
 
     mutated_current = [
-        item.model_copy(update={"summary": item.summary.model_copy(update={"winner": "Gamma"})})
+        _mutate_result_observation(item, winner="Gamma")
         if item.summary.match_id == 2
         else item
         for item in corpus
@@ -148,7 +167,7 @@ def test_current_and_future_match_results_do_not_change_team_strength_features()
     assert current_mutated[2] == baseline[2]
 
     mutated_future = [
-        item.model_copy(update={"summary": item.summary.model_copy(update={"winner": "Beta"})})
+        _mutate_result_observation(item, winner="Beta")
         if item.summary.match_id == 3
         else item
         for item in corpus
@@ -163,7 +182,7 @@ def test_prior_match_result_does_change_later_team_strength_features():
     evaluation, corpus = _fixture_triple()
     baseline = _features_by_id(enrich_evaluation_matches_with_team_strength(evaluation, corpus))
     mutated_prior = [
-        item.model_copy(update={"summary": item.summary.model_copy(update={"winner": "Beta"})})
+        _mutate_result_observation(item, winner="Beta")
         if item.summary.match_id == 1
         else item
         for item in corpus
