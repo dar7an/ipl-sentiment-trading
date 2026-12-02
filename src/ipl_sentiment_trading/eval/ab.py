@@ -6,6 +6,7 @@ from statistics import mean
 
 from ipl_sentiment_trading.domain.models import CorpusMatch
 from ipl_sentiment_trading.jev.types import DecideFn
+from ipl_sentiment_trading.pipeline.analyze import point_in_time_interval
 from ipl_sentiment_trading.sentiment.jev_engine import JevSentimentEngine
 from ipl_sentiment_trading.sentiment.vader import VaderSentimentAnalyzer
 
@@ -28,7 +29,10 @@ def compare_engines(match: CorpusMatch, decide: DecideFn, sample_k: int = 30) ->
     diffs, jev_gaps, vader_gaps = [], [], []
     agree = 0
     n_both = 0
-    for iv in match.intervals:
+    excluded_comments = 0
+    for raw_iv in match.intervals:
+        iv, excluded = point_in_time_interval(raw_iv)
+        excluded_comments += excluded
         j = jev.analyze(iv)
         v = vader.aggregate_interval(
             iv.comments, match.summary.team_a.name, match.summary.team_b.name
@@ -50,4 +54,5 @@ def compare_engines(match: CorpusMatch, decide: DecideFn, sample_k: int = 30) ->
         "rank_correlation": _rank_correlation(jev_gaps, vader_gaps),
         "jev_mean_gap": mean(jev_gaps) if jev_gaps else 0.0,
         "vader_mean_gap": mean(vader_gaps) if vader_gaps else 0.0,
+        "excluded_comments": excluded_comments,
     }

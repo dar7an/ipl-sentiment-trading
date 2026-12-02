@@ -39,12 +39,21 @@ def _z_time_as_naive_ist(value: str) -> datetime:
 
 
 def _raw_odds_provenance(match: CorpusMatch, archive_path: Path) -> dict[str, Any]:
+    interval_ends = {iv.end_time for iv in match.intervals}
+    boundary_quotes = sum(
+        1 for snap in match.odds if snap.last_update in interval_ends
+    )
+    missing_proof = {
+        "raw_archive_present": False,
+        "boundary_quotes": boundary_quotes,
+        "boundary_quotes_unverified": boundary_quotes,
+    }
     if not archive_path.is_file():
-        return {"raw_archive_present": False}
+        return missing_proof
     try:
         rows = json.loads(archive_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return {"raw_archive_present": False, "raw_archive_error": "unreadable"}
+        return missing_proof | {"raw_archive_error": "unreadable"}
 
     entries: list[tuple[datetime, datetime, str]] = []
     missing_bookmaker_rows = 0
@@ -72,13 +81,10 @@ def _raw_odds_provenance(match: CorpusMatch, archive_path: Path) -> dict[str, An
 
     lags = [(snapshot - update).total_seconds() for update, snapshot, _ in entries]
     by_update = {update: (snapshot, bookmaker) for update, snapshot, bookmaker in entries}
-    interval_ends = {iv.end_time for iv in match.intervals}
-    boundary_quotes = 0
     boundary_unverified = 0
     for snap in match.odds:
         if snap.last_update not in interval_ends:
             continue
-        boundary_quotes += 1
         archived = by_update.get(snap.last_update)
         if archived is None or archived[0] > snap.last_update:
             boundary_unverified += 1
@@ -176,10 +182,8 @@ def audit_match(
         ]
     )
 
-    provenance = (
-        _raw_odds_provenance(match, archive_odds_path)
-        if archive_odds_path is not None
-        else {"raw_archive_present": False}
+    provenance = _raw_odds_provenance(
+        match, archive_odds_path or Path("__missing_odds_archive__")
     )
     if provenance.get("boundary_quotes_unverified"):
         limitations.append("odds-availability-unverified")

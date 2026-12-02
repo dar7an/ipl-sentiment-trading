@@ -21,3 +21,10 @@ def test_explicit_jev_without_key_is_actionable_error(capsys):
         main(["analyze", "74", "--sentiment", "jev"])
     assert exc.value.code == 2
     assert "requires TYPESAFE_API_KEY or JEV_API_KEY" in capsys.readouterr().err
+
+
+def test_trade_gate_without_key_is_actionable_error(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["analyze", "74", "--sentiment", "vader", "--trade-gate"])
+    assert exc.value.code == 2
+    assert "trade-gate requires" in capsys.readouterr().err

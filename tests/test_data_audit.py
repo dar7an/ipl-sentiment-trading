@@ -33,3 +33,11 @@ def test_audit_markdown_names_quarantine_candidates():
     assert "Comments outside their assigned interval window" in text
     assert "| 68 |" in text
     assert "no-source-provenance" not in text  # prose limitation, not a per-match issue tag
+
+
+def test_missing_archive_still_counts_boundary_quotes_as_unverified():
+    audit = audit_match(load_match(74))
+    provenance = audit["odds_provenance"]
+    assert provenance["raw_archive_present"] is False
+    assert provenance["boundary_quotes"] > 0
+    assert provenance["boundary_quotes_unverified"] == provenance["boundary_quotes"]

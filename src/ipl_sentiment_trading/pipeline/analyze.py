@@ -64,7 +64,7 @@ def _build_sentiment_engine(
     )
 
 
-def _point_in_time_interval(interval):
+def point_in_time_interval(interval):
     """Keep only comments whose timestamps belong to this half-open window.
 
     The frozen files pre-assign comments to chunks. A small number of rows are
@@ -101,6 +101,8 @@ def analyze_match(
     team_a, team_b = m.summary.team_a, m.summary.team_b
 
     decide_fn, tracer = _resolve_decide(decide)
+    if trade_gate and decide_fn is None:
+        raise ValueError("trade_gate=True requires a Jev client or injected DecideFn")
     engine_kind, engine = _build_sentiment_engine(
         sentiment, decide_fn, team_a, team_b, sample_k, use_upvotes=use_upvotes
     )
@@ -128,7 +130,7 @@ def analyze_match(
 
     for idx, iv in enumerate(m.intervals):
         end = iv.end_time
-        research_iv, excluded_comments = _point_in_time_interval(iv)
+        research_iv, excluded_comments = point_in_time_interval(iv)
         tracker.note_interval_flags(is_innings_break=iv.is_innings_break)
         feed: list = []
         while cursor < len(balls):

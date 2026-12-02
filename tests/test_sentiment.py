@@ -121,3 +121,11 @@ def test_vader_scores_cricket_lexicon():
     snap = v.aggregate_interval(_comments(), TEAM_A.name, TEAM_B.name)
     assert snap.source == "vader"
     assert snap.total_comments == 4
+
+
+def test_compare_engines_quarantines_outside_window_comments():
+    from ipl_sentiment_trading.corpus.loader import load_match
+    from ipl_sentiment_trading.eval.ab import compare_engines
+
+    result = compare_engines(load_match(68), _fake_decide(), sample_k=4)
+    assert result["excluded_comments"] == 27089

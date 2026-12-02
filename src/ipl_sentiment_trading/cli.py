@@ -182,6 +182,9 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     if args.sentiment == "jev" and not key_present:
         print("sentiment='jev' requires TYPESAFE_API_KEY or JEV_API_KEY", file=sys.stderr)
         return 2
+    if args.trade_gate and not key_present:
+        print("trade-gate requires TYPESAFE_API_KEY or JEV_API_KEY", file=sys.stderr)
+        return 2
 
     decide = None
     if key_present and (args.decisions_jsonl or args.jev_cache):
@@ -286,6 +289,9 @@ def _cmd_eval(args: argparse.Namespace) -> int:
     key_present = _jev_key_present()
     if args.sentiment == "jev" and not key_present:
         print("sentiment='jev' requires TYPESAFE_API_KEY or JEV_API_KEY", file=sys.stderr)
+        return 2
+    if args.trade_gate and not key_present:
+        print("trade-gate requires TYPESAFE_API_KEY or JEV_API_KEY", file=sys.stderr)
         return 2
     decide = None
     if key_present and args.sentiment in {"auto", "jev"}:
