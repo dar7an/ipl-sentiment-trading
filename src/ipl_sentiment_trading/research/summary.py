@@ -12,6 +12,10 @@ LEADLAG_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-leadlag-placebo-
 REDDIT_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-pilot/reddit-thread-census-summary.json"
 TEAM_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-team-strength.json"
 EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
+PHASE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json"
+PHASE_PREDICTIONS_ARTIFACT = (
+    ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json"
+)
 DENOMINATOR_EVIDENCE_ARTIFACT = ROOT / "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json"
 REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
     ROOT / "docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json"
@@ -71,6 +75,34 @@ def _comparison(rows: list[dict[str, Any]], model: str, reference: str, metric: 
     }
 
 
+def _phase_comparison(
+    rows: list[dict[str, Any]], phase: str, model: str, reference: str, metric: str
+) -> dict[str, Any] | None:
+    row = next(
+        (
+            row
+            for row in rows
+            if row.get("phase") == phase
+            and row.get("model_key") == model
+            and row.get("reference_key") == reference
+            and row.get("metric") == metric
+        ),
+        None,
+    )
+    if row is None:
+        return None
+    comparison = row.get("comparison") or {}
+    return {
+        "status": row.get("status"),
+        "mean_difference": comparison.get("mean_difference"),
+        "ci_lower": comparison.get("ci_lower"),
+        "ci_upper": comparison.get("ci_upper"),
+        "p_value_holm": comparison.get("p_value_holm"),
+        "n_matches": comparison.get("n_matches"),
+        "joint_coverage": row.get("joint_coverage"),
+    }
+
+
 def research_summary() -> dict[str, Any]:
     """Summarize committed artifacts without treating them as confirmatory evidence."""
 
@@ -80,6 +112,8 @@ def research_summary() -> dict[str, Any]:
     reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
     team_strength = _load_json(TEAM_STRENGTH_ARTIFACT) or {}
     execution = _load_json(EXECUTION_ARTIFACT) or {}
+    phase = _load_json(PHASE_ARTIFACT) or {}
+    phase_predictions = _load_json(PHASE_PREDICTIONS_ARTIFACT) or {}
     denominator_evidence = _load_json(DENOMINATOR_EVIDENCE_ARTIFACT) or {}
     execution_profiles = execution.get("profiles", {})
     instant_profile = execution_profiles.get("instant", {})
@@ -106,6 +140,8 @@ def research_summary() -> dict[str, Any]:
             (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
             (EXECUTION_ARTIFACT, execution),
             (TEAM_STRENGTH_ARTIFACT, team_strength),
+            (PHASE_ARTIFACT, phase),
+            (PHASE_PREDICTIONS_ARTIFACT, phase_predictions),
             (DENOMINATOR_EVIDENCE_ARTIFACT, denominator_evidence),
         )
         if not payload
@@ -140,6 +176,38 @@ def research_summary() -> dict[str, Any]:
                 for row in team_strength.get("models", [])
                 if "team strength" in str(row.get("label", "")).lower()
             ],
+        },
+        "phase_heterogeneity": {
+            "artifact": str(PHASE_ARTIFACT.relative_to(ROOT)),
+            "predictions_artifact": str(PHASE_PREDICTIONS_ARTIFACT.relative_to(ROOT)),
+            "pregame_status": _phase_comparison(
+                phase.get("comparisons", []),
+                "pregame",
+                "cricket+market+text",
+                "cricket+market",
+                "brier",
+            ),
+            "second_innings_incremental_text_brier": _phase_comparison(
+                phase.get("comparisons", []),
+                "second_innings",
+                "cricket+market+text",
+                "cricket+market",
+                "brier",
+            ),
+            "second_innings_cricket_market_vs_market_brier": _phase_comparison(
+                phase.get("comparisons", []),
+                "second_innings",
+                "cricket+market",
+                "market-only",
+                "brier",
+            ),
+            "second_innings_cricket_market_vs_market_log_loss": _phase_comparison(
+                phase.get("comparisons", []),
+                "second_innings",
+                "cricket+market",
+                "market-only",
+                "log_loss",
+            ),
         },
         "timing": {
             "artifact": str(LEADLAG_ARTIFACT.relative_to(ROOT)),

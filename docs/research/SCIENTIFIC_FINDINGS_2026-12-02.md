@@ -65,7 +65,7 @@ The product should remain a research workbench rather than a tip dashboard. Its 
 | Walk-forward forecast comparison | `docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json` |
 | Team-strength sensitivity | `docs/research/experiments/2026-12-02-frozen-walkforward-vader-team-strength.json` |
 | Lead/lag and placebo timing scan | `docs/research/experiments/2026-12-02-leadlag-placebo-vader.json` |
-| Phase-heterogeneity sensitivity | `docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json` |
+| Phase-heterogeneity sensitivity | `docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json` ( regenerated offline from `2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json` ) |
 | Corpus-wide execution economics | `docs/research/experiments/2026-12-02-simulated-execution-vader.json` |
 | First contamination pilot and invalidation context | `docs/research/experiments/2026-12-02-jev-contamination-pilot.md` |
 | All-season Reddit benchmark census | `docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json` |

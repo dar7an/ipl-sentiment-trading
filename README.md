@@ -104,6 +104,7 @@ Reproduce the main offline experiment artifacts with:
 .venv/bin/ipl-analyze walkforward --team-strength --output-dir research-output --stem walkforward-team-strength
 .venv/bin/ipl-analyze leadlag --output-dir research-output --stem leadlag-vader
 .venv/bin/ipl-analyze execution-experiment --output-dir research-output --stem simulated-execution-vader
+.venv/bin/ipl-analyze phase-sensitivity-from-artifact --input docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json --reference-artifact docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json --output-dir research-output --stem phase-heterogeneity-vader
 ```
 
 Read `docs/research/SCIENTIFIC_FINDINGS_2026-12-02.md` for the current evidence synthesis, `docs/research/RESEARCH_LEDGER.md` for the running research record, `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline, and `research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json` for hash-pinned season-denominator evidence.

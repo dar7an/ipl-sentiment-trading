@@ -65,4 +65,9 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["predictive"]["team_strength_artifact"].endswith(
         "2026-12-02-frozen-walkforward-vader-team-strength.json"
     )
+    phase = payload["phase_heterogeneity"]
+    assert phase["pregame_status"]["status"] == "no_paired_predictions"
+    assert phase["second_innings_incremental_text_brier"]["p_value_holm"] == 1.0
+    assert phase["second_innings_cricket_market_vs_market_brier"]["mean_difference"] > 0
+    assert phase["second_innings_cricket_market_vs_market_brier"]["p_value_holm"] < 0.05
     assert payload["missing_artifacts"] == []
