@@ -139,6 +139,21 @@ def audit_match(
     )
     duplicate_ball_timestamps = len(ball_times) - len(set(ball_times))
     missing_ball_timestamps = len(match.balls) - len(ball_times)
+    balls_delayed_by_prior_update = 0
+    max_causal_delay_seconds = 0.0
+    latest_prior_update = None
+    for ball in match.balls:
+        updated = ball.updated_at
+        if updated is None:
+            continue
+        if latest_prior_update is None or updated >= latest_prior_update:
+            latest_prior_update = updated
+        else:
+            balls_delayed_by_prior_update += 1
+            max_causal_delay_seconds = max(
+                max_causal_delay_seconds,
+                (latest_prior_update - updated).total_seconds(),
+            )
 
     odds_times = [snap.last_update for snap in match.odds]
     odds_gaps_minutes = [
@@ -175,6 +190,8 @@ def audit_match(
         issues.append("missing-ball-timestamps")
     if ball_timestamp_inversions:
         issues.append("nonmonotonic-ball-timestamps")
+    if balls_delayed_by_prior_update:
+        issues.append("ball-causality-delay")
     if not match.summary.winner:
         issues.append("missing-winner")
 
@@ -221,6 +238,8 @@ def audit_match(
         "missing_ball_timestamps": missing_ball_timestamps,
         "ball_timestamp_inversions": ball_timestamp_inversions,
         "duplicate_ball_timestamps": duplicate_ball_timestamps,
+        "balls_delayed_by_prior_update": balls_delayed_by_prior_update,
+        "max_causal_delay_minutes": _round(max_causal_delay_seconds / 60.0, 1),
         "max_odds_gap_minutes": _round(max(odds_gaps_minutes) if odds_gaps_minutes else None),
         "overround_min": _round(min(overrounds) if overrounds else None, 6),
         "overround_max": _round(max(overrounds) if overrounds else None, 6),
@@ -266,6 +285,12 @@ def audit_corpus(root: Path | str | None = None) -> dict[str, Any]:
             "ball_feed_rows": sum(m["ball_feed_rows"] for m in matches),
             "ball_timestamp_inversions": sum(m["ball_timestamp_inversions"] for m in matches),
             "duplicate_ball_timestamps": sum(m["duplicate_ball_timestamps"] for m in matches),
+            "balls_delayed_by_prior_update": sum(
+                m["balls_delayed_by_prior_update"] for m in matches
+            ),
+            "max_causal_delay_minutes": _round(max(
+                m["max_causal_delay_minutes"] or 0 for m in matches
+            ), 1),
             "boundary_quotes": sum(
                 m["odds_provenance"].get("boundary_quotes", 0) for m in matches
             ),
@@ -313,6 +338,11 @@ def audit_markdown(report: dict[str, Any]) -> str:
         f"- Ball rows: {totals['ball_feed_rows']}",
         f"- Ball timestamp inversions: {totals['ball_timestamp_inversions']}",
         f"- Duplicate ball timestamps: {totals['duplicate_ball_timestamps']}",
+        (
+            "- Balls whose own update time is earlier than a prior ball's update "
+            f"(causal-order delay): {totals['balls_delayed_by_prior_update']}; "
+            f"maximum {totals['max_causal_delay_minutes']} minutes"
+        ),
         (
             "- Boundary quotes without archived proof of availability at the decision "
             f"boundary: {totals['boundary_quotes_unverified']} of {totals['boundary_quotes']}"

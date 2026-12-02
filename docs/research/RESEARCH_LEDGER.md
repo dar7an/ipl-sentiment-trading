@@ -31,7 +31,7 @@ Measured with `ipl-analyze audit-data` on 2026-12-02:
 - All 3,122 boundary quotes are defined by bookmaker `last_update` values that the archived capture only observed later. The archive cannot prove those exact prices were visible at the decision boundary. Median archived snapshot lag was 42 seconds; maximum was 882 seconds.
 - Archived bookmaker identity is inconsistent: FanDuel for 66 matches, DraftKings for matches 10, 36, 52, 60, and 62.
 - Match 31's odds file is for the wrong match: all 51 stored snapshots price Delhi Capitals vs Gujarat Titans rather than Kolkata Knight Riders vs Rajasthan Royals.
-- Ball timestamps are not monotonic in the stored feed: 90 adjacent inversions and 5 duplicate timestamps.
+- Ball timestamps are not monotonic in the stored feed: 90 adjacent inversions and 5 duplicate timestamps. Under a conservative causal-prefix reading, 1,947 balls are delayed because an earlier ball in the delivery sequence has a later update time; the maximum such ambiguity is 1,234.2 minutes.
 - Timestamps are naive local wall-clock values. Reddit text and upvotes were collected retrospectively, so the upvotes are not point-in-time evidence.
 
 Consequence: the frozen corpus is a development and sabotage-test corpus. It is not yet a confirmatory dataset.
