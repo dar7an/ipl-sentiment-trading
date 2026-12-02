@@ -384,20 +384,22 @@ def ball_centered_event_reactions(
     """
 
     width = timedelta(seconds=config.event_window_seconds)
-    eligible_records = sorted(
-        (
-            record
-            for record in records
-            if record["in_window"] and record["scorable"]
-        ),
+    all_records = sorted(
+        (record for record in records if record["in_window"]),
         key=lambda record: record["timestamp"],
     )
-    times = [record["timestamp"] for record in eligible_records]
+    all_times = [record["timestamp"] for record in all_records]
+    scorable_records = [record for record in all_records if record["scorable"]]
+    scorable_times = [record["timestamp"] for record in scorable_records]
     terminal = terminal_ball_update_time(match)
-    preterminal_records = [
-        record for record in eligible_records if terminal is None or record["timestamp"] < terminal
+    preterminal_scorable = [
+        record for record in scorable_records if terminal is None or record["timestamp"] < terminal
     ]
-    preterminal_times = [record["timestamp"] for record in preterminal_records]
+    preterminal_scorable_times = [record["timestamp"] for record in preterminal_scorable]
+    preterminal_all = [
+        record for record in all_records if terminal is None or record["timestamp"] < terminal
+    ]
+    preterminal_all_times = [record["timestamp"] for record in preterminal_all]
     events = _causal_event_rows(match)
     major_event_times = [
         (row["sequence_index"], row["causal_visible_at"])
@@ -433,8 +435,30 @@ def ball_centered_event_reactions(
         if not isolated:
             exclusions[f"{event_type}:not_isolated_from_major_event"] += 1
             continue
-        pre_rows = _window_slice(preterminal_records, preterminal_times, visible_at - width, visible_at)
-        post_rows = _window_slice(preterminal_records, preterminal_times, visible_at, visible_at + width)
+        pre_rows = _window_slice(
+            preterminal_scorable,
+            preterminal_scorable_times,
+            visible_at - width,
+            visible_at,
+        )
+        post_rows = _window_slice(
+            preterminal_scorable,
+            preterminal_scorable_times,
+            visible_at,
+            visible_at + width,
+        )
+        pre_volume_rows = _window_slice(
+            preterminal_all,
+            preterminal_all_times,
+            visible_at - width,
+            visible_at,
+        )
+        post_volume_rows = _window_slice(
+            preterminal_all,
+            preterminal_all_times,
+            visible_at,
+            visible_at + width,
+        )
         if len(pre_rows) < config.min_window_comments or len(post_rows) < config.min_window_comments:
             exclusions[f"{event_type}:insufficient_window_comments"] += 1
             continue
@@ -445,8 +469,10 @@ def ball_centered_event_reactions(
             "causal_visible_at": _iso(visible_at),
             "updated_at": _iso(event["updated_at"]),
             "batting_team": event["batting_team"],
-            "pre_comments": len(pre_rows),
-            "post_comments": len(post_rows),
+            "pre_comments": len(pre_volume_rows),
+            "post_comments": len(post_volume_rows),
+            "pre_scorable_comments": len(pre_rows),
+            "post_scorable_comments": len(post_rows),
             "window_seconds": config.event_window_seconds,
             "isolated_from_wicket_boundary_events": True,
             "terminal_censoring_applied": True,
@@ -455,7 +481,10 @@ def ball_centered_event_reactions(
             row[f"pre_{key}"] = _round(_mean(float(record[key]) for record in pre_rows))
             row[f"post_{key}"] = _round(_mean(float(record[key]) for record in post_rows))
             row[f"delta_{key}"] = _round(_metric_delta(pre_rows, post_rows, key))
-        row["delta_comment_volume"] = round(math.log1p(len(post_rows)) - math.log1p(len(pre_rows)), 6)
+        row["delta_comment_volume"] = round(
+            math.log1p(len(post_volume_rows)) - math.log1p(len(pre_volume_rows)),
+            6,
+        )
         row["delta_constant_zero"] = 0.0
         pairs.append(row)
         if event_type == "quiet_control":
@@ -463,8 +492,10 @@ def ball_centered_event_reactions(
 
     terminal_pair = None
     if terminal is not None:
-        pre_rows = _window_slice(eligible_records, times, terminal - width, terminal)
-        post_rows = _window_slice(eligible_records, times, terminal, terminal + width)
+        pre_rows = _window_slice(scorable_records, scorable_times, terminal - width, terminal)
+        post_rows = _window_slice(scorable_records, scorable_times, terminal, terminal + width)
+        pre_volume_rows = _window_slice(all_records, all_times, terminal - width, terminal)
+        post_volume_rows = _window_slice(all_records, all_times, terminal, terminal + width)
         candidates["terminal"] += 1
         if len(pre_rows) >= config.min_window_comments and len(post_rows) >= config.min_window_comments:
             terminal_pair = {
@@ -474,8 +505,10 @@ def ball_centered_event_reactions(
                 "causal_visible_at": _iso(terminal),
                 "updated_at": _iso(terminal),
                 "batting_team": None,
-                "pre_comments": len(pre_rows),
-                "post_comments": len(post_rows),
+                "pre_comments": len(pre_volume_rows),
+                "post_comments": len(post_volume_rows),
+                "pre_scorable_comments": len(pre_rows),
+                "post_scorable_comments": len(post_rows),
                 "window_seconds": config.event_window_seconds,
                 "isolated_from_wicket_boundary_events": False,
                 "terminal_censoring_applied": False,
@@ -485,7 +518,10 @@ def ball_centered_event_reactions(
                 terminal_pair[f"pre_{key}"] = _round(_mean(float(record[key]) for record in pre_rows))
                 terminal_pair[f"post_{key}"] = _round(_mean(float(record[key]) for record in post_rows))
                 terminal_pair[f"delta_{key}"] = _round(_metric_delta(pre_rows, post_rows, key))
-            terminal_pair["delta_comment_volume"] = round(math.log1p(len(post_rows)) - math.log1p(len(pre_rows)), 6)
+            terminal_pair["delta_comment_volume"] = round(
+                math.log1p(len(post_volume_rows)) - math.log1p(len(pre_volume_rows)),
+                6,
+            )
             terminal_pair["delta_constant_zero"] = 0.0
             pairs.append(terminal_pair)
         else:
@@ -857,7 +893,8 @@ def _event_summary(match_rows: list[dict[str, Any]], config: ConstructValidityCo
         "design": (
             "Pre/post causal-visibility windows around isolated ball events. Windows are descriptive associations, "
             "not causal or predictive estimates: ball updated_at is visibility/update time, comments can be delayed, "
-            "and aggregate polarity mixes opposing fan camps."
+            "and aggregate polarity mixes opposing fan camps. Polarity windows use scorable comments; "
+            "comment-volume deltas use all in-window comments."
         ),
         "arms": arms,
         "candidate_events": dict(candidates),
