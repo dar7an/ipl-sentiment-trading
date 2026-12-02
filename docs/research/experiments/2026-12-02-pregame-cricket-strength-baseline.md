@@ -1,6 +1,6 @@
 # Leak-aware multi-season pregame cricket-strength baseline
 
-Generated: `2026-12-02T21:49:49.831095+00:00`
+Generated: `2026-12-02T22:13:40.614331+00:00`
 
 ## Primary verdict
 
@@ -14,11 +14,11 @@ This is evidence about simple structural priors only. It is not evidence about m
 - Offline SHA-256 validated: `46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495` (5214168 bytes)
 - Archive rows: 1243 matches, 2008-04-18 through 2026-05-31; 1234 decisive and 9 no-result rows preserved.
 - Evaluated rows after burn-in: 1142 (1133 decisive; 9 no-result rows preserved but unscored).
-- Exact same-day start/end times are absent, so same-day matches are never used in one another's feature history. Same-day Elo changes are batch-applied only for later dates. The archive has 296 multi-match dates.
+- Exact same-day start/end times are absent, so same-availability-date matches are never used in one another's feature history. Same-day Elo changes are batch-applied only for later dates. The archive has 297 multi-match availability dates and 2 multi-date matches.
 - Walk-forward burn-in required 100 decisive training matches; logistic coefficients refit every 40 decisive test matches at block starts.
 - Primary causal models use no target-match `info.players`, toss, outcome, or target deliveries.
 - Target-roster and toss configurations below are explicitly non-causal post-hoc sensitivity scenarios because publication/revelation times are absent.
-- Cricsheet is a retrospectively revised rolling snapshot, not point-in-time history; date-causal feature ordering inside the immutable artifact does not prove historical public availability of every revision, correction, player-list representation, or delivery annotation.
+- Cricsheet is a retrospectively revised rolling snapshot, not point-in-time history; availability-date-causal feature ordering inside the immutable artifact does not prove historical public availability of every revision, correction, player-list representation, or delivery annotation.
 
 ## Causal predictive scores
 
@@ -27,8 +27,8 @@ This is evidence about simple structural priors only. It is not evidence about m
 | `intercept_prior_frequency` | 1.000 | 1133 | 0.250610 | 0.694368 |
 | `team_identity` | 0.970 | 1099 | 0.251867 | 0.697035 |
 | `team_elo_result` | 1.000 | 1133 | 0.251003 | 0.695600 |
-| `player_lagged` | 1.000 | 1133 | 0.250403 | 0.693997 |
-| `team_plus_player` | 1.000 | 1133 | 0.251082 | 0.695739 |
+| `player_lagged` | 1.000 | 1133 | 0.250401 | 0.693994 |
+| `team_plus_player` | 1.000 | 1133 | 0.251081 | 0.695736 |
 
 Positive paired differences mean the first model is worse than the reference. Intervals are percentile bootstrap intervals over match-level mean differences; p-values use the match-level sign-flip test with Holm correction across the predeclared comparison family.
 
@@ -40,14 +40,14 @@ Positive paired differences mean the first model is worse than the reference. In
 | `team_identity` vs `intercept_prior_frequency` | log_loss | +0.002645 | [-0.002409, +0.007983] | 0.3217 | 1.0000 |
 | `team_elo_result` vs `intercept_prior_frequency` | brier | +0.000393 | [-0.001127, +0.002016] | 0.6335 | 1.0000 |
 | `team_elo_result` vs `intercept_prior_frequency` | log_loss | +0.001232 | [-0.002318, +0.005601] | 0.6005 | 1.0000 |
-| `player_lagged` vs `intercept_prior_frequency` | brier | -0.000207 | [-0.001869, +0.001487] | 0.8102 | 1.0000 |
-| `player_lagged` vs `intercept_prior_frequency` | log_loss | -0.000371 | [-0.003719, +0.003030] | 0.8302 | 1.0000 |
-| `team_plus_player` vs `intercept_prior_frequency` | brier | +0.000472 | [-0.001800, +0.002826] | 0.6905 | 1.0000 |
-| `team_plus_player` vs `intercept_prior_frequency` | log_loss | +0.001371 | [-0.003532, +0.006636] | 0.6071 | 1.0000 |
-| `team_plus_player` vs `team_identity` | brier | -0.001302 | [-0.003732, +0.000808] | 0.2675 | 1.0000 |
-| `team_plus_player` vs `team_identity` | log_loss | -0.002679 | [-0.007670, +0.001628] | 0.2637 | 1.0000 |
-| `team_plus_player` vs `team_elo_result` | brier | +0.000079 | [-0.001272, +0.001410] | 0.9072 | 1.0000 |
-| `team_plus_player` vs `team_elo_result` | log_loss | +0.000139 | [-0.002605, +0.002779] | 0.9172 | 1.0000 |
+| `player_lagged` vs `intercept_prior_frequency` | brier | -0.000209 | [-0.001874, +0.001485] | 0.8080 | 1.0000 |
+| `player_lagged` vs `intercept_prior_frequency` | log_loss | -0.000374 | [-0.003730, +0.003025] | 0.8288 | 1.0000 |
+| `team_plus_player` vs `intercept_prior_frequency` | brier | +0.000471 | [-0.001799, +0.002823] | 0.6913 | 1.0000 |
+| `team_plus_player` vs `intercept_prior_frequency` | log_loss | +0.001368 | [-0.003535, +0.006636] | 0.6089 | 1.0000 |
+| `team_plus_player` vs `team_identity` | brier | -0.001303 | [-0.003736, +0.000809] | 0.2669 | 1.0000 |
+| `team_plus_player` vs `team_identity` | log_loss | -0.002682 | [-0.007680, +0.001621] | 0.2631 | 1.0000 |
+| `team_plus_player` vs `team_elo_result` | brier | +0.000077 | [-0.001273, +0.001411] | 0.9092 | 1.0000 |
+| `team_plus_player` vs `team_elo_result` | log_loss | +0.000136 | [-0.002605, +0.002771] | 0.9194 | 1.0000 |
 
 ## Negative and null results
 
@@ -55,14 +55,14 @@ Positive paired differences mean the first model is worse than the reference. In
 - team_identity was not significantly different from intercept_prior_frequency on log_loss after Holm correction (mean paired difference +0.002645, Holm p=1.0000).
 - team_elo_result was not significantly different from intercept_prior_frequency on brier after Holm correction (mean paired difference +0.000393, Holm p=1.0000).
 - team_elo_result was not significantly different from intercept_prior_frequency on log_loss after Holm correction (mean paired difference +0.001232, Holm p=1.0000).
-- player_lagged was not significantly different from intercept_prior_frequency on brier after Holm correction (mean paired difference -0.000207, Holm p=1.0000).
-- player_lagged was not significantly different from intercept_prior_frequency on log_loss after Holm correction (mean paired difference -0.000371, Holm p=1.0000).
-- team_plus_player was not significantly different from intercept_prior_frequency on brier after Holm correction (mean paired difference +0.000472, Holm p=1.0000).
-- team_plus_player was not significantly different from intercept_prior_frequency on log_loss after Holm correction (mean paired difference +0.001371, Holm p=1.0000).
-- team_plus_player was not significantly different from team_identity on brier after Holm correction (mean paired difference -0.001302, Holm p=1.0000).
-- team_plus_player was not significantly different from team_identity on log_loss after Holm correction (mean paired difference -0.002679, Holm p=1.0000).
-- team_plus_player was not significantly different from team_elo_result on brier after Holm correction (mean paired difference +0.000079, Holm p=1.0000).
-- team_plus_player was not significantly different from team_elo_result on log_loss after Holm correction (mean paired difference +0.000139, Holm p=1.0000).
+- player_lagged was not significantly different from intercept_prior_frequency on brier after Holm correction (mean paired difference -0.000209, Holm p=1.0000).
+- player_lagged was not significantly different from intercept_prior_frequency on log_loss after Holm correction (mean paired difference -0.000374, Holm p=1.0000).
+- team_plus_player was not significantly different from intercept_prior_frequency on brier after Holm correction (mean paired difference +0.000471, Holm p=1.0000).
+- team_plus_player was not significantly different from intercept_prior_frequency on log_loss after Holm correction (mean paired difference +0.001368, Holm p=1.0000).
+- team_plus_player was not significantly different from team_identity on brier after Holm correction (mean paired difference -0.001303, Holm p=1.0000).
+- team_plus_player was not significantly different from team_identity on log_loss after Holm correction (mean paired difference -0.002682, Holm p=1.0000).
+- team_plus_player was not significantly different from team_elo_result on brier after Holm correction (mean paired difference +0.000077, Holm p=1.0000).
+- team_plus_player was not significantly different from team_elo_result on log_loss after Holm correction (mean paired difference +0.000136, Holm p=1.0000).
 
 ## Non-causal sensitivity scenarios
 
@@ -92,13 +92,13 @@ Empty uniform bins are omitted. Small extreme bins are unstable and are descript
 | `team_elo_result` | [0.4, 0.5) | 556 | 0.478736 | 0.501799 | +0.023063 |
 | `team_elo_result` | [0.5, 0.6) | 574 | 0.514910 | 0.505226 | -0.009684 |
 | `player_lagged` | [0.3, 0.4) | 4 | 0.364181 | 0.750000 | +0.385819 |
-| `player_lagged` | [0.4, 0.5) | 619 | 0.473737 | 0.487884 | +0.014147 |
-| `player_lagged` | [0.5, 0.6) | 509 | 0.519460 | 0.522593 | +0.003133 |
+| `player_lagged` | [0.4, 0.5) | 619 | 0.473730 | 0.487884 | +0.014154 |
+| `player_lagged` | [0.5, 0.6) | 509 | 0.519456 | 0.522593 | +0.003138 |
 | `player_lagged` | [0.6, 0.7) | 1 | 0.625817 | 0.000000 | -0.625817 |
 | `team_plus_player` | [0.0, 0.1) | 2 | 0.095427 | 0.500000 | +0.404573 |
 | `team_plus_player` | [0.3, 0.4) | 8 | 0.366223 | 0.750000 | +0.383777 |
-| `team_plus_player` | [0.4, 0.5) | 574 | 0.470398 | 0.484321 | +0.013923 |
-| `team_plus_player` | [0.5, 0.6) | 547 | 0.523893 | 0.522852 | -0.001041 |
+| `team_plus_player` | [0.4, 0.5) | 573 | 0.470337 | 0.483421 | +0.013083 |
+| `team_plus_player` | [0.5, 0.6) | 548 | 0.523847 | 0.523723 | -0.000124 |
 | `team_plus_player` | [0.6, 0.7) | 2 | 0.625839 | 0.000000 | -0.625839 |
 
 ## Season-level stability
@@ -112,19 +112,19 @@ The full causal structural model is compared descriptively with the intercept ba
 | 2011 | 72 | 0.250500 | 0.250630 | +0.000130 |
 | 2012 | 74 | 0.250491 | 0.246890 | -0.003601 |
 | 2013 | 76 | 0.248657 | 0.248798 | +0.000141 |
-| 2014 | 60 | 0.253455 | 0.252872 | -0.000583 |
-| 2015 | 57 | 0.249794 | 0.251305 | +0.001512 |
-| 2016 | 60 | 0.251156 | 0.250332 | -0.000825 |
-| 2017 | 59 | 0.250150 | 0.251584 | +0.001434 |
-| 2018 | 60 | 0.250263 | 0.248577 | -0.001685 |
-| 2019 | 59 | 0.251520 | 0.250141 | -0.001379 |
-| 2020/21 | 60 | 0.250527 | 0.251660 | +0.001133 |
-| 2021 | 60 | 0.249353 | 0.245492 | -0.003860 |
-| 2022 | 74 | 0.250221 | 0.255549 | +0.005328 |
-| 2023 | 73 | 0.249117 | 0.245514 | -0.003603 |
-| 2024 | 71 | 0.249726 | 0.251527 | +0.001800 |
-| 2025 | 71 | 0.252286 | 0.251954 | -0.000332 |
-| 2026 | 73 | 0.250766 | 0.250334 | -0.000432 |
+| 2014 | 60 | 0.253455 | 0.252827 | -0.000628 |
+| 2015 | 57 | 0.249794 | 0.251319 | +0.001526 |
+| 2016 | 60 | 0.251156 | 0.250325 | -0.000831 |
+| 2017 | 59 | 0.250150 | 0.251596 | +0.001446 |
+| 2018 | 60 | 0.250263 | 0.248556 | -0.001707 |
+| 2019 | 59 | 0.251520 | 0.250146 | -0.001374 |
+| 2020/21 | 60 | 0.250527 | 0.251665 | +0.001137 |
+| 2021 | 60 | 0.249353 | 0.245494 | -0.003859 |
+| 2022 | 74 | 0.250221 | 0.255551 | +0.005330 |
+| 2023 | 73 | 0.249117 | 0.245516 | -0.003601 |
+| 2024 | 71 | 0.249726 | 0.251531 | +0.001805 |
+| 2025 | 71 | 0.252286 | 0.251949 | -0.000337 |
+| 2026 | 73 | 0.250766 | 0.250335 | -0.000431 |
 
 ## Missingness and data-quality notes
 
@@ -136,13 +136,13 @@ The full causal structural model is compared descriptively with the intercept ba
 
 ## Limitations
 
-- Cricsheet is a retrospectively revised rolling snapshot, not point-in-time history; date-causal feature ordering inside the immutable artifact does not prove historical public availability of every revision, correction, player-list representation, or delivery annotation.
-- Dates are the finest reliable time resolution in the archive; same-day matches are excluded from one another's history, which is conservative but discards information from completed first matches on doubleheader days.
+- Cricsheet is a retrospectively revised rolling snapshot, not point-in-time history; availability-date-causal feature ordering inside the immutable artifact does not prove historical public availability of every revision, correction, player-list representation, or delivery annotation.
+- Dates are the finest reliable time resolution in the archive; same-availability-date matches are excluded from one another's history, which is conservative but discards information from completed first matches on doubleheader days. Multi-date matches are available only on their last listed date.
 - The binary estimand is alphabetically first canonical team win versus loss among decisive matches; it is not a market outcome, home/away outcome, or probability of a decisive match occurring.
 - Team run-rate proxies are observed scoring-rate differentials, not official IPL net run rate, because reduced-over allocations and all-out adjustments are outside this structural calculation.
 - Elo uses fixed K=32, no home advantage, simultaneous same-day updates, and 75% between-season retention; these fixed choices are simple ratings rather than optimized hyperparameters.
 - Official players lists include replacements/substitutes and are not validated pure starting XIs; lagged rosters are prior structural proxies rather than confirmed target lineups.
-- Logistic coefficients are refit only at chronological block boundaries to keep the multi-season evaluation tractable; pregame feature state still updates using strictly prior dates inside each block.
+- Logistic coefficients are refit only at chronological block boundaries to keep the multi-season evaluation tractable; pregame feature state still updates using strictly prior availability dates inside each block.
 - Match-level bootstrap and sign-flip inference treat matches as approximately independent despite shared teams, players, venues, season drift, and tournament structure.
 - No odds, sentiment, venue, home advantage, injury, auction, or point-in-time availability data are included; this is a lower-bound structural baseline, not a best possible cricket model.
 

@@ -28,6 +28,7 @@ from ipl_sentiment_trading.eval.pregame_strength import (
 )
 from ipl_sentiment_trading.provenance.ingestion import sha256_file
 from ipl_sentiment_trading.research.pregame_strength_experiment import (
+    has_significant_improvement,
     refresh_artifact_index,
 )
 from ipl_sentiment_trading.research.pregame_strength_experiment import (
@@ -49,6 +50,7 @@ def _payload(
     batter_runs: int = 4,
     toss_winner: str | None = None,
     toss_decision: str = "field",
+    dates: list[str] | None = None,
 ) -> dict:
     all_names = [name for names in players.values() for name in names]
     batter = all_names[0]
@@ -58,7 +60,7 @@ def _payload(
         "meta": {"data_version": "1.3.0", "created": "2026-01-01", "revision": 1},
         "info": {
             "balls_per_over": 6,
-            "dates": [match_date],
+            "dates": dates or [match_date],
             "event": {"name": "Indian Premier League", "match_number": match_number},
             "gender": "male",
             "match_type": "T20",
@@ -211,6 +213,39 @@ def test_same_day_history_is_excluded_and_target_match_fields_do_not_change_caus
     assert low_target["causal_features"]["player_lagged_involvement_coverage_min"] is None
 
 
+def test_multi_date_match_is_not_history_until_last_listed_date(tmp_path: Path):
+    spillover = _payload(
+        match_date="2024-03-20",
+        match_number=1,
+        teams=("Alpha", "Gamma"),
+        players=_two_team_players("A", "G"),
+        winner="Alpha",
+        dates=["2024-03-20", "2024-03-21"],
+    )
+    target = _payload(
+        match_date="2024-03-21",
+        match_number=2,
+        teams=("Alpha", "Beta"),
+        players={"Alpha": [f"A{i}" for i in range(11)], "Beta": [f"B{i}" for i in range(11)]},
+        winner="Alpha",
+    )
+    zip_path = tmp_path / "players.zip"
+    _write_zip(zip_path, {"9001.json": spillover, "9002.json": target})
+
+    dataset = load_pregame_dataset(zip_path, expected_sha256=sha256_file(zip_path))
+    rows = build_pregame_feature_rows(dataset.matches).rows
+    target_row = next(row for row in rows if row["source_id"] == "9002")
+    spillover_row = next(row for row in rows if row["source_id"] == "9001")
+
+    assert spillover_row["date"] == "2024-03-20"
+    assert spillover_row["availability_date"] == "2024-03-21"
+    assert spillover_row["multi_date_match"] is True
+    assert target_row["causal_features"]["team_prior_matches_log1p_diff"] == 0.0
+    assert target_row["causal_features"]["team_elo_diff"] == 0.0
+    assert target_row["lagged_roster_sources"]["Alpha"] is None
+    assert target_row["lagged_roster_sources"]["Beta"] is None
+
+
 def test_no_result_deliveries_update_run_rate_proxy_but_not_win_results(tmp_path: Path):
     players = _two_team_players("A", "G")
     no_result = _payload(
@@ -324,6 +359,17 @@ def test_causal_model_specs_do_not_use_target_roster_or_toss():
         any(name.startswith("toss_") for name in spec["features"])
         for spec in NONCAUSAL_MODEL_SPECS.values()
     )
+
+
+def test_significant_improvement_is_not_masked_by_other_null_comparisons():
+    comparisons = [
+        {"mean_difference": 0.001, "p_value_holm": 1.0},
+        {"mean_difference": -0.001, "p_value_holm": 0.04},
+    ]
+
+    assert has_significant_improvement(comparisons) is True
+    assert has_significant_improvement(comparisons[:1]) is False
+    assert has_significant_improvement([{**comparisons[1], "mean_difference": 0.001}]) is False
 
 
 def test_artifact_index_refresh_deduplicates_relative_and_absolute_paths(tmp_path: Path):

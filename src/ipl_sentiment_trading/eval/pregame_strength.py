@@ -2,10 +2,12 @@
 
 This module uses only the immutable Cricsheet IPL archive already stored in the
 repository.  The primary configuration is date-causal: for a target match it
-uses only matches dated strictly before the target date.  Because Cricsheet
-provides dates but not reliable match start/completion clocks, same-day matches
-are never used as history for one another.  Same-day results are applied as a
-simultaneous batch for later dates, avoiding an invented doubleheader ordering.
+uses only matches whose conservative availability date is strictly before the
+target availability date.  A match listing multiple Cricsheet dates becomes
+available on its last listed date because exact completion clocks are absent.
+Same-availability-date matches are never used as history for one another.
+Their results are applied as a simultaneous batch for later dates, avoiding an
+invented doubleheader ordering.
 
 Cricsheet is a retrospectively revised rolling snapshot, not a point-in-time
 historical database.  "Causal" here therefore means causal with respect to the
@@ -127,12 +129,13 @@ NONCAUSAL_MODEL_SPECS: dict[str, dict[str, Any]] = {
 
 CAUSALITY_STATEMENT = (
     "Primary causal models do not use the target match's info.players, toss, outcome, or deliveries. "
-    "They use only prior dates because exact same-day start/end times are absent. "
+    "They use only prior conservative availability dates (last listed Cricsheet date) because "
+    "exact same-day start/end times are absent. "
     "Target-roster and toss models are post-hoc non-causal sensitivity scenarios because Cricsheet "
     "does not record roster or toss publication/revelation instants."
 )
 SNAPSHOT_LIMITATION = (
-    "Cricsheet is a retrospectively revised rolling snapshot, not point-in-time history; date-causal "
+    "Cricsheet is a retrospectively revised rolling snapshot, not point-in-time history; availability-date-causal "
     "feature ordering inside the immutable artifact does not prove historical public availability "
     "of every revision, correction, player-list representation, or delivery annotation."
 )
@@ -147,6 +150,8 @@ class TeamTotals:
 @dataclass(frozen=True)
 class StructuralMatchDetails:
     season_label: str
+    start_date: date
+    availability_date: date
     outcome_status: Literal["decisive", "no_result"]
     outcome_detail: dict[str, Any]
     toss_winner: str | None
@@ -161,7 +166,8 @@ class PregameMatch:
     source_id: str
     zip_member: str
     payload_sha256: str
-    match_date: date
+    availability_date: date
+    start_date: date
     season_year: int
     season_label: str
     team_a: str
@@ -239,7 +245,7 @@ class _PlayerAccumulator:
 @dataclass(frozen=True)
 class _RosterReference:
     source_id: str
-    match_date: date
+    availability_date: date
     player_ids: tuple[str, ...]
 
 
@@ -314,6 +320,13 @@ def _load_structural_details(zip_path: Path) -> dict[str, StructuralMatchDetails
             if not isinstance(info, dict):
                 raise ValueError(f"{member}: missing object info")
             teams = _canonical_teams(info.get("teams"), zip_member=member)
+            raw_dates = info.get("dates")
+            if not isinstance(raw_dates, list) or not raw_dates or not all(isinstance(item, str) for item in raw_dates):
+                raise ValueError(f"{member}: info.dates must be a non-empty string array")
+            try:
+                parsed_dates = tuple(date.fromisoformat(item) for item in raw_dates)
+            except ValueError as exc:
+                raise ValueError(f"{member}: info.dates contains a non-ISO date") from exc
             outcome = info.get("outcome") or {}
             raw_winner = outcome.get("winner") or outcome.get("eliminator")
             winner = canonical_pregame_team(raw_winner) if isinstance(raw_winner, str) else None
@@ -329,6 +342,8 @@ def _load_structural_details(zip_path: Path) -> dict[str, StructuralMatchDetails
             season_label = str(info.get("season") or "unknown")
             details[Path(member).stem] = StructuralMatchDetails(
                 season_label=season_label,
+                start_date=parsed_dates[0],
+                availability_date=max(parsed_dates),
                 outcome_status=outcome_status,
                 outcome_detail=dict(outcome),
                 toss_winner=toss_winner if toss_winner in teams else None,
@@ -357,6 +372,8 @@ def load_pregame_dataset(
     unordered: list[PregameMatch] = []
     for source_id, player_match in player_by_source.items():
         structural = details[source_id]
+        if player_match.match_date != structural.start_date:
+            raise ValueError(f"{source_id}: player and structural first-date mismatch")
         teams = tuple(sorted(canonical_pregame_team(team) or team for team in player_match.teams))
         if len(teams) != 2:
             raise ValueError(f"{source_id}: expected exactly two canonical teams")
@@ -377,7 +394,8 @@ def load_pregame_dataset(
                 source_id=source_id,
                 zip_member=player_match.zip_member,
                 payload_sha256=player_match.payload_sha256,
-                match_date=player_match.match_date,
+                availability_date=structural.availability_date,
+                start_date=structural.start_date,
                 season_year=player_match.season,
                 season_label=structural.season_label,
                 team_a=team_a,
@@ -393,7 +411,7 @@ def load_pregame_dataset(
                 player_match=player_match,
             )
         )
-    ordered = sorted(unordered, key=lambda item: (item.match_date, item.source_id))
+    ordered = sorted(unordered, key=lambda item: (item.availability_date, item.source_id))
     matches = tuple(
         PregameMatch(**{**match.__dict__, "sequence": index + 1})
         for index, match in enumerate(ordered)
@@ -606,11 +624,11 @@ def _toss_features(match: PregameMatch) -> dict[str, float | None]:
 
 
 def build_pregame_feature_rows(matches: tuple[PregameMatch, ...]) -> FeatureConstructionResult:
-    """Construct strictly prior-date pregame rows, preserving missingness explicitly."""
+    """Construct strictly prior-availability-date pregame rows with explicit missingness."""
 
     by_date: dict[date, list[PregameMatch]] = defaultdict(list)
     for match in matches:
-        by_date[match.match_date].append(match)
+        by_date[match.availability_date].append(match)
 
     team_stats: dict[str, _TeamAccumulator] = {}
     player_stats: dict[str, _PlayerAccumulator] = {}
@@ -652,11 +670,11 @@ def build_pregame_feature_rows(matches: tuple[PregameMatch, ...]) -> FeatureCons
                     roster.player_ids if roster else (), player_stats, league
                 )
             recency_a = (
-                (match.match_date - lagged_rosters[match.team_a].match_date).days
+                (match.availability_date - lagged_rosters[match.team_a].availability_date).days
                 if lagged_rosters[match.team_a] is not None else None
             )
             recency_b = (
-                (match.match_date - lagged_rosters[match.team_b].match_date).days
+                (match.availability_date - lagged_rosters[match.team_b].availability_date).days
                 if lagged_rosters[match.team_b] is not None else None
             )
             causal_player = _roster_diff_features(
@@ -679,7 +697,9 @@ def build_pregame_feature_rows(matches: tuple[PregameMatch, ...]) -> FeatureCons
                     "source_id": match.source_id,
                     "zip_member": match.zip_member,
                     "payload_sha256": match.payload_sha256,
-                    "date": match.match_date.isoformat(),
+                    "date": match.start_date.isoformat(),
+                    "availability_date": match.availability_date.isoformat(),
+                    "multi_date_match": match.start_date != match.availability_date,
                     "season_year": match.season_year,
                     "season_label": match.season_label,
                     "team_a": match.team_a,
@@ -689,7 +709,9 @@ def build_pregame_feature_rows(matches: tuple[PregameMatch, ...]) -> FeatureCons
                     "outcome_status": match.outcome_status,
                     "outcome_detail": match.outcome_detail,
                     "delivery_count": match.delivery_count,
-                    "history_cutoff_rule": "matches dated strictly before target date only",
+                    "history_cutoff_rule": (
+                        "matches with availability date strictly before target availability date only"
+                    ),
                     "causal_features": causal_team | causal_player,
                     "noncausal_target_roster_features": target_roster_features,
                     "noncausal_toss_features": _toss_features(match),
@@ -701,7 +723,7 @@ def build_pregame_feature_rows(matches: tuple[PregameMatch, ...]) -> FeatureCons
                             if lagged_rosters[team] is None
                             else {
                                 "source_id": lagged_rosters[team].source_id,
-                                "date": lagged_rosters[team].match_date.isoformat(),
+                                "availability_date": lagged_rosters[team].availability_date.isoformat(),
                                 "player_count": len(lagged_rosters[team].player_ids),
                             }
                         )
@@ -754,7 +776,7 @@ def build_pregame_feature_rows(matches: tuple[PregameMatch, ...]) -> FeatureCons
                 if team_occurrences[team] == 1 and player_ids:
                     latest_roster[team] = _RosterReference(
                         source_id=match.source_id,
-                        match_date=match.match_date,
+                        availability_date=match.availability_date,
                         player_ids=player_ids,
                     )
                 elif team_occurrences[team] > 1:
@@ -768,8 +790,11 @@ def build_pregame_feature_rows(matches: tuple[PregameMatch, ...]) -> FeatureCons
     diagnostics = {
         "dates": len(by_date),
         "same_date_multi_match_dates": same_day_dates,
-        "same_day_history_policy": "excluded from target history; outcomes batch-applied only after the date ends",
-        "same_day_elo_policy": "simultaneous batch update from start-of-date ratings",
+        "multi_date_matches": sum(match.start_date != match.availability_date for match in matches),
+        "same_day_history_policy": (
+            "excluded from target history; outcomes batch-applied only after the availability date ends"
+        ),
+        "same_day_elo_policy": "simultaneous batch update from start-of-availability-date ratings",
         "season_boundary_elo_regressions": season_regressions,
         "season_boundary_elo_regression_fraction_retained": ELO_SEASON_REGRESSION,
         "ambiguous_same_day_team_rosters_not_used": ambiguous_same_day_rosters,
@@ -976,7 +1001,7 @@ def run_expanding_pregame_evaluation(
         raise ValueError("min_train_decisive_matches must be at least 2")
     rows_by_date: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
-        rows_by_date[str(row["date"])].append(row)
+        rows_by_date[str(row.get("availability_date", row["date"]))].append(row)
     dates = sorted(rows_by_date)
     model_keys = list(CAUSAL_MODEL_SPECS) + list(NONCAUSAL_MODEL_SPECS)
     predictions: dict[str, list[PredictionRecord]] = {key: [] for key in model_keys}
@@ -1044,8 +1069,8 @@ def run_expanding_pregame_evaluation(
                 "test_matches": len(test_rows),
                 "test_decisive_matches": sum(row["outcome_a"] is not None for row in test_rows),
                 "coefficient_refit_policy": (
-                    "fit once at block start using strictly earlier dates; feature state still updates "
-                    "with strictly prior dates inside the block"
+                    "fit once at block start using strictly earlier availability dates; feature state still updates "
+                    "with strictly prior availability dates inside the block"
                 ),
                 "fitted_models": {
                     key: {
@@ -1069,6 +1094,7 @@ def run_expanding_pregame_evaluation(
                     "sequence": row["sequence"],
                     "source_id": row["source_id"],
                     "date": row["date"],
+                    "availability_date": row.get("availability_date", row["date"]),
                     "season_label": row["season_label"],
                     "season_year": row["season_year"],
                     "team_a": row["team_a"],
@@ -1212,8 +1238,8 @@ def dataset_summary(dataset: PregameDataset) -> dict[str, Any]:
         "matches": len(dataset.matches),
         "decisive_matches": decisive,
         "no_result_matches": no_result,
-        "first_date": min(match.match_date for match in dataset.matches).isoformat(),
-        "last_date": max(match.match_date for match in dataset.matches).isoformat(),
+        "first_date": min(match.start_date for match in dataset.matches).isoformat(),
+        "last_date": max(match.start_date for match in dataset.matches).isoformat(),
         "season_labels": dict(sorted(by_season.items())),
         "teams": sorted({team for match in dataset.matches for team in (match.team_a, match.team_b)}),
         "unresolved_player_list_entries": dataset.unresolved_player_list_entries,
