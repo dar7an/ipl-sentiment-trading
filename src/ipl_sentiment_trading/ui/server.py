@@ -56,11 +56,15 @@ def analyze(
     bankroll: float = 1000.0,
     trace: bool = False,
 ) -> JSONResponse:
+    key_present = os.getenv("TYPESAFE_API_KEY") or os.getenv("JEV_API_KEY")
+    if sentiment == "jev" and not key_present:
+        return JSONResponse(
+            {"error": "sentiment='jev' requires TYPESAFE_API_KEY or JEV_API_KEY"},
+            status_code=400,
+        )
     decide = None
     trace_path: Path | None = None
-    if sentiment in {"auto", "jev"} and (
-        os.getenv("TYPESAFE_API_KEY") or os.getenv("JEV_API_KEY")
-    ):
+    if sentiment in {"auto", "jev"} and key_present:
         from ipl_sentiment_trading.jev.client import open_traced_client
 
         fd, raw = tempfile.mkstemp(prefix=f"jev_trace_{match}_", suffix=".jsonl")
