@@ -205,7 +205,7 @@ def test_activation_rejects_price_that_no_longer_supports_exact_order():
     _, outcome = submit_pending_order(book, machine)
     fill = machine.pending_orders[0].fill
     supportive_quote = synthetic_quote().model_copy(
-        update={"decimal": {TEAM_A: fill.decimal_odds + 0.01, TEAM_B: 2.0}}
+        update={"decimal": {TEAM_A: fill.quoted_decimal_odds + 0.01, TEAM_B: 2.0}}
     )
     supportive = machine.activate_due(
         replay_time=outcome.execution_time,
@@ -214,6 +214,29 @@ def test_activation_rejects_price_that_no_longer_supports_exact_order():
     )[0]
     assert supportive.fill is not None
     assert supportive.outcome.status in {"filled", "partially_filled"}
+
+
+def test_activation_rejects_slightly_shortened_raw_price_after_costs():
+    book = PaperBook(PARAMS)
+    machine = ExecutionStateMachine(book)
+    _, outcome = submit_pending_order(book, machine)
+    fill = machine.pending_orders[0].fill
+
+    slightly_shortened = synthetic_quote().model_copy(
+        update={"decimal": {TEAM_A: 1.77, TEAM_B: 2.0}}
+    )
+    assert slightly_shortened.decimal[TEAM_A] > fill.decimal_odds
+    assert slightly_shortened.decimal[TEAM_A] < fill.quoted_decimal_odds
+
+    transition = machine.activate_due(
+        replay_time=outcome.execution_time,
+        interval_name="slightly-shortened-price",
+        activation_quote=slightly_shortened,
+    )[0]
+
+    assert transition.fill is None
+    assert transition.outcome.status == "cancelled"
+    assert transition.outcome.reason == "activation-price-no-longer-supports-order"
 
 
 def test_pending_orders_do_not_pyramid_before_execution_and_resolve_conservatively():

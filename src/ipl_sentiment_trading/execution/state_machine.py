@@ -228,7 +228,14 @@ class ExecutionStateMachine:
             return "market-suspended-at-activation"
         if activation_quote is not None:
             activation_decimal = activation_quote.decimal.get(fill.team)
-            if activation_decimal is None or activation_decimal + 1e-9 < fill.decimal_odds:
+            # `fill.decimal_odds` is already cost-adjusted, so comparing raw
+            # activation odds against it would accept a slightly shortened raw
+            # price whose cost-adjusted value cannot support the proposed fill.
+            # Because the same cost model is monotone in raw odds, exact-term
+            # support is conservatively equivalent to requiring the original raw
+            # quoted price or better.
+            required_raw_decimal = fill.quoted_decimal_odds or fill.decimal_odds
+            if activation_decimal is None or activation_decimal + 1e-9 < required_raw_decimal:
                 return "activation-price-no-longer-supports-order"
         if self.book.has_open_on(fill.team):
             return "existing-open-position-at-execution"
