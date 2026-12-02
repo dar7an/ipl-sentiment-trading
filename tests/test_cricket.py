@@ -197,3 +197,28 @@ def test_reduced_over_allocation_is_not_fabricated_from_future_state():
     # remains an upper bound/lower bound pair rather than exact allocation knowledge.
     assert context["current_innings_legal_balls_remaining_upper_bound"] == 24
     assert context["current_innings_completion_fraction_lower_bound"] == 0.8
+
+
+def test_all_out_or_completed_chase_has_no_playable_nominal_balls_remaining():
+    base = {
+        "innings": 2,
+        "batting_team": "B",
+        "bowling_team": "A",
+        "innings_runs": 100,
+        "innings_wickets": 10,
+        "innings_legal_balls": 100,
+        "team_a_runs": 140,
+        "team_a_wickets": 7,
+        "team_a_legal_balls": 120,
+        "team_b_runs": 100,
+        "team_b_wickets": 10,
+        "team_b_legal_balls": 100,
+    }
+    all_out = derive_causal_cricket_context(CricketState(**base), team_a="A", team_b="B")
+    assert all_out["chase_legal_balls_remaining_upper_bound"] == 0
+    assert all_out["nominal_chase_required_run_rate_lower_bound"] is None
+
+    won = base | {"innings_runs": 141, "innings_wickets": 2, "team_b_runs": 141, "team_b_wickets": 2}
+    completed = derive_causal_cricket_context(CricketState(**won), team_a="A", team_b="B")
+    assert completed["chase_legal_balls_remaining_upper_bound"] == 0
+    assert completed["nominal_chase_required_run_rate_lower_bound"] == 0.0

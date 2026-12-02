@@ -170,6 +170,11 @@ def derive_causal_cricket_context(
         nominal_chase_runs_required = max(nominal_target_runs - chasing_score, 0)
         chase_balls_used = balls if chase_active else 0
         chase_balls_remaining = max(REGULATION_T20_LEGAL_BALLS - chase_balls_used, 0)
+        if chase_active and (
+            cricket.innings_wickets >= WICKETS_PER_INNINGS
+            or chasing_score >= nominal_target_runs
+        ):
+            chase_balls_remaining = 0
         chase_wickets_used = cricket.innings_wickets if chase_active else 0
         chase_wickets_in_hand = max(WICKETS_PER_INNINGS - chase_wickets_used, 0)
         if nominal_chase_runs_required == 0:
