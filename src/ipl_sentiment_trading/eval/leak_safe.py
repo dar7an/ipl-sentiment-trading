@@ -335,7 +335,7 @@ def walk_forward_splits(
             if result_available_time(match) < evaluation_start
         )
         if len(train) < min_train_matches:
-            train_end += step
+            train_end += 1
             continue
         fold = WalkForwardFold(
             index=index,

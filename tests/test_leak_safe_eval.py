@@ -139,6 +139,23 @@ def test_overlapping_match_results_are_not_used_for_training():
         )
 
 
+def test_overlap_scan_advances_one_match_until_a_valid_fold_exists():
+    matches = tiny_matches(6)
+    matches[1].result_available_time = matches[2].start_time + timedelta(hours=1)
+    folds = walk_forward_splits(
+        matches,
+        min_train_matches=2,
+        validation_matches=1,
+        test_matches=1,
+    )
+    assert folds
+    assert len(folds[0].train) >= 2
+    latest_train_result = max(
+        m.result_available_time or m.intervals[-1].end_time for m in folds[0].train
+    )
+    assert latest_train_result < folds[0].validation[0].start_time
+
+
 def test_analysis_adapter_removes_execution_and_disabled_text():
     from ipl_sentiment_trading.pipeline.analyze import analyze_match
 
@@ -147,6 +164,15 @@ def test_analysis_adapter_removes_execution_and_disabled_text():
     row = next(iv for iv in converted.intervals if iv.comments_used > 0)
     assert row.text_available is False
     assert "execution" not in row.features
+
+
+def test_match_44_terminal_proxy_censors_post_result_intervals():
+    from ipl_sentiment_trading.eval.corpus import evaluation_match_from_corpus
+
+    uncensored = evaluation_match_from_corpus(44, sentiment="none", censor_post_completion=False)
+    censored = evaluation_match_from_corpus(44, sentiment="none", censor_post_completion=True)
+    assert len(uncensored.intervals) - len(censored.intervals) == 3
+    assert "censored 3 terminal interval" in censored.source_notes[-1]
 
 
 def test_experiment_runs_without_raw_market_control_selected():

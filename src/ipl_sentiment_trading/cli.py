@@ -312,7 +312,66 @@ def build_parser() -> argparse.ArgumentParser:
     audit.add_argument("--format", choices=("json", "md"), default="json")
     audit.set_defaults(func=_cmd_audit_data)
 
+    wf = sub.add_parser("walkforward", help="Match-level walk-forward predictive experiment")
+    wf.add_argument("--output-dir", type=Path, default=Path("research-output"))
+    wf.add_argument("--stem", default="walkforward")
+    wf.add_argument("--sentiment", choices=("vader", "none"), default="vader")
+    wf.add_argument("--jobs", type=int, default=4)
+    wf.add_argument("--min-train-matches", type=int, default=20)
+    wf.add_argument("--validation-matches", type=int, default=5)
+    wf.add_argument("--test-matches", type=int, default=5)
+    wf.add_argument("--bootstrap-replicates", type=int, default=1000)
+    wf.add_argument("--include-post-completion", action="store_true",
+                    help="Legacy sensitivity mode: keep intervals at/after terminal-ball proxy")
+    wf.set_defaults(func=_cmd_walkforward)
+
     return parser
+
+
+def _cmd_walkforward(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.eval.corpus import evaluation_matches_from_corpus
+    from ipl_sentiment_trading.eval.experiment import run_walk_forward_experiment
+    from ipl_sentiment_trading.eval.research_report import write_experiment_reports
+
+    data_root = args.data_dir or _data_root_from_env()
+    matches = evaluation_matches_from_corpus(
+        data_root=data_root,
+        sentiment=args.sentiment,
+        censor_post_completion=not args.include_post_completion,
+        jobs=args.jobs,
+    )
+    result = run_walk_forward_experiment(
+        matches,
+        experiment_name=(
+            "frozen IPL 2024 walk-forward predictive baseline comparison "
+            f"({args.sentiment}, terminal-censored={not args.include_post_completion})"
+        ),
+        min_train_matches=args.min_train_matches,
+        validation_matches=args.validation_matches,
+        test_matches=args.test_matches,
+        bootstrap_replicates=args.bootstrap_replicates,
+    )
+    result = result.model_copy(
+        update={
+            "configuration": result.configuration
+            | {
+                "sentiment": args.sentiment,
+                "terminal_censoring": not args.include_post_completion,
+                "terminal_censoring_rule": (
+                    "drop intervals ending at or after terminal canonical ball updated_at"
+                ),
+                "corpus": "frozen IPL 2024 development/sabotage corpus",
+            }
+        }
+    )
+    paths = write_experiment_reports(result, args.output_dir, stem=args.stem)
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['json']}")
+    print(
+        f"matches={result.n_matches} folds={len(result.folds)} "
+        f"comparisons={len(result.comparisons)} warnings={len(result.warnings)}"
+    )
+    return 0
 
 
 def _cmd_eval(args: argparse.Namespace) -> int:
@@ -395,7 +454,7 @@ def main(argv: list[str] | None = None) -> None:
     load_dotenv()
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
-    if argv and argv[0] not in {"list", "analyze", "eval", "audit-data", "-h", "--help"}:
+    if argv and argv[0] not in {"list", "analyze", "eval", "audit-data", "walkforward", "-h", "--help"}:
         if len(argv) >= 2 and not argv[0].startswith("-") and not argv[1].startswith("-"):
             if argv[1].endswith(".md") or argv[1].endswith(".json"):
                 argv = [

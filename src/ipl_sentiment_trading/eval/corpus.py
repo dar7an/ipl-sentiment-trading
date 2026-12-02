@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime
 
-from ipl_sentiment_trading.corpus.loader import CorpusPaths, load_match
+from ipl_sentiment_trading.corpus.ball_order import canonical_ball_order
+from ipl_sentiment_trading.corpus.loader import CorpusPaths, available_match_ids, load_match
 from ipl_sentiment_trading.domain.models import CorpusMatch
 from ipl_sentiment_trading.eval.leak_safe import (
     EvaluationMatch,
@@ -22,8 +24,11 @@ def terminal_ball_update_time(match: CorpusMatch) -> datetime | None:
     disclosure-bearing censoring rule, not proof of exact match completion time.
     """
 
-    times = [ball.updated_at for ball in match.balls if ball.updated_at is not None]
-    return max(times) if times else None
+    ordered = canonical_ball_order(match.balls)
+    for ball in reversed(ordered):
+        if ball.updated_at is not None:
+            return ball.updated_at
+    return None
 
 
 def evaluation_match_from_corpus(
@@ -59,3 +64,40 @@ def evaluation_match_from_corpus(
             ),
         )
     return evaluation
+
+
+def _evaluation_worker(task) -> EvaluationMatch:
+    match_id, data_root, sentiment, censor_post_completion = task
+    try:
+        return evaluation_match_from_corpus(
+            match_id,
+            data_root=data_root,
+            sentiment=sentiment,
+            censor_post_completion=censor_post_completion,
+        )
+    except Exception as exc:
+        raise RuntimeError(f"failed to build evaluation input for match {match_id}") from exc
+
+
+def evaluation_matches_from_corpus(
+    *,
+    data_root=None,
+    sentiment: str = "vader",
+    censor_post_completion: bool = True,
+    jobs: int = 1,
+) -> list[EvaluationMatch]:
+    """Build evaluation inputs for every available frozen match.
+
+    Any load or replay exception is raised with the match id attached; failed
+    matches are never silently dropped from the evaluation denominator.
+    """
+
+    ids = available_match_ids(data_root)
+    tasks = [
+        (match_id, data_root, sentiment, censor_post_completion)
+        for match_id in ids
+    ]
+    if jobs <= 1:
+        return [_evaluation_worker(task) for task in tasks]
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        return list(pool.map(_evaluation_worker, tasks))
