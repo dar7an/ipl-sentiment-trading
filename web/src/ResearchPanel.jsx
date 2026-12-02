@@ -71,7 +71,7 @@ export default function ResearchPanel({ summary }) {
           <Row label="comment-provenance overlap" value={`${summary.reddit_comment_provenance_pilot?.comparison?.overlap_rows_clean_top_level_archive ?? '—'}/${summary.reddit_comment_provenance_pilot?.comparison?.frozen_rows_in_successful_sample_windows ?? '—'} sampled frozen rows`} />
           <Row label="all-season structural denominator" value={`${redditAll.denominator_match_count ?? reddit.denominator_match_count ?? '—'} matches`} />
           <Row label="not scanned" value={String(redditAll.coverage_state_counts?.['not-scanned'] ?? summary.reddit_census?.coverage_state_counts?.['not-scanned'] ?? 'not scanned')} />
-          <Row label="odds" value="no verified all-season source" />
+          <Row label="odds" value="no verified pregame or in-play source" />
           <Row label="ball clocks" value="Cricsheet quarantined" />
           <Row label="denominator evidence" value={`${summary.denominator_evidence?.captured_sources ?? '—'} captured / ${summary.denominator_evidence?.failed_sources ?? '—'} failed`} />
           <Row label="player-list joins" value={`${predictive.player_validated_joins ?? '—'}/${predictive.player_join_frozen_matches ?? '—'} validated`} />
