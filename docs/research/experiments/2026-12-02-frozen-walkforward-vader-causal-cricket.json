@@ -1,7 +1,7 @@
 {
   "schema_version": "leak-safe-eval/v1",
   "experiment_name": "frozen IPL 2024 walk-forward predictive baseline comparison (vader, terminal-censored=True)",
-  "generated_at": "2026-12-02T17:40:21.802040Z",
+  "generated_at": "2026-12-02T17:58:21.993085Z",
   "split_method": "expanding_match_level_walk_forward",
   "trading_metrics_included": false,
   "n_matches": 71,
@@ -31,7 +31,7 @@
       "corpus_fingerprint_algorithm": "sha256-over-relative-path-file-sha256-size-v1",
       "corpus_file_count": 213,
       "corpus_byte_size": 130832736,
-      "git_commit": "fcd149affcd16e30de593fdea8a1d94239f5e274",
+      "git_commit": "cfee8db585cafbab9e5edcba453a861342e8baa3",
       "git_dirty": false,
       "git_dirty_scope": "worktree excluding experiment output directory",
       "cli_argv": [
@@ -48,7 +48,7 @@
       "data_dir_env": null,
       "output_dir": "docs/research/experiments"
     },
-    "cricket_feature_version": "causal-target-context/v1",
+    "cricket_feature_version": "causal-target-context/v3",
     "cricket_allocation_rule": "120-ball regulation allocation used only as a causal upper bound; official reduced-over allocations are absent"
   },
   "assumptions": [
@@ -467,10 +467,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -485,10 +483,10 @@
             "scored_intervals": 220,
             "abstained_intervals": 12,
             "coverage": 0.9482758620689655,
-            "interval_brier": 0.27910298122198923,
-            "interval_log_loss": 0.7519154530683665,
-            "match_mean_brier": 0.27804271862574814,
-            "match_mean_log_loss": 0.7497664978872441
+            "interval_brier": 0.27880887507618296,
+            "interval_log_loss": 0.7513178200978746,
+            "match_mean_brier": 0.27775341549045557,
+            "match_mean_log_loss": 0.7491786635801923
           },
           "test": {
             "total_matches": 5,
@@ -497,10 +495,10 @@
             "scored_intervals": 224,
             "abstained_intervals": 10,
             "coverage": 0.9572649572649573,
-            "interval_brier": 0.2465357407033772,
-            "interval_log_loss": 0.6841055279901814,
-            "match_mean_brier": 0.2438138187293701,
-            "match_mean_log_loss": 0.6784092903131365
+            "interval_brier": 0.24636816938923858,
+            "interval_log_loss": 0.6837782339364087,
+            "match_mean_brier": 0.24364260822324446,
+            "match_mean_log_loss": 0.6780746271914329
           },
           "calibration_test": [
             {
@@ -531,41 +529,41 @@
               "lower": 0.3,
               "upper": 0.4,
               "n": 1,
-              "mean_predicted": 0.38557294572711964,
+              "mean_predicted": 0.3865489882939034,
               "observed_rate": 0.0,
-              "calibration_gap": -0.38557294572711964
+              "calibration_gap": -0.3865489882939034
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 24,
-              "mean_predicted": 0.4647203573834574,
+              "mean_predicted": 0.4643226242169095,
               "observed_rate": 0.0,
-              "calibration_gap": -0.4647203573834574
+              "calibration_gap": -0.4643226242169095
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 119,
-              "mean_predicted": 0.5682899824823802,
+              "mean_predicted": 0.5679296558929932,
               "observed_rate": 0.3445378151260504,
-              "calibration_gap": -0.22375216735632975
+              "calibration_gap": -0.22339184076694274
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 61,
-              "mean_predicted": 0.6290830873465048,
-              "observed_rate": 0.47540983606557374,
-              "calibration_gap": -0.153673251280931
+              "n": 62,
+              "mean_predicted": 0.6305340216230582,
+              "observed_rate": 0.4838709677419355,
+              "calibration_gap": -0.14666305388112266
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 19,
-              "mean_predicted": 0.7561444179860052,
+              "n": 18,
+              "mean_predicted": 0.7589659193321104,
               "observed_rate": 1.0,
-              "calibration_gap": 0.24385558201399482
+              "calibration_gap": 0.24103408066788956
             },
             {
               "lower": 0.8,
@@ -772,10 +770,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -790,10 +786,10 @@
             "scored_intervals": 220,
             "abstained_intervals": 12,
             "coverage": 0.9482758620689655,
-            "interval_brier": 0.24910053014170358,
-            "interval_log_loss": 0.6898510991323159,
-            "match_mean_brier": 0.24594059529335746,
-            "match_mean_log_loss": 0.6833217862142622
+            "interval_brier": 0.24891506002727118,
+            "interval_log_loss": 0.6894599120321725,
+            "match_mean_brier": 0.245762616015359,
+            "match_mean_log_loss": 0.6829469563143887
           },
           "test": {
             "total_matches": 5,
@@ -802,10 +798,10 @@
             "scored_intervals": 169,
             "abstained_intervals": 65,
             "coverage": 0.7222222222222222,
-            "interval_brier": 0.17552343493246608,
-            "interval_log_loss": 0.5342772679689943,
-            "match_mean_brier": 0.17362893204760413,
-            "match_mean_log_loss": 0.5298323820968984
+            "interval_brier": 0.17533212545538454,
+            "interval_log_loss": 0.5339014905501005,
+            "match_mean_brier": 0.17344010981666977,
+            "match_mean_log_loss": 0.5294618485696909
           },
           "calibration_test": [
             {
@@ -828,57 +824,57 @@
               "lower": 0.2,
               "upper": 0.3,
               "n": 1,
-              "mean_predicted": 0.25612409960635424,
+              "mean_predicted": 0.2563929300193994,
               "observed_rate": 0.0,
-              "calibration_gap": -0.25612409960635424
+              "calibration_gap": -0.2563929300193994
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 25,
-              "mean_predicted": 0.3626249630669692,
+              "mean_predicted": 0.3626615284215716,
               "observed_rate": 0.0,
-              "calibration_gap": -0.3626249630669692
+              "calibration_gap": -0.3626615284215716
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 27,
-              "mean_predicted": 0.4570976454007527,
+              "mean_predicted": 0.4562912708386107,
               "observed_rate": 0.0,
-              "calibration_gap": -0.4570976454007527
+              "calibration_gap": -0.4562912708386107
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 71,
-              "mean_predicted": 0.558268161896447,
-              "observed_rate": 0.5492957746478874,
-              "calibration_gap": -0.008972387248559643
+              "n": 68,
+              "mean_predicted": 0.5565426401946294,
+              "observed_rate": 0.5294117647058824,
+              "calibration_gap": -0.02713087548874704
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 23,
-              "mean_predicted": 0.6569041770176518,
+              "n": 25,
+              "mean_predicted": 0.6481726241546316,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3430958229823482
+              "calibration_gap": 0.3518273758453684
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 5,
-              "mean_predicted": 0.74320573834737,
+              "n": 6,
+              "mean_predicted": 0.7361899462001193,
               "observed_rate": 1.0,
-              "calibration_gap": 0.25679426165263
+              "calibration_gap": 0.26381005379988065
             },
             {
               "lower": 0.8,
               "upper": 0.9,
               "n": 17,
-              "mean_predicted": 0.8304241751040762,
+              "mean_predicted": 0.8301532413890856,
               "observed_rate": 1.0,
-              "calibration_gap": 0.16957582489592382
+              "calibration_gap": 0.16984675861091436
             },
             {
               "lower": 0.9,
@@ -946,10 +942,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
               "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed",
               "text_signal_quality"
             ],
             "newton_iterations": 4,
@@ -965,10 +959,10 @@
             "scored_intervals": 220,
             "abstained_intervals": 12,
             "coverage": 0.9482758620689655,
-            "interval_brier": 0.25381934543433127,
-            "interval_log_loss": 0.6999153589400948,
-            "match_mean_brier": 0.25151337980419824,
-            "match_mean_log_loss": 0.6951171248794714
+            "interval_brier": 0.25357961606685103,
+            "interval_log_loss": 0.699408776031994,
+            "match_mean_brier": 0.25128355138899344,
+            "match_mean_log_loss": 0.694631496774822
           },
           "test": {
             "total_matches": 5,
@@ -977,10 +971,10 @@
             "scored_intervals": 169,
             "abstained_intervals": 65,
             "coverage": 0.7222222222222222,
-            "interval_brier": 0.18802781996452816,
-            "interval_log_loss": 0.5589097278933887,
-            "match_mean_brier": 0.18592938027144298,
-            "match_mean_log_loss": 0.5539594046970935
+            "interval_brier": 0.18787086998674407,
+            "interval_log_loss": 0.5585981116605834,
+            "match_mean_brier": 0.18577772365466616,
+            "match_mean_log_loss": 0.553657361379219
           },
           "calibration_test": [
             {
@@ -1003,57 +997,57 @@
               "lower": 0.2,
               "upper": 0.3,
               "n": 1,
-              "mean_predicted": 0.287907157531969,
+              "mean_predicted": 0.28845123500406666,
               "observed_rate": 0.0,
-              "calibration_gap": -0.287907157531969
+              "calibration_gap": -0.28845123500406666
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 10,
-              "mean_predicted": 0.3695679305711913,
+              "mean_predicted": 0.3695418640778653,
               "observed_rate": 0.0,
-              "calibration_gap": -0.3695679305711913
+              "calibration_gap": -0.3695418640778653
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 30,
-              "mean_predicted": 0.44901137290249726,
-              "observed_rate": 0.03333333333333333,
-              "calibration_gap": -0.41567803956916394
+              "n": 31,
+              "mean_predicted": 0.4500127829414562,
+              "observed_rate": 0.03225806451612903,
+              "calibration_gap": -0.4177547184253272
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 70,
-              "mean_predicted": 0.5545914979472291,
-              "observed_rate": 0.44285714285714284,
-              "calibration_gap": -0.11173435509008622
+              "n": 68,
+              "mean_predicted": 0.5550958293938117,
+              "observed_rate": 0.4411764705882353,
+              "calibration_gap": -0.11391935880557646
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 31,
-              "mean_predicted": 0.6449739504410075,
-              "observed_rate": 0.8064516129032258,
-              "calibration_gap": 0.16147766246221829
+              "n": 32,
+              "mean_predicted": 0.64318871245039,
+              "observed_rate": 0.8125,
+              "calibration_gap": 0.16931128754961
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 9,
-              "mean_predicted": 0.7324577996802827,
+              "mean_predicted": 0.7327348708574195,
               "observed_rate": 1.0,
-              "calibration_gap": 0.2675422003197173
+              "calibration_gap": 0.2672651291425805
             },
             {
               "lower": 0.8,
               "upper": 0.9,
               "n": 18,
-              "mean_predicted": 0.8391568199613852,
+              "mean_predicted": 0.8390557256543935,
               "observed_rate": 1.0,
-              "calibration_gap": 0.16084318003861475
+              "calibration_gap": 0.16094427434560654
             },
             {
               "lower": 0.9,
@@ -1457,10 +1451,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -1475,10 +1467,10 @@
             "scored_intervals": 224,
             "abstained_intervals": 10,
             "coverage": 0.9572649572649573,
-            "interval_brier": 0.22436863244254204,
-            "interval_log_loss": 0.6400404252888707,
-            "match_mean_brier": 0.22194025993653593,
-            "match_mean_log_loss": 0.6350779256371483
+            "interval_brier": 0.22413437143337597,
+            "interval_log_loss": 0.6395871443088127,
+            "match_mean_brier": 0.22170459080390373,
+            "match_mean_log_loss": 0.6346227730780748
           },
           "test": {
             "total_matches": 5,
@@ -1487,10 +1479,10 @@
             "scored_intervals": 186,
             "abstained_intervals": 63,
             "coverage": 0.7469879518072289,
-            "interval_brier": 0.20806229993547937,
-            "interval_log_loss": 0.6076159568572248,
-            "match_mean_brier": 0.2068185543269304,
-            "match_mean_log_loss": 0.6050254513370008
+            "interval_brier": 0.20819037518578962,
+            "interval_log_loss": 0.6079044964655463,
+            "match_mean_brier": 0.20692726256493776,
+            "match_mean_log_loss": 0.605277905615811
           },
           "calibration_test": [
             {
@@ -1521,41 +1513,41 @@
               "lower": 0.3,
               "upper": 0.4,
               "n": 6,
-              "mean_predicted": 0.36258128082937874,
+              "mean_predicted": 0.3603011420502774,
               "observed_rate": 0.0,
-              "calibration_gap": -0.36258128082937874
+              "calibration_gap": -0.3603011420502774
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 50,
-              "mean_predicted": 0.4711278291113954,
-              "observed_rate": 0.48,
-              "calibration_gap": 0.008872170888604591
+              "n": 53,
+              "mean_predicted": 0.4728763607065898,
+              "observed_rate": 0.49056603773584906,
+              "calibration_gap": 0.017689677029259276
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 106,
-              "mean_predicted": 0.5380616640864999,
-              "observed_rate": 0.8773584905660378,
-              "calibration_gap": 0.33929682647953785
+              "n": 101,
+              "mean_predicted": 0.538058918017684,
+              "observed_rate": 0.8811881188118812,
+              "calibration_gap": 0.3431292007941972
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 22,
-              "mean_predicted": 0.6528774687839765,
+              "n": 25,
+              "mean_predicted": 0.6490502817189779,
               "observed_rate": 1.0,
-              "calibration_gap": 0.34712253121602354
+              "calibration_gap": 0.35094971828102206
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 2,
-              "mean_predicted": 0.7412989990008205,
+              "n": 1,
+              "mean_predicted": 0.7553510768167305,
               "observed_rate": 1.0,
-              "calibration_gap": 0.2587010009991795
+              "calibration_gap": 0.24464892318326947
             },
             {
               "lower": 0.8,
@@ -1762,10 +1754,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -1780,10 +1770,10 @@
             "scored_intervals": 169,
             "abstained_intervals": 65,
             "coverage": 0.7222222222222222,
-            "interval_brier": 0.17066763538937962,
-            "interval_log_loss": 0.5262990268286455,
-            "match_mean_brier": 0.16863227797035052,
-            "match_mean_log_loss": 0.5218405075704854
+            "interval_brier": 0.1704158655638349,
+            "interval_log_loss": 0.5258025290091959,
+            "match_mean_brier": 0.16837847754458815,
+            "match_mean_log_loss": 0.5213421867035409
           },
           "test": {
             "total_matches": 5,
@@ -1792,10 +1782,10 @@
             "scored_intervals": 186,
             "abstained_intervals": 63,
             "coverage": 0.7469879518072289,
-            "interval_brier": 0.1739266354112229,
-            "interval_log_loss": 0.5352600370411417,
-            "match_mean_brier": 0.17228710502477707,
-            "match_mean_log_loss": 0.5317002444407481
+            "interval_brier": 0.17408440540416859,
+            "interval_log_loss": 0.5356067392441779,
+            "match_mean_brier": 0.17242667608595558,
+            "match_mean_log_loss": 0.5320127289142862
           },
           "calibration_test": [
             {
@@ -1818,57 +1808,57 @@
               "lower": 0.2,
               "upper": 0.3,
               "n": 6,
-              "mean_predicted": 0.24755768136807635,
+              "mean_predicted": 0.2458433588722815,
               "observed_rate": 0.0,
-              "calibration_gap": -0.24755768136807635
+              "calibration_gap": -0.2458433588722815
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 8,
-              "mean_predicted": 0.35709176562704203,
+              "mean_predicted": 0.3555920071911644,
               "observed_rate": 0.125,
-              "calibration_gap": -0.23209176562704203
+              "calibration_gap": -0.2305920071911644
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 34,
-              "mean_predicted": 0.4600668352955019,
-              "observed_rate": 0.23529411764705882,
-              "calibration_gap": -0.2247727176484431
+              "n": 35,
+              "mean_predicted": 0.46136200634727614,
+              "observed_rate": 0.2571428571428571,
+              "calibration_gap": -0.20421914920441903
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 81,
-              "mean_predicted": 0.5507618151295754,
-              "observed_rate": 0.9259259259259259,
-              "calibration_gap": 0.3751641107963505
+              "n": 80,
+              "mean_predicted": 0.5511316359433215,
+              "observed_rate": 0.925,
+              "calibration_gap": 0.37386836405667856
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 43,
-              "mean_predicted": 0.646550355107806,
+              "mean_predicted": 0.6467151750367093,
               "observed_rate": 1.0,
-              "calibration_gap": 0.353449644892194
+              "calibration_gap": 0.3532848249632907
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 13,
-              "mean_predicted": 0.7459638376616563,
+              "mean_predicted": 0.7442639257596102,
               "observed_rate": 1.0,
-              "calibration_gap": 0.2540361623383437
+              "calibration_gap": 0.2557360742403898
             },
             {
               "lower": 0.8,
               "upper": 0.9,
               "n": 1,
-              "mean_predicted": 0.837391599417424,
+              "mean_predicted": 0.836062366943926,
               "observed_rate": 1.0,
-              "calibration_gap": 0.16260840058257597
+              "calibration_gap": 0.163937633056074
             },
             {
               "lower": 0.9,
@@ -1936,10 +1926,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
               "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed",
               "text_signal_quality"
             ],
             "newton_iterations": 4,
@@ -1955,10 +1943,10 @@
             "scored_intervals": 169,
             "abstained_intervals": 65,
             "coverage": 0.7222222222222222,
-            "interval_brier": 0.1767883216741527,
-            "interval_log_loss": 0.5389407445417111,
-            "match_mean_brier": 0.17459665234325294,
-            "match_mean_log_loss": 0.5341087281299167
+            "interval_brier": 0.1765826845712125,
+            "interval_log_loss": 0.5385341961584313,
+            "match_mean_brier": 0.17439031287408577,
+            "match_mean_log_loss": 0.5337013913100536
           },
           "test": {
             "total_matches": 5,
@@ -1967,10 +1955,10 @@
             "scored_intervals": 186,
             "abstained_intervals": 63,
             "coverage": 0.7469879518072289,
-            "interval_brier": 0.17558761024201663,
-            "interval_log_loss": 0.5384886801601632,
-            "match_mean_brier": 0.17385825618229472,
-            "match_mean_log_loss": 0.5347303625689686
+            "interval_brier": 0.1757383226356418,
+            "interval_log_loss": 0.5388241382980711,
+            "match_mean_brier": 0.17398708358016535,
+            "match_mean_log_loss": 0.5350251854436596
           },
           "calibration_test": [
             {
@@ -1993,57 +1981,57 @@
               "lower": 0.2,
               "upper": 0.3,
               "n": 6,
-              "mean_predicted": 0.2417523305289387,
+              "mean_predicted": 0.24003265095349413,
               "observed_rate": 0.0,
-              "calibration_gap": -0.2417523305289387
+              "calibration_gap": -0.24003265095349413
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 14,
-              "mean_predicted": 0.3653846259624671,
+              "mean_predicted": 0.36411211270927224,
               "observed_rate": 0.21428571428571427,
-              "calibration_gap": -0.15109891167675285
+              "calibration_gap": -0.14982639842355797
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 30,
-              "mean_predicted": 0.45565281764592747,
+              "mean_predicted": 0.45534229874637405,
               "observed_rate": 0.3333333333333333,
-              "calibration_gap": -0.12231948431259415
+              "calibration_gap": -0.12200896541304074
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 81,
-              "mean_predicted": 0.5487255995365189,
-              "observed_rate": 0.9012345679012346,
-              "calibration_gap": 0.3525089683647157
+              "n": 80,
+              "mean_predicted": 0.5477302940074178,
+              "observed_rate": 0.9,
+              "calibration_gap": 0.3522697059925822
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 38,
-              "mean_predicted": 0.6395720166687144,
+              "n": 39,
+              "mean_predicted": 0.6395665386350553,
               "observed_rate": 1.0,
-              "calibration_gap": 0.36042798333128556
+              "calibration_gap": 0.3604334613649447
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 15,
-              "mean_predicted": 0.7390096920227452,
+              "mean_predicted": 0.7367021419697685,
               "observed_rate": 1.0,
-              "calibration_gap": 0.26099030797725475
+              "calibration_gap": 0.26329785803023154
             },
             {
               "lower": 0.8,
               "upper": 0.9,
               "n": 2,
-              "mean_predicted": 0.8256240778507982,
+              "mean_predicted": 0.8239538977826831,
               "observed_rate": 1.0,
-              "calibration_gap": 0.17437592214920183
+              "calibration_gap": 0.17604610221731687
             },
             {
               "lower": 0.9,
@@ -2451,10 +2439,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -2469,10 +2455,10 @@
             "scored_intervals": 186,
             "abstained_intervals": 63,
             "coverage": 0.7469879518072289,
-            "interval_brier": 0.20719902310544946,
-            "interval_log_loss": 0.6058216209839374,
-            "match_mean_brier": 0.20584525234102702,
-            "match_mean_log_loss": 0.6030052440487995
+            "interval_brier": 0.2073512575024774,
+            "interval_log_loss": 0.6061358133880415,
+            "match_mean_brier": 0.20598189225545419,
+            "match_mean_log_loss": 0.6032899685537986
           },
           "test": {
             "total_matches": 5,
@@ -2481,10 +2467,10 @@
             "scored_intervals": 231,
             "abstained_intervals": 10,
             "coverage": 0.9585062240663901,
-            "interval_brier": 0.22413975225526608,
-            "interval_log_loss": 0.6405837356989766,
-            "match_mean_brier": 0.2232362572363226,
-            "match_mean_log_loss": 0.6387537386595709
+            "interval_brier": 0.22423068934378712,
+            "interval_log_loss": 0.6407628104448952,
+            "match_mean_brier": 0.22332654968321788,
+            "match_mean_log_loss": 0.6389322506180357
           },
           "calibration_test": [
             {
@@ -2514,42 +2500,42 @@
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 19,
-              "mean_predicted": 0.37243740620678806,
+              "n": 18,
+              "mean_predicted": 0.3706130272481257,
               "observed_rate": 0.0,
-              "calibration_gap": -0.37243740620678806
+              "calibration_gap": -0.3706130272481257
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 80,
-              "mean_predicted": 0.4665908853975643,
-              "observed_rate": 0.1625,
-              "calibration_gap": -0.30409088539756435
+              "n": 79,
+              "mean_predicted": 0.46483393992188615,
+              "observed_rate": 0.1518987341772152,
+              "calibration_gap": -0.31293520574467093
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 123,
-              "mean_predicted": 0.5407820636055339,
-              "observed_rate": 0.5609756097560976,
-              "calibration_gap": 0.02019354615056368
+              "n": 128,
+              "mean_predicted": 0.5415606977110975,
+              "observed_rate": 0.5625,
+              "calibration_gap": 0.020939302288902506
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 8,
-              "mean_predicted": 0.6136176038551561,
-              "observed_rate": 0.875,
-              "calibration_gap": 0.26138239614484393
+              "n": 5,
+              "mean_predicted": 0.6193103002502643,
+              "observed_rate": 1.0,
+              "calibration_gap": 0.38068969974973565
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 1,
-              "mean_predicted": 0.7881139696042802,
+              "mean_predicted": 0.7871135307863337,
               "observed_rate": 1.0,
-              "calibration_gap": 0.21188603039571985
+              "calibration_gap": 0.21288646921366627
             },
             {
               "lower": 0.8,
@@ -2756,10 +2742,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -2774,10 +2758,10 @@
             "scored_intervals": 186,
             "abstained_intervals": 63,
             "coverage": 0.7469879518072289,
-            "interval_brier": 0.17173090023375479,
-            "interval_log_loss": 0.530439240389326,
-            "match_mean_brier": 0.17001488205875104,
-            "match_mean_log_loss": 0.526702748269283
+            "interval_brier": 0.1719165586970664,
+            "interval_log_loss": 0.5308139358872138,
+            "match_mean_brier": 0.17018629202777172,
+            "match_mean_log_loss": 0.5270502396129128
           },
           "test": {
             "total_matches": 5,
@@ -2786,10 +2770,10 @@
             "scored_intervals": 227,
             "abstained_intervals": 14,
             "coverage": 0.941908713692946,
-            "interval_brier": 0.2171936116442349,
-            "interval_log_loss": 0.6243765440258779,
-            "match_mean_brier": 0.21548502457235597,
-            "match_mean_log_loss": 0.62089301998744
+            "interval_brier": 0.21725900746075538,
+            "interval_log_loss": 0.6245102435355029,
+            "match_mean_brier": 0.21553990515736804,
+            "match_mean_log_loss": 0.6210075628740948
           },
           "calibration_test": [
             {
@@ -2804,49 +2788,49 @@
               "lower": 0.1,
               "upper": 0.2,
               "n": 6,
-              "mean_predicted": 0.18945522824872388,
+              "mean_predicted": 0.1884518262093601,
               "observed_rate": 0.0,
-              "calibration_gap": -0.18945522824872388
+              "calibration_gap": -0.1884518262093601
             },
             {
               "lower": 0.2,
               "upper": 0.3,
               "n": 6,
-              "mean_predicted": 0.27440918482904203,
+              "mean_predicted": 0.2741779979925833,
               "observed_rate": 0.0,
-              "calibration_gap": -0.27440918482904203
+              "calibration_gap": -0.2741779979925833
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 35,
-              "mean_predicted": 0.3495413100020121,
+              "mean_predicted": 0.3492899483043065,
               "observed_rate": 0.0,
-              "calibration_gap": -0.3495413100020121
+              "calibration_gap": -0.3492899483043065
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 68,
-              "mean_predicted": 0.4710557617847361,
+              "mean_predicted": 0.471190290351734,
               "observed_rate": 0.39705882352941174,
-              "calibration_gap": -0.07399693825532438
+              "calibration_gap": -0.07413146682232225
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 66,
-              "mean_predicted": 0.5421626818241306,
+              "mean_predicted": 0.5421015375062013,
               "observed_rate": 0.5,
-              "calibration_gap": -0.04216268182413063
+              "calibration_gap": -0.04210153750620127
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 46,
-              "mean_predicted": 0.6395049978017242,
+              "mean_predicted": 0.6393639076999588,
               "observed_rate": 0.5652173913043478,
-              "calibration_gap": -0.07428760649737642
+              "calibration_gap": -0.07414651639561098
             },
             {
               "lower": 0.7,
@@ -2930,10 +2914,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
               "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed",
               "text_signal_quality"
             ],
             "newton_iterations": 4,
@@ -2949,10 +2931,10 @@
             "scored_intervals": 186,
             "abstained_intervals": 63,
             "coverage": 0.7469879518072289,
-            "interval_brier": 0.1695661857542826,
-            "interval_log_loss": 0.5256610457016148,
-            "match_mean_brier": 0.16768529052579867,
-            "match_mean_log_loss": 0.5215628303557056
+            "interval_brier": 0.16974489687909042,
+            "interval_log_loss": 0.526017235450351,
+            "match_mean_brier": 0.16784536849283366,
+            "match_mean_log_loss": 0.5218840723684505
           },
           "test": {
             "total_matches": 5,
@@ -2961,10 +2943,10 @@
             "scored_intervals": 220,
             "abstained_intervals": 21,
             "coverage": 0.9128630705394191,
-            "interval_brier": 0.2139068455610051,
-            "interval_log_loss": 0.6169692629181137,
-            "match_mean_brier": 0.21295331397277253,
-            "match_mean_log_loss": 0.6150984212747904
+            "interval_brier": 0.2139404103415079,
+            "interval_log_loss": 0.6170164892972475,
+            "match_mean_brier": 0.21295147649038992,
+            "match_mean_log_loss": 0.6150792034641438
           },
           "calibration_test": [
             {
@@ -2979,49 +2961,49 @@
               "lower": 0.1,
               "upper": 0.2,
               "n": 7,
-              "mean_predicted": 0.1828899666586151,
+              "mean_predicted": 0.1818863457432469,
               "observed_rate": 0.0,
-              "calibration_gap": -0.1828899666586151
+              "calibration_gap": -0.1818863457432469
             },
             {
               "lower": 0.2,
               "upper": 0.3,
               "n": 10,
-              "mean_predicted": 0.276432959767001,
+              "mean_predicted": 0.27586430181872346,
               "observed_rate": 0.0,
-              "calibration_gap": -0.276432959767001
+              "calibration_gap": -0.27586430181872346
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 35,
-              "mean_predicted": 0.340123748230345,
+              "mean_predicted": 0.340022554743979,
               "observed_rate": 0.05714285714285714,
-              "calibration_gap": -0.28298089108748786
+              "calibration_gap": -0.28287969760112186
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 71,
-              "mean_predicted": 0.4606065862103273,
-              "observed_rate": 0.4084507042253521,
-              "calibration_gap": -0.05215588198497517
+              "n": 72,
+              "mean_predicted": 0.4611879185642122,
+              "observed_rate": 0.4027777777777778,
+              "calibration_gap": -0.05841014078643442
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 61,
-              "mean_predicted": 0.5413234300830906,
+              "mean_predicted": 0.543350458703908,
               "observed_rate": 0.45901639344262296,
-              "calibration_gap": -0.08230703664046762
+              "calibration_gap": -0.08433406526128501
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 36,
-              "mean_predicted": 0.6348189281860077,
-              "observed_rate": 0.5555555555555556,
-              "calibration_gap": -0.07926337263045213
+              "n": 35,
+              "mean_predicted": 0.6350245653389087,
+              "observed_rate": 0.5714285714285714,
+              "calibration_gap": -0.06359599391033732
             },
             {
               "lower": 0.7,
@@ -3450,10 +3432,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -3468,10 +3448,10 @@
             "scored_intervals": 231,
             "abstained_intervals": 10,
             "coverage": 0.9585062240663901,
-            "interval_brier": 0.22404891498739762,
-            "interval_log_loss": 0.6404020250500055,
-            "match_mean_brier": 0.22328908443774867,
-            "match_mean_log_loss": 0.6388637131398421
+            "interval_brier": 0.22412154725291172,
+            "interval_log_loss": 0.6405438803829883,
+            "match_mean_brier": 0.22335788630863845,
+            "match_mean_log_loss": 0.6389984018754062
           },
           "test": {
             "total_matches": 5,
@@ -3480,10 +3460,10 @@
             "scored_intervals": 225,
             "abstained_intervals": 10,
             "coverage": 0.9574468085106383,
-            "interval_brier": 0.23875599968030162,
-            "interval_log_loss": 0.6703408082201755,
-            "match_mean_brier": 0.24144586226294418,
-            "match_mean_log_loss": 0.6758031140351165
+            "interval_brier": 0.238863035037621,
+            "interval_log_loss": 0.6705988196396645,
+            "match_mean_brier": 0.24157032671588757,
+            "match_mean_log_loss": 0.676097553767588
           },
           "calibration_test": [
             {
@@ -3521,26 +3501,26 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 45,
-              "mean_predicted": 0.4775887450284625,
-              "observed_rate": 0.13333333333333333,
-              "calibration_gap": -0.3442554116951292
+              "n": 46,
+              "mean_predicted": 0.4776451225696618,
+              "observed_rate": 0.13043478260869565,
+              "calibration_gap": -0.3472103399609662
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 144,
-              "mean_predicted": 0.5418685150662356,
-              "observed_rate": 0.4652777777777778,
-              "calibration_gap": -0.07659073728845778
+              "n": 143,
+              "mean_predicted": 0.5423577316051621,
+              "observed_rate": 0.46853146853146854,
+              "calibration_gap": -0.07382626307369355
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 36,
-              "mean_predicted": 0.641018308548954,
+              "mean_predicted": 0.6422807100886573,
               "observed_rate": 0.6944444444444444,
-              "calibration_gap": 0.05342613589549039
+              "calibration_gap": 0.05216373435578714
             },
             {
               "lower": 0.7,
@@ -3757,10 +3737,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -3775,10 +3753,10 @@
             "scored_intervals": 227,
             "abstained_intervals": 14,
             "coverage": 0.941908713692946,
-            "interval_brier": 0.21870182172411914,
-            "interval_log_loss": 0.6275998621381962,
-            "match_mean_brier": 0.2165269968293514,
-            "match_mean_log_loss": 0.6231514900410337
+            "interval_brier": 0.21876317617084118,
+            "interval_log_loss": 0.6277325339764367,
+            "match_mean_brier": 0.21657701107444638,
+            "match_mean_log_loss": 0.6232628557907182
           },
           "test": {
             "total_matches": 5,
@@ -3787,10 +3765,10 @@
             "scored_intervals": 225,
             "abstained_intervals": 10,
             "coverage": 0.9574468085106383,
-            "interval_brier": 0.239339240943039,
-            "interval_log_loss": 0.6711037732264418,
-            "match_mean_brier": 0.2438388352292973,
-            "match_mean_log_loss": 0.6804562986501071
+            "interval_brier": 0.23940483737421048,
+            "interval_log_loss": 0.6713681609811287,
+            "match_mean_brier": 0.24392413796925053,
+            "match_mean_log_loss": 0.6807599307896491
           },
           "calibration_test": [
             {
@@ -3821,49 +3799,49 @@
               "lower": 0.3,
               "upper": 0.4,
               "n": 6,
-              "mean_predicted": 0.3433675204744598,
+              "mean_predicted": 0.3416566648657314,
               "observed_rate": 0.0,
-              "calibration_gap": -0.3433675204744598
+              "calibration_gap": -0.3416566648657314
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 35,
-              "mean_predicted": 0.4707801826285129,
-              "observed_rate": 0.2,
-              "calibration_gap": -0.2707801826285129
+              "n": 36,
+              "mean_predicted": 0.47119153652787304,
+              "observed_rate": 0.19444444444444445,
+              "calibration_gap": -0.2767470920834286
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 95,
-              "mean_predicted": 0.5546620707404746,
-              "observed_rate": 0.35789473684210527,
-              "calibration_gap": -0.1967673338983693
+              "n": 92,
+              "mean_predicted": 0.5545438221319459,
+              "observed_rate": 0.34782608695652173,
+              "calibration_gap": -0.20671773517542413
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 53,
-              "mean_predicted": 0.646237975629593,
-              "observed_rate": 0.5283018867924528,
-              "calibration_gap": -0.11793608883714013
+              "n": 58,
+              "mean_predicted": 0.6477099616014941,
+              "observed_rate": 0.5689655172413793,
+              "calibration_gap": -0.07874444436011474
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 35,
-              "mean_predicted": 0.7311943297093063,
-              "observed_rate": 0.8,
-              "calibration_gap": 0.06880567029069373
+              "n": 32,
+              "mean_predicted": 0.7347889827923109,
+              "observed_rate": 0.78125,
+              "calibration_gap": 0.04646101720768914
             },
             {
               "lower": 0.8,
               "upper": 0.9,
               "n": 1,
-              "mean_predicted": 0.8137323613134225,
+              "mean_predicted": 0.8133920366065748,
               "observed_rate": 1.0,
-              "calibration_gap": 0.18626763868657747
+              "calibration_gap": 0.18660796339342522
             },
             {
               "lower": 0.9,
@@ -3931,10 +3909,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
               "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed",
               "text_signal_quality"
             ],
             "newton_iterations": 4,
@@ -3950,10 +3926,10 @@
             "scored_intervals": 220,
             "abstained_intervals": 21,
             "coverage": 0.9128630705394191,
-            "interval_brier": 0.2156488235484248,
-            "interval_log_loss": 0.6207475724763112,
-            "match_mean_brier": 0.21355976558316184,
-            "match_mean_log_loss": 0.616547706306453
+            "interval_brier": 0.21568560853154015,
+            "interval_log_loss": 0.6208083626232821,
+            "match_mean_brier": 0.21356315250013977,
+            "match_mean_log_loss": 0.6165451958953861
           },
           "test": {
             "total_matches": 5,
@@ -3962,10 +3938,10 @@
             "scored_intervals": 225,
             "abstained_intervals": 10,
             "coverage": 0.9574468085106383,
-            "interval_brier": 0.23885531219385595,
-            "interval_log_loss": 0.6694487968015691,
-            "match_mean_brier": 0.2439487371869437,
-            "match_mean_log_loss": 0.6800605723485892
+            "interval_brier": 0.2389492727951387,
+            "interval_log_loss": 0.6697875770901643,
+            "match_mean_brier": 0.24407034513296352,
+            "match_mean_log_loss": 0.6804552664955934
           },
           "calibration_test": [
             {
@@ -3996,49 +3972,49 @@
               "lower": 0.3,
               "upper": 0.4,
               "n": 6,
-              "mean_predicted": 0.362753051624117,
+              "mean_predicted": 0.3609682463093608,
               "observed_rate": 0.0,
-              "calibration_gap": -0.362753051624117
+              "calibration_gap": -0.3609682463093608
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 33,
-              "mean_predicted": 0.4743381103396081,
+              "mean_predicted": 0.47399934323304943,
               "observed_rate": 0.21212121212121213,
-              "calibration_gap": -0.262216898218396
+              "calibration_gap": -0.26187813111183733
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 91,
-              "mean_predicted": 0.5530632958057158,
+              "mean_predicted": 0.5534874708337463,
               "observed_rate": 0.31868131868131866,
-              "calibration_gap": -0.23438197712439712
+              "calibration_gap": -0.23480615215242762
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 60,
-              "mean_predicted": 0.6444157889274702,
+              "mean_predicted": 0.6446429457610044,
               "observed_rate": 0.55,
-              "calibration_gap": -0.09441578892747016
+              "calibration_gap": -0.0946429457610044
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 34,
-              "mean_predicted": 0.7424578926490163,
+              "mean_predicted": 0.7432479670846596,
               "observed_rate": 0.8235294117647058,
-              "calibration_gap": 0.08107151911568955
+              "calibration_gap": 0.08028144468004628
             },
             {
               "lower": 0.8,
               "upper": 0.9,
               "n": 1,
-              "mean_predicted": 0.8031973918799256,
+              "mean_predicted": 0.8026531219805307,
               "observed_rate": 1.0,
-              "calibration_gap": 0.19680260812007444
+              "calibration_gap": 0.19734687801946926
             },
             {
               "lower": 0.9,
@@ -4457,10 +4433,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -4475,10 +4449,10 @@
             "scored_intervals": 225,
             "abstained_intervals": 10,
             "coverage": 0.9574468085106383,
-            "interval_brier": 0.23806162726255908,
-            "interval_log_loss": 0.6688637228656307,
-            "match_mean_brier": 0.2407017969302907,
-            "match_mean_log_loss": 0.674233631060685
+            "interval_brier": 0.23812763562430744,
+            "interval_log_loss": 0.66902677097023,
+            "match_mean_brier": 0.24078499548341606,
+            "match_mean_log_loss": 0.6744317244832689
           },
           "test": {
             "total_matches": 5,
@@ -4487,10 +4461,10 @@
             "scored_intervals": 224,
             "abstained_intervals": 10,
             "coverage": 0.9572649572649573,
-            "interval_brier": 0.22189759558575142,
-            "interval_log_loss": 0.6358993588847914,
-            "match_mean_brier": 0.2216020686330236,
-            "match_mean_log_loss": 0.6352926841250571
+            "interval_brier": 0.22162212392974126,
+            "interval_log_loss": 0.6353349096221392,
+            "match_mean_brier": 0.22132540146283747,
+            "match_mean_log_loss": 0.6347255855632616
           },
           "calibration_test": [
             {
@@ -4520,26 +4494,26 @@
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 38,
-              "mean_predicted": 0.37021115909939845,
+              "n": 42,
+              "mean_predicted": 0.37269437565657243,
               "observed_rate": 0.0,
-              "calibration_gap": -0.37021115909939845
+              "calibration_gap": -0.37269437565657243
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 121,
-              "mean_predicted": 0.4662964231004313,
-              "observed_rate": 0.45454545454545453,
-              "calibration_gap": -0.01175096855497676
+              "n": 117,
+              "mean_predicted": 0.4682750952555273,
+              "observed_rate": 0.4700854700854701,
+              "calibration_gap": 0.0018103748299427846
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 65,
-              "mean_predicted": 0.5164047577358696,
+              "mean_predicted": 0.5163910457887847,
               "observed_rate": 0.5538461538461539,
-              "calibration_gap": 0.0374413961102843
+              "calibration_gap": 0.03745510805736918
             },
             {
               "lower": 0.6,
@@ -4764,10 +4738,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -4782,10 +4754,10 @@
             "scored_intervals": 225,
             "abstained_intervals": 10,
             "coverage": 0.9574468085106383,
-            "interval_brier": 0.23829218068449673,
-            "interval_log_loss": 0.6688125423295438,
-            "match_mean_brier": 0.24260498068072692,
-            "match_mean_log_loss": 0.6777816810726017
+            "interval_brier": 0.23833633947088007,
+            "interval_log_loss": 0.669003238154546,
+            "match_mean_brier": 0.2426678320075193,
+            "match_mean_log_loss": 0.6780090706918487
           },
           "test": {
             "total_matches": 5,
@@ -4794,10 +4766,10 @@
             "scored_intervals": 218,
             "abstained_intervals": 16,
             "coverage": 0.9316239316239316,
-            "interval_brier": 0.2070243428800208,
-            "interval_log_loss": 0.6014399457599002,
-            "match_mean_brier": 0.20562177056413353,
-            "match_mean_log_loss": 0.5985044312998828
+            "interval_brier": 0.2068707642907971,
+            "interval_log_loss": 0.6011065353095697,
+            "match_mean_brier": 0.20546385386753388,
+            "match_mean_log_loss": 0.598161570927597
           },
           "calibration_test": [
             {
@@ -4812,49 +4784,49 @@
               "lower": 0.1,
               "upper": 0.2,
               "n": 5,
-              "mean_predicted": 0.18916889300025086,
+              "mean_predicted": 0.1888769625864409,
               "observed_rate": 0.0,
-              "calibration_gap": -0.18916889300025086
+              "calibration_gap": -0.1888769625864409
             },
             {
               "lower": 0.2,
               "upper": 0.3,
               "n": 28,
-              "mean_predicted": 0.25890787397311404,
+              "mean_predicted": 0.2587849557598377,
               "observed_rate": 0.0,
-              "calibration_gap": -0.25890787397311404
+              "calibration_gap": -0.2587849557598377
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 44,
-              "mean_predicted": 0.3654558132978866,
-              "observed_rate": 0.25,
-              "calibration_gap": -0.11545581329788662
+              "n": 46,
+              "mean_predicted": 0.3666361873720201,
+              "observed_rate": 0.2608695652173913,
+              "calibration_gap": -0.10576662215462879
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 109,
-              "mean_predicted": 0.45563247195248424,
-              "observed_rate": 0.5229357798165137,
-              "calibration_gap": 0.0673033078640295
+              "n": 107,
+              "mean_predicted": 0.45648391941333777,
+              "observed_rate": 0.5233644859813084,
+              "calibration_gap": 0.06688056656797059
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 29,
-              "mean_predicted": 0.5323719467346055,
+              "mean_predicted": 0.5323859016994436,
               "observed_rate": 0.6896551724137931,
-              "calibration_gap": 0.15728322567918762
+              "calibration_gap": 0.1572692707143496
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 3,
-              "mean_predicted": 0.6119222336550306,
+              "mean_predicted": 0.6134938824053124,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3880777663449694
+              "calibration_gap": 0.38650611759468756
             },
             {
               "lower": 0.7,
@@ -4938,10 +4910,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
               "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed",
               "text_signal_quality"
             ],
             "newton_iterations": 4,
@@ -4957,10 +4927,10 @@
             "scored_intervals": 225,
             "abstained_intervals": 10,
             "coverage": 0.9574468085106383,
-            "interval_brier": 0.23841833473386018,
-            "interval_log_loss": 0.6683388723195636,
-            "match_mean_brier": 0.24363823821201783,
-            "match_mean_log_loss": 0.6792152939125904
+            "interval_brier": 0.23850487467244375,
+            "interval_log_loss": 0.6686475639511844,
+            "match_mean_brier": 0.2437522507071703,
+            "match_mean_log_loss": 0.6795794974051345
           },
           "test": {
             "total_matches": 5,
@@ -4969,10 +4939,10 @@
             "scored_intervals": 218,
             "abstained_intervals": 16,
             "coverage": 0.9316239316239316,
-            "interval_brier": 0.19943189154704052,
-            "interval_log_loss": 0.5853741180695983,
-            "match_mean_brier": 0.198147059114734,
-            "match_mean_log_loss": 0.5826732766401438
+            "interval_brier": 0.19919147378592245,
+            "interval_log_loss": 0.5848585598665967,
+            "match_mean_brier": 0.1979014310089951,
+            "match_mean_log_loss": 0.5821467938599837
           },
           "calibration_test": [
             {
@@ -4986,50 +4956,50 @@
             {
               "lower": 0.1,
               "upper": 0.2,
-              "n": 6,
-              "mean_predicted": 0.18136527725544827,
+              "n": 5,
+              "mean_predicted": 0.17732186855844223,
               "observed_rate": 0.0,
-              "calibration_gap": -0.18136527725544827
+              "calibration_gap": -0.17732186855844223
             },
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 31,
-              "mean_predicted": 0.2548110241590977,
+              "n": 32,
+              "mean_predicted": 0.253028267121833,
               "observed_rate": 0.0,
-              "calibration_gap": -0.2548110241590977
+              "calibration_gap": -0.253028267121833
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 44,
-              "mean_predicted": 0.36389049411560237,
-              "observed_rate": 0.25,
-              "calibration_gap": -0.11389049411560237
+              "n": 46,
+              "mean_predicted": 0.364968637140567,
+              "observed_rate": 0.2608695652173913,
+              "calibration_gap": -0.10409907192317569
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 98,
-              "mean_predicted": 0.452910138822946,
-              "observed_rate": 0.4897959183673469,
-              "calibration_gap": 0.03688577954440092
+              "n": 96,
+              "mean_predicted": 0.4537574443906138,
+              "observed_rate": 0.4895833333333333,
+              "calibration_gap": 0.03582588894271954
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 33,
-              "mean_predicted": 0.5306571458804308,
+              "mean_predicted": 0.5315295552933287,
               "observed_rate": 0.7878787878787878,
-              "calibration_gap": 0.25722164199835706
+              "calibration_gap": 0.25634923258545916
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 6,
-              "mean_predicted": 0.6331179888724955,
+              "mean_predicted": 0.6302788029034434,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3668820111275045
+              "calibration_gap": 0.3697211970965566
             },
             {
               "lower": 0.7,
@@ -5469,10 +5439,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -5487,10 +5455,10 @@
             "scored_intervals": 224,
             "abstained_intervals": 10,
             "coverage": 0.9572649572649573,
-            "interval_brier": 0.22259877274604456,
-            "interval_log_loss": 0.637244179599077,
-            "match_mean_brier": 0.22212324733007863,
-            "match_mean_log_loss": 0.6362744077979879
+            "interval_brier": 0.22235112201220755,
+            "interval_log_loss": 0.6367361064398553,
+            "match_mean_brier": 0.22187454262935344,
+            "match_mean_log_loss": 0.6357640173643122
           },
           "test": {
             "total_matches": 5,
@@ -5499,10 +5467,10 @@
             "scored_intervals": 210,
             "abstained_intervals": 10,
             "coverage": 0.9545454545454546,
-            "interval_brier": 0.2259270957098201,
-            "interval_log_loss": 0.644459388422431,
-            "match_mean_brier": 0.22494778605739177,
-            "match_mean_log_loss": 0.6424715423049775
+            "interval_brier": 0.22584821916295325,
+            "interval_log_loss": 0.6442939769555963,
+            "match_mean_brier": 0.22483759803769549,
+            "match_mean_log_loss": 0.6422406086774459
           },
           "calibration_test": [
             {
@@ -5533,33 +5501,33 @@
               "lower": 0.3,
               "upper": 0.4,
               "n": 12,
-              "mean_predicted": 0.3804302252146525,
+              "mean_predicted": 0.3789800436458268,
               "observed_rate": 0.0,
-              "calibration_gap": -0.3804302252146525
+              "calibration_gap": -0.3789800436458268
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 106,
-              "mean_predicted": 0.46930701546262255,
-              "observed_rate": 0.46226415094339623,
-              "calibration_gap": -0.007042864519226311
+              "n": 105,
+              "mean_predicted": 0.4689817739316089,
+              "observed_rate": 0.4666666666666667,
+              "calibration_gap": -0.0023151072649422177
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 84,
-              "mean_predicted": 0.5309956056475205,
-              "observed_rate": 0.9166666666666666,
-              "calibration_gap": 0.38567106101914617
+              "n": 85,
+              "mean_predicted": 0.530471364207562,
+              "observed_rate": 0.9058823529411765,
+              "calibration_gap": 0.37541098873361445
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 8,
-              "mean_predicted": 0.6287797198197514,
+              "mean_predicted": 0.6283790921228635,
               "observed_rate": 1.0,
-              "calibration_gap": 0.37122028018024855
+              "calibration_gap": 0.37162090787713653
             },
             {
               "lower": 0.7,
@@ -5776,10 +5744,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -5794,10 +5760,10 @@
             "scored_intervals": 218,
             "abstained_intervals": 16,
             "coverage": 0.9316239316239316,
-            "interval_brier": 0.20955765666787923,
-            "interval_log_loss": 0.6067108599341972,
-            "match_mean_brier": 0.20755468086413092,
-            "match_mean_log_loss": 0.6025565643915454
+            "interval_brier": 0.20941030162965374,
+            "interval_log_loss": 0.6063944703475188,
+            "match_mean_brier": 0.20740320108650184,
+            "match_mean_log_loss": 0.6022312866844376
           },
           "test": {
             "total_matches": 5,
@@ -5806,10 +5772,10 @@
             "scored_intervals": 204,
             "abstained_intervals": 16,
             "coverage": 0.9272727272727272,
-            "interval_brier": 0.19368689035257466,
-            "interval_log_loss": 0.5761123322877678,
-            "match_mean_brier": 0.19344229590267747,
-            "match_mean_log_loss": 0.5755974475703398
+            "interval_brier": 0.19362544676232307,
+            "interval_log_loss": 0.5759754067569944,
+            "match_mean_brier": 0.1933583190665654,
+            "match_mean_log_loss": 0.5754101795940028
           },
           "calibration_test": [
             {
@@ -5824,57 +5790,57 @@
               "lower": 0.1,
               "upper": 0.2,
               "n": 1,
-              "mean_predicted": 0.19511950680715293,
+              "mean_predicted": 0.19465116119997405,
               "observed_rate": 0.0,
-              "calibration_gap": -0.19511950680715293
+              "calibration_gap": -0.19465116119997405
             },
             {
               "lower": 0.2,
               "upper": 0.3,
               "n": 9,
-              "mean_predicted": 0.26361247259922266,
+              "mean_predicted": 0.2620575974134748,
               "observed_rate": 0.0,
-              "calibration_gap": -0.26361247259922266
+              "calibration_gap": -0.2620575974134748
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 29,
-              "mean_predicted": 0.37261730994587966,
-              "observed_rate": 0.10344827586206896,
-              "calibration_gap": -0.2691690340838107
+              "n": 27,
+              "mean_predicted": 0.3704026829718858,
+              "observed_rate": 0.14814814814814814,
+              "calibration_gap": -0.22225453482373764
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 77,
-              "mean_predicted": 0.4530187706876316,
-              "observed_rate": 0.5194805194805194,
-              "calibration_gap": 0.06646174879288785
+              "n": 80,
+              "mean_predicted": 0.45230760940659337,
+              "observed_rate": 0.5,
+              "calibration_gap": 0.04769239059340663
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 59,
-              "mean_predicted": 0.5478909489056537,
-              "observed_rate": 0.9491525423728814,
-              "calibration_gap": 0.4012615934672277
+              "n": 58,
+              "mean_predicted": 0.548689215149737,
+              "observed_rate": 0.9482758620689655,
+              "calibration_gap": 0.3995866469192285
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 20,
-              "mean_predicted": 0.6439451052569114,
+              "mean_predicted": 0.6437764024543843,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3560548947430886
+              "calibration_gap": 0.3562235975456157
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 9,
-              "mean_predicted": 0.7537661136030362,
+              "mean_predicted": 0.7533637269327832,
               "observed_rate": 1.0,
-              "calibration_gap": 0.24623388639696375
+              "calibration_gap": 0.2466362730672168
             },
             {
               "lower": 0.8,
@@ -5950,10 +5916,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
               "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed",
               "text_signal_quality"
             ],
             "newton_iterations": 4,
@@ -5969,10 +5933,10 @@
             "scored_intervals": 218,
             "abstained_intervals": 16,
             "coverage": 0.9316239316239316,
-            "interval_brier": 0.20333466089585991,
-            "interval_log_loss": 0.5933441460311003,
-            "match_mean_brier": 0.2015064596843441,
-            "match_mean_log_loss": 0.589531972733551
+            "interval_brier": 0.20312722859391655,
+            "interval_log_loss": 0.5928991165683679,
+            "match_mean_brier": 0.20129402957836337,
+            "match_mean_log_loss": 0.589076718583831
           },
           "test": {
             "total_matches": 5,
@@ -5981,10 +5945,10 @@
             "scored_intervals": 204,
             "abstained_intervals": 16,
             "coverage": 0.9272727272727272,
-            "interval_brier": 0.2051934982141615,
-            "interval_log_loss": 0.5998945394457392,
-            "match_mean_brier": 0.20515942694622846,
-            "match_mean_log_loss": 0.599857015590961
+            "interval_brier": 0.20513665535230832,
+            "interval_log_loss": 0.5997783782163117,
+            "match_mean_brier": 0.20508266474217518,
+            "match_mean_log_loss": 0.5996953831313747
           },
           "calibration_test": [
             {
@@ -5999,57 +5963,57 @@
               "lower": 0.1,
               "upper": 0.2,
               "n": 2,
-              "mean_predicted": 0.18934346562379548,
+              "mean_predicted": 0.18884769310926358,
               "observed_rate": 0.0,
-              "calibration_gap": -0.18934346562379548
+              "calibration_gap": -0.18884769310926358
             },
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 7,
-              "mean_predicted": 0.273511601446028,
+              "n": 8,
+              "mean_predicted": 0.27652778898395225,
               "observed_rate": 0.0,
-              "calibration_gap": -0.273511601446028
+              "calibration_gap": -0.27652778898395225
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 26,
-              "mean_predicted": 0.3661392302948232,
-              "observed_rate": 0.19230769230769232,
-              "calibration_gap": -0.17383153798713089
+              "n": 27,
+              "mean_predicted": 0.3709813516426192,
+              "observed_rate": 0.18518518518518517,
+              "calibration_gap": -0.18579616645743402
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 79,
-              "mean_predicted": 0.44845087119800564,
-              "observed_rate": 0.5316455696202531,
-              "calibration_gap": 0.08319469842224747
+              "n": 77,
+              "mean_predicted": 0.4496315763182903,
+              "observed_rate": 0.5454545454545454,
+              "calibration_gap": 0.0958229691362551
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 63,
-              "mean_predicted": 0.5401337887043434,
-              "observed_rate": 0.8571428571428571,
-              "calibration_gap": 0.31700906843851373
+              "n": 64,
+              "mean_predicted": 0.5409592491881539,
+              "observed_rate": 0.859375,
+              "calibration_gap": 0.31841575081184614
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 20,
-              "mean_predicted": 0.6383333995580409,
+              "n": 19,
+              "mean_predicted": 0.639828306959913,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3616666004419591
+              "calibration_gap": 0.360171693040087
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 7,
-              "mean_predicted": 0.7471251169824819,
+              "mean_predicted": 0.7465148713606059,
               "observed_rate": 1.0,
-              "calibration_gap": 0.25287488301751815
+              "calibration_gap": 0.2534851286393941
             },
             {
               "lower": 0.8,
@@ -6486,10 +6450,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -6504,10 +6466,10 @@
             "scored_intervals": 210,
             "abstained_intervals": 10,
             "coverage": 0.9545454545454546,
-            "interval_brier": 0.22648651165269829,
-            "interval_log_loss": 0.6455174321042638,
-            "match_mean_brier": 0.2250174717830382,
-            "match_mean_log_loss": 0.6425452136874091
+            "interval_brier": 0.22638924832037619,
+            "interval_log_loss": 0.6453179301955047,
+            "match_mean_brier": 0.2248967757092252,
+            "match_mean_log_loss": 0.6422963653072836
           },
           "test": {
             "total_matches": 5,
@@ -6516,10 +6478,10 @@
             "scored_intervals": 209,
             "abstained_intervals": 31,
             "coverage": 0.8708333333333333,
-            "interval_brier": 0.2186407033882886,
-            "interval_log_loss": 0.6293943835485718,
-            "match_mean_brier": 0.21977677793584693,
-            "match_mean_log_loss": 0.6316498256257933
+            "interval_brier": 0.2186116053123963,
+            "interval_log_loss": 0.6293475353025568,
+            "match_mean_brier": 0.21976993339248135,
+            "match_mean_log_loss": 0.6316469020207782
           },
           "calibration_test": [
             {
@@ -6550,33 +6512,33 @@
               "lower": 0.3,
               "upper": 0.4,
               "n": 36,
-              "mean_predicted": 0.36582161772796706,
+              "mean_predicted": 0.3658983475954051,
               "observed_rate": 0.19444444444444445,
-              "calibration_gap": -0.17137717328352262
+              "calibration_gap": -0.17145390315096068
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 90,
-              "mean_predicted": 0.4654670236885082,
+              "mean_predicted": 0.4652269308525711,
               "observed_rate": 0.5,
-              "calibration_gap": 0.034532976311491825
+              "calibration_gap": 0.03477306914742889
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 75,
-              "mean_predicted": 0.5488248629926931,
+              "n": 76,
+              "mean_predicted": 0.549959526465423,
               "observed_rate": 1.0,
-              "calibration_gap": 0.45117513700730694
+              "calibration_gap": 0.450040473534577
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 8,
-              "mean_predicted": 0.61735217516584,
+              "n": 7,
+              "mean_predicted": 0.616824012666181,
               "observed_rate": 1.0,
-              "calibration_gap": 0.38264782483416004
+              "calibration_gap": 0.38317598733381897
             },
             {
               "lower": 0.7,
@@ -6793,10 +6755,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -6811,10 +6771,10 @@
             "scored_intervals": 204,
             "abstained_intervals": 16,
             "coverage": 0.9272727272727272,
-            "interval_brier": 0.19489064988864796,
-            "interval_log_loss": 0.5787545702961491,
-            "match_mean_brier": 0.1945955769920019,
-            "match_mean_log_loss": 0.5781466058792254
+            "interval_brier": 0.19480033807060015,
+            "interval_log_loss": 0.5785676056283476,
+            "match_mean_brier": 0.1944862091177458,
+            "match_mean_log_loss": 0.5779167640164694
           },
           "test": {
             "total_matches": 5,
@@ -6823,10 +6783,10 @@
             "scored_intervals": 209,
             "abstained_intervals": 31,
             "coverage": 0.8708333333333333,
-            "interval_brier": 0.18434091483714352,
-            "interval_log_loss": 0.5557955741662234,
-            "match_mean_brier": 0.18707732822761097,
-            "match_mean_log_loss": 0.5612843031828487
+            "interval_brier": 0.1842902975607074,
+            "interval_log_loss": 0.5557122740710259,
+            "match_mean_brier": 0.18704840460072872,
+            "match_mean_log_loss": 0.5612420883167475
           },
           "calibration_test": [
             {
@@ -6841,57 +6801,57 @@
               "lower": 0.1,
               "upper": 0.2,
               "n": 3,
-              "mean_predicted": 0.18546354475747662,
+              "mean_predicted": 0.18497504998693362,
               "observed_rate": 0.0,
-              "calibration_gap": -0.18546354475747662
+              "calibration_gap": -0.18497504998693362
             },
             {
               "lower": 0.2,
               "upper": 0.3,
               "n": 17,
-              "mean_predicted": 0.26055416661838204,
+              "mean_predicted": 0.26042810903327,
               "observed_rate": 0.0,
-              "calibration_gap": -0.26055416661838204
+              "calibration_gap": -0.26042810903327
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 24,
-              "mean_predicted": 0.34776642484402104,
-              "observed_rate": 0.3333333333333333,
-              "calibration_gap": -0.014433091510687723
+              "n": 25,
+              "mean_predicted": 0.34952005374273654,
+              "observed_rate": 0.36,
+              "calibration_gap": 0.01047994625726345
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 75,
-              "mean_predicted": 0.4522826036359275,
-              "observed_rate": 0.49333333333333335,
-              "calibration_gap": 0.04105072969740586
+              "n": 74,
+              "mean_predicted": 0.452956478218384,
+              "observed_rate": 0.4864864864864865,
+              "calibration_gap": 0.03353000826810254
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 44,
-              "mean_predicted": 0.5579557889901221,
+              "n": 43,
+              "mean_predicted": 0.5576541095066302,
               "observed_rate": 1.0,
-              "calibration_gap": 0.4420442110098779
+              "calibration_gap": 0.4423458904933698
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 34,
-              "mean_predicted": 0.6513807860485753,
+              "mean_predicted": 0.6481966176982249,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3486192139514247
+              "calibration_gap": 0.3518033823017751
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 12,
-              "mean_predicted": 0.7234638892876852,
+              "n": 13,
+              "mean_predicted": 0.7213277373848905,
               "observed_rate": 1.0,
-              "calibration_gap": 0.27653611071231476
+              "calibration_gap": 0.27867226261510947
             },
             {
               "lower": 0.8,
@@ -6967,10 +6927,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
               "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed",
               "text_signal_quality"
             ],
             "newton_iterations": 4,
@@ -6986,10 +6944,10 @@
             "scored_intervals": 204,
             "abstained_intervals": 16,
             "coverage": 0.9272727272727272,
-            "interval_brier": 0.20914205173181333,
-            "interval_log_loss": 0.6081675601000215,
-            "match_mean_brier": 0.20933143391756034,
-            "match_mean_log_loss": 0.6086111671285092
+            "interval_brier": 0.20906100615589768,
+            "interval_log_loss": 0.6080132529330156,
+            "match_mean_brier": 0.20923617451190965,
+            "match_mean_log_loss": 0.6084227944148638
           },
           "test": {
             "total_matches": 5,
@@ -6998,10 +6956,10 @@
             "scored_intervals": 209,
             "abstained_intervals": 31,
             "coverage": 0.8708333333333333,
-            "interval_brier": 0.18237595978916332,
-            "interval_log_loss": 0.5514947345027387,
-            "match_mean_brier": 0.1845896579871092,
-            "match_mean_log_loss": 0.5560923254047363
+            "interval_brier": 0.18231776850343226,
+            "interval_log_loss": 0.5514024256878912,
+            "match_mean_brier": 0.18455775214563164,
+            "match_mean_log_loss": 0.5560482880970181
           },
           "calibration_test": [
             {
@@ -7024,49 +6982,49 @@
               "lower": 0.2,
               "upper": 0.3,
               "n": 18,
-              "mean_predicted": 0.26084383686055557,
+              "mean_predicted": 0.26074092144297895,
               "observed_rate": 0.0,
-              "calibration_gap": -0.26084383686055557
+              "calibration_gap": -0.26074092144297895
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 27,
-              "mean_predicted": 0.35014972589308146,
-              "observed_rate": 0.2962962962962963,
-              "calibration_gap": -0.053853429596785185
+              "n": 28,
+              "mean_predicted": 0.3511573446875832,
+              "observed_rate": 0.32142857142857145,
+              "calibration_gap": -0.029728773259011743
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 73,
-              "mean_predicted": 0.4534046655353,
-              "observed_rate": 0.5342465753424658,
-              "calibration_gap": 0.08084190980716577
+              "n": 72,
+              "mean_predicted": 0.45427368366159376,
+              "observed_rate": 0.5277777777777778,
+              "calibration_gap": 0.07350409411618403
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 42,
-              "mean_predicted": 0.5506565788112358,
-              "observed_rate": 0.9285714285714286,
-              "calibration_gap": 0.37791484976019285
+              "n": 40,
+              "mean_predicted": 0.548852765236283,
+              "observed_rate": 0.925,
+              "calibration_gap": 0.37614723476371703
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 33,
-              "mean_predicted": 0.6510263074385206,
+              "n": 35,
+              "mean_predicted": 0.6479644566638163,
               "observed_rate": 1.0,
-              "calibration_gap": 0.34897369256147937
+              "calibration_gap": 0.3520355433361837
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 16,
-              "mean_predicted": 0.7423751337027404,
+              "mean_predicted": 0.7420464318706477,
               "observed_rate": 1.0,
-              "calibration_gap": 0.25762486629725956
+              "calibration_gap": 0.25795356812935233
             },
             {
               "lower": 0.8,
@@ -7508,10 +7466,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -7526,10 +7482,10 @@
             "scored_intervals": 209,
             "abstained_intervals": 31,
             "coverage": 0.8708333333333333,
-            "interval_brier": 0.21402179912489183,
-            "interval_log_loss": 0.6200042214555581,
-            "match_mean_brier": 0.21600904037902952,
-            "match_mean_log_loss": 0.62399813841832
+            "interval_brier": 0.21405176114927993,
+            "interval_log_loss": 0.620075421985253,
+            "match_mean_brier": 0.2160613560083014,
+            "match_mean_log_loss": 0.6241136763388927
           },
           "test": {
             "total_matches": 5,
@@ -7538,10 +7494,10 @@
             "scored_intervals": 243,
             "abstained_intervals": 9,
             "coverage": 0.9642857142857143,
-            "interval_brier": 0.2263003269096982,
-            "interval_log_loss": 0.6452950752869384,
-            "match_mean_brier": 0.22614065868021965,
-            "match_mean_log_loss": 0.6449801051671377
+            "interval_brier": 0.22620153855144004,
+            "interval_log_loss": 0.6450981214655465,
+            "match_mean_brier": 0.22602554704292493,
+            "match_mean_log_loss": 0.6447496986335178
           },
           "calibration_test": [
             {
@@ -7571,42 +7527,42 @@
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 4,
-              "mean_predicted": 0.3834284646989379,
+              "n": 5,
+              "mean_predicted": 0.38522874335870216,
               "observed_rate": 0.0,
-              "calibration_gap": -0.3834284646989379
+              "calibration_gap": -0.38522874335870216
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 98,
-              "mean_predicted": 0.46904068761502626,
-              "observed_rate": 0.6224489795918368,
-              "calibration_gap": 0.1534082919768105
+              "n": 99,
+              "mean_predicted": 0.4703860032853997,
+              "observed_rate": 0.6363636363636364,
+              "calibration_gap": 0.16597763307823665
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 139,
-              "mean_predicted": 0.5351510849936316,
-              "observed_rate": 0.9856115107913669,
-              "calibration_gap": 0.45046042579773526
+              "n": 137,
+              "mean_predicted": 0.535635902420626,
+              "observed_rate": 0.9854014598540146,
+              "calibration_gap": 0.44976555743338864
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 1,
-              "mean_predicted": 0.6167575806006965,
+              "mean_predicted": 0.6158393360472514,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3832424193993035
+              "calibration_gap": 0.3841606639527486
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 1,
-              "mean_predicted": 0.7652790110318137,
+              "mean_predicted": 0.7647171627766401,
               "observed_rate": 1.0,
-              "calibration_gap": 0.23472098896818627
+              "calibration_gap": 0.23528283722335985
             },
             {
               "lower": 0.8,
@@ -7815,10 +7771,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
-              "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed"
+              "cricket_team_a_nominal_target_differential"
             ],
             "newton_iterations": 4,
             "match_weighting": "each usable match contributes total weight 1 before normalization"
@@ -7833,10 +7787,10 @@
             "scored_intervals": 209,
             "abstained_intervals": 31,
             "coverage": 0.8708333333333333,
-            "interval_brier": 0.1795572682767759,
-            "interval_log_loss": 0.5456322888966846,
-            "match_mean_brier": 0.18304987229655748,
-            "match_mean_log_loss": 0.5527479173935658
+            "interval_brier": 0.17955923912854316,
+            "interval_log_loss": 0.5456551792984456,
+            "match_mean_brier": 0.18307382420195745,
+            "match_mean_log_loss": 0.55281312508665
           },
           "test": {
             "total_matches": 5,
@@ -7845,10 +7799,10 @@
             "scored_intervals": 242,
             "abstained_intervals": 10,
             "coverage": 0.9603174603174603,
-            "interval_brier": 0.19262074643006002,
-            "interval_log_loss": 0.5751846866175359,
-            "match_mean_brier": 0.1924847753060573,
-            "match_mean_log_loss": 0.5750051811504614
+            "interval_brier": 0.1925218157618237,
+            "interval_log_loss": 0.5750045965805426,
+            "match_mean_brier": 0.1923758376132901,
+            "match_mean_log_loss": 0.5748026199711161
           },
           "calibration_test": [
             {
@@ -7879,49 +7833,49 @@
               "lower": 0.3,
               "upper": 0.4,
               "n": 14,
-              "mean_predicted": 0.3554551064662263,
+              "mean_predicted": 0.3547961015251403,
               "observed_rate": 0.0,
-              "calibration_gap": -0.3554551064662263
+              "calibration_gap": -0.3547961015251403
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 72,
-              "mean_predicted": 0.46629448427779635,
+              "mean_predicted": 0.46631387766945,
               "observed_rate": 0.5972222222222222,
-              "calibration_gap": 0.13092773794442586
+              "calibration_gap": 0.13090834455277223
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 99,
-              "mean_predicted": 0.5418405652729288,
+              "n": 95,
+              "mean_predicted": 0.5396333712950939,
               "observed_rate": 1.0,
-              "calibration_gap": 0.4581594347270712
+              "calibration_gap": 0.4603666287049061
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 46,
-              "mean_predicted": 0.6453291516120875,
+              "n": 50,
+              "mean_predicted": 0.641449531051871,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3546708483879125
+              "calibration_gap": 0.35855046894812903
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 10,
-              "mean_predicted": 0.7188099841334264,
+              "mean_predicted": 0.7179297614279326,
               "observed_rate": 1.0,
-              "calibration_gap": 0.28119001586657355
+              "calibration_gap": 0.28207023857206737
             },
             {
               "lower": 0.8,
               "upper": 0.9,
               "n": 1,
-              "mean_predicted": 0.8437239701374164,
+              "mean_predicted": 0.8432732773210212,
               "observed_rate": 1.0,
-              "calibration_gap": 0.1562760298625836
+              "calibration_gap": 0.1567267226789788
             },
             {
               "lower": 0.9,
@@ -7989,10 +7943,8 @@
               "cricket_team_a_chase_balls_remaining_signed",
               "cricket_team_a_chasing",
               "cricket_team_a_chasing_wickets_signed",
-              "cricket_team_a_innings_runs_signed",
               "cricket_team_a_nominal_required_run_rate_pressure",
               "cricket_team_a_nominal_target_differential",
-              "cricket_team_a_run_rate_signed",
               "text_signal_quality"
             ],
             "newton_iterations": 4,
@@ -8008,10 +7960,10 @@
             "scored_intervals": 209,
             "abstained_intervals": 31,
             "coverage": 0.8708333333333333,
-            "interval_brier": 0.17740964789809777,
-            "interval_log_loss": 0.5410345299298431,
-            "match_mean_brier": 0.18075457542283532,
-            "match_mean_log_loss": 0.5479683732430282
+            "interval_brier": 0.17740483157086145,
+            "interval_log_loss": 0.5410468953414019,
+            "match_mean_brier": 0.1807727634899112,
+            "match_mean_log_loss": 0.5480241646353776
           },
           "test": {
             "total_matches": 5,
@@ -8020,10 +7972,10 @@
             "scored_intervals": 188,
             "abstained_intervals": 64,
             "coverage": 0.746031746031746,
-            "interval_brier": 0.19778110348242167,
-            "interval_log_loss": 0.5859837563764233,
-            "match_mean_brier": 0.1967847956080874,
-            "match_mean_log_loss": 0.5839768148450397
+            "interval_brier": 0.19768363716118634,
+            "interval_log_loss": 0.5857866367288208,
+            "match_mean_brier": 0.19667987886412527,
+            "match_mean_log_loss": 0.5837622582083554
           },
           "calibration_test": [
             {
@@ -8045,50 +7997,50 @@
             {
               "lower": 0.2,
               "upper": 0.3,
-              "n": 2,
-              "mean_predicted": 0.29221832147619375,
+              "n": 3,
+              "mean_predicted": 0.2931854472955765,
               "observed_rate": 0.0,
-              "calibration_gap": -0.29221832147619375
+              "calibration_gap": -0.2931854472955765
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 21,
-              "mean_predicted": 0.36090530847647784,
+              "n": 20,
+              "mean_predicted": 0.36367499456976643,
               "observed_rate": 0.0,
-              "calibration_gap": -0.36090530847647784
+              "calibration_gap": -0.36367499456976643
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 61,
-              "mean_predicted": 0.46284909240132727,
+              "mean_predicted": 0.4627646856812556,
               "observed_rate": 0.6885245901639344,
-              "calibration_gap": 0.22567549776260715
+              "calibration_gap": 0.2257599044826788
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 69,
-              "mean_predicted": 0.542634363227169,
+              "mean_predicted": 0.5429234651514118,
               "observed_rate": 0.9855072463768116,
-              "calibration_gap": 0.4428728831496427
+              "calibration_gap": 0.4425837812253999
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 32,
-              "mean_predicted": 0.6440393167672762,
+              "mean_predicted": 0.6435215355420671,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3559606832327238
+              "calibration_gap": 0.35647846445793285
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 3,
-              "mean_predicted": 0.7229805204498472,
+              "mean_predicted": 0.7219445640762293,
               "observed_rate": 1.0,
-              "calibration_gap": 0.2770194795501528
+              "calibration_gap": 0.2780554359237707
             },
             {
               "lower": 0.8,
@@ -8552,10 +8504,10 @@
             "scored_intervals": 243,
             "abstained_intervals": 9,
             "coverage": 0.9642857142857143,
-            "interval_brier": 0.21567884506424795,
-            "interval_log_loss": 0.6239122495914895,
-            "match_mean_brier": 0.21620418620474616,
-            "match_mean_log_loss": 0.6249870802766623
+            "interval_brier": 0.2155817366600677,
+            "interval_log_loss": 0.6237187135494363,
+            "match_mean_brier": 0.21609023461103638,
+            "match_mean_log_loss": 0.6247595138683657
           },
           "test": {
             "total_matches": 5,
@@ -8564,10 +8516,10 @@
             "scored_intervals": 208,
             "abstained_intervals": 10,
             "coverage": 0.9541284403669725,
-            "interval_brier": 0.22776158155328305,
-            "interval_log_loss": 0.6476517713223209,
-            "match_mean_brier": 0.2258743170210349,
-            "match_mean_log_loss": 0.6437160772228123
+            "interval_brier": 0.22779045414046772,
+            "interval_log_loss": 0.6477090419690145,
+            "match_mean_brier": 0.22588056768412335,
+            "match_mean_log_loss": 0.6437277908439082
           },
           "calibration_test": [
             {
@@ -8590,41 +8542,41 @@
               "lower": 0.2,
               "upper": 0.3,
               "n": 2,
-              "mean_predicted": 0.2967332914992039,
+              "mean_predicted": 0.2968912835040919,
               "observed_rate": 0.0,
-              "calibration_gap": -0.2967332914992039
+              "calibration_gap": -0.2968912835040919
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 22,
-              "mean_predicted": 0.3526591177147334,
+              "mean_predicted": 0.3528488046218257,
               "observed_rate": 0.045454545454545456,
-              "calibration_gap": -0.30720457226018794
+              "calibration_gap": -0.30739425916728025
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 127,
-              "mean_predicted": 0.46979526102971253,
-              "observed_rate": 0.2440944881889764,
-              "calibration_gap": -0.22570077284073614
+              "n": 128,
+              "mean_predicted": 0.470115672360953,
+              "observed_rate": 0.25,
+              "calibration_gap": -0.22011567236095297
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 56,
-              "mean_predicted": 0.5302489022090071,
-              "observed_rate": 0.19642857142857142,
-              "calibration_gap": -0.3338203307804357
+              "n": 55,
+              "mean_predicted": 0.5309801513921906,
+              "observed_rate": 0.18181818181818182,
+              "calibration_gap": -0.34916196957400875
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 1,
-              "mean_predicted": 0.6132333070714563,
+              "mean_predicted": 0.6068016562884293,
               "observed_rate": 0.0,
-              "calibration_gap": -0.6132333070714563
+              "calibration_gap": -0.6068016562884293
             },
             {
               "lower": 0.7,
@@ -8859,10 +8811,10 @@
             "scored_intervals": 242,
             "abstained_intervals": 10,
             "coverage": 0.9603174603174603,
-            "interval_brier": 0.18351652853514552,
-            "interval_log_loss": 0.5564542439127498,
-            "match_mean_brier": 0.1839904851698825,
-            "match_mean_log_loss": 0.5575357042037443
+            "interval_brier": 0.1834304511716081,
+            "interval_log_loss": 0.5562914819102549,
+            "match_mean_brier": 0.1838930686754358,
+            "match_mean_log_loss": 0.5573490464764824
           },
           "test": {
             "total_matches": 5,
@@ -8871,10 +8823,10 @@
             "scored_intervals": 208,
             "abstained_intervals": 10,
             "coverage": 0.9541284403669725,
-            "interval_brier": 0.19255691648401135,
-            "interval_log_loss": 0.5716308054419772,
-            "match_mean_brier": 0.18931619385118797,
-            "match_mean_log_loss": 0.5645597493285088
+            "interval_brier": 0.19258985573126972,
+            "interval_log_loss": 0.5716897058915097,
+            "match_mean_brier": 0.1893348998958757,
+            "match_mean_log_loss": 0.5645894214695604
           },
           "calibration_test": [
             {
@@ -8889,49 +8841,49 @@
               "lower": 0.1,
               "upper": 0.2,
               "n": 7,
-              "mean_predicted": 0.1819632035472169,
+              "mean_predicted": 0.1820989179594525,
               "observed_rate": 0.0,
-              "calibration_gap": -0.1819632035472169
+              "calibration_gap": -0.1820989179594525
             },
             {
               "lower": 0.2,
               "upper": 0.3,
               "n": 23,
-              "mean_predicted": 0.2523990079818469,
+              "mean_predicted": 0.25210542957753856,
               "observed_rate": 0.0,
-              "calibration_gap": -0.2523990079818469
+              "calibration_gap": -0.25210542957753856
             },
             {
               "lower": 0.3,
               "upper": 0.4,
-              "n": 32,
-              "mean_predicted": 0.359192811627875,
-              "observed_rate": 0.03125,
-              "calibration_gap": -0.327942811627875
+              "n": 33,
+              "mean_predicted": 0.36055379143332406,
+              "observed_rate": 0.030303030303030304,
+              "calibration_gap": -0.3302507611302937
             },
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 95,
-              "mean_predicted": 0.45644749784888045,
-              "observed_rate": 0.22105263157894736,
-              "calibration_gap": -0.23539486626993308
+              "n": 94,
+              "mean_predicted": 0.45710024418276435,
+              "observed_rate": 0.22340425531914893,
+              "calibration_gap": -0.23369598886361542
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 40,
-              "mean_predicted": 0.5318183899378388,
+              "mean_predicted": 0.5323010800465146,
               "observed_rate": 0.325,
-              "calibration_gap": -0.2068183899378388
+              "calibration_gap": -0.20730108004651454
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 11,
-              "mean_predicted": 0.6367121159995891,
+              "mean_predicted": 0.6360170810453514,
               "observed_rate": 0.7272727272727273,
-              "calibration_gap": 0.09056061127313819
+              "calibration_gap": 0.09125564622737592
             },
             {
               "lower": 0.7,
@@ -9034,10 +8986,10 @@
             "scored_intervals": 188,
             "abstained_intervals": 64,
             "coverage": 0.746031746031746,
-            "interval_brier": 0.1891806099411768,
-            "interval_log_loss": 0.5684307988534724,
-            "match_mean_brier": 0.18885140749918755,
-            "match_mean_log_loss": 0.5677992602941004
+            "interval_brier": 0.18910350018587477,
+            "interval_log_loss": 0.56827152667971,
+            "match_mean_brier": 0.18876231462321297,
+            "match_mean_log_loss": 0.5676143745602359
           },
           "test": {
             "total_matches": 5,
@@ -9046,10 +8998,10 @@
             "scored_intervals": 125,
             "abstained_intervals": 93,
             "coverage": 0.573394495412844,
-            "interval_brier": 0.18963416225908475,
-            "interval_log_loss": 0.56597328945659,
-            "match_mean_brier": 0.1864472769984561,
-            "match_mean_log_loss": 0.5588609815558561
+            "interval_brier": 0.18959341495295193,
+            "interval_log_loss": 0.5658861152204726,
+            "match_mean_brier": 0.1863889506676261,
+            "match_mean_log_loss": 0.5587381362273354
           },
           "calibration_test": [
             {
@@ -9064,57 +9016,57 @@
               "lower": 0.1,
               "upper": 0.2,
               "n": 5,
-              "mean_predicted": 0.19215266978741033,
+              "mean_predicted": 0.19244960520916213,
               "observed_rate": 0.0,
-              "calibration_gap": -0.19215266978741033
+              "calibration_gap": -0.19244960520916213
             },
             {
               "lower": 0.2,
               "upper": 0.3,
               "n": 14,
-              "mean_predicted": 0.26027806831726175,
+              "mean_predicted": 0.2599593550078316,
               "observed_rate": 0.0,
-              "calibration_gap": -0.26027806831726175
+              "calibration_gap": -0.2599593550078316
             },
             {
               "lower": 0.3,
               "upper": 0.4,
               "n": 11,
-              "mean_predicted": 0.3789725362673513,
+              "mean_predicted": 0.37940252930084944,
               "observed_rate": 0.09090909090909091,
-              "calibration_gap": -0.28806344535826034
+              "calibration_gap": -0.28849343839175856
             },
             {
               "lower": 0.4,
               "upper": 0.5,
               "n": 61,
-              "mean_predicted": 0.4610186972469971,
+              "mean_predicted": 0.4611165572092719,
               "observed_rate": 0.2459016393442623,
-              "calibration_gap": -0.21511705790273483
+              "calibration_gap": -0.21521491786500963
             },
             {
               "lower": 0.5,
               "upper": 0.6,
               "n": 26,
-              "mean_predicted": 0.5264476087246525,
+              "mean_predicted": 0.5266412500026986,
               "observed_rate": 0.7307692307692307,
-              "calibration_gap": 0.20432162204457827
+              "calibration_gap": 0.20412798076653216
             },
             {
               "lower": 0.6,
               "upper": 0.7,
               "n": 6,
-              "mean_predicted": 0.6478444438430344,
+              "mean_predicted": 0.6476269846233712,
               "observed_rate": 1.0,
-              "calibration_gap": 0.3521555561569656
+              "calibration_gap": 0.3523730153766288
             },
             {
               "lower": 0.7,
               "upper": 0.8,
               "n": 2,
-              "mean_predicted": 0.7203973539001032,
+              "mean_predicted": 0.7202888290113221,
               "observed_rate": 1.0,
-              "calibration_gap": 0.2796026460998968
+              "calibration_gap": 0.2797111709886779
             },
             {
               "lower": 0.8,
@@ -9357,10 +9309,10 @@
         "scored_intervals": 1960,
         "abstained_intervals": 163,
         "coverage": 0.9232218558643429,
-        "interval_brier": 0.22685256292099612,
-        "interval_log_loss": 0.6458659984140671,
-        "match_mean_brier": 0.22639686250201113,
-        "match_mean_log_loss": 0.6448973566503639
+        "interval_brier": 0.22681635075184498,
+        "interval_log_loss": 0.645801131844895,
+        "match_mean_brier": 0.22635458435163214,
+        "match_mean_log_loss": 0.644820152478252
       },
       "calibration_test": [
         {
@@ -9383,49 +9335,49 @@
           "lower": 0.2,
           "upper": 0.3,
           "n": 2,
-          "mean_predicted": 0.2967332914992039,
+          "mean_predicted": 0.2968912835040919,
           "observed_rate": 0.0,
-          "calibration_gap": -0.2967332914992039
+          "calibration_gap": -0.2968912835040919
         },
         {
           "lower": 0.3,
           "upper": 0.4,
-          "n": 138,
-          "mean_predicted": 0.3676257303167539,
-          "observed_rate": 0.057971014492753624,
-          "calibration_gap": -0.3096547158240003
+          "n": 142,
+          "mean_predicted": 0.36817938425560603,
+          "observed_rate": 0.056338028169014086,
+          "calibration_gap": -0.31184135608659197
         },
         {
           "lower": 0.4,
           "upper": 0.5,
           "n": 741,
-          "mean_predicted": 0.4685814748907702,
-          "observed_rate": 0.3832658569500675,
-          "calibration_gap": -0.08531561794070269
+          "mean_predicted": 0.46902086850552244,
+          "observed_rate": 0.38866396761133604,
+          "calibration_gap": -0.0803569008941864
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "n": 911,
-          "mean_predicted": 0.5407442903304998,
-          "observed_rate": 0.6652030735455543,
-          "calibration_gap": 0.12445878321505455
+          "n": 909,
+          "mean_predicted": 0.5410813416953719,
+          "observed_rate": 0.6633663366336634,
+          "calibration_gap": 0.12228499493829148
         },
         {
           "lower": 0.6,
           "upper": 0.7,
           "n": 145,
-          "mean_predicted": 0.6339449560520327,
-          "observed_rate": 0.6896551724137931,
-          "calibration_gap": 0.055710216361760434
+          "mean_predicted": 0.635210105282958,
+          "observed_rate": 0.696551724137931,
+          "calibration_gap": 0.06134161885497302
         },
         {
           "lower": 0.7,
           "upper": 0.8,
-          "n": 23,
-          "mean_predicted": 0.7566406487118189,
+          "n": 21,
+          "mean_predicted": 0.7604080151598901,
           "observed_rate": 1.0,
-          "calibration_gap": 0.2433593512881811
+          "calibration_gap": 0.2395919848401099
         },
         {
           "lower": 0.8,
@@ -9564,10 +9516,10 @@
         "scored_intervals": 1888,
         "abstained_intervals": 235,
         "coverage": 0.8893075836081017,
-        "interval_brier": 0.19862544310962973,
-        "interval_log_loss": 0.5855291579993191,
-        "match_mean_brier": 0.19813942480363086,
-        "match_mean_log_loss": 0.5843635502790356
+        "interval_brier": 0.19860051433341372,
+        "interval_log_loss": 0.5854981520446928,
+        "match_mean_brier": 0.1981091612665945,
+        "match_mean_log_loss": 0.5843201204569708
       },
       "calibration_test": [
         {
@@ -9582,65 +9534,65 @@
           "lower": 0.1,
           "upper": 0.2,
           "n": 22,
-          "mean_predicted": 0.18671947274562267,
+          "mean_predicted": 0.18633475032115035,
           "observed_rate": 0.0,
-          "calibration_gap": -0.18671947274562267
+          "calibration_gap": -0.18633475032115035
         },
         {
           "lower": 0.2,
           "upper": 0.3,
           "n": 90,
-          "mean_predicted": 0.2582717337502693,
+          "mean_predicted": 0.2578524549228255,
           "observed_rate": 0.0,
-          "calibration_gap": -0.2582717337502693
+          "calibration_gap": -0.2578524549228255
         },
         {
           "lower": 0.3,
           "upper": 0.4,
-          "n": 217,
-          "mean_predicted": 0.35907558805078776,
-          "observed_rate": 0.11059907834101383,
-          "calibration_gap": -0.24847650970977392
+          "n": 219,
+          "mean_predicted": 0.35915945839948693,
+          "observed_rate": 0.1232876712328767,
+          "calibration_gap": -0.23587178716661023
         },
         {
           "lower": 0.4,
           "upper": 0.5,
-          "n": 592,
-          "mean_predicted": 0.45928429432657997,
-          "observed_rate": 0.40540540540540543,
-          "calibration_gap": -0.05387888892117454
+          "n": 593,
+          "mean_predicted": 0.4596299481568529,
+          "observed_rate": 0.403035413153457,
+          "calibration_gap": -0.056594535003395896
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "n": 584,
-          "mean_predicted": 0.5478659913642415,
-          "observed_rate": 0.7071917808219178,
-          "calibration_gap": 0.15932578945767628
+          "n": 571,
+          "mean_predicted": 0.5473409270260894,
+          "observed_rate": 0.702276707530648,
+          "calibration_gap": 0.15493578050455858
         },
         {
           "lower": 0.6,
           "upper": 0.7,
-          "n": 279,
-          "mean_predicted": 0.6456232750186228,
-          "observed_rate": 0.8279569892473119,
-          "calibration_gap": 0.18233371422868905
+          "n": 290,
+          "mean_predicted": 0.6441873958609129,
+          "observed_rate": 0.8344827586206897,
+          "calibration_gap": 0.19029536275977676
         },
         {
           "lower": 0.7,
           "upper": 0.8,
-          "n": 84,
-          "mean_predicted": 0.7340347816235466,
-          "observed_rate": 0.9166666666666666,
-          "calibration_gap": 0.18263188504312
+          "n": 83,
+          "mean_predicted": 0.7342487940253921,
+          "observed_rate": 0.9156626506024096,
+          "calibration_gap": 0.18141385657701747
         },
         {
           "lower": 0.8,
           "upper": 0.9,
           "n": 20,
-          "mean_predicted": 0.8306029453818778,
+          "mean_predicted": 0.8302666392242989,
           "observed_rate": 1.0,
-          "calibration_gap": 0.16939705461812216
+          "calibration_gap": 0.16973336077570111
         },
         {
           "lower": 0.9,
@@ -9669,10 +9621,10 @@
         "scored_intervals": 1744,
         "abstained_intervals": 379,
         "coverage": 0.8214790390956194,
-        "interval_brier": 0.20044568100459798,
-        "interval_log_loss": 0.5889552215161284,
-        "match_mean_brier": 0.20024056338204022,
-        "match_mean_log_loss": 0.5884039332352019
+        "interval_brier": 0.20040579985198878,
+        "interval_log_loss": 0.5888938746377027,
+        "match_mean_brier": 0.20019409859998705,
+        "match_mean_log_loss": 0.5883279576011877
       },
       "calibration_test": [
         {
@@ -9686,66 +9638,66 @@
         {
           "lower": 0.1,
           "upper": 0.2,
-          "n": 20,
-          "mean_predicted": 0.18539358551638188,
+          "n": 19,
+          "mean_predicted": 0.18419774606627776,
           "observed_rate": 0.0,
-          "calibration_gap": -0.18539358551638188
+          "calibration_gap": -0.18419774606627776
         },
         {
           "lower": 0.2,
           "upper": 0.3,
-          "n": 89,
-          "mean_predicted": 0.26112350966644815,
+          "n": 92,
+          "mean_predicted": 0.2609645751810058,
           "observed_rate": 0.0,
-          "calibration_gap": -0.26112350966644815
+          "calibration_gap": -0.2609645751810058
         },
         {
           "lower": 0.3,
           "upper": 0.4,
-          "n": 194,
-          "mean_predicted": 0.3588890065556971,
-          "observed_rate": 0.15463917525773196,
-          "calibration_gap": -0.20424983129796515
+          "n": 197,
+          "mean_predicted": 0.36012169685470913,
+          "observed_rate": 0.16243654822335024,
+          "calibration_gap": -0.1976851486313589
         },
         {
           "lower": 0.4,
           "upper": 0.5,
-          "n": 536,
-          "mean_predicted": 0.45664820738900913,
-          "observed_rate": 0.43470149253731344,
-          "calibration_gap": -0.021946714851695692
+          "n": 533,
+          "mean_predicted": 0.4572326093336857,
+          "observed_rate": 0.4333958724202627,
+          "calibration_gap": -0.02383673691342303
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "n": 536,
-          "mean_predicted": 0.5455499389443434,
-          "observed_rate": 0.6847014925373134,
-          "calibration_gap": 0.13915155359296993
+          "n": 532,
+          "mean_predicted": 0.5457651263606627,
+          "observed_rate": 0.6842105263157895,
+          "calibration_gap": 0.13844539995512684
         },
         {
           "lower": 0.6,
           "upper": 0.7,
-          "n": 262,
-          "mean_predicted": 0.6426027737286446,
-          "observed_rate": 0.8129770992366412,
-          "calibration_gap": 0.17037432550799658
+          "n": 264,
+          "mean_predicted": 0.6421408636957601,
+          "observed_rate": 0.8181818181818182,
+          "calibration_gap": 0.17604095448605817
         },
         {
           "lower": 0.7,
           "upper": 0.8,
           "n": 86,
-          "mean_predicted": 0.7399819552883866,
+          "mean_predicted": 0.7397713396261356,
           "observed_rate": 0.9302325581395349,
-          "calibration_gap": 0.19025060285114825
+          "calibration_gap": 0.19046121851339926
         },
         {
           "lower": 0.8,
           "upper": 0.9,
           "n": 21,
-          "mean_predicted": 0.8361556336612598,
+          "mean_predicted": 0.8358839990154753,
           "observed_rate": 1.0,
-          "calibration_gap": 0.16384436633874022
+          "calibration_gap": 0.16411600098452472
         },
         {
           "lower": 0.9,
@@ -9813,9 +9765,9 @@
       "metric": "brier",
       "n_matches": 43,
       "n_interval_pairs": 1888,
-      "mean_difference": 0.05454585176022013,
-      "ci_lower": 0.021213343699918875,
-      "ci_upper": 0.08423862793619569,
+      "mean_difference": 0.05449758391174039,
+      "ci_lower": 0.021249030675879445,
+      "ci_upper": 0.0841782136153366,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
       "p_value": 0.002599480103979204,
@@ -9836,9 +9788,9 @@
       "metric": "log_loss",
       "n_matches": 43,
       "n_interval_pairs": 1888,
-      "mean_difference": 0.1320406136901658,
-      "ci_lower": 0.05047083893777733,
-      "ci_upper": 0.20487749664130542,
+      "mean_difference": 0.1319503205626705,
+      "ci_lower": 0.05055375014291001,
+      "ci_upper": 0.20477271227179955,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
       "p_value": 0.0027994401119776045,
@@ -9905,9 +9857,9 @@
       "metric": "brier",
       "n_matches": 43,
       "n_interval_pairs": 1888,
-      "mean_difference": 0.029074446765206395,
-      "ci_lower": 0.005874301572108405,
-      "ci_upper": 0.05012702878112948,
+      "mean_difference": 0.029044183228170026,
+      "ci_lower": 0.005847925064859023,
+      "ci_upper": 0.05007140711659694,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
       "p_value": 0.014997000599880024,
@@ -9928,9 +9880,9 @@
       "metric": "log_loss",
       "n_matches": 43,
       "n_interval_pairs": 1888,
-      "mean_difference": 0.0771982933097807,
-      "ci_lower": 0.01720994242681125,
-      "ci_upper": 0.12994566867518054,
+      "mean_difference": 0.07715486348771596,
+      "ci_lower": 0.01728001097732902,
+      "ci_upper": 0.12993176368415618,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
       "p_value": 0.010997800439912017,
@@ -9951,12 +9903,12 @@
       "metric": "brier",
       "n_matches": 40,
       "n_interval_pairs": 1744,
-      "mean_difference": 0.026826705443097208,
-      "ci_lower": 0.0031122264322349844,
-      "ci_upper": 0.05014680322541687,
+      "mean_difference": 0.026780240661044057,
+      "ci_lower": 0.0031259859646424314,
+      "ci_upper": 0.050067331212108636,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
-      "p_value": 0.041791641671665665,
+      "p_value": 0.04239152169566087,
       "p_value_holm": 0.13197360527894422,
       "multiple_comparison_method": "holm",
       "significant_at_0_05": false,
@@ -9974,9 +9926,9 @@
       "metric": "log_loss",
       "n_matches": 40,
       "n_interval_pairs": 1744,
-      "mean_difference": 0.07057971361518832,
-      "ci_lower": 0.009423909343435363,
-      "ci_upper": 0.12742713520754329,
+      "mean_difference": 0.07050373798117411,
+      "ci_lower": 0.009638085387590074,
+      "ci_upper": 0.1273289051298394,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
       "p_value": 0.032993401319736056,
@@ -9997,9 +9949,9 @@
       "metric": "brier",
       "n_matches": 43,
       "n_interval_pairs": 1888,
-      "mean_difference": -0.011521099771017722,
-      "ci_lower": -0.017657331691617987,
-      "ci_upper": -0.004318960767060841,
+      "mean_difference": -0.01155136330805409,
+      "ci_lower": -0.01770495939643026,
+      "ci_upper": -0.00433097145491303,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
       "p_value": 0.0015996800639872025,
@@ -10020,9 +9972,9 @@
       "metric": "log_loss",
       "n_matches": 43,
       "n_interval_pairs": 1888,
-      "mean_difference": -0.025496106530649872,
-      "ci_lower": -0.03904050068467668,
-      "ci_upper": -0.00989797324607485,
+      "mean_difference": -0.025539536352714616,
+      "ci_lower": -0.039163335933618176,
+      "ci_upper": -0.00988025375040548,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
       "p_value": 0.0011997600479904018,
@@ -10043,12 +9995,12 @@
       "metric": "brier",
       "n_matches": 40,
       "n_interval_pairs": 1744,
-      "mean_difference": 0.0013213835765893028,
-      "ci_lower": -0.0026991329375318568,
-      "ci_upper": 0.0058052945666412096,
+      "mean_difference": 0.0013145411711930062,
+      "ci_lower": -0.0027337633747499747,
+      "ci_upper": 0.005817780284305266,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
-      "p_value": 0.5498900219956009,
+      "p_value": 0.5528894221155769,
       "p_value_holm": 1.0,
       "multiple_comparison_method": "holm",
       "significant_at_0_05": false,
@@ -10066,12 +10018,12 @@
       "metric": "log_loss",
       "n_matches": 40,
       "n_interval_pairs": 1744,
-      "mean_difference": 0.002394599291243909,
-      "ci_lower": -0.006003003655853342,
-      "ci_upper": 0.011841385610350625,
+      "mean_difference": 0.0023810584391966145,
+      "ci_lower": -0.006074051698921626,
+      "ci_upper": 0.011865858729367669,
       "confidence_level": 0.95,
       "bootstrap_replicates": 1000,
-      "p_value": 0.6020795840831834,
+      "p_value": 0.6064787042591482,
       "p_value_holm": 1.0,
       "multiple_comparison_method": "holm",
       "significant_at_0_05": false,
