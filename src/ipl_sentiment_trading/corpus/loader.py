@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from ipl_sentiment_trading.corpus.schema import (
@@ -98,11 +99,13 @@ def _read_json(path: Path) -> object:
 
 
 def _to_ball(ball) -> RawBall:
+    if ball.ball is None or not ball.name:
+        raise MatchLoadError("Ball-by-ball row is missing its printed delivery number or batting team")
     score = ball.score
     return RawBall(
-        ball=ball.ball or 0.0,
+        ball=ball.ball,
         updated_at=parse_corpus_datetime(ball.updated_at),
-        name=ball.name or "",
+        name=ball.name,
         score=RawBallScore(
             name=score.name or "",
             runs=score.runs,
@@ -159,6 +162,13 @@ def _odds_timeline(frozen: FrozenMatchFile, odds_path: Path) -> list[OddsSnapsho
             snapshots.append(snap)
     snapshots.sort(key=lambda s: (s.last_update, s.source_index))
     return snapshots
+
+
+def _comment_timestamp(value: str | None, *, chunk_name: str) -> datetime:
+    parsed = parse_corpus_datetime(value)
+    if parsed is None:
+        raise MatchLoadError(f"Chunk {chunk_name} contains a comment without a timestamp")
+    return parsed
 
 
 def load_match(
@@ -220,7 +230,7 @@ def load_match(
                 is_innings_break=chunk.is_innings_break,
                 comments=[
                     Comment(
-                        timestamp=parse_corpus_datetime(c.timestamp) or start,
+                        timestamp=_comment_timestamp(c.timestamp, chunk_name=chunk.name),
                         text=c.comment,
                         upvotes=c.upvotes,
                     )

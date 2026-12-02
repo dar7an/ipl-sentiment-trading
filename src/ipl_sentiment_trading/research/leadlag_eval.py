@@ -175,6 +175,7 @@ class LeadLagEvaluation:
     generated_at: str
     schema_version: str
     config: dict
+    reproducibility: dict
     support: dict
     effects: tuple[ArmEffect, ...]
     walk_forward: tuple[WalkForwardStability, ...]
@@ -221,22 +222,20 @@ def _sentiment_balance(sentiment, *, min_team_volume: int) -> float | None:
 
 
 def _signed_event_targets(row) -> tuple[float | None, float | None]:
-    """Crude team-A-oriented run/wicket targets for an interval.
+    """Team-A-oriented run/wicket targets for an interval.
 
-    The orientation uses the innings-level batting side.  This is adequate for a
-    sabotage-test association scan but is not a replacement for a proper win-
-    probability event model, especially around innings transitions.
+    Windows can span an innings change, so the orientation must use the same
+    per-delivery attribution as the live cricket features rather than the side
+    batting at the interval boundary.
     """
 
-    if row.window.legal_balls <= 0 or not row.cricket.batting_team:
+    if row.window.legal_balls <= 0:
         return None, None
-    if row.cricket.batting_team == row.live_features.get("team_a"):
-        sign = 1.0
-    elif row.cricket.batting_team == row.live_features.get("team_b"):
-        sign = -1.0
-    else:
+    runs = row.live_features.get("team_a_window_runs_signed")
+    wickets = row.live_features.get("team_a_window_wickets_signed")
+    if runs is None or wickets is None:
         return None, None
-    return sign * row.window.runs, -sign * row.window.wickets
+    return float(runs), float(wickets)
 
 
 def _offline_decide_guard(state, questions):
@@ -885,6 +884,7 @@ def evaluate_corpus_panels(
         generated_at=datetime.now(UTC).isoformat(timespec="seconds"),
         schema_version="leadlag-eval/v1",
         config=asdict(cfg),
+        reproducibility={},
         support=support,
         effects=effects,
         walk_forward=tuple(stability),

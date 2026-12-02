@@ -292,3 +292,18 @@ def test_core_ready_is_not_claimed_without_explicit_sufficiency_thresholds():
     match = panel.matches[0]
     assert match.has_any_core_evidence is True
     assert match.core_ready is False
+
+
+def test_partial_core_evidence_is_any_evidence_but_not_core_ready():
+    panel = build_season_panel(
+        season=2099,
+        expected_matches=[ExpectedMatch(season=2099, match_key="m1")],
+        observations=[
+            observation("cricket-m1", "m1", (ObservationFacet.CRICKET_STRUCTURE,))
+        ],
+        built_at=BUILT_AT,
+    )
+    row = panel.matches[0]
+    assert row.has_any_core_evidence is True
+    assert row.core_ready is False
+    assert row.facets[ObservationFacet.BALL_BY_BALL].state is CoverageState.MISSING

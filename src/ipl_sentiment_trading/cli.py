@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
 import sys
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
@@ -15,6 +17,9 @@ from ipl_sentiment_trading.corpus.loader import (
     CORPUS_GAPS,
     MissingMatchError,
     available_match_ids,
+)
+from ipl_sentiment_trading.corpus.loader import (
+    data_root as resolve_corpus_data_root,
 )
 from ipl_sentiment_trading.corpus.schema import MatchLoadError
 from ipl_sentiment_trading.execution import (
@@ -39,6 +44,32 @@ def _execution_from_args(args: argparse.Namespace) -> ExecutionAssumptions:
         return ExecutionAssumptions.instant()
     return ExecutionAssumptions.conservative()
 
+
+
+def _corpus_fingerprint(data_dir: Path | None) -> dict[str, object]:
+    if data_dir is None:
+        return {"corpus_fingerprint": None, "corpus_fingerprint_error": "data directory unresolved"}
+    rows: list[str] = []
+    total_bytes = 0
+    try:
+        for subdir in ("chunks", "balls", "odds"):
+            for path in sorted((data_dir / subdir).glob("*.json")):
+                digest = hashlib.sha256()
+                with path.open("rb") as handle:
+                    for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                size = path.stat().st_size
+                total_bytes += size
+                rows.append(f"{path.relative_to(data_dir).as_posix()}\0{digest.hexdigest()}\0{size}")
+    except OSError as exc:
+        return {"corpus_fingerprint": None, "corpus_fingerprint_error": str(exc)}
+    combined = hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()
+    return {
+        "corpus_fingerprint": combined,
+        "corpus_fingerprint_algorithm": "sha256-over-relative-path-file-sha256-size-v1",
+        "corpus_file_count": len(rows),
+        "corpus_byte_size": total_bytes,
+    }
 
 
 def _git_reproducibility_metadata(
@@ -87,6 +118,7 @@ def _git_reproducibility_metadata(
     else:
         dirty_scope = "worktree"
     return {
+        **_corpus_fingerprint(data_dir),
         "git_commit": commit,
         "git_dirty": None if dirty is None else bool(dirty),
         "git_dirty_scope": dirty_scope,
@@ -530,6 +562,7 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
         censor_post_completion=not args.include_post_completion,
         jobs=args.jobs,
     )
+    resolved_data = resolve_corpus_data_root(data_root)
     result = run_walk_forward_experiment(
         matches,
         experiment_name=(
@@ -553,7 +586,7 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
                 "corpus": "frozen IPL 2024 development/sabotage corpus",
                 "reproducibility": _git_reproducibility_metadata(
                     output_dir=args.output_dir,
-                    data_dir=data_root,
+                    data_dir=resolved_data,
                 ),
                 "cricket_feature_version": CAUSAL_CRICKET_FEATURE_VERSION,
                 "cricket_allocation_rule": (
@@ -593,6 +626,14 @@ def _cmd_leadlag(args: argparse.Namespace) -> int:
     data_root = args.data_dir or _data_root_from_env()
     panels = build_corpus_panels(data_root=data_root, config=config, jobs=args.jobs)
     evaluation = evaluate_corpus_panels(panels, config=config)
+    resolved_data = resolve_corpus_data_root(data_root)
+    evaluation = replace(
+        evaluation,
+        reproducibility=_git_reproducibility_metadata(
+            output_dir=args.output_dir,
+            data_dir=resolved_data,
+        ),
+    )
     paths = write_leadlag_reports(evaluation, args.output_dir, stem=args.stem)
     print(f"Wrote {paths['markdown']}")
     print(f"Wrote {paths['json']}")
