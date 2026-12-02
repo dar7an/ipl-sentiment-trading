@@ -95,6 +95,9 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["reddit_comment_era_pilot"]["overall"]["retrieval_lag_seconds_distribution"]["median"] == 3711073.0
     comment_assessment = payload["reddit_comment_era_pilot"]["causal_provenance_assessment"]
     assert comment_assessment["adequate_for_causal_point_in_time_research_across_2016_2026"] is False
+    assert payload["team_attributed_construct"]["gate_passed"] is False
+    assert payload["team_attributed_construct"]["predictive_sensitivity"]["implemented"] is False
+    assert payload["team_attributed_construct"]["verdict"]["team_attributed_construct"] == "control-only"
     assert payload["sentiment_construct_validity"]["corpus_summary"]["stored_comments"] == 567567
     assert payload["sentiment_construct_validity"]["team_attributed_share"] == 0.155108
     construct_verdict = payload["sentiment_construct_validity"]["verdicts"]["product_consequence"]

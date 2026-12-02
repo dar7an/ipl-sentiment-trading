@@ -18,6 +18,9 @@ PLAYER_LINKAGE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricsheet
 PREGAME_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-pregame-cricket-strength-baseline.json"
 CONSTRUCT_VALIDITY_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-vader-construct-validity.json"
 REDDIT_COMMENT_ERA_ARTIFACT = ROOT / "docs/research/reddit-comment-era-provenance-pilot-2016-2026/summary.json"
+TEAM_ATTRIBUTED_CONSTRUCT_ARTIFACT = (
+    ROOT / "docs/research/experiments/2026-12-02-team-attributed-sentiment-construct.json"
+)
 EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
 PHASE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json"
 PHASE_PREDICTIONS_ARTIFACT = (
@@ -129,6 +132,7 @@ def research_summary() -> dict[str, Any]:
     pregame_strength = _load_json(PREGAME_STRENGTH_ARTIFACT) or {}
     construct_validity = _load_json(CONSTRUCT_VALIDITY_ARTIFACT) or {}
     reddit_comment_era = _load_json(REDDIT_COMMENT_ERA_ARTIFACT) or {}
+    team_construct = _load_json(TEAM_ATTRIBUTED_CONSTRUCT_ARTIFACT) or {}
     execution = _load_json(EXECUTION_ARTIFACT) or {}
     phase = _load_json(PHASE_ARTIFACT) or {}
     phase_predictions = _load_json(PHASE_PREDICTIONS_ARTIFACT) or {}
@@ -169,6 +173,7 @@ def research_summary() -> dict[str, Any]:
             (PREGAME_STRENGTH_ARTIFACT, pregame_strength),
             (CONSTRUCT_VALIDITY_ARTIFACT, construct_validity),
             (REDDIT_COMMENT_ERA_ARTIFACT, reddit_comment_era),
+            (TEAM_ATTRIBUTED_CONSTRUCT_ARTIFACT, team_construct),
             (PHASE_ARTIFACT, phase),
             (PHASE_PREDICTIONS_ARTIFACT, phase_predictions),
             (DENOMINATOR_EVIDENCE_ARTIFACT, denominator_evidence),
@@ -385,6 +390,16 @@ def research_summary() -> dict[str, Any]:
             "overall": reddit_comment_era.get("overall"),
             "causal_provenance_assessment": reddit_comment_era.get("causal_provenance_assessment"),
             "endpoint_unavailability_vs_absence": reddit_comment_era.get("endpoint_unavailability_vs_absence"),
+        },
+        "team_attributed_construct": {
+            "artifact": str(TEAM_ATTRIBUTED_CONSTRUCT_ARTIFACT.relative_to(ROOT)),
+            "gate_passed": (team_construct.get("predeclared_event_validation") or {}).get("gate_passed"),
+            "failure_counts": (
+                (team_construct.get("predeclared_event_validation") or {}).get("failure_counts_not_mutually_exclusive")
+            ),
+            "attribution_summary": team_construct.get("attribution_summary"),
+            "predictive_sensitivity": team_construct.get("predictive_sensitivity"),
+            "verdict": team_construct.get("verdict"),
         },
         "sentiment_construct_validity": {
             "artifact": str(CONSTRUCT_VALIDITY_ARTIFACT.relative_to(ROOT)),
