@@ -904,6 +904,14 @@ def _cmd_phase_sensitivity_from_artifact(args: argparse.Namespace) -> int:
         for error in errors:
             print(f"prediction artifact reconciliation failed: {error}", file=sys.stderr)
         return 1
+    if artifact.source_experiment_sha256 is not None:
+        reference_hash = hashlib.sha256(args.reference_artifact.read_bytes()).hexdigest()
+        if reference_hash != artifact.source_experiment_sha256:
+            print(
+                "prediction artifact reconciliation failed: source experiment sha256 differs",
+                file=sys.stderr,
+            )
+            return 1
     result = build_phase_sensitivity_from_prediction_artifact(
         artifact,
         min_matches_for_inference=args.min_phase_matches,
