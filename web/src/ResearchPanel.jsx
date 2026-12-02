@@ -39,8 +39,8 @@ export default function ResearchPanel({ summary }) {
           <Row label="market Brier/log loss" value={market ? `${fmt(market.match_mean_brier)} / ${fmt(market.match_mean_log_loss)}` : '—'} />
           <Row label="cricket+market" value={cricketMarket ? `${fmt(cricketMarket.match_mean_brier)} / ${fmt(cricketMarket.match_mean_log_loss)}` : '—'} />
           <Row label="cricket+market+text" value={full ? `${fmt(full.match_mean_brier)} / ${fmt(full.match_mean_log_loss)}` : '—'} />
-          <Row label="incremental text ΔBrier" value={`${signed(incremental.mean_difference)} [${signed(incremental.ci_lower)}, ${signed(incremental.ci_upper)}]`} />
-          <Row label="cricket+market vs market" value={`${signed(cricketVsMarket.mean_difference)} [${signed(cricketVsMarket.ci_lower)}, ${signed(cricketVsMarket.ci_upper)}]`} />
+          <Row label="incremental text ΔBrier (+ worse)" value={`${signed(incremental.mean_difference)} [${signed(incremental.ci_lower)}, ${signed(incremental.ci_upper)}]`} />
+          <Row label="cricket+market vs market (+ worse)" value={`${signed(cricketVsMarket.mean_difference)} [${signed(cricketVsMarket.ci_lower)}, ${signed(cricketVsMarket.ci_upper)}]`} />
         </div>
         <div>
           <div {...stylex.props(st.section)}>Timing and contamination</div>
@@ -62,7 +62,7 @@ export default function ResearchPanel({ summary }) {
         {(summary.limitations ?? []).map(item => <span key={item} {...stylex.props(st.limitation)}>{item}</span>)}
       </div>
       <div {...stylex.props(st.note)}>
-        Scores are out-of-sample match-level walk-forward summaries from the compromised frozen corpus. Missing inputs are abstentions; trading economics remain simulated paper accounting and are separate from forecast quality.
+        Positive score differences mean the candidate is worse. Scores are out-of-sample match-level walk-forward summaries from the compromised frozen corpus. Missing inputs are abstentions; trading economics remain simulated paper accounting and are separate from forecast quality.
       </div>
     </div>
   )
