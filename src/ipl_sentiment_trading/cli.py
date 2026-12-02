@@ -371,7 +371,10 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
             }
         }
     )
-    paths = write_experiment_reports(result, args.output_dir, stem=args.stem)
+    stem = args.stem
+    if args.include_post_completion and args.stem == "walkforward":
+        stem = "walkforward-include-postcompletion"
+    paths = write_experiment_reports(result, args.output_dir, stem=stem)
     print(f"Wrote {paths['markdown']}")
     print(f"Wrote {paths['json']}")
     print(
@@ -462,15 +465,18 @@ def main(argv: list[str] | None = None) -> None:
     load_dotenv()
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
-    if argv and argv[0] not in {"list", "analyze", "eval", "audit-data", "walkforward", "-h", "--help"}:
-        if len(argv) >= 2 and not argv[0].startswith("-") and not argv[1].startswith("-"):
-            if argv[1].endswith(".md") or argv[1].endswith(".json"):
-                argv = [
-                    "analyze", argv[0], "-o", argv[1], "--format",
-                    "md" if argv[1].endswith(".md") else "json", *argv[2:],
-                ]
-            else:
-                argv = ["analyze", *argv]
+    if (
+        argv
+        and argv[0] not in {"list", "analyze", "eval", "audit-data", "walkforward", "-h", "--help"}
+        and not argv[0].startswith("-")
+    ):
+        if len(argv) >= 2 and not argv[1].startswith("-") and (
+            argv[1].endswith(".md") or argv[1].endswith(".json")
+        ):
+            argv = [
+                "analyze", argv[0], "-o", argv[1], "--format",
+                "md" if argv[1].endswith(".md") else "json", *argv[2:],
+            ]
         else:
             argv = ["analyze", *argv]
     args = parser.parse_args(argv)

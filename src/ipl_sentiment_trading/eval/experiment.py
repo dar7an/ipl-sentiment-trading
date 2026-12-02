@@ -48,6 +48,8 @@ class DataQualitySummary(BaseModel):
     comments_used: int
     comments_quarantined: int
     matches_with_quarantined_comments: int
+    terminal_intervals_censored: int = 0
+    matches_with_terminal_censoring: int = 0
 
 
 class ModelFoldResult(BaseModel):
@@ -125,6 +127,10 @@ def data_quality_summary(matches: list[EvaluationMatch]) -> DataQualitySummary:
         comments_quarantined=sum(iv.comments_quarantined for iv in intervals),
         matches_with_quarantined_comments=sum(
             1 for count in quarantined_by_match.values() if count > 0
+        ),
+        terminal_intervals_censored=sum(match.terminal_intervals_censored for match in matches),
+        matches_with_terminal_censoring=sum(
+            1 for match in matches if match.terminal_intervals_censored > 0
         ),
     )
 

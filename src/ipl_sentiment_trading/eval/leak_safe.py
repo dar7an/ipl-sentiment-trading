@@ -69,6 +69,7 @@ class EvaluationMatch(BaseModel):
     result_available_time: datetime | None = None
     intervals: list[EvaluationInterval]
     source_notes: list[str] = Field(default_factory=list)
+    terminal_intervals_censored: int = 0
 
 
 @dataclass(frozen=True)
@@ -230,6 +231,7 @@ def censor_intervals_at_or_after(
         update={
             "intervals": kept,
             "source_notes": [*match.source_notes, note],
+            "terminal_intervals_censored": match.terminal_intervals_censored + removed,
         }
     )
 

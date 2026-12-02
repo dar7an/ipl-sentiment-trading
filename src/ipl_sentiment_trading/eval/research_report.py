@@ -67,6 +67,8 @@ def experiment_markdown(result: ExperimentResult) -> str:
         f"| Point-in-time comments used | {result.data_quality.comments_used} |",
         f"| Comments quarantined | {result.data_quality.comments_quarantined} |",
         f"| Matches with quarantined comments | {result.data_quality.matches_with_quarantined_comments} |",
+        f"| Terminal intervals censored | {result.data_quality.terminal_intervals_censored} |",
+        f"| Matches with terminal censoring | {result.data_quality.matches_with_terminal_censoring} |",
         "",
         "## Pooled out-of-sample predictive results",
         "",
