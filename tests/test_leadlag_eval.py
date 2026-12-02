@@ -15,9 +15,11 @@ from ipl_sentiment_trading.research.leadlag_eval import (
     LeadLagConfig,
     LeadLagMatchPanel,
     LeadLagRow,
+    _match_arm_effect,
     build_match_panel,
     circular_placebo_maps,
     circularly_rotated_sentiment,
+    circularly_rotated_sentiment_with_sources,
     evaluate_arm,
     evaluate_corpus_panels,
     pearson_correlation,
@@ -196,3 +198,61 @@ def test_mixed_innings_window_targets_use_per_ball_attribution():
     row = panel.rows[1]
     assert row.targets["pro_a_runs"] == 3.0
     assert row.targets["pro_a_wickets"] == 0.0
+
+
+def test_placebo_excludes_pairs_where_target_interval_supplies_rotated_sentiment():
+    rows = [_row(index, (index % 4) / 10, float(index % 2)) for index in range(24)]
+    effect, n_pairs, diagnostics = _match_arm_effect(
+        _panel(rows),
+        target_key="pro_a_runs",
+        offset=1,
+        min_pairs=1,
+        ordering_guard_seconds=1.0,
+        sentiment_values={row.sequence_index: row.sentiment_balance for row in rows},
+        sentiment_source_indices={row.sequence_index: row.sequence_index + 1 for row in rows},
+    )
+    assert diagnostics.placebo_self_pair_excluded == 23
+    assert n_pairs == 0
+    assert effect is None
+
+
+def test_wide_only_window_retains_scored_runs_as_target():
+    team_a = TeamRef(name="Team A", abbreviation="TA")
+    team_b = TeamRef(name="Team B", abbreviation="TB")
+    start = datetime(2024, 5, 26, 20, 0)
+    intervals = [Interval(name="chunk_1", start_time=start, end_time=start + timedelta(minutes=5))]
+    balls = [
+        RawBall(
+            ball=1.0,
+            updated_at=start + timedelta(minutes=1),
+            name="Team A",
+            score=RawBallScore(name="Wide", runs=1, ball=False),
+        )
+    ]
+    match = CorpusMatch(
+        summary=MatchSummary(match_id=997, team_a=team_a, team_b=team_b),
+        intervals=intervals,
+        odds=[],
+        balls=balls,
+    )
+    panel = build_match_panel(match)
+    assert panel.rows[0].targets["pro_a_runs"] == 1.0
+    assert panel.rows[0].targets["pro_a_wickets"] == 0.0
+
+
+
+def test_unit_rotation_shift_minus_one_self_pairs_adjacent_lead_targets():
+    rows = [_row(index, (index % 4) / 10, float(index % 2)) for index in range(24)]
+    values, sources = circularly_rotated_sentiment_with_sources(tuple(rows), shift=23)
+    assert sources[0] == 1
+    _effect, n_pairs, diagnostics = _match_arm_effect(
+        _panel(rows),
+        target_key="pro_a_runs",
+        offset=1,
+        min_pairs=1,
+        ordering_guard_seconds=1.0,
+        sentiment_values=values,
+        sentiment_source_indices=sources,
+    )
+    assert diagnostics.placebo_self_pair_excluded == 23
+    assert n_pairs == 0

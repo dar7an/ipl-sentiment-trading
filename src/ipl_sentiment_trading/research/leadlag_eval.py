@@ -111,6 +111,7 @@ class ArmDiagnostics:
     target_row_out_of_scope: int
     target_missing: int
     boundary_contiguous_excluded: int
+    placebo_self_pair_excluded: int
     zero_variance_matches: int
     insufficient_pair_matches: int
     ordering_counts: dict[str, int]
@@ -229,7 +230,7 @@ def _signed_event_targets(row) -> tuple[float | None, float | None]:
     batting at the interval boundary.
     """
 
-    if row.window.legal_balls <= 0:
+    if row.window.legal_balls + row.window.wides + row.window.no_balls <= 0:
         return None, None
     runs = row.live_features.get("team_a_window_runs_signed")
     wickets = row.live_features.get("team_a_window_wickets_signed")
@@ -377,10 +378,10 @@ def pearson_correlation(pairs: list[tuple[float, float]]) -> float | None:
     return covariance / (x_ss * y_ss) ** 0.5
 
 
-def circularly_rotated_sentiment(
+def circularly_rotated_sentiment_with_sources(
     rows: tuple[LeadLagRow, ...], *, shift: int | None = None
-) -> dict[int, float | None]:
-    """Rotate observed sentiment values across fixed row positions within a match."""
+) -> tuple[dict[int, float | None], dict[int, int | None]]:
+    """Rotate observed sentiment values and retain each value's source row."""
 
     observed = [
         (row.sequence_index, row.sentiment_balance)
@@ -388,27 +389,47 @@ def circularly_rotated_sentiment(
         if row.sentiment_balance is not None and row.in_scope
     ]
     rotated: dict[int, float | None] = {row.sequence_index: None for row in rows}
+    sources: dict[int, int | None] = {row.sequence_index: None for row in rows}
     if len(observed) < 2:
-        return rotated
+        return rotated, sources
     n = len(observed)
     chosen = max(1, n // 2) if shift is None else shift % n
     if chosen == 0:
         raise ValueError("circular placebo shift must be non-zero after modulo series length")
     values = [value for _, value in observed if value is not None]
+    source_indices = [index for index, _ in observed]
     values = values[-chosen:] + values[:-chosen]
-    for (index, _), value in zip(observed, values, strict=True):
+    source_indices = source_indices[-chosen:] + source_indices[:-chosen]
+    for (index, _), value, source_index in zip(observed, values, source_indices, strict=True):
         rotated[index] = value
-    return rotated
+        sources[index] = source_index
+    return rotated, sources
 
 
-def circular_placebo_maps(rows: tuple[LeadLagRow, ...]) -> list[dict[int, float | None]]:
-    """Quarter/half/three-quarter circular value rotations, deduplicated for short series."""
+def circularly_rotated_sentiment(
+    rows: tuple[LeadLagRow, ...], *, shift: int | None = None
+) -> dict[int, float | None]:
+    """Rotate observed sentiment values across fixed row positions within a match."""
+
+    return circularly_rotated_sentiment_with_sources(rows, shift=shift)[0]
+
+
+def circular_placebo_rotation_maps(
+    rows: tuple[LeadLagRow, ...]
+) -> list[tuple[dict[int, float | None], dict[int, int | None]]]:
+    """Circular value rotations with source-row provenance for placebo hygiene."""
 
     n = sum(row.sentiment_balance is not None and row.in_scope for row in rows)
     if n < 2:
         return []
     shifts = sorted({1, n // 4, n // 2, (3 * n) // 4, n - 1} - {0, n})
-    return [circularly_rotated_sentiment(rows, shift=shift) for shift in shifts]
+    return [circularly_rotated_sentiment_with_sources(rows, shift=shift) for shift in shifts]
+
+
+def circular_placebo_maps(rows: tuple[LeadLagRow, ...]) -> list[dict[int, float | None]]:
+    """Quarter/half/three-quarter circular value rotations, deduplicated for short series."""
+
+    return [values for values, _sources in circular_placebo_rotation_maps(rows)]
 
 
 def _ordering(
@@ -433,6 +454,7 @@ def _match_arm_effect(
     min_pairs: int,
     ordering_guard_seconds: float,
     sentiment_values: dict[int, float | None] | None = None,
+    sentiment_source_indices: dict[int, int | None] | None = None,
     exclude_boundary_contiguous: bool = False,
 ) -> tuple[float | None, int, ArmDiagnostics]:
     rows = {row.sequence_index: row for row in panel.rows}
@@ -444,6 +466,7 @@ def _match_arm_effect(
         "target_row_out_of_scope": 0,
         "target_missing": 0,
         "boundary_contiguous_excluded": 0,
+        "placebo_self_pair_excluded": 0,
         "zero_variance_matches": 0,
         "insufficient_pair_matches": 0,
     }
@@ -469,6 +492,12 @@ def _match_arm_effect(
         x = sentiment_values.get(row.sequence_index) if sentiment_values is not None else row.sentiment_balance
         if x is None:
             diagnostics["sentiment_missing"] += 1
+            continue
+        if (
+            sentiment_source_indices is not None
+            and sentiment_source_indices.get(row.sequence_index) == target_row.sequence_index
+        ):
+            diagnostics["placebo_self_pair_excluded"] += 1
             continue
         y = target_row.targets.get(target_key)
         if y is None:
@@ -575,6 +604,7 @@ def _combine_diagnostics(items: list[ArmDiagnostics]) -> ArmDiagnostics:
         "target_row_out_of_scope",
         "target_missing",
         "boundary_contiguous_excluded",
+        "placebo_self_pair_excluded",
         "zero_variance_matches",
         "insufficient_pair_matches",
     )
@@ -631,7 +661,7 @@ def evaluate_arm(
             )
         )
         rotation_effects = []
-        for rotated in circular_placebo_maps(panel.rows):
+        for rotated, source_indices in circular_placebo_rotation_maps(panel.rows):
             rotated_effect, _, _ = _match_arm_effect(
                 panel,
                 target_key=target_key,
@@ -639,6 +669,7 @@ def evaluate_arm(
                 min_pairs=cfg.min_pairs_per_match,
                 ordering_guard_seconds=cfg.ordering_guard_seconds,
                 sentiment_values=rotated,
+                sentiment_source_indices=source_indices,
             )
             if rotated_effect is not None:
                 rotation_effects.append(rotated_effect)
