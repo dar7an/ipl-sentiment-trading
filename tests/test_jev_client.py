@@ -119,6 +119,25 @@ def test_trace_logs_provider_model_and_prompt_response_hashes(tmp_path):
     assert len(entry.response_sha256) == 64
 
 
+def test_decide_with_raw_captures_secret_redacted_provider_json():
+    payload = _payload() | {
+        "provider_debug": {
+            "api_key": "provider-secret",
+            "nested": {"access_token": "token-secret"},
+            "note": "safe",
+        }
+    }
+    client = _client(lambda r: httpx.Response(200, json=payload))
+    call = client.decide_with_raw("s", {"ok": NoulQ(instructions="?")})
+    assert call.cache_hit is False
+    assert call.raw_response is not None
+    assert call.raw_response["provider_debug"]["api_key"] == "<redacted>"
+    assert call.raw_response["provider_debug"]["nested"]["access_token"] == "<redacted>"
+    assert call.raw_response["provider_debug"]["note"] == "safe"
+    assert call.result.usage.input_tokens == 10
+    assert call.raw_response["usage"]["input_tokens"] == 10
+
+
 def test_jsonl_cache_persists(tmp_path):
     path = tmp_path / "cache.jsonl"
     cache = JsonlCache(path)

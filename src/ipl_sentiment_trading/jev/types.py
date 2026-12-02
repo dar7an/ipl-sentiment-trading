@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Annotated, Literal
+from dataclasses import dataclass
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -62,6 +63,19 @@ class DecideResult(BaseModel):
     answers: dict[str, Answer] = Field(default_factory=dict)
     usage: Usage = Field(default_factory=Usage)
     model: str = ""
+
+
+@dataclass(frozen=True)
+class DecideCall:
+    """Normalized decision plus optional transport-boundary evidence.
+
+    ``raw_response`` is secret-redacted provider JSON when the client can capture
+    it; cache hits and injected offline deciders may legitimately have ``None``.
+    """
+
+    result: DecideResult
+    raw_response: Any | None = None
+    cache_hit: bool | None = None
 
 
 DecideFn = Callable[[str, dict[str, Question]], DecideResult]

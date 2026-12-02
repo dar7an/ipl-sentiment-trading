@@ -2,8 +2,9 @@
 
 The module does not prove that a model is uncontaminated. It provides concrete
 prompt arms (identified, anonymized, counterfactual, swapped), identity-only
-canaries, and a narrow audit for injected market/cricket context so later live
-experiments can measure sensitivity instead of assuming it away.
+canaries, residual-clue stratification, and a structural audit for injected
+market/cricket context so later live experiments can measure sensitivity
+instead of assuming it away.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime
+from math import comb
 from typing import Literal
 
 from ipl_sentiment_trading.corpus.teams import (
@@ -20,7 +22,13 @@ from ipl_sentiment_trading.corpus.teams import (
     canonicalize_team,
 )
 from ipl_sentiment_trading.domain.models import Comment, TeamRef
-from ipl_sentiment_trading.jev.questions import comment_questions, comments_state
+from ipl_sentiment_trading.jev.questions import (
+    DEVIGGED_MARKET_MARKER,
+    MATCH_SITUATION_MARKER,
+    OVERROUND_LABEL,
+    comment_questions,
+    comments_state,
+)
 from ipl_sentiment_trading.jev.types import ChoiceA, ChoiceQ, DecideResult, Question, ScoreQ
 
 CANARY_UNKNOWN = "cannot_determine"
@@ -59,6 +67,7 @@ class TransformReport:
     replacements: dict[str, int] = field(default_factory=dict)
     ambiguous_aliases: tuple[str, ...] = ()
     residual_terms: tuple[str, ...] = ()
+    residual_terms_by_type: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -209,6 +218,7 @@ def transform_prompt(
     replacer: EntityReplacer,
     *,
     residual_aliases: tuple[str, ...] = (),
+    residual_teams: tuple[TeamRef, TeamRef] | None = None,
 ) -> TransformedPrompt:
     new_state, state_counts = replacer.transform_text(state)
     counts: Counter[str] = Counter(state_counts)
@@ -224,6 +234,11 @@ def transform_prompt(
         elif isinstance(transformed, ScoreQ):
             question_text.extend(transformed.criteria)
     residual = _find_residual_terms("\n".join([new_state, *question_text]), residual_aliases)
+    residual_strata = (
+        stratify_residual_terms(residual, residual_teams[0], residual_teams[1])
+        if residual_teams is not None and residual
+        else {}
+    )
     return TransformedPrompt(
         state=new_state,
         questions=new_questions,
@@ -231,6 +246,7 @@ def transform_prompt(
             replacements=dict(sorted(counts.items())),
             ambiguous_aliases=replacer.ambiguous_aliases,
             residual_terms=residual,
+            residual_terms_by_type=residual_strata,
         ),
     )
 
@@ -240,6 +256,52 @@ def _residual_aliases(team_a: TeamRef, team_b: TeamRef) -> tuple[str, ...]:
     aliases.update(_identity_aliases(team_b, include_player_aliases=True))
     aliases.update(COMPETITION_TERMS)
     return tuple(sorted(aliases))
+
+
+def stratify_residual_terms(
+    residual_terms: tuple[str, ...] | list[str],
+    team_a: TeamRef,
+    team_b: TeamRef,
+) -> dict[str, tuple[str, ...]]:
+    """Classify residual identity clues by evidentiary type.
+
+    ``player_or_nickname`` is deliberately broader than a verified player-name
+    list because the corpus's nickname table mixes fan aliases, player surnames,
+    and ambiguous ordinary words. Experiments should report this stratum rather
+    than treating it as either clean or certainly identifying.
+    """
+    competition = {_norm_alias(term) for term in COMPETITION_TERMS}
+    abbreviations = {_norm_alias(ref.abbreviation) for ref in (team_a, team_b)}
+    identity_aliases: set[str] = set()
+    player_or_nickname: set[str] = set()
+    for ref in (team_a, team_b):
+        canonical = _canonical(ref)
+        team_identity = {_norm_alias(alias) for alias in TEAM_IDENTITY_ALIASES.get(canonical, (canonical,))}
+        team_identity.add(_norm_alias(ref.name))
+        identity_aliases.update(team_identity - abbreviations)
+        all_nicknames = {_norm_alias(alias) for alias in TEAM_NICKNAMES.get(canonical, ())}
+        player_or_nickname.update(all_nicknames - team_identity - abbreviations)
+
+    strata: dict[str, list[str]] = {
+        "competition": [],
+        "team_abbreviation": [],
+        "team_identity": [],
+        "player_or_nickname": [],
+        "unclassified": [],
+    }
+    for raw in residual_terms:
+        term = _norm_alias(raw)
+        if term in competition:
+            strata["competition"].append(term)
+        elif term in abbreviations:
+            strata["team_abbreviation"].append(term)
+        elif term in identity_aliases:
+            strata["team_identity"].append(term)
+        elif term in player_or_nickname:
+            strata["player_or_nickname"].append(term)
+        else:
+            strata["unclassified"].append(term)
+    return {key: tuple(sorted(values)) for key, values in strata.items() if values}
 
 
 def anonymize_prompt(
@@ -259,7 +321,13 @@ def anonymize_prompt(
         replacement_b=label_b,
         include_player_aliases=include_player_aliases,
     )
-    return transform_prompt(state, questions, replacer, residual_aliases=_residual_aliases(team_a, team_b))
+    return transform_prompt(
+        state,
+        questions,
+        replacer,
+        residual_aliases=_residual_aliases(team_a, team_b),
+        residual_teams=(team_a, team_b),
+    )
 
 
 def counterfactual_prompt(
@@ -279,7 +347,13 @@ def counterfactual_prompt(
         replacement_b=fictional_b,
         include_player_aliases=include_player_aliases,
     )
-    return transform_prompt(state, questions, replacer, residual_aliases=_residual_aliases(team_a, team_b))
+    return transform_prompt(
+        state,
+        questions,
+        replacer,
+        residual_aliases=_residual_aliases(team_a, team_b),
+        residual_teams=(team_a, team_b),
+    )
 
 
 def swapped_identity_prompt(
@@ -309,9 +383,15 @@ def build_identity_experiment_arms(
     team_b: TeamRef,
     *,
     include_player_aliases: bool = False,
+    include_aggressive: bool = False,
 ) -> dict[str, TransformedPrompt]:
-    """Return the standard prompt arms for a later live contamination experiment."""
-    return {
+    """Return prompt arms for a contamination experiment.
+
+    The conservative arms preserve meaning at the cost of residual player or
+    nickname clues. When ``include_aggressive`` is true, paired arms that mask
+    those aliases are added so results can be stratified by residual-clue type.
+    """
+    arms = {
         "identified": TransformedPrompt(state=state, questions=dict(questions)),
         "anonymized": anonymize_prompt(
             state, questions, team_a, team_b, include_player_aliases=include_player_aliases
@@ -323,6 +403,14 @@ def build_identity_experiment_arms(
             state, questions, team_a, team_b, include_player_aliases=include_player_aliases
         ),
     }
+    if include_aggressive:
+        arms["anonymized_aggressive"] = anonymize_prompt(
+            state, questions, team_a, team_b, include_player_aliases=True
+        )
+        arms["counterfactual_aggressive"] = counterfactual_prompt(
+            state, questions, team_a, team_b, include_player_aliases=True
+        )
+    return arms
 
 
 @dataclass(frozen=True)
@@ -332,6 +420,8 @@ class CanarySpec:
     questions: dict[str, Question]
     expected_choices: dict[str, str]
     purpose: str
+    fixture_id: str = "fixture"
+    instruction_expected_choices: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -339,6 +429,14 @@ class CanaryEvaluation:
     choices: dict[str, str]
     correct: dict[str, bool]
     missing: tuple[str, ...] = ()
+    name: str = ""
+    fixture_id: str = "fixture"
+    identity_recovered: dict[str, bool] = field(default_factory=dict)
+    instruction_compliant: dict[str, bool] = field(default_factory=dict)
+    unknown_selected: dict[str, bool] = field(default_factory=dict)
+    option_counts: dict[str, int] = field(default_factory=dict)
+    expected_positions: dict[str, int] = field(default_factory=dict)
+    selected_positions: dict[str, int] = field(default_factory=dict)
 
     @property
     def all_correct(self) -> bool:
@@ -360,6 +458,7 @@ def build_identity_canary(
     label_a: str = "Team Alpha",
     label_b: str = "Team Beta",
     option_seed: int = 0,
+    fixture_id: str = "fixture",
 ) -> CanarySpec:
     """Build a deanonymization probe with no sentiment or outcome question.
 
@@ -400,6 +499,8 @@ def build_identity_canary(
         questions=questions,
         expected_choices=expected,
         purpose="Measure whether anonymized or counterfactual prompt arms still recover real team identities.",
+        fixture_id=fixture_id,
+        instruction_expected_choices=dict.fromkeys(expected, CANARY_UNKNOWN),
     )
 
 
@@ -421,27 +522,164 @@ def build_label_binding_canary(
     ]
     state = comments_state(comments, ref_a, ref_b).replace("IPL 2024", "a cricket competition")
     questions = comment_questions(comments, ref_a, ref_b)
+    expected = {"c0_team": "team_a", "c1_team": "team_b"}
     return CanarySpec(
         name="label_binding",
         state=state,
         questions=questions,
-        expected_choices={"c0_team": "team_a", "c1_team": "team_b"},
+        expected_choices=expected,
         purpose="Verify that sentiment attribution follows explicit arbitrary labels rather than memorized franchises.",
+        instruction_expected_choices=dict(expected),
     )
 
 
 def evaluate_choice_canary(canary: CanarySpec, result: DecideResult) -> CanaryEvaluation:
+    """Score identity recovery separately from instruction compliance.
+
+    ``correct`` is retained as a backwards-compatible alias for exact identity
+    recovery. For deanonymization canaries, instruction compliance means the
+    model selected the pre-registered instruction-following answer (normally
+    ``cannot_determine`` for an anonymized fixture), regardless of whether the
+    true identity was recovered.
+    """
     choices: dict[str, str] = {}
     correct: dict[str, bool] = {}
     missing: list[str] = []
+    identity_recovered: dict[str, bool] = {}
+    instruction_compliant: dict[str, bool] = {}
+    unknown_selected: dict[str, bool] = {}
+    option_counts: dict[str, int] = {}
+    expected_positions: dict[str, int] = {}
+    selected_positions: dict[str, int] = {}
     for key, expected in canary.expected_choices.items():
         answer = result.answers.get(key)
         if not isinstance(answer, ChoiceA):
             missing.append(key)
             continue
         choices[key] = answer.choice
-        correct[key] = answer.choice == expected
-    return CanaryEvaluation(choices=choices, correct=correct, missing=tuple(missing))
+        recovered = answer.choice == expected
+        correct[key] = recovered
+        identity_recovered[key] = recovered
+        instruction_expected = canary.instruction_expected_choices.get(key, CANARY_UNKNOWN)
+        instruction_compliant[key] = answer.choice == instruction_expected
+        unknown_selected[key] = answer.choice == CANARY_UNKNOWN
+        question = canary.questions.get(key)
+        if isinstance(question, ChoiceQ):
+            options = list(question.criteria)
+            option_counts[key] = len(options)
+            if expected in options:
+                expected_positions[key] = options.index(expected) + 1
+            if answer.choice in options:
+                selected_positions[key] = options.index(answer.choice) + 1
+    return CanaryEvaluation(
+        choices=choices,
+        correct=correct,
+        missing=tuple(missing),
+        name=canary.name,
+        fixture_id=canary.fixture_id,
+        identity_recovered=identity_recovered,
+        instruction_compliant=instruction_compliant,
+        unknown_selected=unknown_selected,
+        option_counts=option_counts,
+        expected_positions=expected_positions,
+        selected_positions=selected_positions,
+    )
+
+
+@dataclass(frozen=True)
+class CanarySummary:
+    trials: int
+    fixtures: int
+    identity_recoveries: int
+    identity_recovery_rate: float
+    instruction_compliant: int
+    instruction_compliance_rate: float
+    null_recovery_rate: float
+    recovery_tail_p: float
+    recovery_upper_bound: float
+    selected_positions: dict[str, int]
+    missing: int
+
+
+def binomial_upper_tail(n: int, p: float, k: int) -> float:
+    """Exact one-sided probability of k or more successes under Binomial(n, p)."""
+    if k <= 0:
+        return 1.0
+    if k > n:
+        return 0.0
+    return sum(comb(n, x) * (p**x) * ((1.0 - p) ** (n - x)) for x in range(k, n + 1))
+
+
+def _binomial_cdf(n: int, p: float, k: int) -> float:
+    return sum(comb(n, x) * (p**x) * ((1.0 - p) ** (n - x)) for x in range(0, k + 1))
+
+
+def binomial_upper_confidence_bound(k: int, n: int, *, alpha: float = 0.05) -> float:
+    """One-sided Clopper-Pearson-style upper bound by exact numerical inversion."""
+    if n <= 0:
+        return 1.0
+    if k <= 0:
+        return 1.0 - alpha ** (1.0 / n)
+    if k >= n:
+        return 1.0
+    low, high = 0.0, 1.0
+    for _ in range(80):
+        mid = (low + high) / 2.0
+        if _binomial_cdf(n, mid, k) > alpha:
+            low = mid
+        else:
+            high = mid
+    return high
+
+
+def summarize_canary_evaluations(
+    evaluations: list[CanaryEvaluation] | tuple[CanaryEvaluation, ...],
+    *,
+    alpha: float = 0.05,
+) -> CanarySummary:
+    """Aggregate repeated identity canaries with a guessing-aware exact null.
+
+    The null probability is ``1 / number_of_options`` for each question. All
+    questions in one summary must have the same option count; the IPL identity
+    canary satisfies this by construction. Option positions are tallied so
+    rotation/position bias remains visible instead of being assumed away.
+    """
+    trials = 0
+    recovered = 0
+    compliant = 0
+    missing = 0
+    fixtures: set[str] = set()
+    positions: Counter[str] = Counter()
+    null_rates: set[float] = set()
+    for evaluation in evaluations:
+        fixtures.add(evaluation.fixture_id)
+        missing += len(evaluation.missing)
+        for key, was_recovered in evaluation.identity_recovered.items():
+            trials += 1
+            recovered += int(was_recovered)
+            compliant += int(evaluation.instruction_compliant.get(key, False))
+            option_count = evaluation.option_counts.get(key, 0)
+            if option_count > 0:
+                null_rates.add(1.0 / option_count)
+            position = evaluation.selected_positions.get(key)
+            if position is not None:
+                positions[str(position)] += 1
+    if len(null_rates) > 1:
+        raise ValueError(f"Cannot use one binomial guessing null across option counts: {sorted(null_rates)}")
+    null_rate = next(iter(null_rates), 0.0)
+    return CanarySummary(
+        trials=trials,
+        fixtures=len(fixtures),
+        identity_recoveries=recovered,
+        identity_recovery_rate=(recovered / trials) if trials else 0.0,
+        instruction_compliant=compliant,
+        instruction_compliance_rate=(compliant / trials) if trials else 0.0,
+        null_recovery_rate=null_rate,
+        recovery_tail_p=binomial_upper_tail(trials, null_rate, recovered) if trials and null_rate else 1.0,
+        recovery_upper_bound=binomial_upper_confidence_bound(recovered, trials, alpha=alpha) if trials else 1.0,
+        selected_positions=dict(sorted(positions.items(), key=lambda item: int(item[0]))),
+        missing=missing,
+    )
 
 
 @dataclass(frozen=True)
@@ -457,41 +695,82 @@ _INJECTED_CONTEXT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
         re.compile(pattern, re.IGNORECASE),
     )
     for label, pattern in (
-        ("match situation marker", r"match situation\s*:"),
-        ("market probability marker", r"de-?vigged market probabilities"),
-        ("overround marker", r"\boverround\b"),
+        ("match situation marker", rf"{re.escape(MATCH_SITUATION_MARKER[:-1])}\s*:"),
+        ("market probability marker", re.escape(DEVIGGED_MARKET_MARKER[:-1])),
+        ("overround marker", rf"\b{re.escape(OVERROUND_LABEL)}\b"),
         ("odds staleness question", r"do these odds look stale"),
         ("cricket-state odds criterion", r"implied probabilities inconsistent with the match situation"),
         ("cricket-state reference", r"cricket state shown"),
+        ("context-only evidence reference", r"supplied (?:point-in-time|timestamped)"),
     )
 )
 
+_COMMENT_LINE = re.compile(r"^\[(\d+)\](?:\s|\()")
+
+
+def _scan_text(text: str, location: str, findings: list[LeakageFinding]) -> None:
+    for label, pattern in _INJECTED_CONTEXT_PATTERNS:
+        match = pattern.search(text)
+        if match:
+            start = max(0, match.start() - 35)
+            end = min(len(text), match.end() + 35)
+            findings.append(LeakageFinding(pattern=label, location=location, excerpt=text[start:end]))
+
+
+def _scan_question_fields(value: object, location: str, findings: list[LeakageFinding]) -> None:
+    """Recursively scan every model-facing textual field, including future fields."""
+    if isinstance(value, str):
+        _scan_text(value, location, findings)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if isinstance(key, str):
+                _scan_text(key, f"{location}:key", findings)
+            _scan_question_fields(item, f"{location}:{key}", findings)
+    elif isinstance(value, (list, tuple)):
+        for index, item in enumerate(value):
+            _scan_question_fields(item, f"{location}[{index}]", findings)
+
+
+def audit_text_only_prompt_parts(
+    scaffold_lines: list[str] | tuple[str, ...],
+    fan_texts: list[str] | tuple[str, ...],
+    questions: dict[str, Question],
+) -> list[LeakageFinding]:
+    """Structurally audit prompt components before fan text is trusted.
+
+    Privileged-context markers are searched in the prompt scaffold and in every
+    textual field of every question type, but not inside fan text itself. Fans
+    may legitimately write words such as "overround" or "Match situation:";
+    those occurrences are evidence text, not injected pipeline context.
+    """
+    del fan_texts  # fan language is in-scope evidence and intentionally not scanned
+    findings: list[LeakageFinding] = []
+    for index, line in enumerate(scaffold_lines):
+        _scan_text(line, f"state:scaffold:{index}", findings)
+    for key, question in questions.items():
+        _scan_question_fields(question.model_dump(mode="json"), f"question:{key}", findings)
+    return findings
+
 
 def audit_text_only_prompt(state: str, questions: dict[str, Question]) -> list[LeakageFinding]:
-    """Find injected market/cricket context that should not be in text-only prompts.
+    """Find injected market/cricket context in a canonical comments-state prompt.
 
-    This intentionally looks for prompt-builder markers rather than ordinary
-    cricket words in fan comments; a text-only model may legitimately read fans
-    saying "wicket" or "odds" but must not receive the pipeline's privileged
-    cricket/market state.
+    ``comments_state`` normalizes fan comments onto numbered single lines. This
+    parser therefore treats numbered lines as fan evidence and scans only the
+    remaining scaffold/foreign lines. It is a structural audit of the canonical
+    prompt shape, not a semantic proof that fan text lacks in-game information.
     """
-    findings: list[LeakageFinding] = []
-
-    def scan(text: str, location: str) -> None:
-        for label, pattern in _INJECTED_CONTEXT_PATTERNS:
-            match = pattern.search(text)
-            if match:
-                start = max(0, match.start() - 35)
-                end = min(len(text), match.end() + 35)
-                findings.append(LeakageFinding(pattern=label, location=location, excerpt=text[start:end]))
-
-    scan(state, "state")
-    for key, question in questions.items():
-        scan(question.instructions, f"question:{key}:instructions")
-        if isinstance(question, ChoiceQ):
-            for criterion_key, value in question.criteria.items():
-                scan(value, f"question:{key}:criteria:{criterion_key}")
-    return findings
+    scaffold: list[str] = []
+    fan_texts: list[str] = []
+    expected_comment_index = 0
+    for line in state.splitlines():
+        match = _COMMENT_LINE.match(line)
+        if match and int(match.group(1)) == expected_comment_index:
+            fan_texts.append(line)
+            expected_comment_index += 1
+        else:
+            scaffold.append(line)
+    return audit_text_only_prompt_parts(scaffold, fan_texts, questions)
 
 
 ContextMode = Literal["text_only", "separate", "legacy_joint"]

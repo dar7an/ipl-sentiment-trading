@@ -20,6 +20,7 @@ from ipl_sentiment_trading.jev.types import DecideFn, DecideResult, Question
 from ipl_sentiment_trading.research.provenance import (
     ProviderMetadata,
     metadata_from_decide,
+    redact_secret_fields,
     with_response_model,
 )
 
@@ -135,12 +136,16 @@ def compute_record_hash(record: dict[str, Any]) -> str:
 
 
 def verify_frozen_record(record: dict[str, Any]) -> bool:
-    """Verify internal request, response, and record integrity hashes."""
+    """Verify internal request, response, raw-response, and record integrity hashes."""
     if record.get("record_sha256") != compute_record_hash(record):
         return False
     if record.get("prompt_sha256") != sha256_json(record.get("request")):
         return False
-    return record.get("response_sha256") == sha256_json(record.get("response"))
+    if record.get("response_sha256") != sha256_json(record.get("response")):
+        return False
+    if "raw_response_sha256" in record:
+        return record.get("raw_response_sha256") == sha256_json(record.get("raw_response"))
+    return True
 
 
 def load_response_records(path: str | Path) -> list[dict[str, Any]]:
@@ -169,8 +174,16 @@ def append_frozen_response(
     questions: dict[str, Question],
     result: DecideResult,
     provider: ProviderMetadata,
+    raw_response: Any | None = None,
+    cache_hit: bool | None = None,
 ) -> str:
-    """Append one complete frozen response and return its record hash."""
+    """Append one frozen response and return its record hash.
+
+    ``raw_response`` is optional because injected/offline deciders and cache hits
+    may not have transport-boundary JSON. When present, secret-looking fields
+    must already have been redacted by the client boundary; they are redacted
+    again here before persistence as a fail-safe.
+    """
     manifest = load_manifest(manifest_path)
     if not verify_manifest(manifest):
         raise ValueError(f"Frozen manifest failed integrity verification: {manifest_path}")
@@ -183,6 +196,7 @@ def append_frozen_response(
         1 for row in existing if row.get("arm_name") == arm_name and row.get("prompt_sha256") == p_hash
     )
     provider = with_response_model(provider, result)
+    safe_raw_response = redact_secret_fields(raw_response) if raw_response is not None else None
     record: dict[str, Any] = {
         "schema_version": 1,
         "recorded_at": datetime.now(UTC).isoformat(),
@@ -191,16 +205,34 @@ def append_frozen_response(
         "replicate_index": replicate_index,
         "prompt_sha256": p_hash,
         "response_sha256": response_hash(result),
+        "cache_hit": cache_hit,
         "provider": provider.model_dump(mode="json"),
         "request": prompt_payload(requested_model, state, questions),
         "response": result.model_dump(mode="json"),
     }
+    if safe_raw_response is not None:
+        record["raw_response"] = safe_raw_response
+        record["raw_response_sha256"] = sha256_json(safe_raw_response)
     record["record_sha256"] = sha256_json(record)
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n")
     return record["record_sha256"]
+
+
+def _decide_with_optional_raw(
+    inner: DecideFn,
+    state: str,
+    questions: dict[str, Question],
+) -> tuple[DecideResult, Any | None, bool | None]:
+    owner = getattr(inner, "__self__", None)
+    for candidate in (owner, inner):
+        method = getattr(candidate, "decide_with_raw", None)
+        if callable(method):
+            call = method(state, questions)
+            return call.result, call.raw_response, call.cache_hit
+    return inner(state, questions), None, None
 
 
 class FreezingDecide:
@@ -238,7 +270,7 @@ class FreezingDecide:
 
     def __call__(self, state: str, questions: dict[str, Question]) -> DecideResult:
         self.validate_prompt(state, questions)
-        result = self.inner(state, questions)
+        result, raw_response, cache_hit = _decide_with_optional_raw(self.inner, state, questions)
         append_frozen_response(
             self.responses_path,
             manifest_path=self.manifest_path,
@@ -248,6 +280,8 @@ class FreezingDecide:
             questions=questions,
             result=result,
             provider=self.provider,
+            raw_response=raw_response,
+            cache_hit=cache_hit,
         )
         return result
 

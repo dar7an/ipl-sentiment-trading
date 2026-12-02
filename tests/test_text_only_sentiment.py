@@ -8,6 +8,7 @@ from ipl_sentiment_trading.domain.models import (
     Interval,
     MarketQuote,
     TeamRef,
+    WindowStats,
 )
 from ipl_sentiment_trading.jev.types import ChoiceA, DecideResult, NoulA, ScoreA
 from ipl_sentiment_trading.research.contamination import audit_text_only_prompt
@@ -47,6 +48,30 @@ def _fixture_market() -> MarketQuote:
         p_raw={"Sunrisers Hyderabad": 0.25, "Kolkata Knight Riders": 0.8},
         p_fair={"Sunrisers Hyderabad": 0.238095, "Kolkata Knight Riders": 0.761905},
         overround=0.05,
+    )
+
+
+def _fixture_prior_market() -> MarketQuote:
+    return MarketQuote(
+        as_of=datetime(2024, 5, 26, 20, 2),
+        decimal={"Sunrisers Hyderabad": 3.5, "Kolkata Knight Riders": 1.3},
+        p_raw={"Sunrisers Hyderabad": 0.285714, "Kolkata Knight Riders": 0.769231},
+        p_fair={"Sunrisers Hyderabad": 0.270833, "Kolkata Knight Riders": 0.729167},
+        overround=0.055,
+    )
+
+
+def _fixture_window() -> WindowStats:
+    return WindowStats(
+        runs=9,
+        legal_balls=12,
+        wickets=2,
+        dots=5,
+        fours=1,
+        sixes=0,
+        wides=1,
+        no_balls=0,
+        boundary_runs=4,
     )
 
 
@@ -105,7 +130,13 @@ def test_text_only_mode_excludes_privileged_context_and_context_questions():
 def test_separate_mode_isolates_comment_extraction_from_market_aware_call():
     decide = _fake_decide()
     engine = JevSentimentEngine(decide, TEAM_A, TEAM_B, context_mode="separate")
-    snap = engine.analyze(_fixture_interval(), _fixture_cricket(), _fixture_market())
+    snap = engine.analyze(
+        _fixture_interval(),
+        _fixture_cricket(),
+        _fixture_market(),
+        window=_fixture_window(),
+        market_history=[_fixture_prior_market(), _fixture_market()],
+    )
     assert len(decide.calls) == 2
     text_state, text_questions = decide.calls[0]
     context_state, context_questions = decide.calls[1]
@@ -122,6 +153,51 @@ def test_separate_mode_isolates_comment_extraction_from_market_aware_call():
     assert snap.interval_verdict.signal_quality == 4.0
     assert snap.interval_verdict.regime == "one_sided"
     assert snap.interval_verdict.odds_stale == 0.2
+
+
+def test_separate_mode_marks_underdetermined_context_questions_unavailable():
+    decide = _fake_decide()
+    engine = JevSentimentEngine(decide, TEAM_A, TEAM_B, context_mode="separate")
+    snap = engine.analyze(_fixture_interval(), _fixture_cricket(), _fixture_market())
+    assert len(decide.calls) == 1
+    assert snap.interval_verdict is not None
+    assert snap.interval_verdict.unavailable_questions == ["regime", "odds_stale", "narrate"]
+
+
+def test_zero_window_without_phase_evidence_is_not_treated_as_answerable():
+    decide = _fake_decide()
+    engine = JevSentimentEngine(decide, TEAM_A, TEAM_B, context_mode="separate")
+    snap = engine.analyze(
+        _fixture_interval(),
+        _fixture_cricket(),
+        _fixture_market(),
+        window=WindowStats(),
+        market_history=[_fixture_prior_market(), _fixture_market()],
+    )
+    assert len(decide.calls) == 1
+    assert snap.interval_verdict is not None
+    assert snap.interval_verdict.unavailable_questions == ["regime", "odds_stale", "narrate"]
+
+
+def test_separate_mode_supplies_window_deltas_and_odds_history():
+    decide = _fake_decide()
+    engine = JevSentimentEngine(decide, TEAM_A, TEAM_B, context_mode="separate")
+    snap = engine.analyze(
+        _fixture_interval(),
+        _fixture_cricket(),
+        _fixture_market(),
+        window=_fixture_window(),
+        market_history=[_fixture_prior_market(), _fixture_market()],
+    )
+    assert len(decide.calls) == 2
+    context_state, context_questions = decide.calls[1]
+    assert set(context_questions) == {"regime", "odds_stale", "narrate"}
+    assert "Window delta since interval start: 9 runs, 2 wickets, 12 legal balls" in context_state
+    assert "Point-in-time odds history" in context_state
+    assert "prior print at 2024-05-26 20:02:00" in context_state
+    assert "delta vs previous print" in context_state
+    assert snap.interval_verdict is not None
+    assert snap.interval_verdict.unavailable_questions == []
 
 
 def test_legacy_joint_mode_is_explicit_and_replicates_original_prompt_shape():

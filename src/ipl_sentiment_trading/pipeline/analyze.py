@@ -26,7 +26,7 @@ from ipl_sentiment_trading.execution import (
 )
 from ipl_sentiment_trading.jev.types import DecideFn
 from ipl_sentiment_trading.ledger.book import PaperBook, max_drawdown
-from ipl_sentiment_trading.market.odds import latest_snapshot_as_of, quote_as_of
+from ipl_sentiment_trading.market.odds import latest_snapshot_as_of, quote_as_of, quote_history_as_of
 from ipl_sentiment_trading.pipeline.features import build_live_features
 from ipl_sentiment_trading.policy.decide import propose_execution
 from ipl_sentiment_trading.signal.view import compute_view
@@ -183,7 +183,14 @@ def analyze_match(
         )
 
         if engine_kind == "jev":
-            sent = engine.analyze(research_iv, cricket, quote)
+            market_history = quote_history_as_of(m.odds, end, team_a.name, team_b.name, limit=5)
+            sent = engine.analyze(
+                research_iv,
+                cricket,
+                quote,
+                window=window,
+                market_history=market_history,
+            )
         elif engine_kind == "vader":
             sent = engine.aggregate_interval(
                 research_iv.comments, team_a.name, team_b.name,

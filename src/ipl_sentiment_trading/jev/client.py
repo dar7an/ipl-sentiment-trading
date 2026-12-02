@@ -16,8 +16,8 @@ import httpx
 
 from ipl_sentiment_trading.jev.cache import Cache, cache_key
 from ipl_sentiment_trading.jev.trace import JsonlTracer, TraceEntry, digest_answers, digest_model_payload
-from ipl_sentiment_trading.jev.types import DecideResult, Question
-from ipl_sentiment_trading.research.provenance import infer_provider, sanitize_endpoint
+from ipl_sentiment_trading.jev.types import DecideCall, DecideResult, Question
+from ipl_sentiment_trading.research.provenance import infer_provider, redact_secret_fields, sanitize_endpoint
 
 OFFICIAL_URL = "https://api.typesafe.ai/v1/systemone"
 PROXY_URL = "https://jevtypesafeai.com/api/v1/decide"
@@ -76,25 +76,29 @@ class DecideClient:
         )
 
     def decide(self, state: str, questions: dict[str, Question]) -> DecideResult:
+        return self.decide_with_raw(state, questions).result
+
+    def decide_with_raw(self, state: str, questions: dict[str, Question]) -> DecideCall:
+        """Decide and return secret-redacted provider JSON when freshly available."""
         key = cache_key(self.model, state, questions)
         started = time.monotonic()
         if self.cache is not None:
             hit = self.cache.get(key)
             if hit is not None:
                 self._record(state, questions, hit, started, cache_hit=True, prompt_key=key)
-                return hit
+                return DecideCall(result=hit, raw_response=None, cache_hit=True)
         body = {
             "model": self.model,
             "state": state,
             "questions": {k: q.model_dump() for k, q in questions.items()},
         }
-        result = self._post_with_retries(body)
+        result, raw_response = self._post_with_retries(body)
         if self.cache is not None:
             self.cache.set(key, result)
         self._record(state, questions, result, started, cache_hit=False, prompt_key=key)
-        return result
+        return DecideCall(result=result, raw_response=raw_response, cache_hit=False)
 
-    def _post_with_retries(self, body: dict[str, Any]) -> DecideResult:
+    def _post_with_retries(self, body: dict[str, Any]) -> tuple[DecideResult, Any]:
         attempt = 0
         while True:
             try:
@@ -120,7 +124,8 @@ class DecideClient:
                     status=resp.status_code,
                 )
             try:
-                return DecideResult.model_validate(resp.json())
+                raw_response = redact_secret_fields(resp.json())
+                return DecideResult.model_validate(raw_response), raw_response
             except ValueError as exc:
                 raise JevError(f"Jev returned unparseable payload: {exc}") from exc
 

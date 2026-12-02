@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from typing import Literal
 
+from pydantic import Field
+
 from ipl_sentiment_trading.domain.models import (
     Comment,
     CommentVerdict,
@@ -19,8 +21,12 @@ from ipl_sentiment_trading.domain.models import (
     MarketQuote,
     SentimentSnapshot,
     TeamRef,
+    WindowStats,
 )
 from ipl_sentiment_trading.jev.questions import (
+    CONTEXT_QUESTION_KEYS,
+    DEVIGGED_MARKET_MARKER,
+    MATCH_SITUATION_MARKER,
     comment_questions,
     comments_state,
     interval_questions,
@@ -64,14 +70,14 @@ def _context_lines(
     ctx: list[str] = []
     if cricket is not None and cricket.innings > 0:
         ctx.append(
-            f"Match situation: innings {cricket.innings}, "
+            f"{MATCH_SITUATION_MARKER} innings {cricket.innings}, "
             f"{cricket.batting_team or '?'} batting, "
             f"{cricket.innings_runs}/{cricket.innings_wickets} "
             f"off {cricket.innings_legal_balls} legal balls."
         )
     if market is not None:
         ctx.append(
-            "De-vigged market probabilities: "
+            f"{DEVIGGED_MARKET_MARKER} "
             + ", ".join(f"{t} {p:.1%}" for t, p in market.p_fair.items())
             + f" (overround {market.overround:.1%})."
         )
@@ -82,13 +88,138 @@ def _context_lines(
     return ctx
 
 
+class ContextualIntervalVerdict(IntervalVerdict):
+    """Interval verdict plus explicit machine-readable evidence availability."""
+
+    unavailable_questions: list[str] = Field(default_factory=list)
+
+
+def _effective_market_history(
+    market: MarketQuote | None,
+    market_history: list[MarketQuote] | tuple[MarketQuote, ...] | None,
+) -> list[MarketQuote]:
+    history = list(market_history or [])
+    if market is not None and not any(
+        quote.as_of == market.as_of and quote.decimal == market.decimal for quote in history
+    ):
+        history.append(market)
+    return sorted(history, key=lambda quote: quote.as_of)
+
+
+def context_question_availability(
+    cricket: CricketState | None,
+    market: MarketQuote | None,
+    window: WindowStats | None,
+    market_history: list[MarketQuote] | tuple[MarketQuote, ...] | None = None,
+) -> tuple[str, ...]:
+    """Return context questions answerable from supplied point-in-time evidence.
+
+    ``regime`` and ``narrate`` require explicit within-window cricket deltas.
+    ``odds_stale`` additionally requires at least two observed quote prints so
+    the model is not asked to infer staleness it cannot see.
+    """
+    available: set[str] = set()
+    has_window_evidence = (
+        cricket is not None
+        and window is not None
+        and (
+            window.legal_balls + window.wides + window.no_balls > 0
+            or cricket.is_pregame
+            or cricket.is_innings_break
+        )
+    )
+    if has_window_evidence:
+        available.update(("regime", "narrate"))
+    history = _effective_market_history(market, market_history)
+    if has_window_evidence and len(history) >= 2:
+        available.add("odds_stale")
+    return tuple(key for key in CONTEXT_QUESTION_KEYS if key in available)
+
+
+def _chase_context_lines(cricket: CricketState, team_a: TeamRef, team_b: TeamRef) -> list[str]:
+    if cricket.innings != 2 or cricket.batting_team not in {team_a.name, team_b.name}:
+        return []
+    first_innings_team = team_b if cricket.batting_team == team_a.name else team_a
+    first_runs = cricket.team_b_runs if first_innings_team is team_b else cricket.team_a_runs
+    target = first_runs + 1
+    required = target - cricket.innings_runs
+    return [
+        (
+            f"First-innings target context: {first_innings_team.name} scored {first_runs}; "
+            f"target is {target}; {required} more runs are required. "
+            "This is derived only from the supplied cumulative state."
+        )
+    ]
+
+
+def _window_delta_lines(window: WindowStats) -> list[str]:
+    return [
+        (
+            "Window delta since interval start: "
+            f"{window.runs} runs, {window.wickets} wickets, {window.legal_balls} legal balls, "
+            f"{window.fours} fours, {window.sixes} sixes, {window.dots} dot balls, "
+            f"{window.wides} wides, {window.no_balls} no-balls, "
+            f"boundary runs {window.boundary_runs}."
+        )
+    ]
+
+
+def _odds_history_lines(
+    team_a: TeamRef,
+    team_b: TeamRef,
+    market: MarketQuote | None,
+    market_history: list[MarketQuote] | tuple[MarketQuote, ...] | None,
+    interval_end,
+) -> list[str]:
+    history = _effective_market_history(market, market_history)
+    if not history:
+        return []
+    lines = ["Point-in-time odds history (oldest to newest; observed prints only):"]
+    previous: MarketQuote | None = None
+    for quote in history:
+        is_current = (
+            market is not None and quote.as_of == market.as_of and quote.decimal == market.decimal
+        )
+        age = ""
+        if interval_end is not None:
+            age_seconds = (interval_end - quote.as_of).total_seconds()
+            age = f", age at cutoff {age_seconds:.0f}s"
+        carry = ", carried forward at this decision boundary" if is_current and market.is_carry_forward else ""
+        delta = ""
+        if previous is not None:
+            parts = []
+            for team in (team_a.name, team_b.name):
+                if team in quote.p_fair and team in previous.p_fair:
+                    parts.append(f"{team} {quote.p_fair[team] - previous.p_fair[team]:+.1%}")
+            if parts:
+                delta = ", delta vs previous print " + "/".join(parts)
+        label = "current" if is_current else "prior"
+        lines.append(
+            f"- {label} print at {quote.as_of.isoformat(sep=' ')}{age}{carry}: "
+            + ", ".join(f"{team} {prob:.1%}" for team, prob in quote.p_fair.items())
+            + f" ({quote.overround:.1%} overround){delta}."
+        )
+        previous = quote
+    return lines
+
+
 def market_context_state(
     team_a: TeamRef,
     team_b: TeamRef,
     cricket: CricketState | None,
     market: MarketQuote | None,
+    *,
+    interval_end=None,
+    window: WindowStats | None = None,
+    market_history: list[MarketQuote] | tuple[MarketQuote, ...] | None = None,
+    unavailable_questions: list[str] | tuple[str, ...] = (),
 ) -> str:
-    """State for context-only judgments; deliberately contains no fan comments."""
+    """State for context-only judgments; deliberately contains no fan comments.
+
+    The state includes only evidence supplied by the caller at the decision
+    boundary. Missing judgments are named unavailable rather than being left for
+    the model to reconstruct from memory.
+    """
     lines = [
         (
             f"Cricket/market context for {team_a.name} ({team_a.abbreviation}) vs "
@@ -96,7 +227,24 @@ def market_context_state(
         ),
         "No fan comments are included. Answer only the interval-level context questions.",
     ]
+    if interval_end is not None:
+        lines.append(f"Point-in-time decision cutoff: {interval_end.isoformat(sep=' ')}.")
     lines.extend(_context_lines(team_a, team_b, cricket, market))
+    if cricket is not None:
+        if cricket.is_pregame:
+            lines.append("Match phase: pregame; no play has started in the supplied state.")
+        if cricket.is_innings_break:
+            lines.append("Match phase: innings break in the supplied state.")
+        lines.extend(_chase_context_lines(cricket, team_a, team_b))
+    if window is not None:
+        lines.extend(_window_delta_lines(window))
+    lines.extend(_odds_history_lines(team_a, team_b, market, market_history, interval_end))
+    if unavailable_questions:
+        lines.append(
+            "Unavailable context judgments: "
+            + ", ".join(unavailable_questions)
+            + ". The evidence required for those judgments is not supplied; do not infer it."
+        )
     return "\n".join(lines)
 
 
@@ -159,6 +307,9 @@ class JevSentimentEngine:
         interval: Interval,
         cricket: CricketState | None = None,
         market: MarketQuote | None = None,
+        *,
+        window: WindowStats | None = None,
+        market_history: list[MarketQuote] | tuple[MarketQuote, ...] | None = None,
     ) -> SentimentSnapshot:
         selected = select_candidates(
             interval.comments, self.max_candidates, use_upvotes=self.use_upvotes
@@ -215,18 +366,34 @@ class JevSentimentEngine:
 
         interval_verdict = None
         if self.context_mode == "separate":
-            context_state = market_context_state(self.team_a, self.team_b, cricket, market)
-            context_answers = self.decide(
-                context_state,
-                market_context_questions(self.team_a, self.team_b),
-            ).answers
+            available = context_question_availability(cricket, market, window, market_history)
+            unavailable = [key for key in CONTEXT_QUESTION_KEYS if key not in available]
+            context_questions = market_context_questions(
+                self.team_a,
+                self.team_b,
+                available=available,
+            )
+            context_state = market_context_state(
+                self.team_a,
+                self.team_b,
+                cricket,
+                market,
+                interval_end=interval.end_time,
+                window=window,
+                market_history=market_history,
+                unavailable_questions=unavailable,
+            )
+            context_answers = (
+                self.decide(context_state, context_questions).answers if context_questions else {}
+            )
             regime_a = context_answers.get("regime")
-            interval_verdict = IntervalVerdict(
+            interval_verdict = ContextualIntervalVerdict(
                 regime=regime_a.choice if isinstance(regime_a, ChoiceA) else "tense",
                 regime_probs=regime_a.probabilities if isinstance(regime_a, ChoiceA) else {},
                 signal_quality=_score_answer(text_answers, "signal_quality"),
                 odds_stale=_noul_answer(context_answers, "odds_stale"),
                 narrate=_noul_answer(context_answers, "narrate"),
+                unavailable_questions=unavailable,
             )
 
         return aggregate(
