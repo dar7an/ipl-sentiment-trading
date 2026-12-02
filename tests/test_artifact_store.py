@@ -126,7 +126,6 @@ def test_cli_verify_artifact_index_command_is_explicit_and_offline(capsys):
     from argparse import Namespace
     from pathlib import Path
 
-    from ipl_sentiment_trading.artifact_store import load_artifact_index
     from ipl_sentiment_trading.cli import _cmd_verify_artifact_index
 
     index = Path("docs/research/artifact-index.jsonl")
