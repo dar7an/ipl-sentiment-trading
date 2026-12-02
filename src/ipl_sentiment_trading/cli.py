@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import shlex
 import subprocess
 import sys
 from dataclasses import replace
@@ -559,7 +560,42 @@ def build_parser() -> argparse.ArgumentParser:
     phase.add_argument("--test-matches", type=int, default=5)
     phase.add_argument("--bootstrap-replicates", type=int, default=1000)
     phase.add_argument("--min-phase-matches", type=int, default=12)
+    phase.add_argument(
+        "--predictions-output",
+        type=Path,
+        default=None,
+        help="Optional interval-level frozen prediction artifact used for later regeneration",
+    )
+    phase.add_argument(
+        "--reference-artifact",
+        type=Path,
+        default=Path("docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json"),
+        help="Aggregate frozen walk-forward artifact used to reconcile exported predictions",
+    )
     phase.set_defaults(func=_cmd_phase_sensitivity)
+
+    phase_frozen = sub.add_parser(
+        "phase-sensitivity-from-artifact",
+        help="Regenerate phase sensitivity from frozen interval predictions without refitting",
+    )
+    phase_frozen.add_argument(
+        "--input",
+        type=Path,
+        default=Path(
+            "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json"
+        ),
+    )
+    phase_frozen.add_argument(
+        "--reference-artifact",
+        type=Path,
+        default=Path("docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json"),
+        help="Aggregate frozen walk-forward artifact used for reconciliation checks",
+    )
+    phase_frozen.add_argument("--output-dir", type=Path, default=Path("docs/research/experiments"))
+    phase_frozen.add_argument("--stem", default="phase-sensitivity-vader")
+    phase_frozen.add_argument("--sentiment", choices=("vader", "none"), default="vader")
+    phase_frozen.add_argument("--min-phase-matches", type=int, default=12)
+    phase_frozen.set_defaults(func=_cmd_phase_sensitivity_from_artifact)
 
     ex = sub.add_parser(
         "execution-experiment",
@@ -738,11 +774,21 @@ def _cmd_phase_sensitivity(args: argparse.Namespace) -> int:
         CAUSAL_CRICKET_FEATURE_ASSUMPTION,
         CAUSAL_CRICKET_FEATURE_VERSION,
     )
+    from ipl_sentiment_trading.eval.baselines import DEFAULT_MODEL_KEYS
     from ipl_sentiment_trading.eval.corpus import evaluation_matches_from_corpus
+    from ipl_sentiment_trading.eval.experiment import run_walk_forward_experiment_with_predictions
     from ipl_sentiment_trading.eval.phase_sensitivity import (
-        run_phase_sensitivity,
+        PHASE_LABEL_RULE,
+        build_phase_sensitivity_result,
+        phase_labels_for_matches,
         write_phase_sensitivity_reports,
     )
+    from ipl_sentiment_trading.eval.prediction_artifact import (
+        build_walkforward_prediction_artifact,
+        reconciliation_errors,
+        write_walkforward_prediction_artifact,
+    )
+    from ipl_sentiment_trading.eval.research_report import load_experiment_json
 
     data_root = args.data_dir or _data_root_from_env()
     matches = evaluation_matches_from_corpus(
@@ -751,21 +797,21 @@ def _cmd_phase_sensitivity(args: argparse.Namespace) -> int:
         censor_post_completion=True,
         jobs=args.jobs,
     )
-    result = run_phase_sensitivity(
+    experiment, pooled_predictions = run_walk_forward_experiment_with_predictions(
         matches,
         experiment_name=(
             "frozen IPL 2024 walk-forward predictive baseline comparison "
             f"({args.sentiment}, terminal-censored=True)"
         ),
+        model_keys=list(DEFAULT_MODEL_KEYS),
         min_train_matches=args.min_train_matches,
         validation_matches=args.validation_matches,
         test_matches=args.test_matches,
         bootstrap_replicates=args.bootstrap_replicates,
-        min_matches_for_inference=args.min_phase_matches,
-        sentiment_label=args.sentiment.upper(),
+        include_comparisons=False,
     )
     resolved_data = resolve_corpus_data_root(data_root)
-    walkforward_config = dict(result.configuration["walkforward"])
+    walkforward_config = dict(experiment.configuration)
     walkforward_config.update(
         {
             "sentiment": args.sentiment,
@@ -783,13 +829,110 @@ def _cmd_phase_sensitivity(args: argparse.Namespace) -> int:
             ),
         }
     )
+    experiment = experiment.model_copy(
+        update={
+            "configuration": walkforward_config,
+            "assumptions": [*experiment.assumptions, CAUSAL_CRICKET_FEATURE_ASSUMPTION],
+        }
+    )
+    result = build_phase_sensitivity_result(
+        experiment,
+        pooled_predictions,
+        matches,
+        min_matches_for_inference=args.min_phase_matches,
+        sentiment_label=args.sentiment.upper(),
+    )
+    prediction_path = None
+    if args.predictions_output is not None:
+        source_hash = None
+        source_name = None
+        if args.reference_artifact is not None and args.reference_artifact.exists():
+            source_name = str(args.reference_artifact)
+            source_hash = hashlib.sha256(args.reference_artifact.read_bytes()).hexdigest()
+        prediction_artifact = build_walkforward_prediction_artifact(
+            experiment,
+            pooled_predictions,
+            phase_labels_for_matches(matches),
+            phase_label_rule=PHASE_LABEL_RULE,
+            source_experiment_artifact=source_name,
+            source_experiment_sha256=source_hash,
+        )
+        if args.reference_artifact is not None:
+            reference = load_experiment_json(args.reference_artifact)
+            errors = reconciliation_errors(prediction_artifact, reference)
+            if errors:
+                for error in errors:
+                    print(f"prediction artifact reconciliation failed: {error}", file=sys.stderr)
+                return 1
+        prediction_path = write_walkforward_prediction_artifact(
+            prediction_artifact,
+            args.predictions_output,
+        )
+    paths = write_phase_sensitivity_reports(result, args.output_dir, stem=args.stem)
+    compared = sum(1 for row in result.comparisons if row.status == "compared")
+    inconclusive = len(result.comparisons) - compared
+    if prediction_path is not None:
+        print(f"Wrote {prediction_path}")
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['json']}")
+    print(
+        f"matches={result.n_matches} folds={result.n_walkforward_folds} "
+        f"phase_comparisons={compared} inconclusive={inconclusive}"
+    )
+    return 0
+
+
+def _cmd_phase_sensitivity_from_artifact(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.eval.phase_sensitivity import (
+        build_phase_sensitivity_from_prediction_artifact,
+        write_phase_sensitivity_reports,
+    )
+    from ipl_sentiment_trading.eval.prediction_artifact import (
+        load_walkforward_prediction_artifact,
+        reconciliation_errors,
+    )
+    from ipl_sentiment_trading.eval.research_report import load_experiment_json
+
+    try:
+        artifact = load_walkforward_prediction_artifact(args.input)
+        reference = load_experiment_json(args.reference_artifact)
+    except (OSError, ValueError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    errors = reconciliation_errors(artifact, reference)
+    if errors:
+        for error in errors:
+            print(f"prediction artifact reconciliation failed: {error}", file=sys.stderr)
+        return 1
+    result = build_phase_sensitivity_from_prediction_artifact(
+        artifact,
+        min_matches_for_inference=args.min_phase_matches,
+        sentiment_label=args.sentiment.upper(),
+    )
+    regeneration_command = shlex.join(
+        [
+            "ipl-analyze",
+            "phase-sensitivity-from-artifact",
+            "--input",
+            str(args.input),
+            "--reference-artifact",
+            str(args.reference_artifact),
+            "--output-dir",
+            str(args.output_dir),
+            "--stem",
+            args.stem,
+        ]
+    )
     result = result.model_copy(
         update={
             "configuration": {
                 **result.configuration,
-                "walkforward": walkforward_config,
-            },
-            "assumptions": [*result.assumptions, CAUSAL_CRICKET_FEATURE_ASSUMPTION],
+                "regeneration_method": "frozen interval-level walk-forward predictions; no model refitting",
+                "regeneration_command": regeneration_command,
+                "input_prediction_artifact": str(args.input),
+                "reference_experiment_artifact": str(args.reference_artifact),
+                "source_experiment_sha256": artifact.source_experiment_sha256,
+            }
         }
     )
     paths = write_phase_sensitivity_reports(result, args.output_dir, stem=args.stem)
@@ -799,7 +942,7 @@ def _cmd_phase_sensitivity(args: argparse.Namespace) -> int:
     print(f"Wrote {paths['json']}")
     print(
         f"matches={result.n_matches} folds={result.n_walkforward_folds} "
-        f"phase_comparisons={compared} inconclusive={inconclusive}"
+        f"phase_comparisons={compared} inconclusive={inconclusive} regenerated_from_artifact=True"
     )
     return 0
 
@@ -937,7 +1080,8 @@ def main(argv: list[str] | None = None) -> None:
         argv
         and argv[0] not in {
             "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
-            "walkforward", "leadlag", "phase-sensitivity", "execution-experiment", "-h", "--help",
+            "walkforward", "leadlag", "phase-sensitivity", "phase-sensitivity-from-artifact",
+            "execution-experiment", "-h", "--help",
         }
         and not argv[0].startswith("-")
     ):
