@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-vader-construct-validity.json.gz",
+  "compressed_sha256": "518ab24cb536a4d2d7563ed22b3a61da399e869502c17a2ffcc75cdf210995f7",
+  "compressed_size_bytes": 994014,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-vader-construct-validity.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "5f7b1ae9b4071d650472bb91770883d904a36f4f3e596d0a97191cbf58f02cce",
+  "uncompressed_size_bytes": 13998185
+}
