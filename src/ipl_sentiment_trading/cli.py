@@ -593,7 +593,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     phase_frozen.add_argument("--output-dir", type=Path, default=Path("docs/research/experiments"))
     phase_frozen.add_argument("--stem", default="phase-sensitivity-vader")
-    phase_frozen.add_argument("--sentiment", choices=("vader", "none"), default="vader")
     phase_frozen.add_argument("--min-phase-matches", type=int, default=12)
     phase_frozen.set_defaults(func=_cmd_phase_sensitivity_from_artifact)
 
@@ -912,10 +911,11 @@ def _cmd_phase_sensitivity_from_artifact(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
             return 1
+    sentiment_label = str(artifact.experiment.configuration.get("sentiment", "vader")).upper()
     result = build_phase_sensitivity_from_prediction_artifact(
         artifact,
         min_matches_for_inference=args.min_phase_matches,
-        sentiment_label=args.sentiment.upper(),
+        sentiment_label=sentiment_label,
     )
     regeneration_command = shlex.join(
         [
