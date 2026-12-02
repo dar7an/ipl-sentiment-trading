@@ -538,6 +538,32 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Sensitivity mode: add causal expanding prior-result team-strength baselines")
     wf.set_defaults(func=_cmd_walkforward)
 
+    pxi = sub.add_parser(
+        "player-xi-sensitivity",
+        help="Offline Cricsheet player-list linkage and conservative player-strength walk-forward sensitivity",
+    )
+    pxi.add_argument("--output-dir", type=Path, default=Path("docs/research/experiments"))
+    pxi.add_argument("--stem", default="2026-12-02-cricsheet-player-strength-sensitivity")
+    pxi.add_argument("--linkage-stem", default="2026-12-02-cricsheet-player-linkage")
+    pxi.add_argument(
+        "--cricsheet-zip",
+        type=Path,
+        default=Path("research-output/cricsheet-player-xi/ipl_json.zip"),
+        help="Local immutable Cricsheet IPL zip; no network access is performed",
+    )
+    pxi.add_argument(
+        "--expected-sha256",
+        default="46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495",
+        help="Integrity pin for the immutable Cricsheet zip artifact",
+    )
+    pxi.add_argument("--sentiment", choices=("vader", "none"), default="vader")
+    pxi.add_argument("--jobs", type=int, default=4)
+    pxi.add_argument("--min-train-matches", type=int, default=20)
+    pxi.add_argument("--validation-matches", type=int, default=5)
+    pxi.add_argument("--test-matches", type=int, default=5)
+    pxi.add_argument("--bootstrap-replicates", type=int, default=1000)
+    pxi.set_defaults(func=_cmd_player_xi_sensitivity)
+
     ll = sub.add_parser("leadlag", help="Offline match-clustered lead/lag/placebo scan")
     ll.add_argument("--output-dir", type=Path, default=Path("research-output"))
     ll.add_argument("--stem", default="leadlag-vader")
@@ -729,6 +755,164 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
     print(
         f"matches={result.n_matches} folds={len(result.folds)} "
         f"comparisons={len(result.comparisons)} warnings={len(result.warnings)}"
+    )
+    return 0
+
+
+def _cmd_player_xi_sensitivity(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.cricket.context import (
+        CAUSAL_CRICKET_FEATURE_ASSUMPTION,
+        CAUSAL_CRICKET_FEATURE_VERSION,
+    )
+    from ipl_sentiment_trading.eval.baselines import PLAYER_STRENGTH_SENSITIVITY_MODEL_KEYS
+    from ipl_sentiment_trading.eval.corpus import evaluation_matches_from_corpus
+    from ipl_sentiment_trading.eval.experiment import run_walk_forward_experiment
+    from ipl_sentiment_trading.eval.player_strength import (
+        PLAYER_FIRSTBALL_FEATURE_DEFINITION,
+        PLAYER_LAGGED_FEATURE_DEFINITION,
+        PLAYER_STRENGTH_ASSUMPTION,
+        PLAYER_STRENGTH_FEATURE_VERSION,
+        enrich_evaluation_matches_with_player_strength,
+        load_cricsheet_player_dataset,
+        validate_frozen_cricsheet_joins,
+        write_linkage_reports,
+    )
+    from ipl_sentiment_trading.eval.player_strength_experiment import reconcile_frozen_reference_results
+    from ipl_sentiment_trading.eval.research_report import write_experiment_reports
+    from ipl_sentiment_trading.eval.team_strength import (
+        TEAM_STRENGTH_FEATURE_ASSUMPTION,
+        TEAM_STRENGTH_FEATURE_VERSION,
+        enrich_evaluation_matches_with_team_strength,
+    )
+
+    data_root = args.data_dir or _data_root_from_env()
+    resolved_data = resolve_corpus_data_root(data_root)
+    matches = evaluation_matches_from_corpus(
+        data_root=data_root,
+        sentiment=args.sentiment,
+        censor_post_completion=True,
+        jobs=args.jobs,
+    )
+    corpus_matches = [load_match(match.match_id, root=resolved_data) for match in matches]
+    dataset = load_cricsheet_player_dataset(
+        args.cricsheet_zip,
+        expected_sha256=args.expected_sha256 or None,
+    )
+    linkage = validate_frozen_cricsheet_joins(corpus_matches, dataset)
+    team_enrichment = enrich_evaluation_matches_with_team_strength(matches, corpus_matches)
+    player_enrichment = enrich_evaluation_matches_with_player_strength(
+        team_enrichment.matches,
+        corpus_matches,
+        dataset,
+        linkage,
+    )
+    linkage_paths = write_linkage_reports(
+        linkage,
+        dataset,
+        args.output_dir,
+        stem=args.linkage_stem,
+        enrichment=player_enrichment,
+    )
+    limitations = [
+        (
+            "Cricsheet info.players is an official players list containing starting XIs plus replacements; "
+            "the artifact does not identify a pure playing XI or distinguish impact/replacement status."
+        ),
+        (
+            "No XI announcement or replacement-publication instant is present. The first-ball configuration "
+            "is therefore a separated scenario, not proof of certainly causal roster visibility."
+        ),
+        (
+            "The causal lagged-player configuration does not use the target players list at all; it is safe "
+            "from announcement timing but can be stale because transfers, injuries, selection changes, and "
+            "same-day team-sheet updates are unobserved."
+        ),
+        (
+            "Cricsheet dates are date-only. Prior seasons use strict prior-date eligibility; joined 2024 "
+            "matches additionally require the frozen terminal-ball updated_at proxy to precede the first "
+            "evaluation interval."
+        ),
+        (
+            "Player metrics are transparent proxies over non-super-over deliveries with fixed shrinkage, not "
+            "official career ratings; role selection and small-sample noise remain despite coverage features."
+        ),
+        (
+            "The immutable artifact contains 2025 and 2026 matches, but those post-target seasons are excluded "
+            "from every 2024 feature construction."
+        ),
+        (
+            "The evidence base remains one 71-match IPL season with shared teams, venues, tournament stage, "
+            "and season drift; match-cluster independence is approximate and uncertainty is wide."
+        ),
+    ]
+    result = run_walk_forward_experiment(
+        player_enrichment.matches,
+        experiment_name=(
+            "frozen IPL 2024 walk-forward Cricsheet player-strength sensitivity "
+            f"({args.sentiment}, terminal-censored=True)"
+        ),
+        model_keys=list(PLAYER_STRENGTH_SENSITIVITY_MODEL_KEYS),
+        min_train_matches=args.min_train_matches,
+        validation_matches=args.validation_matches,
+        test_matches=args.test_matches,
+        bootstrap_replicates=args.bootstrap_replicates,
+        limitations=limitations,
+    )
+    reconciliation = reconcile_frozen_reference_results(result)
+    warnings = list(result.warnings)
+    if not reconciliation["all_available_references_matched"]:
+        warnings.append(
+            "shared baselines did not exactly reconcile to frozen reference artifacts; inspect "
+            "configuration.baseline_reconciliation before interpreting sensitivity results"
+        )
+    result = result.model_copy(
+        update={
+            "configuration": result.configuration
+            | {
+                "sentiment": args.sentiment,
+                "terminal_censoring": True,
+                "terminal_censoring_rule": "drop intervals ending at or after terminal canonical ball updated_at",
+                "corpus": "frozen IPL 2024 development/sabotage corpus",
+                "reproducibility": _git_reproducibility_metadata(
+                    output_dir=args.output_dir,
+                    data_dir=resolved_data,
+                ),
+                "cricket_feature_version": CAUSAL_CRICKET_FEATURE_VERSION,
+                "team_strength_feature_version": TEAM_STRENGTH_FEATURE_VERSION,
+                "team_strength_missingness": team_enrichment.missingness,
+                "player_strength_feature_version": PLAYER_STRENGTH_FEATURE_VERSION,
+                "player_lagged_feature_definition": PLAYER_LAGGED_FEATURE_DEFINITION,
+                "player_firstball_feature_definition": PLAYER_FIRSTBALL_FEATURE_DEFINITION,
+                "player_strength_missingness": player_enrichment.missingness,
+                "cricsheet_artifact": {
+                    "path": str(args.cricsheet_zip),
+                    "sha256": dataset.artifact.sha256,
+                    "bytes": dataset.artifact.bytes,
+                    "source_url": dataset.artifact.source_url,
+                    "match_count": dataset.match_count,
+                    "seasons": list(dataset.seasons),
+                },
+                "cricsheet_join_summary": linkage.summary,
+                "player_linkage_artifacts": linkage_paths,
+                "baseline_reconciliation": reconciliation,
+            },
+            "assumptions": [
+                *result.assumptions,
+                CAUSAL_CRICKET_FEATURE_ASSUMPTION,
+                TEAM_STRENGTH_FEATURE_ASSUMPTION,
+                PLAYER_STRENGTH_ASSUMPTION,
+            ],
+            "warnings": warnings,
+        }
+    )
+    paths = write_experiment_reports(result, args.output_dir, stem=args.stem)
+    print(f"Wrote {linkage_paths['markdown']}")
+    print(f"Wrote {linkage_paths['json']}")
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['json']}")
+    print(
+        f"matches={result.n_matches} folds={len(result.folds)} comparisons={len(result.comparisons)} "
+        f"validated_joins={linkage.summary['validated_joins']} warnings={len(result.warnings)}"
     )
     return 0
 
@@ -1088,7 +1272,7 @@ def main(argv: list[str] | None = None) -> None:
         argv
         and argv[0] not in {
             "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
-            "walkforward", "leadlag", "phase-sensitivity", "phase-sensitivity-from-artifact",
+            "walkforward", "player-xi-sensitivity", "leadlag", "phase-sensitivity", "phase-sensitivity-from-artifact",
             "execution-experiment", "-h", "--help",
         }
         and not argv[0].startswith("-")

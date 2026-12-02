@@ -104,6 +104,42 @@ BASELINE_REGISTRY: dict[str, BaselineSpec] = {
         feature_groups=("cricket", "market", "text", "team_strength"),
         description="Ridge logistic baseline adding causal team strength to cricket state, market, and text.",
     ),
+    "cricket+market+player-lagged": BaselineSpec(
+        key="cricket+market+player-lagged",
+        label="Cricket + market + lagged player strength",
+        feature_groups=("cricket", "market", "player_strength_lagged"),
+        description=(
+            "Ridge logistic baseline adding causal player statistics for the most recent prior official "
+            "players list; the target-match players list is not used."
+        ),
+    ),
+    "cricket+market+player-firstball": BaselineSpec(
+        key="cricket+market+player-firstball",
+        label="Cricket + market + first-ball player-list scenario",
+        feature_groups=("cricket", "market", "player_strength_firstball"),
+        description=(
+            "Scenario sensitivity adding target-match official players-list strength only on rows with "
+            "visible cricket state; announcement/replacement timing remains unvalidated."
+        ),
+    ),
+    "cricket+market+team-strength+player-lagged": BaselineSpec(
+        key="cricket+market+team-strength+player-lagged",
+        label="Cricket + market + team strength + lagged player strength",
+        feature_groups=("cricket", "market", "team_strength", "player_strength_lagged"),
+        description=(
+            "Ridge logistic baseline adding causal lagged player strength on top of franchise strength, "
+            "cricket state, and market."
+        ),
+    ),
+    "cricket+market+team-strength+player-firstball": BaselineSpec(
+        key="cricket+market+team-strength+player-firstball",
+        label="Cricket + market + team strength + first-ball player-list scenario",
+        feature_groups=("cricket", "market", "team_strength", "player_strength_firstball"),
+        description=(
+            "Separated scenario sensitivity adding target-match official players-list strength on top of "
+            "franchise strength, cricket state, and market."
+        ),
+    ),
 }
 
 DEFAULT_MODEL_KEYS = (
@@ -124,6 +160,14 @@ TEAM_STRENGTH_SENSITIVITY_MODEL_KEYS = (
     "team-strength+market",
     "cricket+market+team-strength",
     "cricket+market+text+team-strength",
+)
+
+PLAYER_STRENGTH_SENSITIVITY_MODEL_KEYS = (
+    *TEAM_STRENGTH_SENSITIVITY_MODEL_KEYS,
+    "cricket+market+player-lagged",
+    "cricket+market+player-firstball",
+    "cricket+market+team-strength+player-lagged",
+    "cricket+market+team-strength+player-firstball",
 )
 
 
@@ -224,6 +268,32 @@ def extract_baseline_features(
                 ),
             }
         )
+    for group, prefix in (
+        ("player_strength_lagged", "player_lagged"),
+        ("player_strength_firstball", "player_firstball"),
+    ):
+        if group not in feature_groups:
+            continue
+        pregame = match.pregame_features
+        features.update(
+            {
+                f"{prefix}_prior_involvement_logmean_diff": _number(
+                    pregame.get(f"{prefix}_prior_involvement_logmean_diff")
+                ),
+                f"{prefix}_win_rate_mean_diff": _number(pregame.get(f"{prefix}_win_rate_mean_diff")),
+                f"{prefix}_batting_strike_rate_mean_diff": _number(
+                    pregame.get(f"{prefix}_batting_strike_rate_mean_diff")
+                ),
+                f"{prefix}_bowling_economy_mean_diff": _number(
+                    pregame.get(f"{prefix}_bowling_economy_mean_diff")
+                ),
+                f"{prefix}_involvement_coverage_min": _number(
+                    pregame.get(f"{prefix}_involvement_coverage_min")
+                ),
+                f"{prefix}_batting_coverage_min": _number(pregame.get(f"{prefix}_batting_coverage_min")),
+                f"{prefix}_bowling_coverage_min": _number(pregame.get(f"{prefix}_bowling_coverage_min")),
+            }
+        )
     if "market" in feature_groups:
         p_fair_a = _number(raw.get("p_fair_a"))
         features.update(
@@ -291,6 +361,14 @@ def modality_available(
                 _number(match.pregame_features.get("team_strength_prior_matches_a")) is None
                 or _number(match.pregame_features.get("team_strength_prior_matches_b")) is None
             ):
+                return False
+        elif group == "player_strength_lagged":
+            if not match.pregame_features.get("player_lagged_history_available"):
+                return False
+        elif group == "player_strength_firstball":
+            if not match.pregame_features.get("player_firstball_history_available"):
+                return False
+            if not interval.cricket_available:
                 return False
         else:
             raise ValueError(f"unknown feature group {group!r}")

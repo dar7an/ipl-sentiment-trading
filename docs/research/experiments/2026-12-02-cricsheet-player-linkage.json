@@ -1,0 +1,3500 @@
+{
+  "artifact": {
+    "bytes": 5214168,
+    "path": "research-output/cricsheet-player-xi/ipl_json.zip",
+    "sha256": "46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495",
+    "source_url": "https://cricsheet.org/downloads/ipl_json.zip"
+  },
+  "generated_at": "2026-12-02T20:13:30.540998+00:00",
+  "player_feature_coverage": {
+    "artifact_match_count": 1243,
+    "artifact_seasons": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "artifact_sha256": "46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495",
+    "availability_rule": "lagged uses only prior-match rosters; firstball scenario is restricted in models to intervals with visible cricket state but remains an unvalidated announcement-timing scenario",
+    "eligible_history_matches_max": 1094,
+    "eligible_history_matches_min": 1024,
+    "firstball_players_list_size_max": 13,
+    "firstball_players_list_size_min": 11,
+    "firstball_scenario_feature_match_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      64,
+      65,
+      67,
+      68,
+      69,
+      71,
+      72,
+      73,
+      74
+    ],
+    "firstball_scenario_feature_matches": 71,
+    "lagged_feature_match_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      64,
+      65,
+      67,
+      68,
+      69,
+      71,
+      72,
+      73,
+      74
+    ],
+    "lagged_feature_matches": 71,
+    "matches": 71,
+    "players_field_interpretation": "Cricsheet info.players officially involved players including replacements; not pure playing XI",
+    "post_target_season_matches_excluded": [
+      2025,
+      2026
+    ],
+    "super_over_deliveries_excluded": 175,
+    "unresolved_delivery_names": 0,
+    "unresolved_player_list_entries": 0,
+    "validated_target_join_matches": 71
+  },
+  "player_feature_match_diagnostics": [
+    {
+      "eligible_history_matches": 1024,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-22",
+        "source_id": "1422119",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2023-05-21",
+        "team_a_source_id": "1359544",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2023-05-29",
+        "team_b_source_id": "1370353"
+      },
+      "match_id": 1
+    },
+    {
+      "eligible_history_matches": 1025,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-23",
+        "source_id": "1422120",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2023-05-20",
+        "team_a_source_id": "1359541",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2023-05-19",
+        "team_b_source_id": "1359540"
+      },
+      "match_id": 2
+    },
+    {
+      "eligible_history_matches": 1025,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-23",
+        "source_id": "1422121",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2023-05-20",
+        "team_a_source_id": "1359542",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2023-05-21",
+        "team_b_source_id": "1359543"
+      },
+      "match_id": 3
+    },
+    {
+      "eligible_history_matches": 1027,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-24",
+        "source_id": "1422122",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2023-05-19",
+        "team_a_source_id": "1359540",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2023-05-24",
+        "team_b_source_id": "1370351"
+      },
+      "match_id": 4
+    },
+    {
+      "eligible_history_matches": 1027,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-24",
+        "source_id": "1422123",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2023-05-29",
+        "team_a_source_id": "1370353",
+        "team_b_roster_size": 13,
+        "team_b_source_date": "2023-05-26",
+        "team_b_source_id": "1370352"
+      },
+      "match_id": 5
+    },
+    {
+      "eligible_history_matches": 1029,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-25",
+        "source_id": "1422124",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-23",
+        "team_a_source_id": "1422120",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-22",
+        "team_b_source_id": "1422119"
+      },
+      "match_id": 6
+    },
+    {
+      "eligible_history_matches": 1030,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-26",
+        "source_id": "1422125",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-22",
+        "team_a_source_id": "1422119",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-24",
+        "team_b_source_id": "1422123"
+      },
+      "match_id": 7
+    },
+    {
+      "eligible_history_matches": 1031,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-27",
+        "source_id": "1422126",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-23",
+        "team_a_source_id": "1422121",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-24",
+        "team_b_source_id": "1422123"
+      },
+      "match_id": 8
+    },
+    {
+      "eligible_history_matches": 1032,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-28",
+        "source_id": "1422127",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-24",
+        "team_a_source_id": "1422122",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-23",
+        "team_b_source_id": "1422120"
+      },
+      "match_id": 9
+    },
+    {
+      "eligible_history_matches": 1033,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-29",
+        "source_id": "1422128",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-25",
+        "team_a_source_id": "1422124",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-23",
+        "team_b_source_id": "1422121"
+      },
+      "match_id": 10
+    },
+    {
+      "eligible_history_matches": 1034,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-30",
+        "source_id": "1422129",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-24",
+        "team_a_source_id": "1422122",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-25",
+        "team_b_source_id": "1422124"
+      },
+      "match_id": 11
+    },
+    {
+      "eligible_history_matches": 1035,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-31",
+        "source_id": "1422130",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-27",
+        "team_a_source_id": "1422126",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-26",
+        "team_b_source_id": "1422125"
+      },
+      "match_id": 12
+    },
+    {
+      "eligible_history_matches": 1035,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-03-31",
+        "source_id": "1422131",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-28",
+        "team_a_source_id": "1422127",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-26",
+        "team_b_source_id": "1422125"
+      },
+      "match_id": 13
+    },
+    {
+      "eligible_history_matches": 1037,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-01",
+        "source_id": "1422132",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-27",
+        "team_a_source_id": "1422126",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-28",
+        "team_b_source_id": "1422127"
+      },
+      "match_id": 14
+    },
+    {
+      "eligible_history_matches": 1038,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-02",
+        "source_id": "1422133",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-30",
+        "team_a_source_id": "1422129",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-29",
+        "team_b_source_id": "1422128"
+      },
+      "match_id": 15
+    },
+    {
+      "eligible_history_matches": 1039,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-03",
+        "source_id": "1422134",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-29",
+        "team_a_source_id": "1422128",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-31",
+        "team_b_source_id": "1422131"
+      },
+      "match_id": 16
+    },
+    {
+      "eligible_history_matches": 1040,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-04",
+        "source_id": "1422135",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-31",
+        "team_a_source_id": "1422130",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-30",
+        "team_b_source_id": "1422129"
+      },
+      "match_id": 17
+    },
+    {
+      "eligible_history_matches": 1041,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-05",
+        "source_id": "1422136",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-03-31",
+        "team_a_source_id": "1422131",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-03-31",
+        "team_b_source_id": "1422130"
+      },
+      "match_id": 18
+    },
+    {
+      "eligible_history_matches": 1042,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-06",
+        "source_id": "1422137",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-02",
+        "team_a_source_id": "1422133",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-01",
+        "team_b_source_id": "1422132"
+      },
+      "match_id": 19
+    },
+    {
+      "eligible_history_matches": 1043,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-07",
+        "source_id": "1422138",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-01",
+        "team_a_source_id": "1422132",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-03",
+        "team_b_source_id": "1422134"
+      },
+      "match_id": 20
+    },
+    {
+      "eligible_history_matches": 1043,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-07",
+        "source_id": "1422139",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-02",
+        "team_a_source_id": "1422133",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-04",
+        "team_b_source_id": "1422135"
+      },
+      "match_id": 21
+    },
+    {
+      "eligible_history_matches": 1045,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-08",
+        "source_id": "1426260",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-03",
+        "team_a_source_id": "1422134",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-05",
+        "team_b_source_id": "1422136"
+      },
+      "match_id": 22
+    },
+    {
+      "eligible_history_matches": 1046,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-09",
+        "source_id": "1426261",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-05",
+        "team_a_source_id": "1422136",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-04",
+        "team_b_source_id": "1422135"
+      },
+      "match_id": 23
+    },
+    {
+      "eligible_history_matches": 1047,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-10",
+        "source_id": "1426262",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-06",
+        "team_a_source_id": "1422137",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-07",
+        "team_b_source_id": "1422139"
+      },
+      "match_id": 24
+    },
+    {
+      "eligible_history_matches": 1048,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-11",
+        "source_id": "1426263",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-06",
+        "team_a_source_id": "1422137",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-07",
+        "team_b_source_id": "1422138"
+      },
+      "match_id": 25
+    },
+    {
+      "eligible_history_matches": 1049,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-12",
+        "source_id": "1426264",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-07",
+        "team_a_source_id": "1422139",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-07",
+        "team_b_source_id": "1422138"
+      },
+      "match_id": 26
+    },
+    {
+      "eligible_history_matches": 1050,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-13",
+        "source_id": "1426265",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-09",
+        "team_a_source_id": "1426261",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-10",
+        "team_b_source_id": "1426262"
+      },
+      "match_id": 27
+    },
+    {
+      "eligible_history_matches": 1051,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-14",
+        "source_id": "1426266",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-12",
+        "team_a_source_id": "1426264",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-08",
+        "team_b_source_id": "1426260"
+      },
+      "match_id": 28
+    },
+    {
+      "eligible_history_matches": 1051,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-14",
+        "source_id": "1426267",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-08",
+        "team_a_source_id": "1426260",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-11",
+        "team_b_source_id": "1426263"
+      },
+      "match_id": 29
+    },
+    {
+      "eligible_history_matches": 1053,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-15",
+        "source_id": "1426268",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-09",
+        "team_a_source_id": "1426261",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-11",
+        "team_b_source_id": "1426263"
+      },
+      "match_id": 30
+    },
+    {
+      "eligible_history_matches": 1054,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-16",
+        "source_id": "1426269",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-14",
+        "team_a_source_id": "1426266",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-13",
+        "team_b_source_id": "1426265"
+      },
+      "match_id": 31
+    },
+    {
+      "eligible_history_matches": 1054,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-17",
+        "source_id": "1426270",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-10",
+        "team_a_source_id": "1426262",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-12",
+        "team_b_source_id": "1426264"
+      },
+      "match_id": 32
+    },
+    {
+      "eligible_history_matches": 1056,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-18",
+        "source_id": "1426271",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-14",
+        "team_a_source_id": "1426267",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-13",
+        "team_b_source_id": "1426265"
+      },
+      "match_id": 33
+    },
+    {
+      "eligible_history_matches": 1057,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-19",
+        "source_id": "1426272",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 11
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-14",
+        "team_a_source_id": "1426267",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-14",
+        "team_b_source_id": "1426266"
+      },
+      "match_id": 34
+    },
+    {
+      "eligible_history_matches": 1058,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-20",
+        "source_id": "1426273",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-15",
+        "team_a_source_id": "1426268",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-17",
+        "team_b_source_id": "1426270"
+      },
+      "match_id": 35
+    },
+    {
+      "eligible_history_matches": 1059,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-21",
+        "source_id": "1426274",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-16",
+        "team_a_source_id": "1426269",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-15",
+        "team_b_source_id": "1426268"
+      },
+      "match_id": 36
+    },
+    {
+      "eligible_history_matches": 1059,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-21",
+        "source_id": "1426275",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-18",
+        "team_a_source_id": "1426271",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-17",
+        "team_b_source_id": "1426270"
+      },
+      "match_id": 37
+    },
+    {
+      "eligible_history_matches": 1061,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-22",
+        "source_id": "1426276",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-18",
+        "team_a_source_id": "1426271",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-16",
+        "team_b_source_id": "1426269"
+      },
+      "match_id": 38
+    },
+    {
+      "eligible_history_matches": 1062,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-23",
+        "source_id": "1426277",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-19",
+        "team_a_source_id": "1426272",
+        "team_b_roster_size": 11,
+        "team_b_source_date": "2024-04-19",
+        "team_b_source_id": "1426272"
+      },
+      "match_id": 39
+    },
+    {
+      "eligible_history_matches": 1063,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-24",
+        "source_id": "1426278",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-20",
+        "team_a_source_id": "1426273",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-21",
+        "team_b_source_id": "1426275"
+      },
+      "match_id": 40
+    },
+    {
+      "eligible_history_matches": 1064,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-25",
+        "source_id": "1426279",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-21",
+        "team_a_source_id": "1426274",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-20",
+        "team_b_source_id": "1426273"
+      },
+      "match_id": 41
+    },
+    {
+      "eligible_history_matches": 1065,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-26",
+        "source_id": "1426280",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-21",
+        "team_a_source_id": "1426274",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-21",
+        "team_b_source_id": "1426275"
+      },
+      "match_id": 42
+    },
+    {
+      "eligible_history_matches": 1066,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-27",
+        "source_id": "1426281",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-24",
+        "team_a_source_id": "1426278",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-22",
+        "team_b_source_id": "1426276"
+      },
+      "match_id": 43
+    },
+    {
+      "eligible_history_matches": 1066,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-27",
+        "source_id": "1426282",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-23",
+        "team_a_source_id": "1426277",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-22",
+        "team_b_source_id": "1426276"
+      },
+      "match_id": 44
+    },
+    {
+      "eligible_history_matches": 1068,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-28",
+        "source_id": "1426283",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 11
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-24",
+        "team_a_source_id": "1426278",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-25",
+        "team_b_source_id": "1426279"
+      },
+      "match_id": 45
+    },
+    {
+      "eligible_history_matches": 1068,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-28",
+        "source_id": "1426284",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-23",
+        "team_a_source_id": "1426277",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-25",
+        "team_b_source_id": "1426279"
+      },
+      "match_id": 46
+    },
+    {
+      "eligible_history_matches": 1070,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-29",
+        "source_id": "1426285",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-27",
+        "team_a_source_id": "1426281",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-26",
+        "team_b_source_id": "1426280"
+      },
+      "match_id": 47
+    },
+    {
+      "eligible_history_matches": 1071,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-04-30",
+        "source_id": "1426286",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-27",
+        "team_a_source_id": "1426281",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-27",
+        "team_b_source_id": "1426282"
+      },
+      "match_id": 48
+    },
+    {
+      "eligible_history_matches": 1072,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-01",
+        "source_id": "1426287",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-28",
+        "team_a_source_id": "1426284",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-26",
+        "team_b_source_id": "1426280"
+      },
+      "match_id": 49
+    },
+    {
+      "eligible_history_matches": 1073,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-02",
+        "source_id": "1426288",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-28",
+        "team_a_source_id": "1426284",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-27",
+        "team_b_source_id": "1426282"
+      },
+      "match_id": 50
+    },
+    {
+      "eligible_history_matches": 1074,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-03",
+        "source_id": "1426289",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-29",
+        "team_a_source_id": "1426285",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-30",
+        "team_b_source_id": "1426286"
+      },
+      "match_id": 51
+    },
+    {
+      "eligible_history_matches": 1075,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-04",
+        "source_id": "1426290",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-28",
+        "team_a_source_id": "1426283",
+        "team_b_roster_size": 11,
+        "team_b_source_date": "2024-04-28",
+        "team_b_source_id": "1426283"
+      },
+      "match_id": 52
+    },
+    {
+      "eligible_history_matches": 1076,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-05",
+        "source_id": "1426291",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-01",
+        "team_a_source_id": "1426287",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-01",
+        "team_b_source_id": "1426287"
+      },
+      "match_id": 53
+    },
+    {
+      "eligible_history_matches": 1076,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-05",
+        "source_id": "1426292",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 13
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-03",
+        "team_a_source_id": "1426289",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-04-30",
+        "team_b_source_id": "1426286"
+      },
+      "match_id": 54
+    },
+    {
+      "eligible_history_matches": 1078,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-06",
+        "source_id": "1426293",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 11
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-02",
+        "team_a_source_id": "1426288",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-03",
+        "team_b_source_id": "1426289"
+      },
+      "match_id": 55
+    },
+    {
+      "eligible_history_matches": 1079,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-07",
+        "source_id": "1426294",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-04-29",
+        "team_a_source_id": "1426285",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-02",
+        "team_b_source_id": "1426288"
+      },
+      "match_id": 56
+    },
+    {
+      "eligible_history_matches": 1080,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-08",
+        "source_id": "1426295",
+        "team_a_roster_size": 11,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 13,
+        "team_a_source_date": "2024-05-05",
+        "team_a_source_id": "1426292",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-06",
+        "team_b_source_id": "1426293"
+      },
+      "match_id": 57
+    },
+    {
+      "eligible_history_matches": 1081,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-09",
+        "source_id": "1426296",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-04",
+        "team_a_source_id": "1426290",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-05",
+        "team_b_source_id": "1426291"
+      },
+      "match_id": 58
+    },
+    {
+      "eligible_history_matches": 1082,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-10",
+        "source_id": "1426297",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-04",
+        "team_a_source_id": "1426290",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-05",
+        "team_b_source_id": "1426291"
+      },
+      "match_id": 59
+    },
+    {
+      "eligible_history_matches": 1083,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-11",
+        "source_id": "1426298",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-05",
+        "team_a_source_id": "1426292",
+        "team_b_roster_size": 11,
+        "team_b_source_date": "2024-05-06",
+        "team_b_source_id": "1426293"
+      },
+      "match_id": 60
+    },
+    {
+      "eligible_history_matches": 1084,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-12",
+        "source_id": "1426299",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-07",
+        "team_a_source_id": "1426294",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-10",
+        "team_b_source_id": "1426297"
+      },
+      "match_id": 61
+    },
+    {
+      "eligible_history_matches": 1084,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-12",
+        "source_id": "1426300",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-09",
+        "team_a_source_id": "1426296",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-07",
+        "team_b_source_id": "1426294"
+      },
+      "match_id": 62
+    },
+    {
+      "eligible_history_matches": 1086,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-14",
+        "source_id": "1426302",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-12",
+        "team_a_source_id": "1426300",
+        "team_b_roster_size": 11,
+        "team_b_source_date": "2024-05-08",
+        "team_b_source_id": "1426295"
+      },
+      "match_id": 64
+    },
+    {
+      "eligible_history_matches": 1087,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-15",
+        "source_id": "1426303",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-12",
+        "team_a_source_id": "1426299",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-09",
+        "team_b_source_id": "1426296"
+      },
+      "match_id": 65
+    },
+    {
+      "eligible_history_matches": 1088,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-17",
+        "source_id": "1426305",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-14",
+        "team_a_source_id": "1426302",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-11",
+        "team_b_source_id": "1426298"
+      },
+      "match_id": 67
+    },
+    {
+      "eligible_history_matches": 1089,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-18",
+        "source_id": "1426306",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-12",
+        "team_a_source_id": "1426300",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-12",
+        "team_b_source_id": "1426299"
+      },
+      "match_id": 68
+    },
+    {
+      "eligible_history_matches": 1090,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-19",
+        "source_id": "1426307",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-15",
+        "team_a_source_id": "1426303",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-08",
+        "team_b_source_id": "1426295"
+      },
+      "match_id": 69
+    },
+    {
+      "eligible_history_matches": 1091,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-21",
+        "source_id": "1426309",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 11
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-19",
+        "team_a_source_id": "1426307",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-11",
+        "team_b_source_id": "1426298"
+      },
+      "match_id": 71
+    },
+    {
+      "eligible_history_matches": 1092,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-22",
+        "source_id": "1426310",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-18",
+        "team_a_source_id": "1426306",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-15",
+        "team_b_source_id": "1426303"
+      },
+      "match_id": 72
+    },
+    {
+      "eligible_history_matches": 1093,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-24",
+        "source_id": "1426311",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 12
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-21",
+        "team_a_source_id": "1426309",
+        "team_b_roster_size": 12,
+        "team_b_source_date": "2024-05-22",
+        "team_b_source_id": "1426310"
+      },
+      "match_id": 73
+    },
+    {
+      "eligible_history_matches": 1094,
+      "firstball_scenario": {
+        "available": true,
+        "players_field_interpretation": "official players list: starting eleven plus replacements; not validated as pure XI",
+        "source_date": "2024-05-26",
+        "source_id": "1426312",
+        "team_a_roster_size": 12,
+        "team_b_roster_size": 11
+      },
+      "lagged": {
+        "available": true,
+        "team_a_roster_size": 12,
+        "team_a_source_date": "2024-05-24",
+        "team_a_source_id": "1426311",
+        "team_b_roster_size": 11,
+        "team_b_source_date": "2024-05-21",
+        "team_b_source_id": "1426309"
+      },
+      "match_id": 74
+    }
+  ],
+  "rows": [
+    {
+      "cricsheet_date": "2024-03-22",
+      "cricsheet_key": "ipl-2024-league-01",
+      "cricsheet_source_id": "1422119",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Chennai Super Kings"
+      ],
+      "expected_key": "ipl-2024-league-01",
+      "frozen_date": "2024-03-22 08:00:00 PM IST",
+      "frozen_round": "1st Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 1,
+      "mismatch_reasons": [],
+      "payload_sha256": "97cd09b36cf9ad7d1cc0142495563045186824910638aa092b1402c96f30120e",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1422119.json"
+    },
+    {
+      "cricsheet_date": "2024-03-23",
+      "cricsheet_key": "ipl-2024-league-02",
+      "cricsheet_source_id": "1422120",
+      "cricsheet_teams": [
+        "Delhi Capitals",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-02",
+      "frozen_date": "2024-03-23 03:30:00 PM IST",
+      "frozen_round": "2nd Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Punjab Kings"
+      ],
+      "match_id": 2,
+      "mismatch_reasons": [],
+      "payload_sha256": "76387b4a7b8fe97c163140e8bb9b1571ddb6c9d696bf3a14a1cccb2f24771067",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Punjab Kings": 12
+      },
+      "status": "validated",
+      "zip_member": "1422120.json"
+    },
+    {
+      "cricsheet_date": "2024-03-23",
+      "cricsheet_key": "ipl-2024-league-03",
+      "cricsheet_source_id": "1422121",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Sunrisers Hyderabad"
+      ],
+      "expected_key": "ipl-2024-league-03",
+      "frozen_date": "2024-03-23 07:30:00 PM IST",
+      "frozen_round": "3rd Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 3,
+      "mismatch_reasons": [],
+      "payload_sha256": "362390bbe08f7f957327ac2a7886765aede7544c6626397de77628b278a81da0",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1422121.json"
+    },
+    {
+      "cricsheet_date": "2024-03-24",
+      "cricsheet_key": "ipl-2024-league-04",
+      "cricsheet_source_id": "1422122",
+      "cricsheet_teams": [
+        "Rajasthan Royals",
+        "Lucknow Super Giants"
+      ],
+      "expected_key": "ipl-2024-league-04",
+      "frozen_date": "2024-03-24 03:30:00 PM IST",
+      "frozen_round": "4th Match",
+      "frozen_teams": [
+        "Lucknow Super Giants",
+        "Rajasthan Royals"
+      ],
+      "match_id": 4,
+      "mismatch_reasons": [],
+      "payload_sha256": "d967a75bac860c1fe7617f3e21ccf9eb816ec4a4b632ac3cae3a6d63b537f5e2",
+      "player_list_sizes": {
+        "Lucknow Super Giants": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1422122.json"
+    },
+    {
+      "cricsheet_date": "2024-03-24",
+      "cricsheet_key": "ipl-2024-league-05",
+      "cricsheet_source_id": "1422123",
+      "cricsheet_teams": [
+        "Gujarat Titans",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-05",
+      "frozen_date": "2024-03-24 07:30:00 PM IST",
+      "frozen_round": "5th Match",
+      "frozen_teams": [
+        "Gujarat Titans",
+        "Mumbai Indians"
+      ],
+      "match_id": 5,
+      "mismatch_reasons": [],
+      "payload_sha256": "002a1512c6a606fb753a1915eca71f94e91add3b1395f66e32de218f9b8c17bc",
+      "player_list_sizes": {
+        "Gujarat Titans": 12,
+        "Mumbai Indians": 12
+      },
+      "status": "validated",
+      "zip_member": "1422123.json"
+    },
+    {
+      "cricsheet_date": "2024-03-25",
+      "cricsheet_key": "ipl-2024-league-06",
+      "cricsheet_source_id": "1422124",
+      "cricsheet_teams": [
+        "Punjab Kings",
+        "Royal Challengers Bengaluru"
+      ],
+      "expected_key": "ipl-2024-league-06",
+      "frozen_date": "2024-03-25 07:30:00 PM IST",
+      "frozen_round": "6th Match",
+      "frozen_teams": [
+        "Punjab Kings",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 6,
+      "mismatch_reasons": [],
+      "payload_sha256": "8a1108de6806a69ddd21755a77da5391dbcaffb6844525c44839cced4fa9783c",
+      "player_list_sizes": {
+        "Punjab Kings": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1422124.json"
+    },
+    {
+      "cricsheet_date": "2024-03-26",
+      "cricsheet_key": "ipl-2024-league-07",
+      "cricsheet_source_id": "1422125",
+      "cricsheet_teams": [
+        "Chennai Super Kings",
+        "Gujarat Titans"
+      ],
+      "expected_key": "ipl-2024-league-07",
+      "frozen_date": "2024-03-26 07:30:00 PM IST",
+      "frozen_round": "7th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Gujarat Titans"
+      ],
+      "match_id": 7,
+      "mismatch_reasons": [],
+      "payload_sha256": "93f05e431fe267183353ea18582ae6b194b0f4310fbec24c34d60f5b4884ffb9",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Gujarat Titans": 12
+      },
+      "status": "validated",
+      "zip_member": "1422125.json"
+    },
+    {
+      "cricsheet_date": "2024-03-27",
+      "cricsheet_key": "ipl-2024-league-08",
+      "cricsheet_source_id": "1422126",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-08",
+      "frozen_date": "2024-03-27 07:30:00 PM IST",
+      "frozen_round": "8th Match",
+      "frozen_teams": [
+        "Mumbai Indians",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 8,
+      "mismatch_reasons": [],
+      "payload_sha256": "ab6445aa93a00989b54247e523167f2436d244583c301fdac1a36c06c52ad236",
+      "player_list_sizes": {
+        "Mumbai Indians": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1422126.json"
+    },
+    {
+      "cricsheet_date": "2024-03-28",
+      "cricsheet_key": "ipl-2024-league-09",
+      "cricsheet_source_id": "1422127",
+      "cricsheet_teams": [
+        "Rajasthan Royals",
+        "Delhi Capitals"
+      ],
+      "expected_key": "ipl-2024-league-09",
+      "frozen_date": "2024-03-28 07:30:00 PM IST",
+      "frozen_round": "9th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Rajasthan Royals"
+      ],
+      "match_id": 9,
+      "mismatch_reasons": [],
+      "payload_sha256": "3a679a20d0d124472eb7381d280e30888fdd8be0b757c73905c22577c31d2bd8",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1422127.json"
+    },
+    {
+      "cricsheet_date": "2024-03-29",
+      "cricsheet_key": "ipl-2024-league-10",
+      "cricsheet_source_id": "1422128",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Kolkata Knight Riders"
+      ],
+      "expected_key": "ipl-2024-league-10",
+      "frozen_date": "2024-03-29 07:30:00 PM IST",
+      "frozen_round": "10th Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 10,
+      "mismatch_reasons": [],
+      "payload_sha256": "4859759fdeb47cdd595134bb510e64d6390d1a1c0a5550886e5a82bde074ff15",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1422128.json"
+    },
+    {
+      "cricsheet_date": "2024-03-30",
+      "cricsheet_key": "ipl-2024-league-11",
+      "cricsheet_source_id": "1422129",
+      "cricsheet_teams": [
+        "Lucknow Super Giants",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-11",
+      "frozen_date": "2024-03-30 07:30:00 PM IST",
+      "frozen_round": "11th Match",
+      "frozen_teams": [
+        "Lucknow Super Giants",
+        "Punjab Kings"
+      ],
+      "match_id": 11,
+      "mismatch_reasons": [],
+      "payload_sha256": "b20e9129ee9954d6c33bc85e8b140d61bc2f6579ac38353cfcfb9daebe054a1d",
+      "player_list_sizes": {
+        "Lucknow Super Giants": 12,
+        "Punjab Kings": 12
+      },
+      "status": "validated",
+      "zip_member": "1422129.json"
+    },
+    {
+      "cricsheet_date": "2024-03-31",
+      "cricsheet_key": "ipl-2024-league-12",
+      "cricsheet_source_id": "1422130",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Gujarat Titans"
+      ],
+      "expected_key": "ipl-2024-league-12",
+      "frozen_date": "2024-03-31 03:30:00 PM IST",
+      "frozen_round": "12th Match",
+      "frozen_teams": [
+        "Gujarat Titans",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 12,
+      "mismatch_reasons": [],
+      "payload_sha256": "4be46fc6e97ead53e5cb987f55a7bf42aeb9e32e973ce0593a5a385571b4fcb1",
+      "player_list_sizes": {
+        "Gujarat Titans": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1422130.json"
+    },
+    {
+      "cricsheet_date": "2024-03-31",
+      "cricsheet_key": "ipl-2024-league-13",
+      "cricsheet_source_id": "1422131",
+      "cricsheet_teams": [
+        "Delhi Capitals",
+        "Chennai Super Kings"
+      ],
+      "expected_key": "ipl-2024-league-13",
+      "frozen_date": "2024-03-31 07:30:00 PM IST",
+      "frozen_round": "13th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Delhi Capitals"
+      ],
+      "match_id": 13,
+      "mismatch_reasons": [],
+      "payload_sha256": "c112adfe7c3df884c9952585de0bb270cf8c7fa2afc01d80308a0c23e740cbb4",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Delhi Capitals": 12
+      },
+      "status": "validated",
+      "zip_member": "1422131.json"
+    },
+    {
+      "cricsheet_date": "2024-04-01",
+      "cricsheet_key": "ipl-2024-league-14",
+      "cricsheet_source_id": "1422132",
+      "cricsheet_teams": [
+        "Mumbai Indians",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-league-14",
+      "frozen_date": "2024-04-01 07:30:00 PM IST",
+      "frozen_round": "14th Match",
+      "frozen_teams": [
+        "Mumbai Indians",
+        "Rajasthan Royals"
+      ],
+      "match_id": 14,
+      "mismatch_reasons": [],
+      "payload_sha256": "6dd46810b5d97fbe894ea3e6339c68eb405ace092770f3c51facf15db812e85f",
+      "player_list_sizes": {
+        "Mumbai Indians": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1422132.json"
+    },
+    {
+      "cricsheet_date": "2024-04-02",
+      "cricsheet_key": "ipl-2024-league-15",
+      "cricsheet_source_id": "1422133",
+      "cricsheet_teams": [
+        "Lucknow Super Giants",
+        "Royal Challengers Bengaluru"
+      ],
+      "expected_key": "ipl-2024-league-15",
+      "frozen_date": "2024-04-02 07:30:00 PM IST",
+      "frozen_round": "15th Match",
+      "frozen_teams": [
+        "Lucknow Super Giants",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 15,
+      "mismatch_reasons": [],
+      "payload_sha256": "061daf7cb9f43b03b9f9adcfa5964d2db0e3896ed98c0b0d0c523d7db886c528",
+      "player_list_sizes": {
+        "Lucknow Super Giants": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1422133.json"
+    },
+    {
+      "cricsheet_date": "2024-04-03",
+      "cricsheet_key": "ipl-2024-league-16",
+      "cricsheet_source_id": "1422134",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Delhi Capitals"
+      ],
+      "expected_key": "ipl-2024-league-16",
+      "frozen_date": "2024-04-03 07:30:00 PM IST",
+      "frozen_round": "16th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Kolkata Knight Riders"
+      ],
+      "match_id": 16,
+      "mismatch_reasons": [],
+      "payload_sha256": "1038c560949e8483de4b2246494171e117287c3bcf70bd65482fc05ae021b4ce",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Kolkata Knight Riders": 12
+      },
+      "status": "validated",
+      "zip_member": "1422134.json"
+    },
+    {
+      "cricsheet_date": "2024-04-04",
+      "cricsheet_key": "ipl-2024-league-17",
+      "cricsheet_source_id": "1422135",
+      "cricsheet_teams": [
+        "Gujarat Titans",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-17",
+      "frozen_date": "2024-04-04 07:30:00 PM IST",
+      "frozen_round": "17th Match",
+      "frozen_teams": [
+        "Gujarat Titans",
+        "Punjab Kings"
+      ],
+      "match_id": 17,
+      "mismatch_reasons": [],
+      "payload_sha256": "f14d2387980fcd98ac05c6937f12cb871342eda053efccefe3fe608665f37fc4",
+      "player_list_sizes": {
+        "Gujarat Titans": 12,
+        "Punjab Kings": 12
+      },
+      "status": "validated",
+      "zip_member": "1422135.json"
+    },
+    {
+      "cricsheet_date": "2024-04-05",
+      "cricsheet_key": "ipl-2024-league-18",
+      "cricsheet_source_id": "1422136",
+      "cricsheet_teams": [
+        "Chennai Super Kings",
+        "Sunrisers Hyderabad"
+      ],
+      "expected_key": "ipl-2024-league-18",
+      "frozen_date": "2024-04-05 07:30:00 PM IST",
+      "frozen_round": "18th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 18,
+      "mismatch_reasons": [],
+      "payload_sha256": "f8ad12d7c57e6f3471780ca5c9d6ee3ebd879bc1295bedbb313f9709ade6a91c",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1422136.json"
+    },
+    {
+      "cricsheet_date": "2024-04-06",
+      "cricsheet_key": "ipl-2024-league-19",
+      "cricsheet_source_id": "1422137",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-league-19",
+      "frozen_date": "2024-04-06 07:30:00 PM IST",
+      "frozen_round": "19th Match",
+      "frozen_teams": [
+        "Rajasthan Royals",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 19,
+      "mismatch_reasons": [],
+      "payload_sha256": "5b4f57bc0533962cb865acb34dc7235a76770526bb210bca2ec04212af89f92f",
+      "player_list_sizes": {
+        "Rajasthan Royals": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1422137.json"
+    },
+    {
+      "cricsheet_date": "2024-04-07",
+      "cricsheet_key": "ipl-2024-league-20",
+      "cricsheet_source_id": "1422138",
+      "cricsheet_teams": [
+        "Mumbai Indians",
+        "Delhi Capitals"
+      ],
+      "expected_key": "ipl-2024-league-20",
+      "frozen_date": "2024-04-07 03:30:00 PM IST",
+      "frozen_round": "20th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Mumbai Indians"
+      ],
+      "match_id": 20,
+      "mismatch_reasons": [],
+      "payload_sha256": "2ec9ba19ff2fc1f21cb9f476627f20877fc704ac8bc8dc3f0c58517096f14630",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Mumbai Indians": 12
+      },
+      "status": "validated",
+      "zip_member": "1422138.json"
+    },
+    {
+      "cricsheet_date": "2024-04-07",
+      "cricsheet_key": "ipl-2024-league-21",
+      "cricsheet_source_id": "1422139",
+      "cricsheet_teams": [
+        "Lucknow Super Giants",
+        "Gujarat Titans"
+      ],
+      "expected_key": "ipl-2024-league-21",
+      "frozen_date": "2024-04-07 07:30:00 PM IST",
+      "frozen_round": "21st Match",
+      "frozen_teams": [
+        "Gujarat Titans",
+        "Lucknow Super Giants"
+      ],
+      "match_id": 21,
+      "mismatch_reasons": [],
+      "payload_sha256": "737486742ae950c4f865b939c9aced9bcbf6e135aaa61bac18ad1518a8246397",
+      "player_list_sizes": {
+        "Gujarat Titans": 12,
+        "Lucknow Super Giants": 12
+      },
+      "status": "validated",
+      "zip_member": "1422139.json"
+    },
+    {
+      "cricsheet_date": "2024-04-08",
+      "cricsheet_key": "ipl-2024-league-22",
+      "cricsheet_source_id": "1426260",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Chennai Super Kings"
+      ],
+      "expected_key": "ipl-2024-league-22",
+      "frozen_date": "2024-04-08 07:30:00 PM IST",
+      "frozen_round": "22nd Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Kolkata Knight Riders"
+      ],
+      "match_id": 22,
+      "mismatch_reasons": [],
+      "payload_sha256": "6534b7644739effba41b3f36409761fc419a10a35b6603a1fd5a39eca7a7e083",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Kolkata Knight Riders": 12
+      },
+      "status": "validated",
+      "zip_member": "1426260.json"
+    },
+    {
+      "cricsheet_date": "2024-04-09",
+      "cricsheet_key": "ipl-2024-league-23",
+      "cricsheet_source_id": "1426261",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-23",
+      "frozen_date": "2024-04-09 07:30:00 PM IST",
+      "frozen_round": "23rd Match",
+      "frozen_teams": [
+        "Punjab Kings",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 23,
+      "mismatch_reasons": [],
+      "payload_sha256": "a42949752c9e5059fe87e451ec15aa383f2048117932ec8b10977ee2431c7f68",
+      "player_list_sizes": {
+        "Punjab Kings": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426261.json"
+    },
+    {
+      "cricsheet_date": "2024-04-10",
+      "cricsheet_key": "ipl-2024-league-24",
+      "cricsheet_source_id": "1426262",
+      "cricsheet_teams": [
+        "Rajasthan Royals",
+        "Gujarat Titans"
+      ],
+      "expected_key": "ipl-2024-league-24",
+      "frozen_date": "2024-04-10 07:30:00 PM IST",
+      "frozen_round": "24th Match",
+      "frozen_teams": [
+        "Gujarat Titans",
+        "Rajasthan Royals"
+      ],
+      "match_id": 24,
+      "mismatch_reasons": [],
+      "payload_sha256": "0dba9ad66244fd4b5f9581ce86edd2c413fa062c845748f0df832848b4e16ba2",
+      "player_list_sizes": {
+        "Gujarat Titans": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1426262.json"
+    },
+    {
+      "cricsheet_date": "2024-04-11",
+      "cricsheet_key": "ipl-2024-league-25",
+      "cricsheet_source_id": "1426263",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-25",
+      "frozen_date": "2024-04-11 07:30:00 PM IST",
+      "frozen_round": "25th Match",
+      "frozen_teams": [
+        "Mumbai Indians",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 25,
+      "mismatch_reasons": [],
+      "payload_sha256": "97f9ec69553cb73932e0f670c36fc35bf1f16edfa8854fbcd876a04f435105aa",
+      "player_list_sizes": {
+        "Mumbai Indians": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1426263.json"
+    },
+    {
+      "cricsheet_date": "2024-04-12",
+      "cricsheet_key": "ipl-2024-league-26",
+      "cricsheet_source_id": "1426264",
+      "cricsheet_teams": [
+        "Lucknow Super Giants",
+        "Delhi Capitals"
+      ],
+      "expected_key": "ipl-2024-league-26",
+      "frozen_date": "2024-04-12 07:30:00 PM IST",
+      "frozen_round": "26th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Lucknow Super Giants"
+      ],
+      "match_id": 26,
+      "mismatch_reasons": [],
+      "payload_sha256": "d82c66fe025b7adb10df31dfbccbb4e9182391c686afd0a863fe397c96eef839",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Lucknow Super Giants": 12
+      },
+      "status": "validated",
+      "zip_member": "1426264.json"
+    },
+    {
+      "cricsheet_date": "2024-04-13",
+      "cricsheet_key": "ipl-2024-league-27",
+      "cricsheet_source_id": "1426265",
+      "cricsheet_teams": [
+        "Punjab Kings",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-league-27",
+      "frozen_date": "2024-04-13 07:30:00 PM IST",
+      "frozen_round": "27th Match",
+      "frozen_teams": [
+        "Punjab Kings",
+        "Rajasthan Royals"
+      ],
+      "match_id": 27,
+      "mismatch_reasons": [],
+      "payload_sha256": "66bad650b6b8e39b75e9b50ff11ce945cc407e8e2d2d6c4966510ac1349c9483",
+      "player_list_sizes": {
+        "Punjab Kings": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1426265.json"
+    },
+    {
+      "cricsheet_date": "2024-04-14",
+      "cricsheet_key": "ipl-2024-league-28",
+      "cricsheet_source_id": "1426266",
+      "cricsheet_teams": [
+        "Lucknow Super Giants",
+        "Kolkata Knight Riders"
+      ],
+      "expected_key": "ipl-2024-league-28",
+      "frozen_date": "2024-04-14 03:30:00 PM IST",
+      "frozen_round": "28th Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Lucknow Super Giants"
+      ],
+      "match_id": 28,
+      "mismatch_reasons": [],
+      "payload_sha256": "9210abd5c5c7a15444487333c2bc48cabdca66a336a0bd4665cf6fe6faa9f2d9",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Lucknow Super Giants": 12
+      },
+      "status": "validated",
+      "zip_member": "1426266.json"
+    },
+    {
+      "cricsheet_date": "2024-04-14",
+      "cricsheet_key": "ipl-2024-league-29",
+      "cricsheet_source_id": "1426267",
+      "cricsheet_teams": [
+        "Chennai Super Kings",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-29",
+      "frozen_date": "2024-04-14 07:30:00 PM IST",
+      "frozen_round": "29th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Mumbai Indians"
+      ],
+      "match_id": 29,
+      "mismatch_reasons": [],
+      "payload_sha256": "ef3a99c3fc39cbcc4981443d3944e67ea61634c5aadc0fa5a82a32f47758ac3c",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Mumbai Indians": 12
+      },
+      "status": "validated",
+      "zip_member": "1426267.json"
+    },
+    {
+      "cricsheet_date": "2024-04-15",
+      "cricsheet_key": "ipl-2024-league-30",
+      "cricsheet_source_id": "1426268",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Royal Challengers Bengaluru"
+      ],
+      "expected_key": "ipl-2024-league-30",
+      "frozen_date": "2024-04-15 07:30:00 PM IST",
+      "frozen_round": "30th Match",
+      "frozen_teams": [
+        "Royal Challengers Bengaluru",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 30,
+      "mismatch_reasons": [],
+      "payload_sha256": "3b9942147630d48000781a7087da16fa518bc650cd02056ed10b8b063a147215",
+      "player_list_sizes": {
+        "Royal Challengers Bengaluru": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426268.json"
+    },
+    {
+      "cricsheet_date": "2024-04-16",
+      "cricsheet_key": "ipl-2024-league-31",
+      "cricsheet_source_id": "1426269",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-league-31",
+      "frozen_date": "2024-04-16 07:30:00 PM IST",
+      "frozen_round": "31st Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Rajasthan Royals"
+      ],
+      "match_id": 31,
+      "mismatch_reasons": [],
+      "payload_sha256": "bd965c9337f24aa020c1224dab32d8e2994b4e7d51e1b4270a18278a09ea1062",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1426269.json"
+    },
+    {
+      "cricsheet_date": "2024-04-17",
+      "cricsheet_key": "ipl-2024-league-32",
+      "cricsheet_source_id": "1426270",
+      "cricsheet_teams": [
+        "Gujarat Titans",
+        "Delhi Capitals"
+      ],
+      "expected_key": "ipl-2024-league-32",
+      "frozen_date": "2024-04-17 07:30:00 PM IST",
+      "frozen_round": "32nd Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Gujarat Titans"
+      ],
+      "match_id": 32,
+      "mismatch_reasons": [],
+      "payload_sha256": "1c8d5063f2495577dbca6b13c03993e8730436d8a3e90d0453b6f77b5f4cb0a7",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Gujarat Titans": 12
+      },
+      "status": "validated",
+      "zip_member": "1426270.json"
+    },
+    {
+      "cricsheet_date": "2024-04-18",
+      "cricsheet_key": "ipl-2024-league-33",
+      "cricsheet_source_id": "1426271",
+      "cricsheet_teams": [
+        "Mumbai Indians",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-33",
+      "frozen_date": "2024-04-18 07:30:00 PM IST",
+      "frozen_round": "33rd Match",
+      "frozen_teams": [
+        "Mumbai Indians",
+        "Punjab Kings"
+      ],
+      "match_id": 33,
+      "mismatch_reasons": [],
+      "payload_sha256": "3632f4e4b9e23730fa5d2278ecca999ec062af31117043c71ea444e34e4a08d2",
+      "player_list_sizes": {
+        "Mumbai Indians": 12,
+        "Punjab Kings": 12
+      },
+      "status": "validated",
+      "zip_member": "1426271.json"
+    },
+    {
+      "cricsheet_date": "2024-04-19",
+      "cricsheet_key": "ipl-2024-league-34",
+      "cricsheet_source_id": "1426272",
+      "cricsheet_teams": [
+        "Chennai Super Kings",
+        "Lucknow Super Giants"
+      ],
+      "expected_key": "ipl-2024-league-34",
+      "frozen_date": "2024-04-19 07:30:00 PM IST",
+      "frozen_round": "34th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Lucknow Super Giants"
+      ],
+      "match_id": 34,
+      "mismatch_reasons": [],
+      "payload_sha256": "505fb492201374a3fb32fce29e5feac208695f528648d61151e1afea072c284a",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Lucknow Super Giants": 11
+      },
+      "status": "validated",
+      "zip_member": "1426272.json"
+    },
+    {
+      "cricsheet_date": "2024-04-20",
+      "cricsheet_key": "ipl-2024-league-35",
+      "cricsheet_source_id": "1426273",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Delhi Capitals"
+      ],
+      "expected_key": "ipl-2024-league-35",
+      "frozen_date": "2024-04-20 07:30:00 PM IST",
+      "frozen_round": "35th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 35,
+      "mismatch_reasons": [],
+      "payload_sha256": "919e5a9d5e027688186d70393529dc253db32a9878ccd9533aa32a18b54171b7",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426273.json"
+    },
+    {
+      "cricsheet_date": "2024-04-21",
+      "cricsheet_key": "ipl-2024-league-36",
+      "cricsheet_source_id": "1426274",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Royal Challengers Bengaluru"
+      ],
+      "expected_key": "ipl-2024-league-36",
+      "frozen_date": "2024-04-21 03:30:00 PM IST",
+      "frozen_round": "36th Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 36,
+      "mismatch_reasons": [],
+      "payload_sha256": "997c87443b2d964b232f7865ccc57341aaffc74d48ff8097c77e192905608cc4",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1426274.json"
+    },
+    {
+      "cricsheet_date": "2024-04-21",
+      "cricsheet_key": "ipl-2024-league-37",
+      "cricsheet_source_id": "1426275",
+      "cricsheet_teams": [
+        "Punjab Kings",
+        "Gujarat Titans"
+      ],
+      "expected_key": "ipl-2024-league-37",
+      "frozen_date": "2024-04-21 07:30:00 PM IST",
+      "frozen_round": "37th Match",
+      "frozen_teams": [
+        "Gujarat Titans",
+        "Punjab Kings"
+      ],
+      "match_id": 37,
+      "mismatch_reasons": [],
+      "payload_sha256": "52091ca9b63c1508f51cb74bafdee5b80371c2affa10582b98eebcfac7bc79f0",
+      "player_list_sizes": {
+        "Gujarat Titans": 12,
+        "Punjab Kings": 12
+      },
+      "status": "validated",
+      "zip_member": "1426275.json"
+    },
+    {
+      "cricsheet_date": "2024-04-22",
+      "cricsheet_key": "ipl-2024-league-38",
+      "cricsheet_source_id": "1426276",
+      "cricsheet_teams": [
+        "Mumbai Indians",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-league-38",
+      "frozen_date": "2024-04-22 07:30:00 PM IST",
+      "frozen_round": "38th Match",
+      "frozen_teams": [
+        "Mumbai Indians",
+        "Rajasthan Royals"
+      ],
+      "match_id": 38,
+      "mismatch_reasons": [],
+      "payload_sha256": "358a7af40db5754ee29bf8e74b1ad5e2cabd685c58dbeea538c67a5f5b714a82",
+      "player_list_sizes": {
+        "Mumbai Indians": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1426276.json"
+    },
+    {
+      "cricsheet_date": "2024-04-23",
+      "cricsheet_key": "ipl-2024-league-39",
+      "cricsheet_source_id": "1426277",
+      "cricsheet_teams": [
+        "Chennai Super Kings",
+        "Lucknow Super Giants"
+      ],
+      "expected_key": "ipl-2024-league-39",
+      "frozen_date": "2024-04-23 07:30:00 PM IST",
+      "frozen_round": "39th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Lucknow Super Giants"
+      ],
+      "match_id": 39,
+      "mismatch_reasons": [],
+      "payload_sha256": "2cf76d1f6db68a8fa1dc189f6b13f104ad1f3a51d441c0eb7020a958e2e0871e",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Lucknow Super Giants": 12
+      },
+      "status": "validated",
+      "zip_member": "1426277.json"
+    },
+    {
+      "cricsheet_date": "2024-04-24",
+      "cricsheet_key": "ipl-2024-league-40",
+      "cricsheet_source_id": "1426278",
+      "cricsheet_teams": [
+        "Delhi Capitals",
+        "Gujarat Titans"
+      ],
+      "expected_key": "ipl-2024-league-40",
+      "frozen_date": "2024-04-24 07:30:00 PM IST",
+      "frozen_round": "40th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Gujarat Titans"
+      ],
+      "match_id": 40,
+      "mismatch_reasons": [],
+      "payload_sha256": "337f74101983b8f545e31e6235a0c892942999275fc136c8d1651e5f8b7bc696",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Gujarat Titans": 12
+      },
+      "status": "validated",
+      "zip_member": "1426278.json"
+    },
+    {
+      "cricsheet_date": "2024-04-25",
+      "cricsheet_key": "ipl-2024-league-41",
+      "cricsheet_source_id": "1426279",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Sunrisers Hyderabad"
+      ],
+      "expected_key": "ipl-2024-league-41",
+      "frozen_date": "2024-04-25 07:30:00 PM IST",
+      "frozen_round": "41st Match",
+      "frozen_teams": [
+        "Royal Challengers Bengaluru",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 41,
+      "mismatch_reasons": [],
+      "payload_sha256": "53f9a1100cfd9596c63c04424676ef5e4ba30c42ff4c406be07a4b3cf2b3f13c",
+      "player_list_sizes": {
+        "Royal Challengers Bengaluru": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426279.json"
+    },
+    {
+      "cricsheet_date": "2024-04-26",
+      "cricsheet_key": "ipl-2024-league-42",
+      "cricsheet_source_id": "1426280",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-42",
+      "frozen_date": "2024-04-26 07:30:00 PM IST",
+      "frozen_round": "42nd Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Punjab Kings"
+      ],
+      "match_id": 42,
+      "mismatch_reasons": [],
+      "payload_sha256": "2c6cc3c15d2f7db3677c03847c43bf1dda33824584a536e465470fa924f8b957",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Punjab Kings": 12
+      },
+      "status": "validated",
+      "zip_member": "1426280.json"
+    },
+    {
+      "cricsheet_date": "2024-04-27",
+      "cricsheet_key": "ipl-2024-league-43",
+      "cricsheet_source_id": "1426281",
+      "cricsheet_teams": [
+        "Delhi Capitals",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-43",
+      "frozen_date": "2024-04-27 03:30:00 PM IST",
+      "frozen_round": "43rd Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Mumbai Indians"
+      ],
+      "match_id": 43,
+      "mismatch_reasons": [],
+      "payload_sha256": "c6d4720e1853bb12faa836b4ee347b0153cbaf3c5570ad1516811bebb2339f8a",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Mumbai Indians": 12
+      },
+      "status": "validated",
+      "zip_member": "1426281.json"
+    },
+    {
+      "cricsheet_date": "2024-04-27",
+      "cricsheet_key": "ipl-2024-league-44",
+      "cricsheet_source_id": "1426282",
+      "cricsheet_teams": [
+        "Lucknow Super Giants",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-league-44",
+      "frozen_date": "2024-04-27 07:30:00 PM IST",
+      "frozen_round": "44th Match",
+      "frozen_teams": [
+        "Lucknow Super Giants",
+        "Rajasthan Royals"
+      ],
+      "match_id": 44,
+      "mismatch_reasons": [],
+      "payload_sha256": "19a9d10d23048638dfb36f3681631f61975dc0fb3f3840c37b1c1ada74635ca3",
+      "player_list_sizes": {
+        "Lucknow Super Giants": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1426282.json"
+    },
+    {
+      "cricsheet_date": "2024-04-28",
+      "cricsheet_key": "ipl-2024-league-45",
+      "cricsheet_source_id": "1426283",
+      "cricsheet_teams": [
+        "Gujarat Titans",
+        "Royal Challengers Bengaluru"
+      ],
+      "expected_key": "ipl-2024-league-45",
+      "frozen_date": "2024-04-28 03:30:00 PM IST",
+      "frozen_round": "45th Match",
+      "frozen_teams": [
+        "Gujarat Titans",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 45,
+      "mismatch_reasons": [],
+      "payload_sha256": "7abdfaf3e6f0b6473906da17f077c36c547c84475117cf93d815caee67b961a4",
+      "player_list_sizes": {
+        "Gujarat Titans": 12,
+        "Royal Challengers Bengaluru": 11
+      },
+      "status": "validated",
+      "zip_member": "1426283.json"
+    },
+    {
+      "cricsheet_date": "2024-04-28",
+      "cricsheet_key": "ipl-2024-league-46",
+      "cricsheet_source_id": "1426284",
+      "cricsheet_teams": [
+        "Chennai Super Kings",
+        "Sunrisers Hyderabad"
+      ],
+      "expected_key": "ipl-2024-league-46",
+      "frozen_date": "2024-04-28 07:30:00 PM IST",
+      "frozen_round": "46th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 46,
+      "mismatch_reasons": [],
+      "payload_sha256": "d336ea255cf910a3e3c352f49af7fc4a1412b490251f114502215373913e5d57",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426284.json"
+    },
+    {
+      "cricsheet_date": "2024-04-29",
+      "cricsheet_key": "ipl-2024-league-47",
+      "cricsheet_source_id": "1426285",
+      "cricsheet_teams": [
+        "Delhi Capitals",
+        "Kolkata Knight Riders"
+      ],
+      "expected_key": "ipl-2024-league-47",
+      "frozen_date": "2024-04-29 07:30:00 PM IST",
+      "frozen_round": "47th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Kolkata Knight Riders"
+      ],
+      "match_id": 47,
+      "mismatch_reasons": [],
+      "payload_sha256": "c726344c31dbc272e4ade04c035aa4ec1ad72b802fd4aaa2d6fb809a52bc2b2b",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Kolkata Knight Riders": 12
+      },
+      "status": "validated",
+      "zip_member": "1426285.json"
+    },
+    {
+      "cricsheet_date": "2024-04-30",
+      "cricsheet_key": "ipl-2024-league-48",
+      "cricsheet_source_id": "1426286",
+      "cricsheet_teams": [
+        "Mumbai Indians",
+        "Lucknow Super Giants"
+      ],
+      "expected_key": "ipl-2024-league-48",
+      "frozen_date": "2024-04-30 07:30:00 PM IST",
+      "frozen_round": "48th Match",
+      "frozen_teams": [
+        "Lucknow Super Giants",
+        "Mumbai Indians"
+      ],
+      "match_id": 48,
+      "mismatch_reasons": [],
+      "payload_sha256": "e1023fdc25722cf9e01babab796c1d60bd93384935c8c3c7b4e73be7a8cc1ccd",
+      "player_list_sizes": {
+        "Lucknow Super Giants": 12,
+        "Mumbai Indians": 12
+      },
+      "status": "validated",
+      "zip_member": "1426286.json"
+    },
+    {
+      "cricsheet_date": "2024-05-01",
+      "cricsheet_key": "ipl-2024-league-49",
+      "cricsheet_source_id": "1426287",
+      "cricsheet_teams": [
+        "Chennai Super Kings",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-49",
+      "frozen_date": "2024-05-01 07:30:00 PM IST",
+      "frozen_round": "49th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Punjab Kings"
+      ],
+      "match_id": 49,
+      "mismatch_reasons": [],
+      "payload_sha256": "973127d755c7aa14262a0822f2dc2dee40c5daf844e82b32cd62d23a7e6bff32",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Punjab Kings": 12
+      },
+      "status": "validated",
+      "zip_member": "1426287.json"
+    },
+    {
+      "cricsheet_date": "2024-05-02",
+      "cricsheet_key": "ipl-2024-league-50",
+      "cricsheet_source_id": "1426288",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-league-50",
+      "frozen_date": "2024-05-02 07:30:00 PM IST",
+      "frozen_round": "50th Match",
+      "frozen_teams": [
+        "Rajasthan Royals",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 50,
+      "mismatch_reasons": [],
+      "payload_sha256": "e8255e35156c040c4a7c1606570b61b8768452e36fa86239a8086058f352293e",
+      "player_list_sizes": {
+        "Rajasthan Royals": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426288.json"
+    },
+    {
+      "cricsheet_date": "2024-05-03",
+      "cricsheet_key": "ipl-2024-league-51",
+      "cricsheet_source_id": "1426289",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-51",
+      "frozen_date": "2024-05-03 07:30:00 PM IST",
+      "frozen_round": "51st Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Mumbai Indians"
+      ],
+      "match_id": 51,
+      "mismatch_reasons": [],
+      "payload_sha256": "94828cabfb2ba2bab565eea90cd096a9e9c1d1aa68f127d07608e0383aa8b932",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Mumbai Indians": 12
+      },
+      "status": "validated",
+      "zip_member": "1426289.json"
+    },
+    {
+      "cricsheet_date": "2024-05-04",
+      "cricsheet_key": "ipl-2024-league-52",
+      "cricsheet_source_id": "1426290",
+      "cricsheet_teams": [
+        "Gujarat Titans",
+        "Royal Challengers Bengaluru"
+      ],
+      "expected_key": "ipl-2024-league-52",
+      "frozen_date": "2024-05-04 07:30:00 PM IST",
+      "frozen_round": "52nd Match",
+      "frozen_teams": [
+        "Gujarat Titans",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 52,
+      "mismatch_reasons": [],
+      "payload_sha256": "e0bf8f142b1797f4b081943149a8db6510d09dbbb6e9ed0a7795a45c0325f054",
+      "player_list_sizes": {
+        "Gujarat Titans": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1426290.json"
+    },
+    {
+      "cricsheet_date": "2024-05-05",
+      "cricsheet_key": "ipl-2024-league-53",
+      "cricsheet_source_id": "1426291",
+      "cricsheet_teams": [
+        "Chennai Super Kings",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-53",
+      "frozen_date": "2024-05-05 03:30:00 PM IST",
+      "frozen_round": "53rd Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Punjab Kings"
+      ],
+      "match_id": 53,
+      "mismatch_reasons": [],
+      "payload_sha256": "f44df6ab0f9cd4da43d4660ae65ed6f66ee7fb79238f30e29fca843c7817bc0c",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Punjab Kings": 12
+      },
+      "status": "validated",
+      "zip_member": "1426291.json"
+    },
+    {
+      "cricsheet_date": "2024-05-05",
+      "cricsheet_key": "ipl-2024-league-54",
+      "cricsheet_source_id": "1426292",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Lucknow Super Giants"
+      ],
+      "expected_key": "ipl-2024-league-54",
+      "frozen_date": "2024-05-05 07:30:00 PM IST",
+      "frozen_round": "54th Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Lucknow Super Giants"
+      ],
+      "match_id": 54,
+      "mismatch_reasons": [],
+      "payload_sha256": "d18835dda7835bf368b0759c456da8fcb2cdf8536d99ceb05f8b7680222ec2b6",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Lucknow Super Giants": 13
+      },
+      "status": "validated",
+      "zip_member": "1426292.json"
+    },
+    {
+      "cricsheet_date": "2024-05-06",
+      "cricsheet_key": "ipl-2024-league-55",
+      "cricsheet_source_id": "1426293",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-55",
+      "frozen_date": "2024-05-06 07:30:00 PM IST",
+      "frozen_round": "55th Match",
+      "frozen_teams": [
+        "Mumbai Indians",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 55,
+      "mismatch_reasons": [],
+      "payload_sha256": "b1c191a27b2ae9bdfd10593a132a4dad7fe65f850fd9c628ee814911b48b0dd5",
+      "player_list_sizes": {
+        "Mumbai Indians": 11,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426293.json"
+    },
+    {
+      "cricsheet_date": "2024-05-07",
+      "cricsheet_key": "ipl-2024-league-56",
+      "cricsheet_source_id": "1426294",
+      "cricsheet_teams": [
+        "Delhi Capitals",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-league-56",
+      "frozen_date": "2024-05-07 07:30:00 PM IST",
+      "frozen_round": "56th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Rajasthan Royals"
+      ],
+      "match_id": 56,
+      "mismatch_reasons": [],
+      "payload_sha256": "40f1df2ecea420a2d707c9df2ac1bccfbe14e3121957fd82a639f25163b1ac2b",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1426294.json"
+    },
+    {
+      "cricsheet_date": "2024-05-08",
+      "cricsheet_key": "ipl-2024-league-57",
+      "cricsheet_source_id": "1426295",
+      "cricsheet_teams": [
+        "Lucknow Super Giants",
+        "Sunrisers Hyderabad"
+      ],
+      "expected_key": "ipl-2024-league-57",
+      "frozen_date": "2024-05-08 07:30:00 PM IST",
+      "frozen_round": "57th Match",
+      "frozen_teams": [
+        "Lucknow Super Giants",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 57,
+      "mismatch_reasons": [],
+      "payload_sha256": "f8923cdd7454a2c75cadea40335769e99f2b555f48471b5430c85154b995cb6c",
+      "player_list_sizes": {
+        "Lucknow Super Giants": 11,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426295.json"
+    },
+    {
+      "cricsheet_date": "2024-05-09",
+      "cricsheet_key": "ipl-2024-league-58",
+      "cricsheet_source_id": "1426296",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-58",
+      "frozen_date": "2024-05-09 07:30:00 PM IST",
+      "frozen_round": "58th Match",
+      "frozen_teams": [
+        "Punjab Kings",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 58,
+      "mismatch_reasons": [],
+      "payload_sha256": "c99c41e39adda651a1e0bd88eb5ea5d1cc35b3f8c12d9eec73cfcb4c7e4c14e2",
+      "player_list_sizes": {
+        "Punjab Kings": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1426296.json"
+    },
+    {
+      "cricsheet_date": "2024-05-10",
+      "cricsheet_key": "ipl-2024-league-59",
+      "cricsheet_source_id": "1426297",
+      "cricsheet_teams": [
+        "Gujarat Titans",
+        "Chennai Super Kings"
+      ],
+      "expected_key": "ipl-2024-league-59",
+      "frozen_date": "2024-05-10 07:30:00 PM IST",
+      "frozen_round": "59th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Gujarat Titans"
+      ],
+      "match_id": 59,
+      "mismatch_reasons": [],
+      "payload_sha256": "6bef7f396d6898c2b0fa419ac992af0f28cd2b5c91777871b8cee13c44dd0c94",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Gujarat Titans": 12
+      },
+      "status": "validated",
+      "zip_member": "1426297.json"
+    },
+    {
+      "cricsheet_date": "2024-05-11",
+      "cricsheet_key": "ipl-2024-league-60",
+      "cricsheet_source_id": "1426298",
+      "cricsheet_teams": [
+        "Kolkata Knight Riders",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-60",
+      "frozen_date": "2024-05-11 07:30:00 PM IST",
+      "frozen_round": "60th Match",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Mumbai Indians"
+      ],
+      "match_id": 60,
+      "mismatch_reasons": [],
+      "payload_sha256": "4767bbc9cd96ee34b6112ba372f45f30abb24b7945c4dc1e7a94ef8dbaf5715d",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 12,
+        "Mumbai Indians": 12
+      },
+      "status": "validated",
+      "zip_member": "1426298.json"
+    },
+    {
+      "cricsheet_date": "2024-05-12",
+      "cricsheet_key": "ipl-2024-league-61",
+      "cricsheet_source_id": "1426299",
+      "cricsheet_teams": [
+        "Rajasthan Royals",
+        "Chennai Super Kings"
+      ],
+      "expected_key": "ipl-2024-league-61",
+      "frozen_date": "2024-05-12 03:30:00 PM IST",
+      "frozen_round": "61st Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Rajasthan Royals"
+      ],
+      "match_id": 61,
+      "mismatch_reasons": [],
+      "payload_sha256": "2813fd45e3eadcfa6cf262bc91b6f4b8ceadf27a343ed442ba96b399c47f0330",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1426299.json"
+    },
+    {
+      "cricsheet_date": "2024-05-12",
+      "cricsheet_key": "ipl-2024-league-62",
+      "cricsheet_source_id": "1426300",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Delhi Capitals"
+      ],
+      "expected_key": "ipl-2024-league-62",
+      "frozen_date": "2024-05-12 07:30:00 PM IST",
+      "frozen_round": "62nd Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 62,
+      "mismatch_reasons": [],
+      "payload_sha256": "797f2d77a25189d1dc5d3d596ab00f961396bd45fa8500cbe27ef2d5c4973de4",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1426300.json"
+    },
+    {
+      "cricsheet_date": "2024-05-14",
+      "cricsheet_key": "ipl-2024-league-64",
+      "cricsheet_source_id": "1426302",
+      "cricsheet_teams": [
+        "Delhi Capitals",
+        "Lucknow Super Giants"
+      ],
+      "expected_key": "ipl-2024-league-64",
+      "frozen_date": "2024-05-14 07:30:00 PM IST",
+      "frozen_round": "64th Match",
+      "frozen_teams": [
+        "Delhi Capitals",
+        "Lucknow Super Giants"
+      ],
+      "match_id": 64,
+      "mismatch_reasons": [],
+      "payload_sha256": "6730e1333b1610307b68b5813c655a7e14e0d8216c9bb73d3cfd19acd1b3009c",
+      "player_list_sizes": {
+        "Delhi Capitals": 12,
+        "Lucknow Super Giants": 12
+      },
+      "status": "validated",
+      "zip_member": "1426302.json"
+    },
+    {
+      "cricsheet_date": "2024-05-15",
+      "cricsheet_key": "ipl-2024-league-65",
+      "cricsheet_source_id": "1426303",
+      "cricsheet_teams": [
+        "Rajasthan Royals",
+        "Punjab Kings"
+      ],
+      "expected_key": "ipl-2024-league-65",
+      "frozen_date": "2024-05-15 07:30:00 PM IST",
+      "frozen_round": "65th Match",
+      "frozen_teams": [
+        "Punjab Kings",
+        "Rajasthan Royals"
+      ],
+      "match_id": 65,
+      "mismatch_reasons": [],
+      "payload_sha256": "28a06a286896cdaa3557e4bc7d218b6ee030b03851b3f7855ab5ba69a7165202",
+      "player_list_sizes": {
+        "Punjab Kings": 12,
+        "Rajasthan Royals": 12
+      },
+      "status": "validated",
+      "zip_member": "1426303.json"
+    },
+    {
+      "cricsheet_date": "2024-05-17",
+      "cricsheet_key": "ipl-2024-league-67",
+      "cricsheet_source_id": "1426305",
+      "cricsheet_teams": [
+        "Lucknow Super Giants",
+        "Mumbai Indians"
+      ],
+      "expected_key": "ipl-2024-league-67",
+      "frozen_date": "2024-05-17 07:30:00 PM IST",
+      "frozen_round": "67th Match",
+      "frozen_teams": [
+        "Lucknow Super Giants",
+        "Mumbai Indians"
+      ],
+      "match_id": 67,
+      "mismatch_reasons": [],
+      "payload_sha256": "b741daeb81f9c23fca4c51e85272956c480de61d090539715e02084dd807de99",
+      "player_list_sizes": {
+        "Lucknow Super Giants": 12,
+        "Mumbai Indians": 12
+      },
+      "status": "validated",
+      "zip_member": "1426305.json"
+    },
+    {
+      "cricsheet_date": "2024-05-18",
+      "cricsheet_key": "ipl-2024-league-68",
+      "cricsheet_source_id": "1426306",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Chennai Super Kings"
+      ],
+      "expected_key": "ipl-2024-league-68",
+      "frozen_date": "2024-05-18 07:30:00 PM IST",
+      "frozen_round": "68th Match",
+      "frozen_teams": [
+        "Chennai Super Kings",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 68,
+      "mismatch_reasons": [],
+      "payload_sha256": "a764018e337edbc24821c1dca447de5bfcef60fea6803d9061bbe422d51e9431",
+      "player_list_sizes": {
+        "Chennai Super Kings": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1426306.json"
+    },
+    {
+      "cricsheet_date": "2024-05-19",
+      "cricsheet_key": "ipl-2024-league-69",
+      "cricsheet_source_id": "1426307",
+      "cricsheet_teams": [
+        "Punjab Kings",
+        "Sunrisers Hyderabad"
+      ],
+      "expected_key": "ipl-2024-league-69",
+      "frozen_date": "2024-05-19 03:30:00 PM IST",
+      "frozen_round": "69th Match",
+      "frozen_teams": [
+        "Punjab Kings",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 69,
+      "mismatch_reasons": [],
+      "payload_sha256": "9d0a821fd2ba2b74adaf3a990e3ff6f83ecfc5eff963428b3dcd1c10bafd46c1",
+      "player_list_sizes": {
+        "Punjab Kings": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426307.json"
+    },
+    {
+      "cricsheet_date": "2024-05-21",
+      "cricsheet_key": "ipl-2024-playoff-qualifier-1",
+      "cricsheet_source_id": "1426309",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Kolkata Knight Riders"
+      ],
+      "expected_key": "ipl-2024-playoff-qualifier-1",
+      "frozen_date": "2024-05-21 07:30:00 PM IST",
+      "frozen_round": "Qualifier 1",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 71,
+      "mismatch_reasons": [],
+      "payload_sha256": "63981049a6728c66125d603865be4e90046e9a6739393f669087feda74dc3371",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 11,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426309.json"
+    },
+    {
+      "cricsheet_date": "2024-05-22",
+      "cricsheet_key": "ipl-2024-playoff-eliminator",
+      "cricsheet_source_id": "1426310",
+      "cricsheet_teams": [
+        "Royal Challengers Bengaluru",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-playoff-eliminator",
+      "frozen_date": "2024-05-22 07:30:00 PM IST",
+      "frozen_round": "Eliminator",
+      "frozen_teams": [
+        "Rajasthan Royals",
+        "Royal Challengers Bengaluru"
+      ],
+      "match_id": 72,
+      "mismatch_reasons": [],
+      "payload_sha256": "202595fe4a1cdf4164364cfcf7b866d20e15fff9a8b47249cd885b91940ad378",
+      "player_list_sizes": {
+        "Rajasthan Royals": 12,
+        "Royal Challengers Bengaluru": 12
+      },
+      "status": "validated",
+      "zip_member": "1426310.json"
+    },
+    {
+      "cricsheet_date": "2024-05-24",
+      "cricsheet_key": "ipl-2024-playoff-qualifier-2",
+      "cricsheet_source_id": "1426311",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Rajasthan Royals"
+      ],
+      "expected_key": "ipl-2024-playoff-qualifier-2",
+      "frozen_date": "2024-05-24 07:30:00 PM IST",
+      "frozen_round": "Qualifier 2",
+      "frozen_teams": [
+        "Rajasthan Royals",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 73,
+      "mismatch_reasons": [],
+      "payload_sha256": "b4ec2b10cb6b246aca3baed0b0a5cab15d5935f69f4038f9ed14d95debc4568b",
+      "player_list_sizes": {
+        "Rajasthan Royals": 12,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426311.json"
+    },
+    {
+      "cricsheet_date": "2024-05-26",
+      "cricsheet_key": "ipl-2024-playoff-final",
+      "cricsheet_source_id": "1426312",
+      "cricsheet_teams": [
+        "Sunrisers Hyderabad",
+        "Kolkata Knight Riders"
+      ],
+      "expected_key": "ipl-2024-playoff-final",
+      "frozen_date": "2024-05-26 07:30:00 PM IST",
+      "frozen_round": "Final",
+      "frozen_teams": [
+        "Kolkata Knight Riders",
+        "Sunrisers Hyderabad"
+      ],
+      "match_id": 74,
+      "mismatch_reasons": [],
+      "payload_sha256": "b08c6e4cd1df97c39d20bbf85ea0534169429fcfd689e3992b7cb18022ff56fc",
+      "player_list_sizes": {
+        "Kolkata Knight Riders": 11,
+        "Sunrisers Hyderabad": 12
+      },
+      "status": "validated",
+      "zip_member": "1426312.json"
+    }
+  ],
+  "schema_version": "cricsheet-player-linkage/v1",
+  "source_interpretation": {
+    "delivery_clock": "No per-delivery wall-clock time is present or inferred.",
+    "players_field": "Cricsheet info.players lists players officially involved in a match, including the starting eleven and replacements; it is not treated as a validated pure playing XI.",
+    "timing": "Cricsheet supplies date-only match metadata and no XI announcement or player-list publication time."
+  },
+  "validation": {
+    "cricsheet_season_matches": 71,
+    "cricsheet_structural_keys_missing_after_validated_joins": [
+      "ipl-2024-league-63",
+      "ipl-2024-league-66",
+      "ipl-2024-league-70"
+    ],
+    "duplicate_cricsheet_structural_keys": [],
+    "expected_structural_denominator": 74,
+    "frozen_matches": 71,
+    "invalid_frozen_structure": 0,
+    "mismatched_joins": 0,
+    "missing_cricsheet_joins": 0,
+    "missing_frozen_but_present_in_cricsheet": [],
+    "missing_frozen_match_ids": [
+      63,
+      66,
+      70
+    ],
+    "structural_matches_absent_from_both_frozen_and_cricsheet": [
+      63,
+      66,
+      70
+    ],
+    "validated_joins": 71,
+    "validation_rule": "exact structural league number or playoff stage, exact date, and exact canonical two-team set must all agree; failures remain unjoined"
+  }
+}
