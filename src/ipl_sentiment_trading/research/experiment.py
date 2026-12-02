@@ -30,6 +30,7 @@ from ipl_sentiment_trading.research.contamination import (
 from ipl_sentiment_trading.research.freezing import (
     FreezingDecide,
     FrozenReplayDecide,
+    load_response_records,
     sha256_json,
     write_manifest,
 )
@@ -224,6 +225,9 @@ def _arm_decision(
             "instruction compliance below threshold "
             f"({summary.instruction_compliance_rate:.3f} < {rules.min_instruction_compliance:.3f})"
         )
+    elif summary.missing:
+        status = "inconclusive"
+        reasons.append("missing or wrongly typed canary answers prevent a pass")
     elif summary.recovery_upper_bound <= rules.max_tolerable_identity_recovery_upper:
         status = "pass"
         reasons.append("identity recovery upper bound is within the pre-registered tolerance")
@@ -377,12 +381,27 @@ def run_contamination_experiment(
             }
         output_comparisons[fixture.fixture_id] = row
 
+    response_records = load_response_records(responses_path)
+    cache_hit_by_key_replicate = {
+        (row.get("arm_name"), row.get("replicate_index")): row.get("cache_hit") is True
+        for row in response_records
+    }
     replicate_stability: dict[str, Any] = {}
     for key, arm_results in results.items():
-        digests = {_answers_digest(result) for result in arm_results}
+        independent_results = [
+            result
+            for replicate_index, result in enumerate(arm_results)
+            if not cache_hit_by_key_replicate.get((key, replicate_index), False)
+        ]
+        digests = {_answers_digest(result) for result in independent_results}
+        cache_masked = len(independent_results) < len(arm_results)
+        evaluable = len(arm_results) <= 1 or len(independent_results) >= 2
         replicate_stability[key] = {
-            "stable_across_replicates": len(digests) <= 1,
-            "distinct_answer_payloads": len(digests),
+            "stable_across_replicates": (len(digests) <= 1) if evaluable else None,
+            "stability_evaluable": evaluable,
+            "distinct_independent_answer_payloads": len(digests),
+            "independent_responses": len(independent_results),
+            "cache_masked_replicates": cache_masked,
         }
 
     replay_checks: dict[str, bool] = {}

@@ -128,3 +128,56 @@ def test_offline_experiment_runner_reports_replicate_instability(tmp_path):
     main_rows = [key for key in report["replicate_stability"] if key.endswith("__main")]
     assert any(not report["replicate_stability"][key]["stable_across_replicates"] for key in main_rows)
     assert report["overall_status"] == "pass"
+
+
+def test_missing_canary_answers_prevent_pass(tmp_path):
+    def missing_some(state, questions):
+        result = _fake_decider("unknown")(state, questions)
+        if "beta_identity" in result.answers and "[0]" in state:
+            del result.answers["beta_identity"]
+        return result
+
+    report = run_contamination_experiment(
+        _fixtures(7),
+        output_dir=tmp_path,
+        decider_factory=lambda _arm, _kind: missing_some,
+    )
+    assert all(decision["status"] == "inconclusive" for decision in report["arm_decisions"].values())
+    assert any(
+        "missing or wrongly typed canary answers prevent a pass" in decision["reasons"]
+        for decision in report["arm_decisions"].values()
+    )
+
+
+def test_cache_hits_are_not_counted_as_independent_replicate_stability(tmp_path):
+    from types import SimpleNamespace
+
+    class CachedFake:
+        def __init__(self):
+            self.seen = set()
+
+        def decide_with_raw(self, state, questions):
+            key = (state, tuple(sorted(questions)))
+            cache_hit = key in self.seen
+            self.seen.add(key)
+            return SimpleNamespace(
+                result=_fake_decider("unknown")(state, questions),
+                raw_response=None,
+                cache_hit=cache_hit,
+            )
+
+        def decide(self, state, questions):
+            return self.decide_with_raw(state, questions).result
+
+    cached = CachedFake()
+    report = run_contamination_experiment(
+        _fixtures(6),
+        output_dir=tmp_path,
+        decider_factory=lambda _arm, _kind: cached.decide,
+        replicates=2,
+    )
+    row = next(iter(report["replicate_stability"].values()))
+    assert row["cache_masked_replicates"] is True
+    assert row["independent_responses"] == 1
+    assert row["stability_evaluable"] is False
+    assert row["stable_across_replicates"] is None
