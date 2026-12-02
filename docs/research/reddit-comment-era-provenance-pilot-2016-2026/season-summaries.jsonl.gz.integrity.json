@@ -1,0 +1,13 @@
+{
+  "compressed_file": "season-summaries.jsonl.gz",
+  "compressed_sha256": "5a0ceea45aaf705d314f9db3bf48b14a42f60e2a740e62fd9d0a5901225dc6d3",
+  "compressed_size_bytes": 2254,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "season-summaries.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "07756a9128070cfe66921b654109bcd4f4c49ee5306b50a79a47ffdd689e83e2",
+  "uncompressed_size_bytes": 27386
+}

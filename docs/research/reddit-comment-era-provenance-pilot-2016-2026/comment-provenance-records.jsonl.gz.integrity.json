@@ -1,0 +1,13 @@
+{
+  "compressed_file": "comment-provenance-records.jsonl.gz",
+  "compressed_sha256": "acfd00515eeabe128b8a2cf9ab6d7bb9c7387641990af2dc8860b92c0954239a",
+  "compressed_size_bytes": 15547,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "comment-provenance-records.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "1a063f3b65dfeba31e83f4bafd32ce1256a0a008618fa0ee2db363a7f3e68a9c",
+  "uncompressed_size_bytes": 168735
+}

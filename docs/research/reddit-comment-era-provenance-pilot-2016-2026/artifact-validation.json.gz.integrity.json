@@ -1,0 +1,13 @@
+{
+  "compressed_file": "artifact-validation.json.gz",
+  "compressed_sha256": "8dac47384b19bcaef9d70189f2c18070b05b9457ba2cd894b0372febc1820e6a",
+  "compressed_size_bytes": 1309,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "artifact-validation.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "3e97f5b291e35c4d69fdef7a6185998a21225482deefd55573789dafcdb4ed5b",
+  "uncompressed_size_bytes": 5650
+}
