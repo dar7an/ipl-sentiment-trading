@@ -130,14 +130,15 @@ def test_offline_pilot_run_is_replayable_and_not_real_model_evidence(tmp_path, m
     assert machine["pilot"]["offline_validation_only"] is True
     assert machine["pilot"]["provider_request_attempts"] == 0
     assert machine["replay_verified"] is True
-    assert machine["pilot"]["frozen_response_records"] == 70
+    assert machine["pilot"]["frozen_response_records"] == 121
+    assert machine["positive_control"]["status"] == "insufficient"
     assert report_prefix.with_suffix(".json").exists()
     assert report_prefix.with_suffix(".md").exists()
 
     verification = verify_frozen_run(output_dir, requested_model="offline-injected-decider")
     assert verification["valid"] is True
-    assert verification["response_records"] == 70
-    assert verification["replayed_arms"] == 70
+    assert verification["response_records"] == 121
+    assert verification["replayed_arms"] == 121
 
     written = json.loads(report_prefix.with_suffix(".json").read_text())
     assert written["pilot"]["selections"][0]["upvotes_used"] is False

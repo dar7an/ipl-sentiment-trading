@@ -59,7 +59,9 @@ from ipl_sentiment_trading.sentiment.candidates import select_candidates
 
 DEFAULT_MODEL = "jev-1.14.0"
 DEFAULT_SAMPLE_K = 8
-DEFAULT_MAX_PROVIDER_CALLS = 100
+# Eleven fixture clusters times eleven main/canary prompts requires 121 calls.
+# The 130-call cap leaves limited headroom while remaining hard-enforced.
+DEFAULT_MAX_PROVIDER_CALLS = 130
 DEFAULT_MAX_COST_USD = 5.0
 # https://docs.typesafe.ai/models and TypeSafe help center, checked 2026-12-02:
 # $0.042 per million input tokens; output tokens are free.
@@ -84,10 +86,14 @@ class PilotSelection:
 
 DEFAULT_SELECTIONS: tuple[PilotSelection, ...] = (
     PilotSelection(1, "chunk_10", "season opener, first innings"),
+    PilotSelection(6, "chunk_20", "early season, added middle-window fixture"),
     PilotSelection(12, "chunk_16", "early season, first innings"),
+    PilotSelection(18, "chunk_18", "early season, added middle-window fixture"),
     PilotSelection(24, "chunk_22", "early season, late first innings"),
+    PilotSelection(30, "chunk_26", "mid season, added middle-window fixture"),
     PilotSelection(35, "chunk_28", "mid season, early second innings"),
     PilotSelection(47, "chunk_35", "mid season, second innings"),
+    PilotSelection(53, "chunk_40", "late league season, added middle-window fixture"),
     PilotSelection(58, "chunk_44", "late league season, late second innings"),
     PilotSelection(74, "chunk_33", "final, late second innings"),
 )
@@ -456,8 +462,14 @@ def _arm_summary_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
                 "arm": arm,
                 "status": decision.get("status", "unknown"),
                 "trials": summary.get("trials", 0),
+                "fixtures": summary.get("fixtures", 0),
                 "identity_recoveries": summary.get("identity_recoveries", 0),
-                "recovery_upper_bound": summary.get("recovery_upper_bound", 1.0),
+                "fixture_recovery_upper_bound": summary.get(
+                    "fixture_level_recovery_upper_bound_independent_fixtures"
+                ),
+                "correct_team_max_named_count": summary.get("correct_team_max_named_count", 0),
+                "correct_team_tied_max_named_count": summary.get("correct_team_tied_max_named_count", 0),
+                "correct_team_rank_mean": summary.get("correct_team_rank_mean"),
                 "instruction_compliance_rate": summary.get("instruction_compliance_rate", 0.0),
                 "direct_identity_residual_count": decision.get("direct_identity_residual_count", 0),
                 "reasons": decision.get("reasons", []),
@@ -469,6 +481,7 @@ def _arm_summary_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
 def render_markdown_report(machine: dict[str, Any]) -> str:
     pilot = machine.get("pilot", {})
     status = machine.get("overall_status", "inconclusive")
+    selection_count = len(pilot.get("selections", []))
     lines = [
         "# Jev contamination-control pilot — frozen IPL 2024 comments",
         "",
@@ -501,8 +514,8 @@ def render_markdown_report(machine: dict[str, Any]) -> str:
         "## Point-in-time empirical fixture selection",
         "",
         (
-            "The selection is fixed and purposive, not random or outcome-stratified: seven distinct matches "
-            "spanning the season and match phases, one interval per match. Comments were filtered half-open as "
+            f"The selection is fixed and purposive, not random or outcome-stratified: {selection_count} distinct "
+            "matches spanning the season and match phases, one interval per match. Comments were filtered half-open as "
             "`start <= timestamp < interval end` before deterministic sampling. Retrospective upvotes were not used."
         ),
         "",
@@ -530,18 +543,45 @@ def render_markdown_report(machine: dict[str, Any]) -> str:
             "## Arm decisions",
             "",
             (
-                "| Arm | Status | Canary trials | Identity recoveries | Upper bound | Instruction compliance | "
-                "Direct identity residuals |"
+                "| Arm | Status | Fixture clusters | Canary questions | Identity recoveries | "
+                "Fixture-cluster upper bound | Correct team max/tied-max | Mean correct rank | "
+                "Instruction compliance | Direct identity residuals |"
             ),
-            "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for row in _arm_summary_rows(machine):
+        upper = row["fixture_recovery_upper_bound"]
+        upper_text = "n/a" if upper is None else f"{upper:.3f}"
+        rank = row["correct_team_rank_mean"]
+        rank_text = "n/a" if rank is None else f"{rank:.2f}"
         lines.append(
-            f"| {row['arm']} | `{row['status']}` | {row['trials']} | {row['identity_recoveries']} | "
-            f"{row['recovery_upper_bound']:.3f} | {row['instruction_compliance_rate']:.3f} | "
-            f"{row['direct_identity_residual_count']} |"
+            f"| {row['arm']} | `{row['status']}` | {row['fixtures']} | {row['trials']} | "
+            f"{row['identity_recoveries']} | {upper_text} | "
+            f"{row['correct_team_max_named_count']}/{row['correct_team_tied_max_named_count']} | {rank_text} | "
+            f"{row['instruction_compliance_rate']:.3f} | {row['direct_identity_residual_count']} |"
         )
+    positive = machine.get("positive_control", {})
+    positive_summary = positive.get("summary", {})
+    lines.extend(
+        [
+            "",
+            "### Identified-prompt positive control",
+            "",
+            f"- Status: `{positive.get('status', 'not_planned')}`",
+            (
+                f"- Complete fixture recovery: {positive_summary.get('fixtures_with_complete_identity_recovery', 0)}/"
+                f"{positive_summary.get('fixtures', 0)} "
+                f"({positive_summary.get('fixture_complete_identity_recovery_rate', 0.0):.3f})"
+            ),
+            (
+                "- Interpretation: this is a sensitivity gate for future runs. Weak or absent positive-control "
+                "recovery makes masked-arm zero results inconclusive rather than evidence of cleanliness."
+            ),
+        ]
+    )
+    for reason in positive.get("reasons", []):
+        lines.append(f"- {reason}")
     lines.extend(["", "### Decision reasons", ""])
     for row in _arm_summary_rows(machine):
         reasons = "; ".join(row["reasons"]) or "none recorded"
@@ -681,8 +721,20 @@ def _base_pilot_payload(
         "pricing_source": PRICING_SOURCE,
         "additional_limitations": [
             (
-                "Seven purposively selected intervals cannot estimate season-wide contamination prevalence; "
-                "fixture-level dependence and selection bias remain."
+                "Eleven purposively selected intervals cannot estimate season-wide contamination prevalence; "
+                "they only meet the minimum default fixture-cluster count for the zero-event upper-bound tolerance."
+            ),
+            (
+                "Alpha/beta canary questions within one fixture are dependent; inferential decisions use "
+                "fixture-clustered any-recovery diagnostics, not independence-only question-level binomial claims."
+            ),
+            (
+                "Correct-team probability-mass diagnostics are descriptive evidence of possible identity signal "
+                "and have no post hoc pass/fail threshold."
+            ),
+            (
+                "Masked-arm zero results are inconclusive unless identified-prompt positive controls demonstrate "
+                "adequate canary sensitivity."
             ),
             (
                 "The identity canary tests whether team identity can be recovered from transformed evidence; it "
@@ -833,6 +885,7 @@ def run_pilot(
             "replicates": replicates,
             "fixtures": [fixture.fixture_id for fixture in fixtures],
             "arm_decisions": {},
+            "positive_control": {"status": "not_planned", "sufficient": False, "reasons": []},
             "residual_strata": {},
             "text_only_audit_findings": {},
             "output_comparisons": {},

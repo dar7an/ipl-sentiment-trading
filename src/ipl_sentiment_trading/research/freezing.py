@@ -74,26 +74,31 @@ def write_manifest(
     experiment_id: str,
     requested_model: str,
     prompts: dict[str, tuple[str, dict[str, Question]]],
-    metadata: dict[str, str] | None = None,
+    metadata: dict[str, Any] | None = None,
+    arm_metadata: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     """Write a create-once frozen prompt manifest and return its hash.
 
-    `prompts` maps arm name -> (state, questions). Raising on an existing file
-    is intentional: a frozen manifest must not be silently revised in place.
+    `prompts` maps arm name -> (state, questions). Optional per-arm metadata
+    can freeze audit labels such as expected canary answers and option order;
+    it is part of the manifest hash but intentionally not part of the provider
+    prompt hash. Raising on an existing file is intentional: a frozen manifest
+    must not be silently revised in place.
     """
     target = Path(path)
     if target.exists():
         raise FileExistsError(f"Frozen manifest already exists: {target}")
     arms = []
     for name, (state, questions) in sorted(prompts.items()):
-        arms.append(
-            {
-                "name": name,
-                "state": state,
-                "questions": questions_payload(questions),
-                "prompt_sha256": prompt_hash(requested_model, state, questions),
-            }
-        )
+        arm = {
+            "name": name,
+            "state": state,
+            "questions": questions_payload(questions),
+            "prompt_sha256": prompt_hash(requested_model, state, questions),
+        }
+        if arm_metadata and name in arm_metadata:
+            arm["metadata"] = arm_metadata[name]
+        arms.append(arm)
     manifest: dict[str, Any] = {
         "schema_version": 1,
         "experiment_id": experiment_id,

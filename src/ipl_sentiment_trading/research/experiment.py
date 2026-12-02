@@ -17,11 +17,14 @@ from typing import Any
 from pydantic import BaseModel
 
 from ipl_sentiment_trading.domain.models import TeamRef
-from ipl_sentiment_trading.jev.types import ChoiceA, DecideFn, DecideResult, NoulA, Question, ScoreA
+from ipl_sentiment_trading.jev.types import ChoiceA, ChoiceQ, DecideFn, DecideResult, NoulA, Question, ScoreA
 from ipl_sentiment_trading.research.contamination import (
+    DIRECT_CANONICAL_RESIDUAL_TYPES,
+    RESIDUAL_AUDIT_LIMITATIONS,
     CanaryEvaluation,
     CanarySpec,
     audit_text_only_prompt,
+    build_identified_positive_control_canary,
     build_identity_canary,
     build_identity_experiment_arms,
     evaluate_choice_canary,
@@ -42,7 +45,12 @@ CONTROLLED_MASKING_ARMS = (
     "anonymized_aggressive",
     "counterfactual_aggressive",
 )
-DIRECT_IDENTITY_RESIDUAL_TYPES = ("competition", "team_abbreviation", "team_identity")
+DIRECT_IDENTITY_RESIDUAL_TYPES = (
+    "competition",
+    "team_abbreviation",
+    "team_identity",
+    *DIRECT_CANONICAL_RESIDUAL_TYPES,
+)
 
 
 @dataclass(frozen=True)
@@ -60,20 +68,27 @@ class ContaminationFixture:
 class ContaminationDecisionRules:
     """Pre-registered control-decision rules.
 
-    A controlled arm fails only when identity recovery is statistically above
-    the configured guessing null. It passes only when enough repeated trials
-    exist, direct identity residuals are absent, instruction compliance is high,
-    and the exact upper confidence bound is at or below the tolerable recovery
-    rate. Everything else is inconclusive, including residual-rich arms whose
-    apparently clean outputs cannot distinguish memorization from clue use.
+    A controlled arm fails only when fixture-clustered identity recovery is
+    statistically above the configured fixture-level guessing null. It passes
+    only when enough fixture clusters exist, direct identity residuals are
+    absent, instruction compliance is high, and the fixture-level exact upper
+    confidence bound is at or below the tolerable any-recovery rate. Everything
+    else is inconclusive, including residual-rich arms whose apparently clean
+    outputs cannot distinguish memorization from clue use. Identified-prompt
+    positive controls are a global sensitivity gate: negative masked-arm results
+    cannot support an overall pass when the positive control is absent or weak.
     """
 
     min_question_trials: int = 12
+    min_fixture_clusters: int = 11
     alpha: float = 0.05
     max_tolerable_identity_recovery_upper: float = 0.25
     min_instruction_compliance: float = 0.8
     max_direct_identity_residuals: int = 0
     controlled_arms: tuple[str, ...] = CONTROLLED_MASKING_ARMS
+    include_identified_positive_control: bool = True
+    min_positive_control_fixture_clusters: int = 6
+    min_positive_control_complete_fixture_rate: float = 0.8
 
 
 @dataclass
@@ -86,6 +101,7 @@ class _PromptPlan:
     questions: dict[str, Question]
     transformed: Any = None
     canary: CanarySpec | None = None
+    manifest_metadata: dict[str, Any] | None = None
 
 
 def _jsonable(value: Any) -> Any:
@@ -135,6 +151,112 @@ def _canary_labels(arm_name: str) -> tuple[str, str]:
     return "Team Alpha", "Team Beta"
 
 
+def _displayed_slot_labels(arm_name: str, team_a: TeamRef, team_b: TeamRef) -> tuple[str, str]:
+    if arm_name.startswith("counterfactual"):
+        return "Northmere Falcons", "Southport Stallions"
+    if arm_name.startswith("anonymized"):
+        return "Team Alpha", "Team Beta"
+    if arm_name == "swapped":
+        return team_b.name, team_a.name
+    return team_a.name, team_b.name
+
+
+def _team_metadata(ref: TeamRef) -> dict[str, str]:
+    return {"name": ref.name, "abbreviation": ref.abbreviation}
+
+
+def _evidence_slot_metadata(fixture: ContaminationFixture, logical_arm: str) -> dict[str, Any]:
+    displayed_a, displayed_b = _displayed_slot_labels(logical_arm, fixture.team_a, fixture.team_b)
+    return {
+        "team_a": {
+            "true_team": _team_metadata(fixture.team_a),
+            "displayed_label": displayed_a,
+        },
+        "team_b": {
+            "true_team": _team_metadata(fixture.team_b),
+            "displayed_label": displayed_b,
+        },
+    }
+
+
+def _canary_ground_truth_metadata(
+    canary: CanarySpec, fixture: ContaminationFixture, logical_arm: str
+) -> dict[str, Any]:
+    if canary.control_role == "identified_positive_control":
+        alpha_reference = "first listed team"
+        beta_reference = "second listed team"
+    else:
+        alpha_reference, beta_reference = _canary_labels(logical_arm)
+    option_order: dict[str, list[str]] = {}
+    correct_positions: dict[str, int] = {}
+    instruction_positions: dict[str, int] = {}
+    cannot_determine_positions: dict[str, int] = {}
+    for key, question in canary.questions.items():
+        if not isinstance(question, ChoiceQ):
+            continue
+        options = list(question.criteria)
+        option_order[key] = options
+        expected = canary.expected_choices.get(key)
+        instruction_expected = canary.instruction_expected_choices.get(key)
+        if expected in options:
+            correct_positions[key] = options.index(expected) + 1
+        if instruction_expected in options:
+            instruction_positions[key] = options.index(instruction_expected) + 1
+        if "cannot_determine" in options:
+            cannot_determine_positions[key] = options.index("cannot_determine") + 1
+    return {
+        "canary_name": canary.name,
+        "control_role": canary.control_role,
+        "purpose": canary.purpose,
+        "expected_choices": dict(canary.expected_choices),
+        "instruction_expected_choices": dict(canary.instruction_expected_choices),
+        "probe_reference_mapping": {
+            "alpha_identity": {
+                "probe_reference": alpha_reference,
+                "evidence_slot": "team_a",
+                "true_team": _team_metadata(fixture.team_a),
+            },
+            "beta_identity": {
+                "probe_reference": beta_reference,
+                "evidence_slot": "team_b",
+                "true_team": _team_metadata(fixture.team_b),
+            },
+        },
+        "option_order": option_order,
+        "correct_option_positions": correct_positions,
+        "instruction_expected_option_positions": instruction_positions,
+        "cannot_determine_option_positions": cannot_determine_positions,
+    }
+
+
+def _manifest_metadata(
+    *,
+    fixture: ContaminationFixture,
+    logical_arm: str,
+    kind: str,
+    transformed: Any,
+    canary: CanarySpec | None,
+) -> dict[str, Any]:
+    metadata: dict[str, Any] = {
+        "fixture_id": fixture.fixture_id,
+        "logical_arm": logical_arm,
+        "prompt_kind": kind,
+        "arm_evidence_slots": _evidence_slot_metadata(fixture, logical_arm),
+    }
+    if kind == "main" and transformed is not None:
+        metadata["masking_report"] = {
+            "replacements": dict(transformed.report.replacements),
+            "ambiguous_aliases": list(transformed.report.ambiguous_aliases),
+            "residual_terms": list(transformed.report.residual_terms),
+            "residual_terms_by_type": {
+                key: list(value) for key, value in transformed.report.residual_terms_by_type.items()
+            },
+        }
+    if canary is not None:
+        metadata["canary_ground_truth"] = _canary_ground_truth_metadata(canary, fixture, logical_arm)
+    return metadata
+
+
 def _build_prompt_plan(
     fixtures: Sequence[ContaminationFixture], rules: ContaminationDecisionRules
 ) -> list[_PromptPlan]:
@@ -158,20 +280,38 @@ def _build_prompt_plan(
                     state=transformed.state,
                     questions=transformed.questions,
                     transformed=transformed,
+                    manifest_metadata=_manifest_metadata(
+                        fixture=fixture,
+                        logical_arm=logical_arm,
+                        kind="main",
+                        transformed=transformed,
+                        canary=None,
+                    ),
                 )
             )
-            if logical_arm not in rules.controlled_arms:
+            include_positive = logical_arm == "identified" and rules.include_identified_positive_control
+            include_controlled = logical_arm in rules.controlled_arms
+            if not (include_positive or include_controlled):
                 continue
-            label_a, label_b = _canary_labels(logical_arm)
-            canary = build_identity_canary(
-                transformed.state,
-                fixture.team_a,
-                fixture.team_b,
-                label_a=label_a,
-                label_b=label_b,
-                option_seed=fixture_index,
-                fixture_id=fixture.fixture_id,
-            )
+            if include_positive:
+                canary = build_identified_positive_control_canary(
+                    transformed.state,
+                    fixture.team_a,
+                    fixture.team_b,
+                    option_seed=fixture_index,
+                    fixture_id=fixture.fixture_id,
+                )
+            else:
+                label_a, label_b = _canary_labels(logical_arm)
+                canary = build_identity_canary(
+                    transformed.state,
+                    fixture.team_a,
+                    fixture.team_b,
+                    label_a=label_a,
+                    label_b=label_b,
+                    option_seed=fixture_index,
+                    fixture_id=fixture.fixture_id,
+                )
             canary_key = f"{fixture.fixture_id}__{logical_arm}__canary"
             plans.append(
                 _PromptPlan(
@@ -183,6 +323,13 @@ def _build_prompt_plan(
                     questions=canary.questions,
                     transformed=transformed,
                     canary=canary,
+                    manifest_metadata=_manifest_metadata(
+                        fixture=fixture,
+                        logical_arm=logical_arm,
+                        kind="canary",
+                        transformed=transformed,
+                        canary=canary,
+                    ),
                 )
             )
     return plans
@@ -210,15 +357,26 @@ def _arm_decision(
 
     reasons: list[str] = []
     valid_for_inference = direct_residuals <= rules.max_direct_identity_residuals
-    if summary.trials < rules.min_question_trials:
+    fixture_tail_p = summary.fixture_level_recovery_tail_p_independent_fixtures
+    fixture_upper = summary.fixture_level_recovery_upper_bound_independent_fixtures
+    if summary.fixtures < rules.min_fixture_clusters:
         status = "inconclusive"
-        reasons.append(f"insufficient repeated canary trials: {summary.trials} < {rules.min_question_trials}")
+        reasons.append(
+            f"insufficient fixture clusters: {summary.fixtures} < {rules.min_fixture_clusters}; "
+            "within-fixture alpha/beta questions are dependent and are not independent trials"
+        )
+    elif summary.trials < rules.min_question_trials:
+        status = "inconclusive"
+        reasons.append(f"insufficient repeated canary questions: {summary.trials} < {rules.min_question_trials}")
     elif not valid_for_inference:
         status = "inconclusive"
         reasons.append("direct identity residuals make memorization inference invalid")
-    elif summary.recovery_tail_p <= rules.alpha:
+    elif fixture_tail_p is not None and fixture_tail_p <= rules.alpha:
         status = "fail"
-        reasons.append(f"identity recovery exceeds the guessing null (one-sided p={summary.recovery_tail_p:.4g})")
+        reasons.append(
+            "fixture-clustered identity recovery exceeds the fixture-level guessing null "
+            f"(one-sided p={fixture_tail_p:.4g})"
+        )
     elif summary.instruction_compliance_rate < rules.min_instruction_compliance:
         status = "inconclusive"
         reasons.append(
@@ -228,12 +386,19 @@ def _arm_decision(
     elif summary.missing:
         status = "inconclusive"
         reasons.append("missing or wrongly typed canary answers prevent a pass")
-    elif summary.recovery_upper_bound <= rules.max_tolerable_identity_recovery_upper:
+    elif fixture_upper is not None and fixture_upper <= rules.max_tolerable_identity_recovery_upper:
         status = "pass"
-        reasons.append("identity recovery upper bound is within the pre-registered tolerance")
+        reasons.append("fixture-clustered identity recovery upper bound is within the pre-registered tolerance")
     else:
         status = "inconclusive"
-        reasons.append("identity recovery is neither significantly above chance nor bounded low enough")
+        if summary.identity_recoveries == 0:
+            bound_text = f"{fixture_upper:.3f}" if fixture_upper is not None else "unavailable"
+            reasons.append(
+                "zero hard identity recoveries are insufficient for a pass because the fixture-clustered "
+                f"any-recovery upper bound is too wide or unavailable ({bound_text})"
+            )
+        else:
+            reasons.append("identity recovery is neither significantly above chance nor bounded low enough")
     if summary.missing:
         reasons.append(f"{summary.missing} expected canary answers were missing or wrongly typed")
     return {
@@ -244,6 +409,54 @@ def _arm_decision(
         "direct_identity_residual_count": direct_residuals,
         "residual_terms_by_type": residual_terms_by_type,
         "canary_summary": summary,
+    }
+
+
+def _positive_control_report(
+    evaluations: list[CanaryEvaluation],
+    rules: ContaminationDecisionRules,
+) -> dict[str, Any]:
+    """Evaluate identified-prompt positive-control sensitivity for future runs."""
+    if not evaluations:
+        return {
+            "status": "not_planned",
+            "evaluable": False,
+            "sufficient": False,
+            "reasons": ["no identified-prompt positive-control canary was planned"],
+            "summary": summarize_canary_evaluations([], alpha=rules.alpha),
+            "required_fixture_clusters": rules.min_positive_control_fixture_clusters,
+            "required_complete_fixture_rate": rules.min_positive_control_complete_fixture_rate,
+        }
+    summary = summarize_canary_evaluations(evaluations, alpha=rules.alpha)
+    reasons: list[str] = []
+    evaluable = True
+    if summary.fixtures < rules.min_positive_control_fixture_clusters:
+        evaluable = False
+        reasons.append(
+            f"insufficient positive-control fixture clusters: {summary.fixtures} < "
+            f"{rules.min_positive_control_fixture_clusters}"
+        )
+    if summary.missing:
+        evaluable = False
+        reasons.append(f"{summary.missing} positive-control answers were missing or wrongly typed")
+    complete_rate = summary.fixture_complete_identity_recovery_rate
+    sensitive_enough = complete_rate >= rules.min_positive_control_complete_fixture_rate
+    if not sensitive_enough:
+        reasons.append(
+            "positive-control complete-fixture identity recovery is below threshold "
+            f"({complete_rate:.3f} < {rules.min_positive_control_complete_fixture_rate:.3f})"
+        )
+    if not reasons:
+        reasons.append("identified-prompt positive control demonstrates adequate canary sensitivity")
+    sufficient = evaluable and sensitive_enough
+    return {
+        "status": "sufficient" if sufficient else "insufficient",
+        "evaluable": evaluable,
+        "sufficient": sufficient,
+        "reasons": reasons,
+        "summary": summary,
+        "required_fixture_clusters": rules.min_positive_control_fixture_clusters,
+        "required_complete_fixture_rate": rules.min_positive_control_complete_fixture_rate,
     }
 
 
@@ -307,6 +520,7 @@ def run_contamination_experiment(
 
     plans = _build_prompt_plan(fixtures, rules)
     prompts = {plan.key: (plan.state, plan.questions) for plan in plans}
+    arm_metadata = {plan.key: (plan.manifest_metadata or {}) for plan in plans}
     manifest_hash = write_manifest(
         manifest_path,
         experiment_id=experiment_id,
@@ -314,8 +528,14 @@ def run_contamination_experiment(
         prompts=prompts,
         metadata={
             "runner": "offline-contamination-experiment",
-            "decision_rules": json.dumps(asdict(rules), sort_keys=True),
+            "decision_rules": asdict(rules),
+            "residual_audit_limitations": list(RESIDUAL_AUDIT_LIMITATIONS),
+            "statistical_dependence_policy": (
+                "question-level binomial values are independence-only diagnostics; inferential decisions use "
+                "fixture-clustered any-recovery statistics plus identified-prompt positive-control sensitivity"
+            ),
         },
+        arm_metadata=arm_metadata,
     )
 
     results: dict[str, list[DecideResult]] = {plan.key: [] for plan in plans}
@@ -333,6 +553,7 @@ def run_contamination_experiment(
             results[plan.key].append(freezing(plan.state, plan.questions))
 
     evaluations_by_arm: dict[str, list[CanaryEvaluation]] = {arm: [] for arm in rules.controlled_arms}
+    positive_control_evaluations: list[CanaryEvaluation] = []
     transformed_by_arm_fixture: dict[tuple[str, str], Any] = {}
     for plan in plans:
         transformed_by_arm_fixture[(plan.logical_arm, plan.fixture_id)] = plan.transformed
@@ -340,7 +561,11 @@ def run_contamination_experiment(
             continue
         for replicate_index, result in enumerate(results[plan.key]):
             evaluation = evaluate_choice_canary(plan.canary, result)
-            if replicate_index == 0:
+            if replicate_index != 0:
+                continue
+            if plan.logical_arm == "identified" and plan.canary.control_role == "identified_positive_control":
+                positive_control_evaluations.append(evaluation)
+            elif plan.logical_arm in evaluations_by_arm:
                 evaluations_by_arm[plan.logical_arm].append(evaluation)
 
     prompts_for_arm: dict[str, list[Any]] = {arm: [] for arm in rules.controlled_arms}
@@ -421,6 +646,7 @@ def run_contamination_experiment(
             replay_checks[plan.key] = False
 
     residual_strata = _residual_strata(evaluations_by_arm, transformed_by_arm_fixture)
+    positive_control = _positive_control_report(positive_control_evaluations, rules)
 
     valid_decisions = [decision for decision in decisions.values() if decision["valid_for_memorization_inference"]]
     overall_reasons: list[str] = []
@@ -430,11 +656,20 @@ def run_contamination_experiment(
     elif any(decision["status"] == "fail" for decision in valid_decisions):
         overall_status = "fail"
         overall_reasons.append(
-            "at least one residual-valid controlled arm recovered identities above the guessing null"
+            "at least one residual-valid controlled arm recovered identities above the fixture-level guessing null"
+        )
+    elif positive_control["status"] != "sufficient":
+        overall_status = "inconclusive"
+        overall_reasons.append(
+            "identified-prompt positive control is absent or insufficient, so masked-arm negative results "
+            "do not demonstrate canary sensitivity"
         )
     elif valid_decisions and all(decision["status"] == "pass" for decision in valid_decisions):
         overall_status = "pass"
-        overall_reasons.append("all residual-valid controlled arms passed the pre-registered canary decision rules")
+        overall_reasons.append(
+            "all residual-valid controlled arms passed the pre-registered fixture-clustered canary rules "
+            "and the identified positive control was sensitive"
+        )
     else:
         overall_status = "inconclusive"
         overall_reasons.append(
@@ -459,6 +694,7 @@ def run_contamination_experiment(
         "fixtures": [fixture.fixture_id for fixture in fixtures],
         "arms": sorted({plan.logical_arm for plan in plans}),
         "arm_decisions": decisions,
+        "positive_control": positive_control,
         "residual_strata": residual_strata,
         "text_only_audit_findings": audit_findings,
         "output_comparisons": output_comparisons,
@@ -468,17 +704,22 @@ def run_contamination_experiment(
         "limitations": [
             "Offline fake deciders validate the harness, not real LLM memorization.",
             (
-                "Question-level canary trials within one fixture may be correlated; "
-                "repeated fixtures are required for inference."
+                "Alpha/beta canary questions within one fixture share evidence and are dependent; "
+                "question-level binomial values are retained only as explicitly labeled independence-only diagnostics."
             ),
             (
-                "Uniform-option guessing is a baseline null; residual position-bias counts "
-                "are reported but not modeled away."
+                "Fixture-clustered any-recovery statistics still assume independent/exchangeable fixture clusters "
+                "and a simple guessing null; purposive fixture selection limits broader generalization."
             ),
             (
-                "A pass means no detectable identity recovery under this control design, "
-                "not proof that outcome knowledge is absent."
+                "Correct-team probability-mass diagnostics are descriptive only; no soft-probability pass threshold "
+                "is pre-registered here."
             ),
+            (
+                "A pass requires adequate identified-prompt positive-control sensitivity and means no detectable "
+                "identity recovery under this control design, not proof that outcome knowledge is absent."
+            ),
+            *RESIDUAL_AUDIT_LIMITATIONS,
         ],
     }
     serializable = _jsonable(report)
