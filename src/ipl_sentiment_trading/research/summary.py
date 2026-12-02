@@ -115,6 +115,7 @@ def research_summary() -> dict[str, Any]:
         ),
         "predictive": {
             "artifact": str(WALKFORWARD_ARTIFACT.relative_to(ROOT)),
+            "team_strength_artifact": str(TEAM_STRENGTH_ARTIFACT.relative_to(ROOT)),
             "models": models,
             "incremental_text_brier": _comparison(
                 comparisons, "cricket+market+text", "cricket+market", "brier"
