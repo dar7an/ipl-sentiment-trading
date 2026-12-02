@@ -1002,12 +1002,19 @@ def verify_frozen_run(
     }
 
 
+def _effective_report_prefix(args: argparse.Namespace) -> Path | None:
+    if args.no_report_files:
+        return None
+    return args.report_prefix or args.output_dir
+
+
 def _cmd_run(args: argparse.Namespace) -> int:
+    report_prefix = _effective_report_prefix(args)
     try:
         machine = run_pilot(
             mode=args.mode,
             output_dir=args.output_dir,
-            report_prefix=None if args.no_report_files else args.report_prefix,
+            report_prefix=report_prefix,
             data_root=args.data_dir,
             sample_k=args.sample_k,
             max_calls=args.max_calls,
@@ -1024,9 +1031,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
         f"provider_calls={pilot.get('provider_request_attempts', 0)} "
         f"replay_verified={machine.get('replay_verified')}"
     )
-    if args.report_prefix and not args.no_report_files:
-        print(f"wrote {args.report_prefix.with_suffix('.json')}")
-        print(f"wrote {args.report_prefix.with_suffix('.md')}")
+    if report_prefix is not None:
+        print(f"wrote {report_prefix.with_suffix('.json')}")
+        print(f"wrote {report_prefix.with_suffix('.md')}")
     # A research "fail" verdict is a completed experimental outcome, not a CLI execution failure.
     return 0
 
@@ -1057,7 +1064,12 @@ def build_parser() -> argparse.ArgumentParser:
     run = sub.add_parser("run", help="Freeze prompts and run the pilot or offline validation")
     run.add_argument("--mode", choices=("auto", "jev", "offline-fake"), default="auto")
     run.add_argument("--output-dir", type=Path, default=DEFAULT_REPORT_PREFIX)
-    run.add_argument("--report-prefix", type=Path, default=DEFAULT_REPORT_PREFIX)
+    run.add_argument(
+        "--report-prefix",
+        type=Path,
+        default=None,
+        help="Report output prefix; defaults to --output-dir so fresh runs cannot overwrite the archived pilot reports",
+    )
     run.add_argument(
         "--no-report-files",
         action="store_true",

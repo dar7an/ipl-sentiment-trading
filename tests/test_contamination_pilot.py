@@ -144,6 +144,36 @@ def test_offline_pilot_run_is_replayable_and_not_real_model_evidence(tmp_path, m
     assert written["pilot"]["selections"][0]["candidate_timestamps"]
 
 
+def test_cli_report_prefix_defaults_to_fresh_output_dir(monkeypatch, tmp_path):
+    from argparse import Namespace
+
+    from ipl_sentiment_trading.research import contamination_pilot
+
+    output_dir = tmp_path / "fresh-run"
+    captured = {}
+
+    def fake_run_pilot(**kwargs):
+        captured.update(kwargs)
+        return {"overall_status": "pass", "pilot": {"mode": "offline-fake"}}
+
+    monkeypatch.setattr(contamination_pilot, "run_pilot", fake_run_pilot)
+    args = Namespace(
+        mode="offline-fake",
+        output_dir=output_dir,
+        report_prefix=None,
+        no_report_files=False,
+        data_dir=None,
+        sample_k=1,
+        max_calls=1,
+        max_cost_usd=1.0,
+        model="offline-injected-decider",
+        replicates=1,
+    )
+
+    assert contamination_pilot._cmd_run(args) == 0
+    assert captured["report_prefix"] == output_dir
+
+
 def test_verify_frozen_run_replays_every_replicate_record(tmp_path):
     state = "small replicated prompt"
     questions = {"q": NoulQ(instructions="Is this cricket?")}
