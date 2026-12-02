@@ -59,6 +59,10 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["reddit_denovo_census"]["benchmark_evaluation"]["benchmark_validated"] == 11
     assert payload["reddit_denovo_census"]["coverage_state_counts"]["validated-thread-observed"] == 198
     assert payload["reddit_denovo_census"]["coverage_state_counts"]["not-scanned"] == 345
+    assert payload["reddit_author_era_census"]["coverage_state_counts"]["validated-thread-observed"] == 719
+    assert payload["reddit_author_era_census"]["coverage_state_counts"]["not-scanned"] == 4
+    assert payload["reddit_author_era_census"]["author_era_informed"] is True
+    assert payload["reddit_author_era_census"]["de_novo_independence_claimed"] is False
     assert payload["reddit_comment_provenance_pilot"]["comparison"]["overlap_rows_clean_top_level_archive"] == 19
     assert payload["reddit_comment_provenance_pilot"]["comparison"]["frozen_rows_in_successful_sample_windows"] == 19
     point_in_time = payload["reddit_comment_provenance_pilot"]["point_in_time_assessment"]

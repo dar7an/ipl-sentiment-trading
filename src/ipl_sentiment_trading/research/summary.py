@@ -27,6 +27,7 @@ REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
 )
 REDDIT_DENOVO_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-denovo-2016-2026/summary.json"
 REDDIT_COMMENT_PILOT_ARTIFACT = ROOT / "docs/research/reddit-comment-provenance-pilot-2024-opening/summary.json"
+REDDIT_AUTHOR_ERA_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-author-era-2016-2026/summary.json"
 
 
 def _load_json(path: Path) -> dict[str, Any] | None:
@@ -119,6 +120,7 @@ def research_summary() -> dict[str, Any]:
     reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
     reddit_denovo = _load_json(REDDIT_DENOVO_CENSUS_ARTIFACT) or {}
     reddit_comment = _load_json(REDDIT_COMMENT_PILOT_ARTIFACT) or {}
+    reddit_author_era = _load_json(REDDIT_AUTHOR_ERA_CENSUS_ARTIFACT) or {}
     team_strength = _load_json(TEAM_STRENGTH_ARTIFACT) or {}
     player_strength = _load_json(PLAYER_STRENGTH_ARTIFACT) or {}
     player_linkage = _load_json(PLAYER_LINKAGE_ARTIFACT) or {}
@@ -152,6 +154,7 @@ def research_summary() -> dict[str, Any]:
             (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
             (REDDIT_DENOVO_CENSUS_ARTIFACT, reddit_denovo),
             (REDDIT_COMMENT_PILOT_ARTIFACT, reddit_comment),
+            (REDDIT_AUTHOR_ERA_CENSUS_ARTIFACT, reddit_author_era),
             (EXECUTION_ARTIFACT, execution),
             (TEAM_STRENGTH_ARTIFACT, team_strength),
             (PLAYER_STRENGTH_ARTIFACT, player_strength),
@@ -353,6 +356,17 @@ def research_summary() -> dict[str, Any]:
                 "brier",
             ),
         },
+        "reddit_author_era_census": {
+            "artifact": str(REDDIT_AUTHOR_ERA_CENSUS_ARTIFACT.relative_to(ROOT)),
+            "author_era_informed": reddit_author_era.get("author_era_informed"),
+            "de_novo_independence_claimed": reddit_author_era.get("de_novo_independence_claimed"),
+            "targeted_http_requests_attempted": reddit_author_era.get("targeted_http_requests_attempted"),
+            "coverage_state_counts": reddit_author_era.get("coverage_state_counts"),
+            "season_state_counts": reddit_author_era.get("season_state_counts"),
+            "denominator_match_count": reddit_author_era.get("denominator_match_count"),
+            "benchmark_evaluation": reddit_author_era.get("benchmark_evaluation"),
+            "de_novo_comparison": reddit_author_era.get("de_novo_comparison"),
+        },
         "limitations": [
             "Frozen 2024 data are a development/sabotage corpus, not confirmatory evidence.",
             ("Multi-season pregame structural cricket statistics are descriptive only: no causal model "
@@ -365,9 +379,10 @@ def research_summary() -> dict[str, Any]:
                  "rolling snapshot; the first-ball roster configuration is not causal proof."),
             ("Phase-text inference is conditioned on informative joint coverage; five held-out matches "
                  "contribute zero paired rows and match 32 has impossible chronology."),
-            ("Reddit thread metadata coverage remains partial: de novo discovery validated containers for "
-                 "198/730 structural rows; the bounded comment pilot found exact mirror-survival overlaps "
-                 "but no complete archive ingestion-time provenance or point-in-time original-text proof."),
+            ("Reddit thread-container coverage is strong but not comment coverage: author-era-informed scanning "
+                 "validated 719/730 structural rows, while comments, deletion/licensing compliance, and "
+                 "point-in-time original-text proof remain unresolved; the scan exceeded its session request "
+                 "cap by six disclosed pre-harness operations."),
             ("Execution order-level rates are descriptive over signal-generated proposals only; "
                  "the conditional requested-stake ratio is explicitly not cross-profile participation evidence."),
             "The provider-backed remediated pilot is only a data-generating pilot; contamination remains inconclusive.",
