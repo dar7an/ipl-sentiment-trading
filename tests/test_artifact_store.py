@@ -126,11 +126,13 @@ def test_cli_verify_artifact_index_command_is_explicit_and_offline(capsys):
     from argparse import Namespace
     from pathlib import Path
 
+    from ipl_sentiment_trading.artifact_store import load_artifact_index
     from ipl_sentiment_trading.cli import _cmd_verify_artifact_index
 
-    assert _cmd_verify_artifact_index(Namespace(index=Path("docs/research/artifact-index.jsonl"))) == 0
+    index = Path("docs/research/artifact-index.jsonl")
+    assert _cmd_verify_artifact_index(Namespace(index=index)) == 0
     out = capsys.readouterr().out
-    expected_entries = len(load_artifact_index(Path("docs/research/artifact-index.jsonl")))
+    expected_entries = len(load_artifact_index(index))
     assert "valid=True" in out
     assert f"entries={expected_entries}" in out
     assert expected_entries >= 38

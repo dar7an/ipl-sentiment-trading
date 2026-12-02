@@ -13,6 +13,7 @@ from typing import Any
 
 import httpx
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text
 from ipl_sentiment_trading.provenance.reddit_census import RequestBudget, parse_match_thread_title
 from ipl_sentiment_trading.provenance.reddit_denovo_census import (
     CapturedHttpClient,
@@ -188,10 +189,10 @@ def test_de_novo_discovery_validates_team_date_structure_and_preserves_raw_bodie
         assert len(raw) == probe.response_byte_size
 
     paths = write_denovo_outputs(result, tmp_path)
-    summary = json.loads(paths["summary"].read_text(encoding="utf-8"))
+    summary = json.loads(read_artifact_text(paths["summary"]))
     assert summary["coverage_state_counts"]["validated-thread-observed"] == 2
     assert summary["coverage_state_counts"]["not-scanned"] == 72
-    lineage_rows = [json.loads(line) for line in paths["derivation_lineage"].read_text(encoding="utf-8").splitlines()]
+    lineage_rows = [json.loads(line) for line in read_artifact_text(paths["derivation_lineage"]).splitlines()]
     assert any(row["output_type"] == "coverage-record" and row["input_probe_ids"] for row in lineage_rows)
 
 
