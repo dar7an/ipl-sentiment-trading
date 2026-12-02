@@ -279,4 +279,3 @@ def test_ingestion_reads_immutable_stored_zip_bytes(tmp_path: Path, monkeypatch)
     )
     assert seen["zip_path"].name == f"{result.artifact.sha256}.zip"
     assert seen["zip_path"] != zip_path
-

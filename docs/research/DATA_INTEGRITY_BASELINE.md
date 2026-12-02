@@ -78,4 +78,3 @@ This audit measures the stored files as they are. It does not repair timestamps 
 ## Standing limitations
 
 Every match currently lacks playing-XI data and machine-readable source provenance. Timestamps are stored as naive local wall times, and comment upvotes were captured retrospectively rather than as they appeared at decision time.
-
