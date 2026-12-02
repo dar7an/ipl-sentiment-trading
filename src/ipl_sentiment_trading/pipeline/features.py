@@ -59,6 +59,7 @@ LIVE_FEATURE_KEYS = (
     "sent_match_vol",
     "sent_comments_used",
     "sentiment_source",
+    "sentiment_context_mode",
     "regime",
     "signal_quality",
     "odds_stale",
@@ -93,6 +94,7 @@ def build_live_features(
     market: MarketQuote | None,
     sentiment: SentimentSnapshot,
     signal: Signal,
+    sentiment_context_mode: str | None = None,
 ) -> dict:
     verdict = sentiment.interval_verdict
     features = {
@@ -138,6 +140,7 @@ def build_live_features(
         "sent_match_vol": sentiment.match_level.volume,
         "sent_comments_used": sentiment.total_comments,
         "sentiment_source": sentiment.source,
+        "sentiment_context_mode": sentiment_context_mode,
         "regime": verdict.regime if verdict else None,
         "signal_quality": verdict.signal_quality if verdict else None,
         "odds_stale": verdict.odds_stale if verdict else None,

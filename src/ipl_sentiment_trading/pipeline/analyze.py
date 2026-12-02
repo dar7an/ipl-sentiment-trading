@@ -187,6 +187,7 @@ def analyze_match(
             market=quote,
             sentiment=sent,
             signal=signal,
+            sentiment_context_mode=jev_context if engine_kind == "jev" else None,
         )
         mark = book.mark(quote)
         fill = propose_fill(

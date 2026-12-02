@@ -48,6 +48,7 @@ def test_analyze_match_74_with_fake_jev():
     snaps = [i.sentiment for i in res.intervals if i.sentiment.source == "jev"]
     assert snaps, "jev engine should produce snapshots"
     assert any(s.interval_verdict for s in snaps)
+    assert all(iv.live_features["sentiment_context_mode"] == "separate" for iv in res.intervals)
 
 
 def test_future_dated_comments_are_quarantined_at_replay_time():

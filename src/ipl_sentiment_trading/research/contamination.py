@@ -417,7 +417,7 @@ def build_label_binding_canary(
             upvotes=0,
         ),
     ]
-    state = comments_state(comments, ref_a, ref_b)
+    state = comments_state(comments, ref_a, ref_b).replace("IPL 2024", "a cricket competition")
     questions = comment_questions(comments, ref_a, ref_b)
     return CanarySpec(
         name="label_binding",

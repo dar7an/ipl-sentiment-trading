@@ -99,6 +99,7 @@ def test_identity_canary_is_identity_only_and_evaluates_fake_decision():
 def test_label_binding_canary_uses_synthetic_identity_only():
     canary = build_label_binding_canary()
     assert "Team Alpha look unstoppable" in canary.state
+    assert "IPL 2024" not in canary.state
     assert canary.expected_choices == {"c0_team": "team_a", "c1_team": "team_b"}
 
     def fake_decide(_state, _questions):
