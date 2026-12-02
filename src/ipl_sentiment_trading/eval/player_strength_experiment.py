@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+from ipl_sentiment_trading.artifact_store import artifact_exists, read_artifact_text
 from ipl_sentiment_trading.eval.experiment import ExperimentResult
 
 DEFAULT_REFERENCE_ARTIFACTS = (
@@ -54,10 +55,10 @@ def reconcile_frozen_reference_results(
     rows: list[dict[str, Any]] = []
     missing_references: list[str] = []
     for path in reference_paths:
-        if not path.exists():
+        if not artifact_exists(path):
             missing_references.append(str(path))
             continue
-        expected_payload = json.loads(path.read_text(encoding="utf-8"))
+        expected_payload = json.loads(read_artifact_text(path))
         for model_key, expected_model in _model_index(expected_payload).items():
             observed_model = observed_models.get(model_key)
             if observed_model is None:

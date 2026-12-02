@@ -33,6 +33,7 @@ from ipl_sentiment_trading.eval.player_strength import (
     linkage_payload,
     load_cricsheet_player_dataset,
     validate_frozen_cricsheet_joins,
+    write_linkage_reports,
 )
 
 
@@ -427,6 +428,126 @@ def test_artifact_sha256_mismatch_fails_closed(tmp_path: Path):
     _write_zip(zip_path, {"9001.json": payload})
     with pytest.raises(ValueError, match="sha256 mismatch"):
         load_cricsheet_player_dataset(zip_path, expected_sha256="0" * 64)
+
+
+def test_linkage_report_json_uses_compressed_artifact_store(tmp_path: Path):
+    from ipl_sentiment_trading.artifact_store import read_artifact_text
+
+    players = _players("Alpha Batter", "Gamma Bowler")
+    zip_path = tmp_path / "players.zip"
+    payloads = {
+        f"{index:07d}.json": _payload(
+            match_date="2024-03-22",
+            match_number=index,
+            stage=None,
+            teams=("Alpha", "Gamma"),
+            players=players,
+            winner="Alpha",
+            batter="Alpha Batter",
+            bowler="Gamma Bowler",
+        )
+        for index in range(1, 71)
+    }
+    _write_zip(zip_path, payloads)
+    dataset = load_cricsheet_player_dataset(zip_path)
+    corpus = [
+        _corpus_match(
+            index,
+            round_name=f"{index}th Match",
+            start=datetime(2024, 3, 22, 20),
+            team_a="Alpha",
+            team_b="Gamma",
+        )
+        for index in range(1, 71)
+    ]
+    linkage = validate_frozen_cricsheet_joins(corpus, dataset)
+
+    paths = write_linkage_reports(linkage, dataset, tmp_path, stem="linkage")
+    logical_path = tmp_path / "linkage.json"
+
+    assert Path(paths["json"]) == tmp_path / "linkage.json.gz"
+    assert not logical_path.exists()
+    stored_payload = json.loads(read_artifact_text(logical_path))
+    assert stored_payload["validation"]["validated_joins"] == 70
+
+
+def test_reference_reconciliation_reads_compressed_artifacts(tmp_path: Path):
+    from datetime import UTC
+
+    from ipl_sentiment_trading.artifact_store import write_artifact_text
+    from ipl_sentiment_trading.eval.experiment import (
+        DataQualitySummary,
+        ExperimentResult,
+        PooledModelEvaluation,
+    )
+    from ipl_sentiment_trading.eval.player_strength_experiment import reconcile_frozen_reference_results
+    from ipl_sentiment_trading.eval.stats import PredictiveScoreSummary
+
+    score = PredictiveScoreSummary(
+        total_matches=1,
+        scored_matches=1,
+        total_intervals=2,
+        scored_intervals=2,
+        abstained_intervals=0,
+        coverage=1.0,
+        match_mean_brier=0.2,
+        match_mean_log_loss=0.5,
+    )
+    result = ExperimentResult(
+        experiment_name="synthetic reconciliation fixture",
+        generated_at=datetime.now(UTC),
+        split_method="synthetic",
+        n_matches=1,
+        configuration={},
+        assumptions=[],
+        warnings=[],
+        data_quality=DataQualitySummary(
+            matches=1,
+            intervals=2,
+            matches_missing_outcome=0,
+            intervals_missing_market=0,
+            intervals_missing_text=0,
+            intervals_missing_cricket=0,
+            comments_used=0,
+            comments_quarantined=0,
+            matches_with_quarantined_comments=0,
+        ),
+        folds=[],
+        models=[
+            PooledModelEvaluation(
+                model_key="market-only",
+                label="Market only",
+                feature_groups=["market"],
+                test=score,
+                calibration_test=[],
+                folds_fitted=1,
+                folds_not_fitted=0,
+            )
+        ],
+        comparisons=[],
+    )
+    reference_path = tmp_path / "reference.json"
+    reference_payload = {
+        "models": [
+            {
+                "model_key": "market-only",
+                "test": score.model_dump(mode="json"),
+            }
+        ]
+    }
+    stored_path = write_artifact_text(
+        reference_path,
+        json.dumps(reference_payload) + "\n",
+        force_compress=True,
+    )
+
+    assert stored_path == tmp_path / "reference.json.gz"
+    assert not reference_path.exists()
+    reconciliation = reconcile_frozen_reference_results(result, (reference_path,))
+    assert reconciliation["missing_reference_artifacts"] == []
+    assert reconciliation["matched_rows"] == 1
+    assert reconciliation["mismatched_rows"] == 0
+    assert reconciliation["all_available_references_matched"] is True
 
 
 def test_player_strength_logistic_baselines_fit_offline():
