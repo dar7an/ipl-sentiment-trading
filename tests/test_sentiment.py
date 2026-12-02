@@ -129,3 +129,4 @@ def test_compare_engines_quarantines_outside_window_comments():
 
     result = compare_engines(load_match(68), _fake_decide(), sample_k=4)
     assert result["excluded_comments"] == 27089
+    assert result["rank_correlation"] is None

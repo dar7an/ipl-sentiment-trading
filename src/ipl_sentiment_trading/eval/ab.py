@@ -27,6 +27,7 @@ def compare_engines(match: CorpusMatch, decide: DecideFn, sample_k: int = 30) ->
                              max_candidates=sample_k)
     vader = VaderSentimentAnalyzer()
     diffs, jev_gaps, vader_gaps = [], [], []
+    compared_jev_gaps, compared_vader_gaps = [], []
     agree = 0
     n_both = 0
     excluded_comments = 0
@@ -43,6 +44,8 @@ def compare_engines(match: CorpusMatch, decide: DecideFn, sample_k: int = 30) ->
         vader_gaps.append(gv)
         if j.total_comments and v.total_comments:
             n_both += 1
+            compared_jev_gaps.append(gj)
+            compared_vader_gaps.append(gv)
             diffs.append(abs(gj - gv))
             if (gj > 0) == (gv > 0):
                 agree += 1
@@ -51,7 +54,7 @@ def compare_engines(match: CorpusMatch, decide: DecideFn, sample_k: int = 30) ->
         "n_compared": n_both,
         "mean_abs_gap": mean(diffs) if diffs else 0.0,
         "sign_agreement": agree / n_both if n_both else 0.0,
-        "rank_correlation": _rank_correlation(jev_gaps, vader_gaps),
+        "rank_correlation": _rank_correlation(compared_jev_gaps, compared_vader_gaps),
         "jev_mean_gap": mean(jev_gaps) if jev_gaps else 0.0,
         "vader_mean_gap": mean(vader_gaps) if vader_gaps else 0.0,
         "excluded_comments": excluded_comments,
