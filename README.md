@@ -95,6 +95,15 @@ The replay therefore makes conservative choices by default:
 - retrospective upvotes are ignored unless `--use-upvotes` is explicitly requested for a legacy replication run;
 - the optional Jev trade gate is off unless `--trade-gate` is explicitly requested.
 
+The dashboard also includes a research-evidence panel served from `/api/research-summary`. It summarizes the current exploratory forecast comparison, timing diagnostics, contamination-control status, multi-season source coverage, and limitations so negative or inconclusive evidence is visible beside the match replay.
+
+Reproduce the main offline experiment artifacts with:
+
+```bash
+.venv/bin/ipl-analyze walkforward --output-dir research-output --stem walkforward-vader
+.venv/bin/ipl-analyze leadlag --output-dir research-output --stem leadlag-vader
+```
+
 Read `docs/research/SCIENTIFIC_FINDINGS_2026-12-02.md` for the current evidence synthesis, `docs/research/RESEARCH_LEDGER.md` for the running research record, and `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline.
 
 ## Words you might not know
