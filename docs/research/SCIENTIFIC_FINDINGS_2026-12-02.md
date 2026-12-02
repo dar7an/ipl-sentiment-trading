@@ -20,7 +20,7 @@ This is not proof that sentiment can never contain information. It is a defensib
 | Can LLM outcome contamination be controlled? | A bounded real-model pilot completed 70/70 planned provider calls at about $0.0066 and recorded zero hard-argmax identity recoveries. Independent adversarial review found explicit residual team clues, circular residual detection, correct-team probability-mass signal, dependent canary trials, and no positive control | Inconclusive. The pilot is not a valid contamination-control pass and neither proves nor rules out memorization |
 | Can the 2016–2026 cricket backbone be reconstructed? | 726 Cricsheet match observations against 730 structural denominator keys. Independent validation corroborated every season shape; the gaps are real zero-ball abandonments | Strong cricket-structure backbone, but not a sentiment/odds panel. Cricsheet lacks delivery clock times, so all observations are quarantined for clock-ordered replay |
 | Can historical sentiment be reconstructed? | Reddit text provenance is partial and uneven. A six-probe Arctic Shift census rediscovered three benchmark threads (2021 opening/final, 2024 opening), left two 2016 benchmarks unvalidated, and hit HTTP 422 on the 2024 final scan; 188/194 pilot denominator rows remain deliberately unscanned. Upvotes are retrospective in every season | Thread discovery is partially feasible, but complete point-in-time crowd coverage is not established |
-| Can historical odds be reconstructed? | No verified free/public research-grade in-play odds source covers every 2016–2026 IPL season. Betfair Advanced/Pro is the only plausible all-season route, with unverified IPL catalog coverage | Multi-season market inference is blocked until coverage is verified or an alternative source is proven |
+| Can historical odds be reconstructed? | No verified free/public research-grade in-play odds source covers every 2016–2026 IPL season. Betfair cricket streams are verified as a product since 2016, but a 24-request probe found no IPL-specific catalog/event/market/file evidence; every season remains plausible but unverified | Multi-season market inference is blocked. No purchase is justified before a zero-price one-month Basic Cricket probe in a permitted jurisdiction |
 
 ## Forecast-quality detail
 
@@ -52,7 +52,7 @@ The product should remain a research workbench rather than a tip dashboard. Its 
 
 ## Next scientific milestones
 
-1. Verify Betfair IPL catalog coverage and cost before committing to acquisition.
+1. Run the smallest zero-price Betfair Basic Cricket one-month IPL probe in a permitted jurisdiction before any paid acquisition; require IPL event attribution and inspect actual files before considering Advanced/Pro.
 2. Build a pilot multi-season panel only where market and sentiment provenance are independently defensible; do not synthesize missing seasons.
 3. Redesign contamination pilots with independent residual auditing, positive controls, probability-mass metrics, fixture-level dependence handling, replicates, broader fixtures, and outcome-sensitivity analyses rather than treating identity-canary passes as clearance.
 4. Use genuinely future data or newly collected point-in-time data as a confirmatory test bed once acquisition is defensible.
