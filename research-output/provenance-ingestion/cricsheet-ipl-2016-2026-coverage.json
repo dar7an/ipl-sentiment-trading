@@ -1,0 +1,888 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T16:43:00.435471+00:00",
+  "target_seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "artifact": {
+    "artifact_id": "cricsheet-ipl-json-46ff2f5e41147510",
+    "source_id": "cricsheet.ipl_json",
+    "uri": "https://cricsheet.org/downloads/ipl_json.zip",
+    "sha256": "46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495",
+    "byte_size": 5214168,
+    "media_type": "application/zip",
+    "retrieved_at": "2026-12-02T16:03:49Z",
+    "retrieval_notes": "public browser download of the Cricsheet IPL zip; retrieval instant taken from the completed download artifact timestamp"
+  },
+  "archive_inspection": {
+    "zip_member_count": 1245,
+    "json_file_count": 1243,
+    "readme_declared_match_count": 1243,
+    "readme_member_present": true,
+    "license_member_present": true,
+    "data_versions": [
+      "1.3.0"
+    ],
+    "delivery_keys": [
+      "actual_delivery",
+      "batter",
+      "bowler",
+      "extras",
+      "non_striker",
+      "replacements",
+      "review",
+      "runs",
+      "wickets"
+    ],
+    "time_like_delivery_keys": [],
+    "matches_with_info_missing": 0,
+    "matches_missing_players": 0,
+    "matches_missing_registry": 0,
+    "target_json_file_count": 726
+  },
+  "counts": {
+    "raw_observations": 726,
+    "quarantine_decisions": 726,
+    "missingness_records": 2198,
+    "season_panels": 11
+  },
+  "missingness_by_facet_reason": [
+    {
+      "facet": "cricket.ball_by_ball",
+      "reason": "source-not-found",
+      "count": 4,
+      "confidence": "verified-source-inspection",
+      "details": [
+        "No JSON member for this inferred league match number was present in the inspected Cricsheet artifact. The archive contains no info.missing entries for absent matches; this does not establish whether the scheduled match occurred."
+      ]
+    },
+    {
+      "facet": "cricket.structure",
+      "reason": "source-not-found",
+      "count": 4,
+      "confidence": "verified-source-inspection",
+      "details": [
+        "No JSON member for this inferred league match number was present in the inspected Cricsheet artifact. The archive contains no info.missing entries for absent matches; this does not establish whether the scheduled match occurred."
+      ]
+    },
+    {
+      "facet": "market.odds",
+      "reason": "not-collected",
+      "count": 730,
+      "confidence": "verified-source-inspection",
+      "details": [
+        "Not collected in this free-source prototype. Betfair Basic is documented as free after authenticated package selection but IPL market coverage and match joining remain unverified; The Odds API historical endpoint is documented as paid-plan only."
+      ]
+    },
+    {
+      "facet": "sentiment.score",
+      "reason": "not-collected",
+      "count": 730,
+      "confidence": "verified-source-inspection",
+      "details": [
+        "Not collected as a point-in-time input. Reddit/Arctic Shift scores are mutable and may be updated after creation, so a retrospective value is not a historical event-time measurement."
+      ]
+    },
+    {
+      "facet": "sentiment.text",
+      "reason": "not-collected",
+      "count": 730,
+      "confidence": "verified-source-inspection",
+      "details": [
+        "Not collected in this prototype. Season-wide historical Reddit thread discovery, licensing/retention, retrieval-time semantics, and deletion/edit handling remain unresolved."
+      ]
+    }
+  ],
+  "quarantine_by_facet_reason": [
+    {
+      "target_facet": "cricket.ball_by_ball",
+      "reason": "missing-event-time",
+      "count": 726,
+      "rationale": "Cricsheet delivery objects contain cricket ordering and outcome fields but no wall-clock or per-delivery date field. Array order is ordinal structure, not a clock time; the facet is quarantined for time-ordered replay or joins."
+    }
+  ],
+  "seasons": [
+    {
+      "season": 2016,
+      "cricsheet_season_labels": [
+        "2016"
+      ],
+      "date_range": [
+        "2016-04-09",
+        "2016-05-29"
+      ],
+      "observed_file_count": 60,
+      "delivery_count": 14096,
+      "super_over_innings_count": 0,
+      "league_match_numbers_observed_count": 56,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Elimination Final",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2016,
+        "expected_match_count": 60,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 60,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 60,
+          "observed_matches": 60,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 60,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "073d1480faea1ddec03f8dedb2e4f4be9075d48e4764840d52fc1037775f7ffd",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2017,
+      "cricsheet_season_labels": [
+        "2017"
+      ],
+      "date_range": [
+        "2017-04-05",
+        "2017-05-21"
+      ],
+      "observed_file_count": 59,
+      "delivery_count": 13862,
+      "super_over_innings_count": 2,
+      "league_match_numbers_observed_count": 55,
+      "missing_league_match_numbers": [
+        29
+      ],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2017,
+        "expected_match_count": 60,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 60,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 60,
+          "observed_matches": 59,
+          "quarantined_only_matches": 0,
+          "missing_matches": 1,
+          "coverage_ratio": 0.9833333333333333
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 59,
+          "missing_matches": 1,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "96d0a2e7fd893961ed7c50385a946d659d4043a09fa9a6e6da4beb2935f17ac0",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2018,
+      "cricsheet_season_labels": [
+        "2018"
+      ],
+      "date_range": [
+        "2018-04-07",
+        "2018-05-27"
+      ],
+      "observed_file_count": 60,
+      "delivery_count": 14286,
+      "super_over_innings_count": 0,
+      "league_match_numbers_observed_count": 56,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2018,
+        "expected_match_count": 60,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 60,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 60,
+          "observed_matches": 60,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 60,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "51f58b1f67b1cc102836fc8c8d22e1303af6368d153d82f83053cebe6f26fd6b",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2019,
+      "cricsheet_season_labels": [
+        "2019"
+      ],
+      "date_range": [
+        "2019-03-23",
+        "2019-05-12"
+      ],
+      "observed_file_count": 60,
+      "delivery_count": 14312,
+      "super_over_innings_count": 4,
+      "league_match_numbers_observed_count": 56,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2019,
+        "expected_match_count": 60,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 60,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 60,
+          "observed_matches": 60,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 60,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "67fe77e6d0d79c6a8101e5a53ca7f804f68a1f42af9d590cf1783182d3216f5d",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2020,
+      "cricsheet_season_labels": [
+        "2020/21"
+      ],
+      "date_range": [
+        "2020-09-19",
+        "2020-11-10"
+      ],
+      "observed_file_count": 60,
+      "delivery_count": 14559,
+      "super_over_innings_count": 10,
+      "league_match_numbers_observed_count": 56,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2020,
+        "expected_match_count": 60,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 60,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 60,
+          "observed_matches": 60,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 60,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "74b4e323a90ae7d2c1d9ab3b07068f8f5f913c5c8ab28b26bb1da14ee9d60ce9",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2021,
+      "cricsheet_season_labels": [
+        "2021"
+      ],
+      "date_range": [
+        "2021-04-09",
+        "2021-10-15"
+      ],
+      "observed_file_count": 60,
+      "delivery_count": 14425,
+      "super_over_innings_count": 2,
+      "league_match_numbers_observed_count": 56,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2021,
+        "expected_match_count": 60,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 60,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 60,
+          "observed_matches": 60,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 60,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 60,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 60,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "d90f9e0e1dc4a082cc36ffb4f0589d195c9c1466ae4a6da374e00c0a13c4ac91",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2022,
+      "cricsheet_season_labels": [
+        "2022"
+      ],
+      "date_range": [
+        "2022-03-26",
+        "2022-05-29"
+      ],
+      "observed_file_count": 74,
+      "delivery_count": 17912,
+      "super_over_innings_count": 0,
+      "league_match_numbers_observed_count": 70,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2022,
+        "expected_match_count": 74,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 74,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 74,
+          "observed_matches": 74,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 74,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "ee5e0d5f8e57972ca27b5d4ac49b7bd4fe97825abf9108a3818b40ccfcbef601",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2023,
+      "cricsheet_season_labels": [
+        "2023"
+      ],
+      "date_range": [
+        "2023-03-31",
+        "2023-05-29"
+      ],
+      "observed_file_count": 74,
+      "delivery_count": 17863,
+      "super_over_innings_count": 0,
+      "league_match_numbers_observed_count": 70,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2023,
+        "expected_match_count": 74,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 74,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 74,
+          "observed_matches": 74,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 74,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "92519e8291a8bbff84cb113148724d15055f3a677cdcc2cd062f51bd54255c4c",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2024,
+      "cricsheet_season_labels": [
+        "2024"
+      ],
+      "date_range": [
+        "2024-03-22",
+        "2024-05-26"
+      ],
+      "observed_file_count": 71,
+      "delivery_count": 17103,
+      "super_over_innings_count": 0,
+      "league_match_numbers_observed_count": 67,
+      "missing_league_match_numbers": [
+        63,
+        66,
+        70
+      ],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2024,
+        "expected_match_count": 74,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 74,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 74,
+          "observed_matches": 71,
+          "quarantined_only_matches": 0,
+          "missing_matches": 3,
+          "coverage_ratio": 0.9594594594594594
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 71,
+          "missing_matches": 3,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "3bfd616936af924672854de1a5c8487d304f6f9e9a3b89a7758dddf5ccc3a9e5",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2025,
+      "cricsheet_season_labels": [
+        "2025"
+      ],
+      "date_range": [
+        "2025-03-22",
+        "2025-06-03"
+      ],
+      "observed_file_count": 74,
+      "delivery_count": 17285,
+      "super_over_innings_count": 2,
+      "league_match_numbers_observed_count": 70,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2025,
+        "expected_match_count": 74,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 74,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 74,
+          "observed_matches": 74,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 74,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "60a5e9145a52fc0ca01c9b77900bc33722ca7939cf4afae7995f7c47b99b4624",
+      "core_ready_matches": 0
+    },
+    {
+      "season": 2026,
+      "cricsheet_season_labels": [
+        "2026"
+      ],
+      "date_range": [
+        "2026-03-28",
+        "2026-05-31"
+      ],
+      "observed_file_count": 74,
+      "delivery_count": 17527,
+      "super_over_innings_count": 2,
+      "league_match_numbers_observed_count": 70,
+      "missing_league_match_numbers": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "denominator": {
+        "schema_version": 1,
+        "season": 2026,
+        "expected_match_count": 74,
+        "denominator_source_id": "cricsheet.ipl_json",
+        "verification_status": "inference",
+        "notes": "Prototype structural denominator inferred inside the immutable Cricsheet artifact: league numbers are expected through 56 for 2016-2021 and through 70 for 2022-2026, plus four canonical playoff keys. This is not an independent official season denominator and must be replaced when one is validated."
+      },
+      "denominator_match_keys_count": 74,
+      "coverage_by_facet": {
+        "cricket.structure": {
+          "denominator_matches": 74,
+          "observed_matches": 74,
+          "quarantined_only_matches": 0,
+          "missing_matches": 0,
+          "coverage_ratio": 1.0
+        },
+        "cricket.ball_by_ball": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 74,
+          "missing_matches": 0,
+          "coverage_ratio": 0.0
+        },
+        "market.odds": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.text": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        },
+        "sentiment.score": {
+          "denominator_matches": 74,
+          "observed_matches": 0,
+          "quarantined_only_matches": 0,
+          "missing_matches": 74,
+          "coverage_ratio": 0.0
+        }
+      },
+      "panel_derivation_id": "35a18122ff71297654a8ce941b24005b90cfd8583c76bc9e68e0ebc7c670d628",
+      "core_ready_matches": 0
+    }
+  ],
+  "access_limitations": [
+    "Scripted retrieval can fail closed when Cricsheet returns an access-verification HTML response; the ingester validates zip bytes and never treats interstitial HTML as data.",
+    "Cricsheet supplies date-only match dates and no per-delivery wall-clock times; ball-by-ball use for clock-ordered replay is quarantined rather than repaired.",
+    "Candidate match denominators are inferred structural denominators, not independently verified official season manifests.",
+    "No historical odds or social sentiment are ingested by this prototype."
+  ],
+  "attribution": "Match data sourced from Cricsheet under the Open Data Commons Attribution License (ODC-By); see LICENSE.txt in the immutable source archive and https://cricsheet.org/licensing/."
+}
