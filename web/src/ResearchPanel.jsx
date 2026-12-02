@@ -66,6 +66,9 @@ export default function ResearchPanel({ summary }) {
       <div {...stylex.props(st.limitations)}>
         {(summary.limitations ?? []).map(item => <span key={item} {...stylex.props(st.limitation)}>{item}</span>)}
       </div>
+      <div {...stylex.props(st.artifacts)}>
+        Evidence artifacts: {[summary.predictive?.artifact, summary.timing?.artifact, summary.execution?.artifact, summary.reddit_all_season_census?.artifact].filter(Boolean).map(path => <code key={path} {...stylex.props(st.artifact)}>{path}</code>)}
+      </div>
       <div {...stylex.props(st.note)}>
         Positive score differences mean the candidate is worse. Scores are out-of-sample match-level walk-forward summaries from the compromised frozen corpus. Missing inputs are abstentions; trading economics remain simulated paper accounting and are separate from forecast quality.
       </div>
@@ -81,6 +84,8 @@ const st = stylex.create({
   rowLabel: { color: tokens.textDim, fontSize: '12.5px' },
   rowValue: { fontFamily: tokens.mono, fontSize: '12px', fontVariantNumeric: 'tabular-nums', textAlign: 'right' },
   limitations: { display: 'flex', gap: '5px', flexWrap: 'wrap', marginTop: '10px' },
+  artifacts: { display: 'flex', gap: '5px', flexWrap: 'wrap', marginTop: '10px', fontSize: '10.5px', color: tokens.textFaint },
+  artifact: { fontFamily: tokens.mono, backgroundColor: tokens.bg, border: `1px solid ${tokens.border}`, borderRadius: '4px', padding: '2px 5px' },
   limitation: { fontSize: '11px', color: tokens.textDim, backgroundColor: tokens.bg, border: `1px solid ${tokens.border}`, borderRadius: '999px', padding: '2px 8px' },
   note: { marginTop: '10px', fontSize: '12px', color: tokens.textFaint },
 })
