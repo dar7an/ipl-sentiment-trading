@@ -217,6 +217,10 @@ def research_summary() -> dict[str, Any]:
             ("Quote receipt times, ball clocks, playing XIs, and official reduced-over/DLS targets "
                  "are unreliable or missing."),
             "Trading output is simulated paper accounting only and is evaluated separately from forecast quality.",
+            "Reddit rediscovery is benchmark-conditioned and lacks independent team-spine validation.",
+            ("Execution fill-rate-by-requested-stake is not comparable across profiles; "
+                 "order counts are the robust evidence."),
+            "No valid provider-backed remediated contamination pilot exists yet; prior controls remain inconclusive.",
         ],
         "missing_artifacts": missing_artifacts,
     }

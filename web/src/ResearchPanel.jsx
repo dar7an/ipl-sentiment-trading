@@ -54,7 +54,8 @@ export default function ResearchPanel({ summary }) {
         </div>
         <div>
           <div {...stylex.props(st.section)}>Multi-season data coverage</div>
-          <Row label="Reddit benchmark threads" value={`${benchmarks.rediscovered ?? '—'}/${benchmarks.rows ?? 6} opening/final rediscovered`} />
+          <Row label="Reddit benchmark threads" value={`${benchmarks.rediscovered ?? '—'}/${benchmarks.rows ?? 6} benchmark-conditioned rediscoveries`} />
+          <Row label="Reddit validation" value="team spine missing" />
           <Row label="all-season structural denominator" value={`${redditAll.denominator_match_count ?? reddit.denominator_match_count ?? '—'} matches`} />
           <Row label="not scanned" value={String(redditAll.coverage_state_counts?.['not-scanned'] ?? summary.reddit_census?.coverage_state_counts?.['not-scanned'] ?? 'not scanned')} />
           <Row label="odds" value="no verified all-season source" />
