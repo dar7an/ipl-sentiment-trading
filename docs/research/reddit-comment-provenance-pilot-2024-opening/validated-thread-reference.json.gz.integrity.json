@@ -1,0 +1,13 @@
+{
+  "compressed_file": "validated-thread-reference.json.gz",
+  "compressed_sha256": "b11d5ab8ad1c247aeb967408e7aa1c7a6f663a5698359266c4abec12d4800799",
+  "compressed_size_bytes": 468,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "validated-thread-reference.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "3dbed4a8233ec9982cb705a63016e6fa27bf66b7608067c13bb1f0a20916cbe5",
+  "uncompressed_size_bytes": 756
+}
