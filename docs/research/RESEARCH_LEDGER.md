@@ -161,7 +161,7 @@ Status: implemented and regression-tested. This is row-level sample hygiene only
 
 ## Methodological threats under active investigation
 
-1. **Quote availability.** Bookmaker `last_update` is not archived receipt time. Need provider publication, snapshot, request, and revision timestamps.
+1. **Quote availability.** Bookmaker `last_update` is not archived receipt time. Need provider publication, snapshot, request, and revision timestamps. Independent source audit found no verified free/public research-grade in-play odds source for all 2016-2026 seasons: Betfair Advanced/Pro is the only plausible all-season route but IPL catalog coverage is unverified; The Odds API begins IPL coverage only in 2020. See [`source_audits/2026-12-02-historical-odds-audit.md`](source_audits/2026-12-02-historical-odds-audit.md).
 2. **Comment timing.** Corrupted dates may be date-labeling errors rather than truly future comments, but either way the rows are not reliable causal inputs.
 3. **Retrospective text and votes.** Comment edits, deletions, and vote histories are unavailable.
 4. **LLM outcome memory.** Team names, IPL 2024, players, and distinctive scorelines may identify historical matches.
