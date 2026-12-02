@@ -95,7 +95,7 @@ The replay therefore makes conservative choices by default:
 - retrospective upvotes are ignored unless `--use-upvotes` is explicitly requested for a legacy replication run;
 - the optional Jev trade gate is off unless `--trade-gate` is explicitly requested.
 
-Read `docs/research/RESEARCH_LEDGER.md` for the running research record and `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline.
+Read `docs/research/SCIENTIFIC_FINDINGS_2026-12-02.md` for the current evidence synthesis, `docs/research/RESEARCH_LEDGER.md` for the running research record, and `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline.
 
 ## Words you might not know
 
