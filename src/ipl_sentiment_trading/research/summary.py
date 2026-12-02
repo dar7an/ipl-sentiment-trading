@@ -1,0 +1,156 @@
+"""Machine-readable synthesis of committed research artifacts for the workbench."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[3]
+WALKFORWARD_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json"
+LEADLAG_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-leadlag-placebo-vader.json"
+REDDIT_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-pilot/reddit-thread-census-summary.json"
+
+
+def _load_json(path: Path) -> dict[str, Any] | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _model_row(model: dict[str, Any]) -> dict[str, Any]:
+    test = model.get("test", {})
+    calibration = model.get("calibration_test", [])
+    calibration_rows = [
+        row for row in calibration
+        if row.get("n") and row.get("calibration_gap") is not None
+    ]
+    weighted_n = sum(int(row.get("n", 0)) for row in calibration_rows)
+    weighted_gap = sum(
+        abs(float(row.get("calibration_gap", 0.0))) * int(row.get("n", 0))
+        for row in calibration_rows
+    )
+    return {
+        "label": model.get("label"),
+        "coverage": test.get("coverage"),
+        "scored_intervals": test.get("scored_intervals"),
+        "abstained_intervals": test.get("abstained_intervals"),
+        "match_mean_brier": test.get("match_mean_brier"),
+        "match_mean_log_loss": test.get("match_mean_log_loss"),
+        "mean_abs_calibration_gap": (weighted_gap / weighted_n) if weighted_n else None,
+    }
+
+
+def _comparison(rows: list[dict[str, Any]], model: str, reference: str, metric: str) -> dict[str, Any] | None:
+    row = next(
+        (
+            row
+            for row in rows
+            if row.get("model_key") == model
+            and row.get("reference_key") == reference
+            and row.get("metric") == metric
+        ),
+        None,
+    )
+    if row is None:
+        return None
+    return {
+        "mean_difference": row.get("mean_difference"),
+        "ci_lower": row.get("ci_lower"),
+        "ci_upper": row.get("ci_upper"),
+        "p_value_holm": row.get("p_value_holm"),
+        "n_matches": row.get("n_matches"),
+        "positive_meaning": row.get("positive_meaning"),
+    }
+
+
+def research_summary() -> dict[str, Any]:
+    """Summarize committed artifacts without treating them as confirmatory evidence."""
+
+    walkforward = _load_json(WALKFORWARD_ARTIFACT) or {}
+    leadlag = _load_json(LEADLAG_ARTIFACT) or {}
+    reddit = _load_json(REDDIT_CENSUS_ARTIFACT) or {}
+    comparisons = walkforward.get("comparisons", [])
+    models = [_model_row(row) for row in walkforward.get("models", [])]
+    strongest_reaction = next(
+        (
+            row
+            for row in leadlag.get("effects", [])
+            if row.get("target_key") == "market_revision"
+            and row.get("offset") == -1
+            and row.get("direction") == "lag/reaction"
+        ),
+        None,
+    )
+    missing_artifacts = [
+        str(path.relative_to(ROOT))
+        for path, payload in (
+            (WALKFORWARD_ARTIFACT, walkforward),
+            (LEADLAG_ARTIFACT, leadlag),
+            (REDDIT_CENSUS_ARTIFACT, reddit),
+        )
+        if not payload
+    ]
+    return {
+        "schema_version": 1,
+        "headline": (
+            "No predictive advantage over the market has been demonstrated in the frozen "
+            "IPL 2024 development corpus. The evidence is unfavorable but not season-general."
+        ),
+        "predictive": {
+            "artifact": str(WALKFORWARD_ARTIFACT.relative_to(ROOT)),
+            "models": models,
+            "incremental_text_brier": _comparison(
+                comparisons, "cricket+market+text", "cricket+market", "brier"
+            ),
+            "incremental_text_log_loss": _comparison(
+                comparisons, "cricket+market+text", "cricket+market", "log_loss"
+            ),
+            "cricket_market_vs_market_brier": _comparison(
+                comparisons, "cricket+market", "market-only", "brier"
+            ),
+        },
+        "timing": {
+            "artifact": str(LEADLAG_ARTIFACT.relative_to(ROOT)),
+            "interpretation": (
+                "No positive-offset arm passes the nominal, placebo, and boundary-ordering "
+                "criteria; adjacent boundary-contiguous rows cannot establish exact ordering."
+            ),
+            "strongest_reaction": None
+            if strongest_reaction is None
+            else {
+                "target_label": strongest_reaction.get("target_label"),
+                "offset": strongest_reaction.get("offset"),
+                "mean_effect": strongest_reaction.get("mean_effect"),
+                "placebo_adjusted_mean": strongest_reaction.get("placebo_adjusted_mean"),
+                "placebo_adjusted_ci_lower": strongest_reaction.get("placebo_adjusted_ci_lower"),
+                "placebo_adjusted_ci_upper": strongest_reaction.get("placebo_adjusted_ci_upper"),
+                "p_value_holm": strongest_reaction.get("p_value_holm"),
+            },
+        },
+        "contamination": {
+            "status": "inconclusive",
+            "artifact": "docs/research/2026-12-02-independent-adversarial-review.md",
+            "summary": (
+                "The real-model pilot recorded zero hard identity selections, but explicit "
+                "residual clues, circular residual detection, probability-mass signal, dependent "
+                "canary trials, and missing positive controls invalidate calling it a pass."
+            ),
+        },
+        "reddit_census": {
+            "artifact": str(REDDIT_CENSUS_ARTIFACT.relative_to(ROOT)),
+            "requests_attempted": reddit.get("requests_attempted"),
+            "benchmarks": reddit.get("benchmarks"),
+            "target_state_counts": reddit.get("target_state_counts"),
+            "denominator_match_count": reddit.get("denominator_match_count"),
+        },
+        "limitations": [
+            "Frozen 2024 data are a development/sabotage corpus, not confirmatory evidence.",
+            "Multi-season odds and timestamped sentiment remain absent.",
+            ("Quote receipt times, ball clocks, playing XIs, and official reduced-over/DLS targets "
+                 "are unreliable or missing."),
+            "Trading output is simulated paper accounting only and is evaluated separately from forecast quality.",
+        ],
+        "missing_artifacts": missing_artifacts,
+    }

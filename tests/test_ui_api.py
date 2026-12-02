@@ -41,3 +41,16 @@ def test_archive_path_follows_custom_data_root(tmp_path):
     archive.parent.mkdir(parents=True)
     archive.write_text("[]")
     assert _archive_odds_path(base, 74) == archive
+
+
+
+def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
+    response = TestClient(app).get("/api/research-summary")
+    assert response.status_code == 200
+    payload = response.json()
+    assert "No predictive advantage" in payload["headline"]
+    assert payload["contamination"]["status"] == "inconclusive"
+    assert payload["predictive"]["incremental_text_brier"]["mean_difference"] > 0
+    assert payload["timing"]["strongest_reaction"]["offset"] == -1
+    assert payload["reddit_census"]["benchmarks"]["rediscovered"] == 3
+    assert payload["missing_artifacts"] == []

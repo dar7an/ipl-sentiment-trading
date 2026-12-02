@@ -4,6 +4,7 @@ import { tokens, global as g, TEAM_COLORS as C } from './theme.stylex'
 import LineChart from './LineChart'
 import JevPanel from './JevPanel'
 import DataQualityPanel from './DataQualityPanel'
+import ResearchPanel from './ResearchPanel'
 
 async function jsonResponse(response, failureLabel) {
   if (response.ok) return response.json()
@@ -19,6 +20,7 @@ async function jsonResponse(response, failureLabel) {
 
 const api = {
   matches: () => fetch('/api/matches').then(r => jsonResponse(r, 'matches failed')),
+  research: () => fetch('/api/research-summary').then(r => jsonResponse(r, 'research summary failed')),
   analyze: (match, sentiment, narrative, bankroll, trace, execution) =>
     fetch(`/api/analyze?match=${match}&sentiment=${sentiment}&narrative=${narrative}&bankroll=${bankroll}&trace=${trace}&execution=${execution}`)
       .then(r => jsonResponse(r, 'analyze failed')),
@@ -58,12 +60,14 @@ export default function App() {
   const [cursor, setCursor] = useState(1)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [research, setResearch] = useState(null)
 
   useEffect(() => {
     api.matches().then(rows => {
       setMatches(rows)
       if (rows.length && !rows.some(r => r.match_id === 74)) setMatchId(rows[0].match_id)
     }).catch(e => setError(`API unreachable — start the backend with \`ipl-ui\`. (${e})`))
+    api.research().then(setResearch).catch(() => setResearch(null))
   }, [])
 
   const run = () => {
@@ -119,6 +123,8 @@ export default function App() {
                while de-vig, Kelly sizing and settlement stay deterministic. Conservative execution is the default; instant no-added-cost fills are an explicit baseline. VADER works fully offline.</p>
           </div>
         )}
+
+        <ResearchPanel summary={research} />
 
         {result && (
           <>

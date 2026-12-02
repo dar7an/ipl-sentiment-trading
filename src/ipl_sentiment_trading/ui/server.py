@@ -24,6 +24,7 @@ from ipl_sentiment_trading.corpus.audit import audit_match
 from ipl_sentiment_trading.corpus.loader import available_match_ids, data_root, load_match
 from ipl_sentiment_trading.execution import ExecutionAssumptions, analysis_payload
 from ipl_sentiment_trading.pipeline.analyze import analyze_match
+from ipl_sentiment_trading.research.summary import research_summary
 
 ROOT = Path(__file__).resolve().parents[3]
 DIST = ROOT / "web" / "dist"
@@ -71,6 +72,11 @@ def matches() -> list[dict[str, Any]]:
 @app.get("/api/data-quality")
 def data_quality(match: int) -> dict[str, Any]:
     return _data_quality(match)
+
+
+@app.get("/api/research-summary")
+def research() -> dict[str, Any]:
+    return research_summary()
 
 
 @app.get("/api/analyze")

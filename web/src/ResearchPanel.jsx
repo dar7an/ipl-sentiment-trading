@@ -1,0 +1,81 @@
+import React from 'react'
+import * as stylex from '@stylexjs/stylex'
+import { tokens, global as g } from './theme.stylex'
+
+const fmt = (v, digits = 4) => v == null ? '—' : Number(v).toFixed(digits)
+const pct = (v, digits = 1) => v == null ? '—' : `${(v * 100).toFixed(digits)}%`
+const signed = (v, digits = 4) => v == null ? '—' : `${v >= 0 ? '+' : ''}${Number(v).toFixed(digits)}`
+
+function Row({ label, value }) {
+  return (
+    <div {...stylex.props(st.row)}>
+      <span {...stylex.props(st.rowLabel)}>{label}</span>
+      <span {...stylex.props(st.rowValue)}>{value}</span>
+    </div>
+  )
+}
+
+export default function ResearchPanel({ summary }) {
+  if (!summary) return null
+  const predictive = summary.predictive ?? {}
+  const incremental = predictive.incremental_text_brier ?? {}
+  const cricketVsMarket = predictive.cricket_market_vs_market_brier ?? {}
+  const timing = summary.timing ?? {}
+  const reaction = timing.strongest_reaction ?? {}
+  const reddit = summary.reddit_census ?? {}
+  const benchmarks = reddit.benchmarks ?? {}
+  const models = predictive.models ?? []
+  const market = models.find(row => row.label === 'Market only')
+  const cricketMarket = models.find(row => row.label === 'Cricket + market')
+  const full = models.find(row => row.label === 'Cricket + market + text')
+
+  return (
+    <div {...stylex.props(g.card)}>
+      <div {...stylex.props(g.cardTitle)}>Current research evidence — exploratory, not confirmatory</div>
+      <div {...stylex.props(st.headline)}>{summary.headline}</div>
+      <div {...stylex.props(st.grid)}>
+        <div>
+          <div {...stylex.props(st.section)}>Forecast quality</div>
+          <Row label="market Brier/log loss" value={market ? `${fmt(market.match_mean_brier)} / ${fmt(market.match_mean_log_loss)}` : '—'} />
+          <Row label="cricket+market" value={cricketMarket ? `${fmt(cricketMarket.match_mean_brier)} / ${fmt(cricketMarket.match_mean_log_loss)}` : '—'} />
+          <Row label="cricket+market+text" value={full ? `${fmt(full.match_mean_brier)} / ${fmt(full.match_mean_log_loss)}` : '—'} />
+          <Row label="incremental text ΔBrier" value={`${signed(incremental.mean_difference)} [${signed(incremental.ci_lower)}, ${signed(incremental.ci_upper)}]`} />
+          <Row label="cricket+market vs market" value={`${signed(cricketVsMarket.mean_difference)} [${signed(cricketVsMarket.ci_lower)}, ${signed(cricketVsMarket.ci_upper)}]`} />
+        </div>
+        <div>
+          <div {...stylex.props(st.section)}>Timing and contamination</div>
+          <Row label="sentiment leads?" value="not demonstrated" />
+          <Row label="strongest reaction r" value={`${signed(reaction.mean_effect)}; placebo-adj ${signed(reaction.placebo_adjusted_mean)}`} />
+          <Row label="ordering" value="boundary-contiguous; unknowable" />
+          <Row label="contamination control" value={summary.contamination?.status ?? '—'} />
+        </div>
+        <div>
+          <div {...stylex.props(st.section)}>Multi-season data coverage</div>
+          <Row label="Reddit benchmark threads" value={`${benchmarks.rediscovered ?? '—'}/6 rediscovered`} />
+          <Row label="pilot denominator" value={`${reddit.denominator_match_count ?? '—'} matches`} />
+          <Row label="not scanned" value={String(summary.reddit_census?.coverage_state_counts?.['not-scanned'] ?? '188 rows not scanned')} />
+          <Row label="odds" value="no verified all-season source" />
+          <Row label="ball clocks" value="Cricsheet quarantined" />
+        </div>
+      </div>
+      <div {...stylex.props(st.limitations)}>
+        {(summary.limitations ?? []).map(item => <span key={item} {...stylex.props(st.limitation)}>{item}</span>)}
+      </div>
+      <div {...stylex.props(st.note)}>
+        Scores are out-of-sample match-level walk-forward summaries from the compromised frozen corpus. Missing inputs are abstentions; trading economics remain simulated paper accounting and are separate from forecast quality.
+      </div>
+    </div>
+  )
+}
+
+const st = stylex.create({
+  headline: { fontSize: '13.5px', lineHeight: 1.5, color: tokens.text, marginBottom: '12px' },
+  grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' },
+  section: { fontSize: '11px', fontWeight: 700, color: tokens.textDim, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' },
+  row: { display: 'flex', justifyContent: 'space-between', gap: '12px', padding: '4px 0', borderBottom: `1px dashed ${tokens.border}` },
+  rowLabel: { color: tokens.textDim, fontSize: '12.5px' },
+  rowValue: { fontFamily: tokens.mono, fontSize: '12px', fontVariantNumeric: 'tabular-nums', textAlign: 'right' },
+  limitations: { display: 'flex', gap: '5px', flexWrap: 'wrap', marginTop: '10px' },
+  limitation: { fontSize: '11px', color: tokens.textDim, backgroundColor: tokens.bg, border: `1px solid ${tokens.border}`, borderRadius: '999px', padding: '2px 8px' },
+  note: { marginTop: '10px', fontSize: '12px', color: tokens.textFaint },
+})
