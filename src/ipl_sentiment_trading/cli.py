@@ -587,6 +587,19 @@ def build_parser() -> argparse.ArgumentParser:
     cv.add_argument("--event-window-seconds", type=int, default=180)
     cv.set_defaults(func=_cmd_construct_validity)
 
+    tac = sub.add_parser(
+        "team-attributed-construct",
+        help="Offline validation of explicit team-attributed fan-camp sentiment construct",
+    )
+    tac.add_argument("--output-dir", type=Path, default=Path("docs/research/experiments"))
+    tac.add_argument("--stem", default="2026-12-02-team-attributed-sentiment-construct")
+    tac.add_argument("--jobs", type=int, default=4)
+    tac.add_argument("--bootstrap-replicates", type=int, default=1000)
+    tac.add_argument("--min-window-comments", type=int, default=3)
+    tac.add_argument("--min-team-window-comments", type=int, default=1)
+    tac.add_argument("--event-window-seconds", type=int, default=180)
+    tac.set_defaults(func=_cmd_team_attributed_construct)
+
     phase = sub.add_parser(
         "phase-sensitivity",
         help="Offline causal phase-heterogeneity sensitivity analysis of walk-forward predictions",
@@ -1033,6 +1046,45 @@ def _cmd_construct_validity(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_team_attributed_construct(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.research.pregame_strength_experiment import refresh_artifact_index
+    from ipl_sentiment_trading.research.team_attributed_construct import (
+        TeamAttributedConstructConfig,
+        build_team_attributed_construct_report,
+        write_team_attributed_construct_reports,
+    )
+
+    config = TeamAttributedConstructConfig(
+        min_window_comments=args.min_window_comments,
+        min_team_window_comments=args.min_team_window_comments,
+        event_window_seconds=args.event_window_seconds,
+        bootstrap_replicates=args.bootstrap_replicates,
+    )
+    data_dir = args.data_dir or _data_root_from_env()
+    report = build_team_attributed_construct_report(
+        data_dir=data_dir,
+        config=config,
+        jobs=args.jobs,
+    )
+    resolved_data = resolve_corpus_data_root(data_dir)
+    report["reproducibility"] = _git_reproducibility_metadata(
+        output_dir=args.output_dir,
+        data_dir=resolved_data,
+    )
+    paths = write_team_attributed_construct_reports(report, args.output_dir, stem=args.stem)
+    refresh_artifact_index([paths["json"]], repo_root=Path(__file__).resolve().parents[2])
+    validation = report["predeclared_event_validation"]
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['json']}")
+    print(
+        f"matches={report['corpus_summary']['matches_available']} "
+        f"stored_comments={report['corpus_summary']['stored_comments']} "
+        f"passing_event_arms={len(validation['passing_hypotheses'])} "
+        f"verdict={report['verdict']['team_attributed_construct']} offline_only=True"
+    )
+    return 0
+
+
 def _cmd_phase_sensitivity(args: argparse.Namespace) -> int:
     from ipl_sentiment_trading.cricket.context import (
         CAUSAL_CRICKET_FEATURE_ASSUMPTION,
@@ -1354,7 +1406,7 @@ def main(argv: list[str] | None = None) -> None:
         and argv[0] not in {
             "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
             "walkforward", "player-xi-sensitivity", "leadlag", "construct-validity",
-            "phase-sensitivity", "phase-sensitivity-from-artifact", "execution-experiment",
+            "team-attributed-construct", "phase-sensitivity", "phase-sensitivity-from-artifact", "execution-experiment",
             "verify-artifact-index",
             "-h", "--help",
         }
