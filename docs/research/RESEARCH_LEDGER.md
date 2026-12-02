@@ -137,7 +137,7 @@ Decision: strict `< t` availability is now enforced for market snapshots and bal
 
 Reason: independent adversarial review showed that simultaneous timestamps dominated the frozen corpus and that several implementation details contradicted the written research protocol.
 
-Status: critical and high-severity findings fixed. Follow-up review also bound frozen prompts to exact model/request structures, preserved choice-option order in hashes, included sufficiency thresholds in provenance lineage, and extended result-token scanning across feature values. A latency-aware pending-order state machine remains an unresolved medium-severity execution limitation. Full disposition is in [`ADVERSARIAL_REVIEW_2026-12-02.md`](ADVERSARIAL_REVIEW_2026-12-02.md).
+Status: critical and high-severity findings fixed. Follow-up review also bound frozen prompts to exact model/request structures, preserved choice-option order in hashes, included sufficiency thresholds in provenance lineage, and extended result-token scanning across feature values. Latency-delayed simulated fills now use a pending-order state machine rather than immediate accounting; activation remains quantized to replay boundaries and cannot prove intra-interval executability. Full disposition is in [`ADVERSARIAL_REVIEW_2026-12-02.md`](ADVERSARIAL_REVIEW_2026-12-02.md).
 
 ### 2026-12-02 — Quarantine impossible negative-duration intervals
 
