@@ -39,20 +39,9 @@ On the 2024 final (KKR vs SRH), the crowd leaned hard toward KKR — but the mar
 
 ![A fan comment gets read by Jev, 30 comments lean KKR, the market says 82% while the crowd implies ~88% — a +5.9% gap — but the gate asks "is it genuine?" and answers 0.40: no.](docs/img/one-decision.svg)
 
-That's the point of the gate: before any pretend bet, Jev is asked one last question — *"is this edge genuine?"* — and anything under 50% sure gets rejected. (If Jev gives no clear answer, nothing is vetoed — the bet goes through.) On this match it said **no all three times**, and it was right: KKR won big, and the flat book lost nothing.
+That's the point of the optional gate: before any pretend bet, Jev is asked one last question — *"is this edge genuine?"* — and anything under 50% sure gets rejected. (If Jev gives no clear answer, nothing is vetoed — the bet goes through.) The gate is now off by default because it is an intervention being tested, not part of the base measurement.
 
-## What actually happened on the final
-
-| Measured, not guessed | Value |
-|---|---|
-| Jev calls | 82 |
-| Typed answers | 3,648 |
-| Total cost | about **$0.40** |
-| Speed per call | ~100 ms |
-| Bets taken | **0** (all 3 proposals vetoed) |
-| Commentary written | 30 of 38 intervals |
-
-*Jev is slightly nondeterministic — re-running the same match can move small numbers a little.*
+The older final-match example was a specific gate-on exploratory run, not a current benchmark. Current reproducible offline results belong in versioned experiment reports rather than in this README, because data-integrity fixes can change them.
 
 ## What it looks like
 
@@ -86,8 +75,8 @@ runs the app. Set `NLTK_DATA` to an existing private directory if the default
 user data directory is unsuitable; do not use a shared writable directory.
 For a replay without API calls, unset `TYPESAFE_API_KEY`, `JEV_API_KEY`,
 `GEMINI_API_KEY`, and `GOOGLE_API_KEY`, and set `PYTHON_DOTENV_DISABLED=1` so a
-local `.env` cannot restore them. VADER mode can still call the Jev trade gate
-when a key is present.
+local `.env` cannot restore them. VADER mode does not call the Jev trade gate unless `--trade-gate` is explicitly enabled
+and a key is present.
 
 After pulling dependency updates, run `.venv/bin/pip install -e ".[dev]"`
 again and rebuild with `npm ci && npm run build` in `web/`. The package requires

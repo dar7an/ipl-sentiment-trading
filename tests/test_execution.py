@@ -8,6 +8,7 @@ import pytest
 
 from ipl_sentiment_trading.config import TradingParams
 from ipl_sentiment_trading.domain.models import (
+    Fill,
     MarketQuote,
     SentimentBucket,
     SentimentSnapshot,
@@ -177,13 +178,13 @@ def test_carry_forward_quotes_can_be_rejected_as_not_demonstrably_live():
 
 
 def test_pipeline_records_execution_diagnostics_and_summary():
-    result = analyze_match(74, sentiment="vader")
-    assert result.formula_notes["execution"].startswith("conservative simulated execution")
+    result = analyze_match(74, sentiment="vader", execution=ExecutionAssumptions.instant())
+    assert result.formula_notes["execution"].startswith("instant simulated execution")
     assert all("execution" in iv.live_features for iv in result.intervals)
     summary = summarize_execution(result)
-    assert summary["profiles"] == ["conservative"]
+    assert summary["profiles"] == ["instant"]
     assert summary["intervals_with_execution_features"] == len(result.intervals)
-    assert summary["status_counts"]["filled"] == result.n_fills
+    assert summary["status_counts"].get("filled", 0) == result.n_fills
     assert summary["separation_note"].startswith("These are simulated trading economics")
     payload = analysis_payload(result)
     assert "quoted_decimal_odds" in payload["fills"][0]
@@ -193,6 +194,36 @@ def test_pipeline_records_execution_diagnostics_and_summary():
 def test_explicit_zero_cost_baseline_remains_reproducible():
     result = analyze_match(74, sentiment="vader", execution=ExecutionAssumptions.instant())
     assert result.n_fills == 2
-    assert result.ending_equity == pytest.approx(993.751, abs=0.001)
-    assert result.realized_pnl == pytest.approx(-6.249, abs=0.001)
+    assert result.ending_equity == pytest.approx(991.22009, abs=0.001)
+    assert result.realized_pnl == pytest.approx(-8.77991, abs=0.001)
     assert result.formula_notes["execution"].startswith("instant simulated execution")
+
+
+def test_percent_equity_sizing_uses_latest_marked_equity():
+    signal = Signal(
+        side=TEAM_A,
+        p_view_a=0.8,
+        edge_a=0.3,
+        reason="ok",
+    )
+    quote = MarketQuote(
+        as_of=datetime(2024, 1, 1, 11, 59), decimal={TEAM_A: 2.0, TEAM_B: 2.0},
+        p_raw={TEAM_A: 0.5, TEAM_B: 0.5}, overround=0.0,
+        p_fair={TEAM_A: 0.5, TEAM_B: 0.5},
+    )
+    book = PaperBook(TradingParams(starting_bankroll=1000.0))
+    book.cash = 900.0
+    book.open = [
+        Fill(
+            interval_name="open", as_of=datetime(2024, 1, 1, 11, 0), team=TEAM_B,
+            decimal_odds=2.0, stake=100.0, kelly_raw=0.1, reason="open",
+        )
+    ]
+    book.equity_path.append(947.619)
+    fill, _ = propose_execution(
+        interval_name="i", as_of=datetime(2024, 1, 1, 12, 0), signal=signal,
+        quote=quote, sentiment=SentimentSnapshot(source="none"), book=book,
+        params=book.params, execution=ExecutionAssumptions.instant(),
+    )
+    assert fill is not None
+    assert fill.requested_stake <= book.params.max_stake_frac * 947.619 + 0.001

@@ -8,19 +8,21 @@ from ipl_sentiment_trading.domain.models import RawBall
 
 
 def innings_segments(balls: Iterable[RawBall]) -> list[list[RawBall]]:
-    """Split the frozen feed into batting-team segments in file order."""
-    segments: list[list[RawBall]] = []
-    current: list[RawBall] = []
-    previous_team = None
-    for ball in balls:
-        if current and ball.name != previous_team:
-            segments.append(current)
-            current = []
-        current.append(ball)
-        previous_team = ball.name
-    if current:
-        segments.append(current)
-    return segments
+    """Group deliveries by batting team in first-appearance innings order.
+
+    IPL innings are team-level phases. A late correction row can be appended
+    after the innings break even though it belongs to the earlier innings, so
+    contiguous file runs are not sufficient evidence of innings membership.
+    """
+    rows = list(balls)
+    team_order: list[str] = []
+    for ball in rows:
+        if ball.name not in team_order:
+            team_order.append(ball.name)
+    return [
+        [ball for ball in rows if ball.name == team]
+        for team in team_order
+    ]
 
 
 def canonical_ball_order(balls: Iterable[RawBall]) -> list[RawBall]:

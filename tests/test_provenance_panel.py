@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from ipl_sentiment_trading.provenance.manifests import SOURCE_MANIFESTS
 from ipl_sentiment_trading.provenance.panel import (
+    CORE_FACETS,
     ExpectedMatch,
     build_season_panel,
     coverage_report_markdown,
@@ -171,6 +172,7 @@ def test_panel_leaves_missing_values_absent_and_counts_explicit_denominator():
         expected_matches=expected,
         observations=observations,
         quarantine_decisions=decisions,
+        core_sufficiency=dict.fromkeys(CORE_FACETS, 1),
         built_at=BUILT_AT,
     )
 
@@ -178,6 +180,7 @@ def test_panel_leaves_missing_values_absent_and_counts_explicit_denominator():
     m1 = panel.matches[0]
     m2 = panel.matches[1]
     assert m1.core_ready is True
+    assert m1.has_any_core_evidence is True
     assert m1.weighted_sentiment_ready is False
     assert m1.facets[ObservationFacet.SENTIMENT_SCORE].state is CoverageState.QUARANTINED_ONLY
     assert m2.core_ready is False
@@ -271,3 +274,21 @@ def test_payload_hash_is_computed_and_retrieval_time_inherited():
     obs = observation("hash-check", "m1", (ObservationFacet.MARKET_ODDS,))
     assert len(obs.payload_sha256) == 64
     assert obs.temporal.retrieval_time == RETRIEVED_AT
+
+
+def test_core_ready_is_not_claimed_without_explicit_sufficiency_thresholds():
+    expected = [ExpectedMatch(season=2099, match_key="m1")]
+    observations = [
+        observation("cricket-m1", "m1", (ObservationFacet.CRICKET_STRUCTURE, ObservationFacet.BALL_BY_BALL)),
+        observation("odds-m1", "m1", (ObservationFacet.MARKET_ODDS,)),
+        observation("comment-m1", "m1", (ObservationFacet.SENTIMENT_TEXT,)),
+    ]
+    panel = build_season_panel(
+        season=2099,
+        expected_matches=expected,
+        observations=observations,
+        built_at=BUILT_AT,
+    )
+    match = panel.matches[0]
+    assert match.has_any_core_evidence is True
+    assert match.core_ready is False

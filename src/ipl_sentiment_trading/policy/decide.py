@@ -194,7 +194,7 @@ def propose_execution(
             notes=["The post-cost edge is positive but below the configured uncertainty buffer."],
         )
 
-    equity = book.cash + book.exposure
+    equity = book.equity_path[-1] if book.equity_path else book.cash + book.exposure
     requested_stake = round(
         min(
             params.kelly_fraction * f_star * equity,

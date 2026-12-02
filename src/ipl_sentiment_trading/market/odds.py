@@ -47,8 +47,13 @@ def latest_snapshot_as_of(
     snapshots: list[OddsSnapshot],
     as_of: datetime,
 ) -> OddsSnapshot | None:
-    """Last snapshot with last_update <= as_of. Not snapshots[0]."""
-    eligible = [s for s in snapshots if s.last_update <= as_of]
+    """Last snapshot strictly before the decision time.
+
+    Equality is not enough to establish availability at a same-resolution
+    decision boundary, so simultaneous prints are admitted only at a later
+    boundary.
+    """
+    eligible = [s for s in snapshots if s.last_update < as_of]
     if not eligible:
         return None
     return max(eligible, key=lambda s: (s.last_update, s.source_index))

@@ -33,6 +33,7 @@ def test_implied_and_devig():
 def test_as_of_selects_last_prior_snapshot():
     snaps = [_snap(10, 2.0, 2.0, 0), _snap(20, 1.8, 2.2, 1), _snap(30, 1.5, 3.0, 2)]
     assert latest_snapshot_as_of(snaps, datetime(2024, 5, 26, 19, 25, 0)).source_index == 1
+    assert latest_snapshot_as_of(snaps, datetime(2024, 5, 26, 19, 25, 1)).source_index == 1
     assert latest_snapshot_as_of(snaps, datetime(2024, 5, 26, 19, 5, 0)) is None
 
 

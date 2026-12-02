@@ -152,7 +152,7 @@ def analyze_match(
                 break
             if latest_ball_update is None or updated > latest_ball_update:
                 latest_ball_update = updated
-            if latest_ball_update > end:
+            if latest_ball_update >= end:
                 break
             feed.append(balls[cursor])
             cursor += 1

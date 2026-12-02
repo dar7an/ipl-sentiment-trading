@@ -115,10 +115,19 @@ def experiment_markdown(result: ExperimentResult) -> str:
     if not result.comparisons:
         lines.append("| — | — | 0 | 0 | NA | NA | NA | NA | No paired comparison was possible |")
     for comparison in result.comparisons:
-        ci = f"[{comparison.ci_lower:.4f}, {comparison.ci_upper:.4f}]"
+        ci = (
+            "not estimable"
+            if comparison.ci_lower is None or comparison.ci_upper is None
+            else f"[{comparison.ci_lower:.4f}, {comparison.ci_upper:.4f}]"
+        )
         holm = "NA" if comparison.p_value_holm is None else f"{comparison.p_value_holm:.4f}"
         adjusted_p = comparison.p_value_holm if comparison.p_value_holm is not None else comparison.p_value
-        if comparison.ci_lower <= 0 <= comparison.ci_upper or adjusted_p >= 0.05:
+        if (
+            comparison.ci_lower is None
+            or comparison.ci_upper is None
+            or comparison.ci_lower <= 0 <= comparison.ci_upper
+            or adjusted_p >= 0.05
+        ):
             interpretation = "No statistically defensible difference"
         elif comparison.mean_difference > 0:
             interpretation = "Candidate worse than reference"

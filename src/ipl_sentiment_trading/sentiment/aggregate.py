@@ -41,7 +41,7 @@ def _bucket(
             continue
         p_team = v.team_probs.get(team_key, 0.0)
         if team_key != "match":
-            if p_team <= 0.0 or v.team != team_key:
+            if p_team <= 0.0:
                 continue
             if p_team >= _ATTR_CUT:
                 volume += 1

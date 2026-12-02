@@ -90,8 +90,8 @@ class PairedComparison(BaseModel):
     n_matches: int
     n_interval_pairs: int
     mean_difference: float
-    ci_lower: float
-    ci_upper: float
+    ci_lower: float | None
+    ci_upper: float | None
     confidence_level: float
     bootstrap_replicates: int
     p_value: float
@@ -287,7 +287,7 @@ def paired_comparison(
     estimate = mean(cluster_values)
     rng = random.Random(seed)
     if len(cluster_values) == 1:
-        ci_lower = ci_upper = estimate
+        ci_lower = ci_upper = None
     else:
         bootstrapped = []
         for _ in range(bootstrap_replicates):

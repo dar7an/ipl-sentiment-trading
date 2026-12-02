@@ -84,8 +84,10 @@ class MatchCoverage(ProvenanceModel):
     match_key: str
     facets: dict[ObservationFacet, FacetCoverage]
     core_ready: bool
+    has_any_core_evidence: bool
     weighted_sentiment_ready: bool
     blocking_facets: tuple[ObservationFacet, ...] = ()
+    insufficient_core_facets: tuple[ObservationFacet, ...] = ()
     quarantined_facets: tuple[ObservationFacet, ...] = ()
 
 
@@ -178,6 +180,7 @@ def build_season_panel(
     observations: tuple[RawObservation, ...] | list[RawObservation],
     quarantine_decisions: tuple[QuarantineDecision, ...] | list[QuarantineDecision] = (),
     missingness_records: tuple[MissingnessRecord, ...] | list[MissingnessRecord] = (),
+    core_sufficiency: dict[ObservationFacet, int] | None = None,
     built_at: datetime,
 ) -> SeasonPanel:
     """Build per-match coverage without filling or inferring missing values."""
@@ -191,6 +194,15 @@ def build_season_panel(
     if any(obs.season != season for obs in observations):
         raise ValueError("all observations must belong to the requested season")
 
+    if core_sufficiency is not None:
+        missing_threshold_facets = tuple(facet for facet in CORE_FACETS if facet not in core_sufficiency)
+        if missing_threshold_facets:
+            raise ValueError(
+                "core sufficiency requires explicit thresholds for every core facet: "
+                + ",".join(facet.value for facet in missing_threshold_facets)
+            )
+        if any(count <= 0 for count in core_sufficiency.values()):
+            raise ValueError("core sufficiency thresholds must be positive observation counts")
     quarantine_index = _active_quarantine_index(quarantine_decisions)
     observations_by_match: dict[str, list[RawObservation]] = {key: [] for key in keys}
     out_of_denominator: list[str] = []
@@ -255,12 +267,22 @@ def build_season_panel(
         quarantined_facets = tuple(
             facet for facet in ALL_FACETS if facet_rows[facet].state is CoverageState.QUARANTINED_ONLY
         )
+        insufficient = ()
+        if core_sufficiency is not None:
+            insufficient = tuple(
+                facet
+                for facet in CORE_FACETS
+                if len(facet_rows[facet].eligible_observation_ids) < core_sufficiency[facet]
+            )
+        core_ready = core_sufficiency is not None and not blocking and not insufficient
         match_coverages.append(
             MatchCoverage(
                 season=season,
                 match_key=expected.match_key,
                 facets=facet_rows,
-                core_ready=not blocking,
+                core_ready=core_ready,
+                has_any_core_evidence=not blocking,
+                insufficient_core_facets=insufficient,
                 weighted_sentiment_ready=(
                     facet_rows[ObservationFacet.SENTIMENT_SCORE].state is CoverageState.OBSERVED
                 ),

@@ -266,7 +266,7 @@ export default function App() {
                   </tbody>
                 </table>
               </div>
-              <div {...stylex.props(st.dim)}>{result.formula_notes?.execution} Final interval settles on frozen winner {result.winner ? `(${result.winner})` : ''} — never visible to live features.</div>
+              <div {...stylex.props(st.dim)}>{result.formula_notes?.execution} {cursor >= ivs.length ? `Final interval settles on frozen winner ${result.winner ? `(${result.winner})` : ''}` : 'Settlement winner hidden until the final replay position'} — never visible to live features.</div>
             </div>
           </>
         )}
