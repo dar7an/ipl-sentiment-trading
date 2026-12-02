@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[3]
 WALKFORWARD_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json"
 LEADLAG_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-leadlag-placebo-vader.json"
 REDDIT_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-pilot/reddit-thread-census-summary.json"
+REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
+    ROOT / "docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json"
+)
 
 
 def _load_json(path: Path) -> dict[str, Any] | None:
@@ -71,6 +74,7 @@ def research_summary() -> dict[str, Any]:
     walkforward = _load_json(WALKFORWARD_ARTIFACT) or {}
     leadlag = _load_json(LEADLAG_ARTIFACT) or {}
     reddit = _load_json(REDDIT_CENSUS_ARTIFACT) or {}
+    reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
     comparisons = walkforward.get("comparisons", [])
     models = [_model_row(row) for row in walkforward.get("models", [])]
     strongest_reaction = next(
@@ -89,6 +93,7 @@ def research_summary() -> dict[str, Any]:
             (WALKFORWARD_ARTIFACT, walkforward),
             (LEADLAG_ARTIFACT, leadlag),
             (REDDIT_CENSUS_ARTIFACT, reddit),
+            (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
         )
         if not payload
     ]
@@ -145,6 +150,13 @@ def research_summary() -> dict[str, Any]:
             "target_state_counts": reddit.get("target_state_counts"),
             "coverage_state_counts": reddit.get("coverage_state_counts"),
             "denominator_match_count": reddit.get("denominator_match_count"),
+        },
+        "reddit_all_season_census": {
+            "artifact": str(REDDIT_ALL_SEASON_CENSUS_ARTIFACT.relative_to(ROOT)),
+            "requests_attempted": reddit_all.get("requests_attempted"),
+            "benchmarks": reddit_all.get("benchmarks"),
+            "coverage_state_counts": reddit_all.get("coverage_state_counts"),
+            "denominator_match_count": reddit_all.get("denominator_match_count"),
         },
         "limitations": [
             "Frozen 2024 data are a development/sabotage corpus, not confirmatory evidence.",

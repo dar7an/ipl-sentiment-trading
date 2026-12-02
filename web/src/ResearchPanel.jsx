@@ -23,7 +23,8 @@ export default function ResearchPanel({ summary }) {
   const timing = summary.timing ?? {}
   const reaction = timing.strongest_reaction ?? {}
   const reddit = summary.reddit_census ?? {}
-  const benchmarks = reddit.benchmarks ?? {}
+  const redditAll = summary.reddit_all_season_census ?? {}
+  const benchmarks = redditAll.benchmarks ?? reddit.benchmarks ?? {}
   const models = predictive.models ?? []
   const market = models.find(row => row.label === 'Market only')
   const cricketMarket = models.find(row => row.label === 'Cricket + market')
@@ -51,9 +52,9 @@ export default function ResearchPanel({ summary }) {
         </div>
         <div>
           <div {...stylex.props(st.section)}>Multi-season data coverage</div>
-          <Row label="Reddit benchmark threads" value={`${benchmarks.rediscovered ?? '—'}/6 rediscovered`} />
-          <Row label="pilot denominator" value={`${reddit.denominator_match_count ?? '—'} matches`} />
-          <Row label="not scanned" value={String(summary.reddit_census?.coverage_state_counts?.['not-scanned'] ?? '188 rows not scanned')} />
+          <Row label="Reddit benchmark threads" value={`${benchmarks.rediscovered ?? '—'}/${benchmarks.rows ?? 6} opening/final rediscovered`} />
+          <Row label="pilot denominator" value={`${redditAll.denominator_match_count ?? reddit.denominator_match_count ?? '—'} matches`} />
+          <Row label="not scanned" value={String(redditAll.coverage_state_counts?.['not-scanned'] ?? summary.reddit_census?.coverage_state_counts?.['not-scanned'] ?? 'not scanned')} />
           <Row label="odds" value="no verified all-season source" />
           <Row label="ball clocks" value="Cricsheet quarantined" />
         </div>
