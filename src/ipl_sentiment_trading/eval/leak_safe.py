@@ -200,6 +200,31 @@ def evaluation_match_from_analysis(result: AnalysisResult) -> EvaluationMatch:
     )
 
 
+def censor_intervals_at_or_after(
+    match: EvaluationMatch,
+    cutoff_time: datetime,
+    *,
+    reason: str,
+) -> EvaluationMatch:
+    """Remove prediction occasions at or after a terminal-event cutoff.
+
+    This is sample construction, not a feature transformation: a forecast made
+    after the target match has already ended is not a prediction. The cutoff is
+    therefore applied to whole interval rows before scoring. The reason and row
+    count are preserved in ``source_notes`` so the exclusion remains auditable.
+    """
+
+    kept = [iv for iv in match.intervals if iv.end_time < cutoff_time]
+    removed = len(match.intervals) - len(kept)
+    note = f"{reason}: censored {removed} terminal interval(s)"
+    return match.model_copy(
+        update={
+            "intervals": kept,
+            "source_notes": [*match.source_notes, note],
+        }
+    )
+
+
 def assert_match_disjoint(*groups: tuple[EvaluationMatch, ...]) -> None:
     """Fail if the same match appears in more than one split group."""
 

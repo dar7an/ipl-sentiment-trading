@@ -22,6 +22,7 @@ from ipl_sentiment_trading.eval.experiment import (
 from ipl_sentiment_trading.eval.leak_safe import (
     EvaluationInterval,
     EvaluationMatch,
+    censor_intervals_at_or_after,
     chronological_match_split,
     validate_leak_safe_matches,
     walk_forward_splits,
@@ -112,6 +113,14 @@ def tiny_match(
 
 def tiny_matches(n: int = 8) -> list[EvaluationMatch]:
     return [tiny_match(index + 1, index % 2) for index in range(n)]
+
+
+def test_terminal_prediction_occasions_are_censored_explicitly():
+    match = tiny_match(1, 1)
+    cutoff = match.intervals[-1].end_time
+    censored = censor_intervals_at_or_after(match, cutoff, reason="test terminal cutoff")
+    assert len(censored.intervals) == len(match.intervals) - 1
+    assert "censored 1 terminal interval" in censored.source_notes[-1]
 
 
 def test_chronological_split_keeps_whole_matches_together():
