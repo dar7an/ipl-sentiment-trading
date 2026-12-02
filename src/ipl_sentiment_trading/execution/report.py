@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Mapping
 from statistics import mean, median
 from typing import Any
 
@@ -22,6 +23,47 @@ def _order_key(outcome: dict[str, Any]) -> str:
         str(outcome.get(part, ""))
         for part in ("interval_name", "decision_time", "team")
     )
+
+
+def order_level_metrics(
+    *,
+    proposal_count: int,
+    final_disposition_count: int,
+    filled_order_count: int,
+    status_counts: Mapping[str, int],
+) -> dict[str, Any]:
+    """Order-level rates with one explicit denominator across execution profiles.
+
+    The denominator is every signal-generated order proposal, including no-fill
+    outcomes rejected before stake sizing. This avoids the endogenous requested-
+    stake denominator while leaving `not_proposed` intervals outside order
+    accounting.
+    """
+
+    def rate(count: int) -> float | None:
+        return count / proposal_count if proposal_count else None
+
+    def metric(count: int, statuses: list[str]) -> dict[str, Any]:
+        return {
+            "numerator_count": count,
+            "rate": rate(count),
+            "numerator_statuses": statuses,
+        }
+
+    return {
+        "denominator": "order_proposals",
+        "denominator_count": proposal_count,
+        "denominator_definition": (
+            "All signal-generated order proposals, including no-fill outcomes rejected before "
+            "stake sizing; intervals without a proposal (`not_proposed`) are excluded."
+        ),
+        "final_disposition_count": final_disposition_count,
+        "status_partition_covers_denominator": final_disposition_count == proposal_count,
+        "fill_participation": metric(filled_order_count, ["filled", "partially_filled"]),
+        "no_fill": metric(int(status_counts.get("no_fill", 0)), ["no_fill"]),
+        "cancellation": metric(int(status_counts.get("cancelled", 0)), ["cancelled"]),
+        "expiration": metric(int(status_counts.get("expired", 0)), ["expired"]),
+    }
 
 
 def analysis_payload(result: AnalysisResult) -> dict[str, Any]:
@@ -115,6 +157,12 @@ def summarize_execution(result: AnalysisResult) -> dict[str, Any]:
     profiles = sorted(
         {str(o.get("assumptions_profile")) for o in proposal_rows if o.get("assumptions_profile")}
     )
+    order_metrics = order_level_metrics(
+        proposal_count=len(proposed),
+        final_disposition_count=len(final_order_rows),
+        filled_order_count=len(filled_order_rows),
+        status_counts=status_counts,
+    )
     return {
         "profiles": profiles,
         "intervals_with_execution_features": len(proposal_rows),
@@ -124,6 +172,7 @@ def summarize_execution(result: AnalysisResult) -> dict[str, Any]:
         "non_fill_reasons": dict(sorted(non_fill_reason_counts.items())),
         "proposals": len(proposed),
         "filled_order_count": len(filled_order_rows),
+        "order_level_rates": order_metrics,
         "non_fill_order_count": sum(
             count
             for status, count in status_counts.items()
@@ -133,6 +182,12 @@ def summarize_execution(result: AnalysisResult) -> dict[str, Any]:
         "filled_stake_total": round(filled, 4),
         "unfilled_stake_total": round(unfilled, 4),
         "fill_rate_by_requested_stake": round(filled / requested, 4) if requested else None,
+        "fill_rate_by_requested_stake_scope": (
+            "Conditional stake-weighted ratio over requested stake from proposals that reached "
+            "stake sizing under the profile's upstream quote/edge/account gates; upstream no-fills "
+            "rejected before sizing carry zero requested stake, so this is not a cross-profile "
+            "order-participation metric."
+        ),
         "capacity_reduced_order_count": len(capacity_reduced_rows),
         "capacity_reduced_unfilled_stake_total": round(
             sum(float(o.get("unfilled_stake") or 0.0) for o in capacity_reduced_rows), 4

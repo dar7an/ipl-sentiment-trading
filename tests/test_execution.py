@@ -520,6 +520,35 @@ def test_pipeline_records_execution_diagnostics_and_summary():
     assert "execution_status" in payload["fills"][0]
 
 
+def test_order_level_rates_count_pre_sizing_no_fills_in_common_denominator():
+    result = analyze_match(74, sentiment="vader", execution=ExecutionAssumptions.conservative())
+
+    summary = summarize_execution(result)
+
+    assert summary["proposals"] == 3
+    assert summary["status_counts"] == {"no_fill": 3, "not_proposed": 35}
+    assert summary["no_fill_reasons"] == {"stale-or-suspended-quote": 3}
+    assert summary["requested_stake_total"] == 0
+    assert summary["fill_rate_by_requested_stake"] is None
+    assert "not a cross-profile order-participation metric" in summary[
+        "fill_rate_by_requested_stake_scope"
+    ]
+    rates = summary["order_level_rates"]
+    assert rates["denominator"] == "order_proposals"
+    assert rates["denominator_count"] == 3
+    assert rates["final_disposition_count"] == 3
+    assert rates["status_partition_covers_denominator"] is True
+    assert "rejected before stake sizing" in rates["denominator_definition"]
+    assert rates["fill_participation"]["numerator_count"] == 0
+    assert rates["fill_participation"]["rate"] == 0.0
+    assert rates["no_fill"]["numerator_count"] == 3
+    assert rates["no_fill"]["rate"] == 1.0
+    assert rates["cancellation"]["numerator_count"] == 0
+    assert rates["cancellation"]["rate"] == 0.0
+    assert rates["expiration"]["numerator_count"] == 0
+    assert rates["expiration"]["rate"] == 0.0
+
+
 def test_explicit_zero_cost_baseline_remains_reproducible():
     result = analyze_match(74, sentiment="vader", execution=ExecutionAssumptions.instant())
     assert result.n_fills == 2

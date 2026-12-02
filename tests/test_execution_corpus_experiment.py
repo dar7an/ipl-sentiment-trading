@@ -193,6 +193,13 @@ def test_aggregate_profile_uses_requested_stake_weighted_fill_ratio_and_dispersi
     assert aggregate["execution"]["requested_stake_total"] == pytest.approx(110.0)
     assert aggregate["execution"]["filled_stake_total"] == pytest.approx(51.0)
     assert aggregate["execution"]["fill_rate_by_requested_stake"] == pytest.approx(51.0 / 110.0)
+    rates = aggregate["execution"]["order_level_rates"]
+    assert rates["denominator_count"] == 4
+    assert rates["final_disposition_count"] == 4
+    assert rates["status_partition_covers_denominator"] is True
+    assert rates["fill_participation"]["numerator_count"] == 4
+    assert rates["fill_participation"]["rate"] == 1.0
+    assert rates["no_fill"]["rate"] == 0.0
     assert aggregate["per_match_realized_pnl"]["median"] == pytest.approx(-2.5)
     assert aggregate["per_match_realized_pnl"]["min"] == pytest.approx(-10.0)
     assert aggregate["profitable_matches"] == 1
@@ -211,6 +218,15 @@ def test_aggregate_profile_preserves_non_fill_reasons_and_friction_diagnostics()
     assert aggregate["execution"]["capacity_reduced_unfilled_stake_total"] == pytest.approx(60.0)
     assert aggregate["execution"]["price_cost_bps_values"] == [100.0]
     assert aggregate["execution"]["effective_quote_age_seconds_mean"] == pytest.approx(35.0)
+    rates = aggregate["execution"]["order_level_rates"]
+    assert rates["denominator_count"] == 4
+    assert rates["fill_participation"]["numerator_count"] == 1
+    assert rates["fill_participation"]["rate"] == pytest.approx(0.25)
+    assert rates["no_fill"]["numerator_count"] == 2
+    assert rates["no_fill"]["rate"] == pytest.approx(0.5)
+    assert rates["cancellation"]["numerator_count"] == 1
+    assert rates["cancellation"]["rate"] == pytest.approx(0.25)
+    assert rates["expiration"]["numerator_count"] == 0
 
 
 def test_paired_comparison_is_match_clustered_and_deterministic():
@@ -253,7 +269,7 @@ def build_synthetic_artifact() -> dict:
 def test_build_artifact_separates_economics_from_prediction_and_preserves_nulls():
     artifact = build_synthetic_artifact()
 
-    assert artifact["schema"] == "simulated-execution-corpus/v1"
+    assert artifact["schema"] == "simulated-execution-corpus/v2"
     assert artifact["configuration"]["offline_only"] is True
     assert artifact["configuration"]["trade_gate"] is False
     assert "not executable truth" in artifact["configuration"]["instant_label"]
@@ -262,6 +278,8 @@ def test_build_artifact_separates_economics_from_prediction_and_preserves_nulls(
     assert any("predictive edge" in row for row in artifact["limitations"])
     assert any("last_update" in row for row in artifact["limitations"])
     assert artifact["errors"] == []
+    assert not any("did not fully fill requested stake" in row for row in artifact["negative_results"])
+    assert any("not comparable as cross-profile participation" in row for row in artifact["warnings"])
     assert len(artifact["per_match"]) == 2
     assert artifact["per_match"][0]["delta_conservative_minus_instant"]["realized_pnl"] == pytest.approx(8.0)
 
@@ -271,7 +289,14 @@ def test_markdown_report_labels_instant_as_reference_and_reports_required_econom
 
     assert "not executable truth" in markdown
     assert "separate from forecast quality" in markdown
-    assert "Fill ratio by requested stake" in markdown
+    assert "Conditional fill ratio by requested stake" in markdown
+    assert "not valid cross-profile participation evidence" in markdown
+    assert "Order-level outcomes on a common proposal denominator" in markdown
+    assert "Fill participation" in markdown
+    assert "No-fill orders" in markdown
+    assert "4/4 (100.0%)" in markdown
+    assert "1/4 (25.0%)" in markdown
+    assert "2/4 (50.0%)" in markdown
     assert "Cancellations" in markdown
     assert "Expirations" in markdown
     assert "Hit rate" in markdown
