@@ -92,7 +92,9 @@ def test_manifest_freezes_exact_prompt_and_response_for_offline_replay(tmp_path)
     assert len(record["prompt_sha256"]) == 64
     assert len(record["response_sha256"]) == 64
 
-    replay = FrozenReplayDecide(responses_path, requested_model="jev-test", arm_name="baseline")
+    replay = FrozenReplayDecide(
+        responses_path, requested_model="jev-test", arm_name="baseline", manifest_path=manifest_path
+    )
     assert replay(state, questions).answers["edge_is_real"].noul == 0.73
     with pytest.raises(KeyError, match="No frozen response"):
         replay(state + " edited", questions)
@@ -118,6 +120,7 @@ def test_freezing_rejects_prompts_not_in_preregistered_arm(tmp_path):
     )
     with pytest.raises(ValueError, match="Prompt hash mismatch"):
         freezing("edited after freezing", questions)
+    assert not freezing.inner.calls
 
 
 def test_tampered_manifest_fails_integrity_verification(tmp_path):
@@ -166,8 +169,15 @@ def test_replicates_are_indexed_and_replay_stays_strict(tmp_path):
     freezing(state, questions)
     freezing(state, questions)
     assert [row["replicate_index"] for row in load_response_records(responses_path)] == [0, 1]
-    with pytest.raises(ValueError, match="Duplicate frozen response"):
-        FrozenReplayDecide(responses_path, requested_model="jev-test", arm_name="baseline")
+    replay0 = FrozenReplayDecide(
+        responses_path, requested_model="jev-test", arm_name="baseline", manifest_path=manifest_path
+    )
+    replay1 = FrozenReplayDecide(
+        responses_path, requested_model="jev-test", arm_name="baseline", manifest_path=manifest_path,
+        replicate_index=1,
+    )
+    assert replay0(state, questions).answers["edge_is_real"].noul == 0.73
+    assert replay1(state, questions).answers["edge_is_real"].noul == 0.73
 
 
 def test_tampered_frozen_response_fails_replay_integrity(tmp_path):
@@ -194,7 +204,9 @@ def test_tampered_frozen_response_fails_replay_integrity(tmp_path):
     rows[0]["response"]["answers"]["edge_is_real"]["noul"] = 0.99
     responses_path.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="integrity verification"):
-        FrozenReplayDecide(responses_path, requested_model="jev-test", arm_name="baseline")
+        FrozenReplayDecide(
+        responses_path, requested_model="jev-test", arm_name="baseline", manifest_path=manifest_path
+    )
 
 
 def test_provider_metadata_from_injected_decide_is_explicitly_non_secret():

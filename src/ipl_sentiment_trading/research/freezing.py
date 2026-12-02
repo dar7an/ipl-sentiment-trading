@@ -214,7 +214,16 @@ class FreezingDecide:
         self.requested_model = requested_model
         self.provider = provider or metadata_from_decide(inner)
 
+    def validate_prompt(self, state: str, questions: dict[str, Question]) -> None:
+        manifest = load_manifest(self.manifest_path)
+        if not verify_manifest(manifest):
+            raise ValueError(f"Frozen manifest failed integrity verification: {self.manifest_path}")
+        arm = manifest_arm(manifest, self.arm_name)
+        if prompt_hash(self.requested_model, state, questions) != arm.get("prompt_sha256"):
+            raise ValueError(f"Prompt hash mismatch for frozen arm {self.arm_name!r}")
+
     def __call__(self, state: str, questions: dict[str, Question]) -> DecideResult:
+        self.validate_prompt(state, questions)
         result = self.inner(state, questions)
         append_frozen_response(
             self.responses_path,
@@ -238,19 +247,35 @@ class FrozenReplayDecide:
         *,
         requested_model: str,
         arm_name: str | None = None,
+        manifest_path: str | Path | None = None,
+        expected_manifest_sha256: str | None = None,
+        replicate_index: int = 0,
     ) -> None:
+        if manifest_path is None and expected_manifest_sha256 is None:
+            raise ValueError("Frozen replay requires a manifest path or externally anchored manifest hash")
+        expected_hash = expected_manifest_sha256
+        if manifest_path is not None:
+            manifest = load_manifest(manifest_path)
+            if not verify_manifest(manifest):
+                raise ValueError("Frozen replay manifest failed integrity verification")
+            expected_hash = manifest.get("manifest_sha256", "")
         self.records = load_response_records(responses_path)
         self.requested_model = requested_model
         self.arm_name = arm_name
+        self.replicate_index = replicate_index
         self._by_prompt: dict[str, DecideResult] = {}
         for record in self.records:
             if arm_name is not None and record.get("arm_name") != arm_name:
                 continue
+            if record.get("replicate_index") != replicate_index:
+                continue
+            if record.get("manifest_sha256") != expected_hash:
+                raise ValueError("Frozen response is not bound to the expected manifest hash")
             if not verify_frozen_record(record):
                 raise ValueError("Frozen response record failed integrity verification")
             key = str(record.get("prompt_sha256", ""))
             if key in self._by_prompt:
-                raise ValueError(f"Duplicate frozen response for prompt hash {key}")
+                raise ValueError(f"Duplicate frozen response for prompt hash {key} and replicate {replicate_index}")
             self._by_prompt[key] = DecideResult.model_validate(record["response"])
 
     def __call__(self, state: str, questions: dict[str, Question]) -> DecideResult:

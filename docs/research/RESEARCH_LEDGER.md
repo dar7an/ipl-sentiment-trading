@@ -129,7 +129,7 @@ Decision: Jev comment attribution defaults to a separated text-only extraction c
 
 Reason: otherwise supposedly incremental text features can circularly reuse the cricket state and market prices they are meant to outperform. Prompt freezing, anonymization, counterfactual identities, canaries, provider metadata, and uncertainty-aware lead/lag utilities are implemented as offline-testable controls.
 
-Status: implemented. Residual memorization through players, scorelines, memes, venues, or distinctive events cannot be ruled out; see [`LLM_CONTAMINATION_CONTROLS.md`](LLM_CONTAMINATION_CONTROLS.md).
+Status: infrastructure implemented, not a completed contamination experiment. Independent red-team review forced pre-call prompt validation, manifest-bound replay, replicate-aware replay, and unified prompt hashing; remaining gaps include operational arm comparisons, canary inference ambiguity, residual identity clues, underdetermined context-only questions, and audit coverage limits. See [`LLM_CONTAMINATION_CONTROLS.md`](LLM_CONTAMINATION_CONTROLS.md) and [`LLM_CONTAMINATION_RED_TEAM.md`](LLM_CONTAMINATION_RED_TEAM.md).
 
 ### 2026-12-02 — Adversarial remediation of temporal and attribution defects
 
