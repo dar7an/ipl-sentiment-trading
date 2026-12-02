@@ -22,7 +22,7 @@ from ipl_sentiment_trading.domain.models import CricketState, RawBall
 REGULATION_T20_LEGAL_BALLS = 120
 WICKETS_PER_INNINGS = 10
 
-CAUSAL_CRICKET_FEATURE_VERSION = "causal-target-context/v1"
+CAUSAL_CRICKET_FEATURE_VERSION = "causal-target-context/v2"
 CAUSAL_CRICKET_FEATURE_ASSUMPTION = (
     "Cricket target and chase features use only cumulative state visible at the interval boundary; "
     "because official reduced-over allocations are absent from the frozen feed, legal balls remaining "
