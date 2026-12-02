@@ -35,6 +35,26 @@ def _calibration_digest(bins: list[CalibrationBin]) -> tuple[float | None, int]:
 def experiment_markdown(result: ExperimentResult) -> str:
     """Render a concise, reproducibility-oriented Markdown report."""
 
+    team_strength_missingness = result.configuration.get("team_strength_missingness")
+    team_strength_rows: list[str] = []
+    if isinstance(team_strength_missingness, dict):
+        labels = {
+            "matches_with_team_strength_features": "Matches with team-strength features",
+            "matches_missing_team_strength_features": "Matches missing team-strength features",
+            "matches_with_either_team_prior_rate_missing": "Matches with either team's prior rate missing",
+            "matches_with_both_teams_prior_rate_missing": "Matches with both teams' prior rates missing",
+            "matches_with_exactly_one_team_prior_rate_missing": "Matches with exactly one team's prior rate missing",
+            "matches_with_complete_prior_rates": "Matches with complete prior rates",
+            "usable_result_matches": "Usable completed prior-result observations",
+            "excluded_result_matches": "Excluded result observations",
+            "availability_fallback_matches": "Matches using availability fallback",
+        }
+        team_strength_rows = [
+            f"| {label} | {team_strength_missingness[key]} |"
+            for key, label in labels.items()
+            if key in team_strength_missingness
+        ]
+
     lines = [
         f"# {result.experiment_name}",
         "",
@@ -76,6 +96,23 @@ def experiment_markdown(result: ExperimentResult) -> str:
         f"| Matches with terminal censoring | {result.data_quality.matches_with_terminal_censoring} |",
         f"| Invalid intervals quarantined | {result.data_quality.invalid_intervals_quarantined} |",
         f"| Matches with invalid intervals | {result.data_quality.matches_with_invalid_intervals} |",
+        *(
+            [
+                "",
+                "## Team-strength missingness",
+                "",
+                (
+                    "Missing prior-rate values remain null in feature construction; "
+                    "they are not zero-filled as observed performance."
+                ),
+                "",
+                "| Quantity | Count |",
+                "|---|---:|",
+                *team_strength_rows,
+            ]
+            if team_strength_rows
+            else []
+        ),
         "",
         "## Pooled out-of-sample predictive results",
         "",
@@ -145,6 +182,33 @@ def experiment_markdown(result: ExperimentResult) -> str:
             f"{comparison.n_matches} | {comparison.n_interval_pairs} | "
             f"{comparison.mean_difference:.4f} | {ci} | {comparison.p_value:.4f} | {holm} | {interpretation} |"
         )
+
+    negative_or_null = []
+    for comparison in result.comparisons:
+        adjusted_p = comparison.p_value_holm if comparison.p_value_holm is not None else comparison.p_value
+        inconclusive = (
+            comparison.ci_lower is None
+            or comparison.ci_upper is None
+            or comparison.ci_lower <= 0 <= comparison.ci_upper
+            or adjusted_p >= 0.05
+        )
+        if inconclusive:
+            verdict = "no statistically defensible difference"
+        elif comparison.mean_difference > 0:
+            verdict = "candidate worse than reference"
+        else:
+            continue
+        negative_or_null.append(
+            f"- `{comparison.model_key}` vs `{comparison.reference_key}` on {comparison.metric}: "
+            f"{verdict} (mean difference {comparison.mean_difference:.4f}, Holm p {adjusted_p:.4f})"
+        )
+    lines.extend(["", "## Negative and null results", ""])
+    if negative_or_null:
+        lines.extend(negative_or_null)
+    else:
+        lines.append(
+            "- No adverse or inconclusive paired comparison was observed; this does not establish equivalence."
+        )
     lines.extend(
         [
             "",
@@ -183,6 +247,9 @@ def experiment_markdown(result: ExperimentResult) -> str:
         lines.append("- None")
     lines.extend(["", "## Assumptions", ""])
     lines.extend(f"- {assumption}" for assumption in result.assumptions)
+    if result.limitations:
+        lines.extend(["", "## Limitations", ""])
+        lines.extend(f"- {limitation}" for limitation in result.limitations)
     lines.extend(
         [
             "",

@@ -77,7 +77,54 @@ BASELINE_REGISTRY: dict[str, BaselineSpec] = {
         feature_groups=("cricket", "market", "text"),
         description="Ridge logistic baseline combining cricket state, market, and text features.",
     ),
+    "team-strength-only": BaselineSpec(
+        key="team-strength-only",
+        label="Team strength only",
+        feature_groups=("team_strength",),
+        description=(
+            "Ridge logistic baseline over causal expanding prior-result win-rate and "
+            "observed-run-rate differentials."
+        ),
+    ),
+    "team-strength+market": BaselineSpec(
+        key="team-strength+market",
+        label="Team strength + market",
+        feature_groups=("team_strength", "market"),
+        description="Ridge logistic baseline combining causal team strength with the market logit.",
+    ),
+    "cricket+market+team-strength": BaselineSpec(
+        key="cricket+market+team-strength",
+        label="Cricket + market + team strength",
+        feature_groups=("cricket", "market", "team_strength"),
+        description="Ridge logistic baseline adding causal team strength to cricket state and market.",
+    ),
+    "cricket+market+text+team-strength": BaselineSpec(
+        key="cricket+market+text+team-strength",
+        label="Cricket + market + text + team strength",
+        feature_groups=("cricket", "market", "text", "team_strength"),
+        description="Ridge logistic baseline adding causal team strength to cricket state, market, and text.",
+    ),
 }
+
+DEFAULT_MODEL_KEYS = (
+    "market-only",
+    "calibrated-market-only",
+    "cricket-state-only",
+    "text-only",
+    "cricket+market",
+    "cricket+market+text",
+)
+
+TEAM_STRENGTH_SENSITIVITY_MODEL_KEYS = (
+    "market-only",
+    "calibrated-market-only",
+    "cricket+market",
+    "cricket+market+text",
+    "team-strength-only",
+    "team-strength+market",
+    "cricket+market+team-strength",
+    "cricket+market+text+team-strength",
+)
 
 
 def _number(value: Any) -> float | None:
@@ -121,7 +168,6 @@ def extract_baseline_features(
     raw = interval.features
     features: dict[str, float | None] = {}
     if "cricket" in feature_groups:
-        del match  # all orientation is encoded in leak-guarded interval features
         features.update(
             {
                 "cricket_innings": _number(raw.get("innings")),
@@ -152,6 +198,30 @@ def extract_baseline_features(
                 ),
                 "cricket_team_a_window_runs_signed": _number(raw.get("team_a_window_runs_signed")),
                 "cricket_team_a_window_wickets_signed": _number(raw.get("team_a_window_wickets_signed")),
+            }
+        )
+    if "team_strength" in feature_groups:
+        pregame = match.pregame_features
+        prior_matches_a = _number(pregame.get("team_strength_prior_matches_a"))
+        prior_matches_b = _number(pregame.get("team_strength_prior_matches_b"))
+        features.update(
+            {
+                "team_strength_prior_matches_min": (
+                    None
+                    if prior_matches_a is None or prior_matches_b is None
+                    else min(prior_matches_a, prior_matches_b)
+                ),
+                "team_strength_prior_matches_diff": (
+                    None
+                    if prior_matches_a is None or prior_matches_b is None
+                    else prior_matches_a - prior_matches_b
+                ),
+                "team_strength_prior_win_rate_diff": _number(
+                    pregame.get("team_strength_prior_win_rate_diff")
+                ),
+                "team_strength_prior_net_run_rate_proxy_diff": _number(
+                    pregame.get("team_strength_prior_net_run_rate_proxy_diff")
+                ),
             }
         )
     if "market" in feature_groups:
@@ -203,7 +273,6 @@ def modality_available(
 ) -> bool:
     """Return whether every modality required by a configuration is present."""
 
-    del match  # match context is part of the signature for future modality rules
     for group in feature_groups:
         if group == "market":
             p_fair_a = _number(interval.features.get("p_fair_a"))
@@ -214,6 +283,14 @@ def modality_available(
                 return False
         elif group == "cricket":
             if not interval.cricket_available:
+                return False
+        elif group == "team_strength":
+            if not match.pregame_features.get("team_strength_history_available"):
+                return False
+            if (
+                _number(match.pregame_features.get("team_strength_prior_matches_a")) is None
+                or _number(match.pregame_features.get("team_strength_prior_matches_b")) is None
+            ):
                 return False
         else:
             raise ValueError(f"unknown feature group {group!r}")
