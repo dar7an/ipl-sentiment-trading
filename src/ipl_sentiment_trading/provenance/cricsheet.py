@@ -944,6 +944,8 @@ def write_ingestion_outputs(
         "quarantine": output_dir / "cricsheet-ipl-quarantine-decisions.jsonl",
         "missingness": output_dir / "cricsheet-ipl-missingness.jsonl",
         "denominators": output_dir / "cricsheet-ipl-denominators.json",
+        "denominator_validation": output_dir / "cricsheet-ipl-denominator-validation.json",
+        "denominator_validation_markdown": output_dir / "cricsheet-ipl-denominator-validation.md",
         "summary": output_dir / "cricsheet-ipl-2016-2026-coverage.json",
         "markdown": output_dir / "cricsheet-ipl-2016-2026-coverage.md",
     }
@@ -972,6 +974,32 @@ def write_ingestion_outputs(
             default=_json_default,
         )
         + "\n",
+        encoding="utf-8",
+    )
+    from ipl_sentiment_trading.provenance.denominator_validation import (
+        denominator_validation_markdown,
+        denominator_validation_payload,
+    )
+
+    paths["denominator_validation"].write_text(
+        json.dumps(
+            denominator_validation_payload(
+                result.inspection,
+                result.denominators,
+                generated_at=result.generated_at,
+            ),
+            indent=2,
+            default=_json_default,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    paths["denominator_validation_markdown"].write_text(
+        denominator_validation_markdown(
+            result.inspection,
+            result.denominators,
+            generated_at=result.generated_at,
+        ),
         encoding="utf-8",
     )
     paths["summary"].write_text(
