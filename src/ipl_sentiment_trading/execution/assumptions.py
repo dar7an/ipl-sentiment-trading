@@ -192,6 +192,32 @@ def evaluate_executable_quote(
     )
 
 
+def market_available_at(
+    *,
+    quote: MarketQuote | None,
+    as_of: datetime,
+    assumptions: ExecutionAssumptions,
+) -> bool:
+    """Whether the supplied quote is admissible market evidence at a replay time.
+
+    Pending-order activation uses the quote's age at the activation boundary,
+    not merely its age when the order was proposed. When the quote is stale the
+    simulator treats the market as suspended rather than assuming the order
+    certainly executed inside an unobserved interval.
+    """
+    if quote is None:
+        return False
+    age = (as_of - quote.as_of).total_seconds()
+    if age < 0:
+        return False
+    if quote.is_carry_forward and assumptions.reject_carry_forward:
+        return False
+    return (
+        assumptions.max_quote_age_seconds is None
+        or age <= assumptions.max_quote_age_seconds
+    )
+
+
 class ExecutionFill(Fill):
     """A paper fill annotated with the execution assumptions that produced it."""
 

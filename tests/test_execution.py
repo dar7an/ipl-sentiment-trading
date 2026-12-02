@@ -491,3 +491,25 @@ def test_percent_equity_sizing_uses_latest_marked_equity():
     )
     assert fill is not None
     assert fill.requested_stake <= book.params.max_stake_frac * 947.619 + 0.001
+
+
+def test_activation_market_availability_rejects_quote_stale_at_replay_boundary():
+    from ipl_sentiment_trading.execution import market_available_at
+
+    quote = synthetic_quote(as_of=datetime(2024, 5, 26, 20, 0, 0))
+    assumptions = ExecutionAssumptions.conservative()
+    assert market_available_at(
+        quote=quote,
+        as_of=datetime(2024, 5, 26, 20, 1, 59),
+        assumptions=assumptions,
+    )
+    assert not market_available_at(
+        quote=quote,
+        as_of=datetime(2024, 5, 26, 20, 2, 1),
+        assumptions=assumptions,
+    )
+    assert not market_available_at(
+        quote=None,
+        as_of=datetime(2024, 5, 26, 20, 1, 0),
+        assumptions=assumptions,
+    )

@@ -7,6 +7,7 @@ from ipl_sentiment_trading.execution.assumptions import (
     ExecutionOutcome,
     ExecutionStatus,
     evaluate_executable_quote,
+    market_available_at,
     not_proposed_feature,
 )
 from ipl_sentiment_trading.execution.report import analysis_payload, summarize_execution
@@ -26,6 +27,7 @@ __all__ = [
     "ExecutionTransition",
     "PendingExecutionOrder",
     "evaluate_executable_quote",
+    "market_available_at",
     "not_proposed_feature",
     "analysis_payload",
     "summarize_execution",

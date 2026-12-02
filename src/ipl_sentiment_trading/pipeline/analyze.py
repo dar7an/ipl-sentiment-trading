@@ -23,6 +23,7 @@ from ipl_sentiment_trading.domain.models import (
 from ipl_sentiment_trading.execution import (
     ExecutionAssumptions,
     ExecutionStateMachine,
+    market_available_at,
     not_proposed_feature,
 )
 from ipl_sentiment_trading.jev.types import DecideFn
@@ -177,7 +178,11 @@ def analyze_match(
         activation_transitions = order_machine.activate_due(
             replay_time=end,
             interval_name=iv.name,
-            market_available=quote is not None,
+            market_available=market_available_at(
+                quote=quote,
+                as_of=end,
+                assumptions=execution,
+            ),
         )
         activated_fill = next(
             (transition.fill for transition in activation_transitions if transition.fill is not None),
