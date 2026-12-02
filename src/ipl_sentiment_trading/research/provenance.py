@@ -6,6 +6,7 @@ for reproducibility, while API keys are never part of this contract.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
@@ -32,12 +33,18 @@ def sanitize_endpoint(endpoint: str) -> str:
     try:
         parts = urlsplit(endpoint)
         if not parts.scheme or not parts.hostname:
-            return endpoint.split("?", 1)[0].split("#", 1)[0]
+            return _strip_unparseable_endpoint(endpoint)
         host = f"[{parts.hostname}]" if ":" in parts.hostname else parts.hostname
         netloc = host + (f":{parts.port}" if parts.port is not None else "")
         return urlunsplit((parts.scheme, netloc, parts.path, "", ""))
     except ValueError:
-        return endpoint.split("?", 1)[0].split("#", 1)[0]
+        return _strip_unparseable_endpoint(endpoint)
+
+
+def _strip_unparseable_endpoint(endpoint: str) -> str:
+    safe = endpoint.split("?", 1)[0].split("#", 1)[0]
+    safe = re.sub(r"^([A-Za-z][A-Za-z0-9+.-]*://)[^/@\s]+@", r"\1", safe)
+    return re.sub(r"^[^/@\s]+@", "", safe)
 
 
 def infer_provider(endpoint: str) -> str:

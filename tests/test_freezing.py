@@ -183,3 +183,4 @@ def test_endpoint_logging_strips_userinfo_query_and_fragment():
         sanitize_endpoint("https://user:secret@example.test:8443/v1/decide?api_key=abc#frag")
         == "https://example.test:8443/v1/decide"
     )
+    assert sanitize_endpoint("user:secret@example.test/v1/decide?api_key=abc") == "example.test/v1/decide"

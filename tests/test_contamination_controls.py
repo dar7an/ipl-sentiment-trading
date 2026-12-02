@@ -72,6 +72,8 @@ def test_identity_experiment_arms_are_distinct_and_counterfactual():
     assert "Sunrisers Hyderabad" not in arms["counterfactual"].state
     assert arms["anonymized"].state != arms["counterfactual"].state
     assert arms["swapped"].state != state
+    assert "KKR are collapsing and SRH look dominant" in arms["swapped"].state
+    assert arms["swapped"].questions["c0_team"].criteria["team_a"] == "supports Kolkata Knight Riders (KKR)"
 
 
 def test_identity_canary_is_identity_only_and_evaluates_fake_decision():

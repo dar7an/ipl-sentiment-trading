@@ -295,6 +295,8 @@ def swapped_identity_prompt(
         team_b,
         replacement_a=team_b.name,
         replacement_b=team_a.name,
+        replacement_a_abbr=team_b.abbreviation,
+        replacement_b_abbr=team_a.abbreviation,
         include_player_aliases=include_player_aliases,
     )
     return transform_prompt(state, questions, replacer, residual_aliases=())
