@@ -70,6 +70,7 @@ class EvaluationMatch(BaseModel):
     intervals: list[EvaluationInterval]
     source_notes: list[str] = Field(default_factory=list)
     terminal_intervals_censored: int = 0
+    invalid_intervals_quarantined: int = 0
 
 
 @dataclass(frozen=True)
@@ -176,8 +177,15 @@ def evaluation_match_from_analysis(result: AnalysisResult) -> EvaluationMatch:
         outcome = None
     if not result.intervals:
         raise ValueError(f"match {result.match_id} has no replay intervals")
-    intervals = []
+    valid_source_intervals = []
     for interval in result.intervals:
+        if interval.end_time >= interval.start_time:
+            valid_source_intervals.append(interval)
+    if not valid_source_intervals:
+        raise ValueError(f"match {result.match_id} has no non-negative-duration replay intervals")
+    invalid_intervals = len(result.intervals) - len(valid_source_intervals)
+    intervals = []
+    for interval in valid_source_intervals:
         intervals.append(
             EvaluationInterval(
                 match_id=result.match_id,
@@ -198,15 +206,21 @@ def evaluation_match_from_analysis(result: AnalysisResult) -> EvaluationMatch:
                 cricket_available=interval.cricket.innings > 0,
             )
         )
+    source_notes = ["converted from AnalysisResult; trading fields intentionally excluded"]
+    if invalid_intervals:
+        source_notes.append(
+            f"quarantined {invalid_intervals} interval(s) whose end_time precedes start_time"
+        )
     return EvaluationMatch(
         match_id=result.match_id,
-        start_time=min(iv.start_time for iv in result.intervals),
+        start_time=min(iv.start_time for iv in valid_source_intervals),
         team_a=result.team_a,
         team_b=result.team_b,
         outcome_a=outcome,
-        result_available_time=max(iv.end_time for iv in result.intervals),
+        result_available_time=max(iv.end_time for iv in valid_source_intervals),
         intervals=intervals,
-        source_notes=["converted from AnalysisResult; trading fields intentionally excluded"],
+        source_notes=source_notes,
+        invalid_intervals_quarantined=invalid_intervals,
     )
 
 

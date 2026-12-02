@@ -166,6 +166,16 @@ def test_analysis_adapter_removes_execution_and_disabled_text():
     assert "execution" not in row.features
 
 
+def test_negative_duration_intervals_are_explicitly_quarantined():
+    from ipl_sentiment_trading.pipeline.analyze import analyze_match
+
+    result = analyze_match(32, sentiment="none")
+    converted = evaluation_match_from_analysis(result)
+    assert converted.invalid_intervals_quarantined == 1
+    assert len(converted.intervals) == len(result.intervals) - 1
+    assert "end_time precedes start_time" in converted.source_notes[-1]
+
+
 def test_match_44_terminal_proxy_censors_post_result_intervals():
     from ipl_sentiment_trading.eval.corpus import evaluation_match_from_corpus
 

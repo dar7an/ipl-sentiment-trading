@@ -139,6 +139,14 @@ Reason: independent adversarial review showed that simultaneous timestamps domin
 
 Status: critical and high-severity findings fixed. Follow-up review also bound frozen prompts to exact model/request structures, preserved choice-option order in hashes, included sufficiency thresholds in provenance lineage, and extended result-token scanning across feature values. A latency-aware pending-order state machine remains an unresolved medium-severity execution limitation. Full disposition is in [`ADVERSARIAL_REVIEW_2026-12-02.md`](ADVERSARIAL_REVIEW_2026-12-02.md).
 
+### 2026-12-02 — Quarantine impossible negative-duration intervals
+
+Decision: evaluation conversion now drops interval rows whose `end_time` precedes their `start_time`, records the count in match-level provenance, and excludes the count in experiment data-quality tables. Four such rows were found in matches 32, 68, 69, and 71.
+
+Reason: a negative-duration window cannot define a real point-in-time evidence window. Repairing the dates would require guessing which side of the boundary is wrong, so the defensible action is explicit quarantine rather than silent correction.
+
+Status: implemented and regression-tested. This is row-level sample hygiene only; it does not resolve the underlying date-alignment defect or make the affected matches reliable.
+
 ## Experiment register
 
 | Date | Experiment | Result | Interpretation | Reuse |

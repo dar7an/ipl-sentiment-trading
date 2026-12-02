@@ -1,7 +1,7 @@
 {
   "schema_version": "leak-safe-eval/v1",
   "experiment_name": "frozen IPL 2024 walk-forward predictive baseline comparison (vader, terminal-censored=False)",
-  "generated_at": "2026-12-02T15:52:11.646489Z",
+  "generated_at": "2026-12-02T16:17:44.961602Z",
   "split_method": "expanding_match_level_walk_forward",
   "trading_metrics_included": false,
   "n_matches": 71,
@@ -43,16 +43,18 @@
   ],
   "data_quality": {
     "matches": 71,
-    "intervals": 3423,
+    "intervals": 3419,
     "matches_missing_outcome": 0,
-    "intervals_missing_market": 161,
-    "intervals_missing_text": 217,
-    "intervals_missing_cricket": 221,
+    "intervals_missing_market": 157,
+    "intervals_missing_text": 213,
+    "intervals_missing_cricket": 217,
     "comments_used": 531389,
     "comments_quarantined": 30289,
     "matches_with_quarantined_comments": 5,
     "terminal_intervals_censored": 0,
-    "matches_with_terminal_censoring": 0
+    "matches_with_terminal_censoring": 0,
+    "invalid_intervals_quarantined": 4,
+    "matches_with_invalid_intervals": 4
   },
   "folds": [
     {
@@ -105,7 +107,9 @@
         "comments_quarantined": 2,
         "matches_with_quarantined_comments": 1,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "validation_data_quality": {
         "matches": 5,
@@ -118,7 +122,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "test_data_quality": {
         "matches": 5,
@@ -131,7 +137,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "models": [
         {
@@ -1035,7 +1043,9 @@
         "comments_quarantined": 2,
         "matches_with_quarantined_comments": 1,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "validation_data_quality": {
         "matches": 5,
@@ -1048,20 +1058,24 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "test_data_quality": {
         "matches": 5,
-        "intervals": 254,
+        "intervals": 253,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 5,
-        "intervals_missing_text": 56,
-        "intervals_missing_cricket": 64,
+        "intervals_missing_market": 4,
+        "intervals_missing_text": 55,
+        "intervals_missing_cricket": 63,
         "comments_used": 40040,
         "comments_quarantined": 3176,
         "matches_with_quarantined_comments": 1,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "models": [
         {
@@ -1092,10 +1106,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 249,
-            "abstained_intervals": 5,
-            "coverage": 0.9803149606299213,
+            "abstained_intervals": 4,
+            "coverage": 0.9841897233201581,
             "interval_brier": 0.15110094341433736,
             "interval_log_loss": 0.4668160443798895,
             "match_mean_brier": 0.14586890756602947,
@@ -1227,10 +1241,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 249,
-            "abstained_intervals": 5,
-            "coverage": 0.9803149606299213,
+            "abstained_intervals": 4,
+            "coverage": 0.9841897233201581,
             "interval_brier": 0.2071300275964316,
             "interval_log_loss": 0.6058052628876125,
             "match_mean_brier": 0.2049933561894667,
@@ -1371,10 +1385,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 190,
-            "abstained_intervals": 64,
-            "coverage": 0.7480314960629921,
+            "abstained_intervals": 63,
+            "coverage": 0.7509881422924901,
             "interval_brier": 0.23025779620601053,
             "interval_log_loss": 0.6534027054251561,
             "match_mean_brier": 0.2294340931029408,
@@ -1511,10 +1525,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 198,
-            "abstained_intervals": 56,
-            "coverage": 0.7795275590551181,
+            "abstained_intervals": 55,
+            "coverage": 0.782608695652174,
             "interval_brier": 0.2523397365832114,
             "interval_log_loss": 0.6978683062433573,
             "match_mean_brier": 0.2521751421271113,
@@ -1659,10 +1673,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 190,
-            "abstained_intervals": 64,
-            "coverage": 0.7480314960629921,
+            "abstained_intervals": 63,
+            "coverage": 0.7509881422924901,
             "interval_brier": 0.18321346072896696,
             "interval_log_loss": 0.5566601945563726,
             "match_mean_brier": 0.1817297974230093,
@@ -1816,10 +1830,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 190,
-            "abstained_intervals": 64,
-            "coverage": 0.7480314960629921,
+            "abstained_intervals": 63,
+            "coverage": 0.7509881422924901,
             "interval_brier": 0.18476434599856795,
             "interval_log_loss": 0.5595573811792592,
             "match_mean_brier": 0.18313280855985553,
@@ -1969,20 +1983,24 @@
         "comments_quarantined": 2,
         "matches_with_quarantined_comments": 1,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "validation_data_quality": {
         "matches": 5,
-        "intervals": 254,
+        "intervals": 253,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 5,
-        "intervals_missing_text": 56,
-        "intervals_missing_cricket": 64,
+        "intervals_missing_market": 4,
+        "intervals_missing_text": 55,
+        "intervals_missing_cricket": 63,
         "comments_used": 40040,
         "comments_quarantined": 3176,
         "matches_with_quarantined_comments": 1,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "test_data_quality": {
         "matches": 5,
@@ -1995,7 +2013,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "models": [
         {
@@ -2014,10 +2034,10 @@
           "validation": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 249,
-            "abstained_intervals": 5,
-            "coverage": 0.9803149606299213,
+            "abstained_intervals": 4,
+            "coverage": 0.9841897233201581,
             "interval_brier": 0.15110094341433736,
             "interval_log_loss": 0.4668160443798895,
             "match_mean_brier": 0.14586890756602947,
@@ -2149,10 +2169,10 @@
           "validation": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 249,
-            "abstained_intervals": 5,
-            "coverage": 0.9803149606299213,
+            "abstained_intervals": 4,
+            "coverage": 0.9841897233201581,
             "interval_brier": 0.20548690678865103,
             "interval_log_loss": 0.6023712518489325,
             "match_mean_brier": 0.20328703640042717,
@@ -2293,10 +2313,10 @@
           "validation": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 190,
-            "abstained_intervals": 64,
-            "coverage": 0.7480314960629921,
+            "abstained_intervals": 63,
+            "coverage": 0.7509881422924901,
             "interval_brier": 0.21276463945941912,
             "interval_log_loss": 0.6173084306549538,
             "match_mean_brier": 0.21139326617053508,
@@ -2433,10 +2453,10 @@
           "validation": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 198,
-            "abstained_intervals": 56,
-            "coverage": 0.7795275590551181,
+            "abstained_intervals": 55,
+            "coverage": 0.782608695652174,
             "interval_brier": 0.24750591294224164,
             "interval_log_loss": 0.68816775179497,
             "match_mean_brier": 0.24721872431883843,
@@ -2581,10 +2601,10 @@
           "validation": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 190,
-            "abstained_intervals": 64,
-            "coverage": 0.7480314960629921,
+            "abstained_intervals": 63,
+            "coverage": 0.7509881422924901,
             "interval_brier": 0.16889850933455464,
             "interval_log_loss": 0.5260947759053276,
             "match_mean_brier": 0.16712954805950941,
@@ -2738,10 +2758,10 @@
           "validation": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 254,
+            "total_intervals": 253,
             "scored_intervals": 190,
-            "abstained_intervals": 64,
-            "coverage": 0.7480314960629921,
+            "abstained_intervals": 63,
+            "coverage": 0.7509881422924901,
             "interval_brier": 0.16808861591649818,
             "interval_log_loss": 0.5241793467436999,
             "match_mean_brier": 0.16613266405609048,
@@ -2899,16 +2919,18 @@
       ],
       "train_data_quality": {
         "matches": 35,
-        "intervals": 1686,
+        "intervals": 1685,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 105,
-        "intervals_missing_text": 63,
-        "intervals_missing_cricket": 126,
+        "intervals_missing_market": 104,
+        "intervals_missing_text": 62,
+        "intervals_missing_cricket": 125,
         "comments_used": 283718,
         "comments_quarantined": 3178,
         "matches_with_quarantined_comments": 2,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "validation_data_quality": {
         "matches": 5,
@@ -2921,7 +2943,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "test_data_quality": {
         "matches": 5,
@@ -2934,7 +2958,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "models": [
         {
@@ -2945,7 +2971,7 @@
           ],
           "fit_diagnostics": {
             "n_matches": 35,
-            "n_intervals": 1686,
+            "n_intervals": 1685,
             "fitted": false,
             "note": "market-only baseline uses frozen de-vigged prices directly"
           },
@@ -3065,7 +3091,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1581,
-            "skipped_missing_modality": 105,
+            "skipped_missing_modality": 104,
             "matches_used": 34,
             "fitted": true,
             "l2": 0.5,
@@ -3083,7 +3109,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "calibrated-market-only skipped 105 training intervals because a required modality was unavailable"
+            "calibrated-market-only skipped 104 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -3200,7 +3226,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1560,
-            "skipped_missing_modality": 126,
+            "skipped_missing_modality": 125,
             "matches_used": 34,
             "fitted": true,
             "l2": 0.5,
@@ -3227,7 +3253,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket-state-only skipped 126 training intervals because a required modality was unavailable"
+            "cricket-state-only skipped 125 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -3344,7 +3370,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1623,
-            "skipped_missing_modality": 63,
+            "skipped_missing_modality": 62,
             "matches_used": 34,
             "fitted": true,
             "l2": 0.5,
@@ -3367,7 +3393,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "text-only skipped 63 training intervals because a required modality was unavailable"
+            "text-only skipped 62 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -3485,7 +3511,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1491,
-            "skipped_missing_modality": 195,
+            "skipped_missing_modality": 194,
             "matches_used": 33,
             "fitted": true,
             "l2": 0.5,
@@ -3515,7 +3541,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market skipped 195 training intervals because a required modality was unavailable"
+            "cricket+market skipped 194 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -3634,7 +3660,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1485,
-            "skipped_missing_modality": 201,
+            "skipped_missing_modality": 200,
             "matches_used": 33,
             "fitted": true,
             "l2": 0.5,
@@ -3672,7 +3698,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market+text skipped 201 training intervals because a required modality was unavailable"
+            "cricket+market+text skipped 200 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -3844,16 +3870,18 @@
       ],
       "train_data_quality": {
         "matches": 41,
-        "intervals": 1984,
+        "intervals": 1983,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 116,
-        "intervals_missing_text": 70,
-        "intervals_missing_cricket": 138,
+        "intervals_missing_market": 115,
+        "intervals_missing_text": 69,
+        "intervals_missing_cricket": 137,
         "comments_used": 329146,
         "comments_quarantined": 3178,
         "matches_with_quarantined_comments": 2,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "validation_data_quality": {
         "matches": 5,
@@ -3866,7 +3894,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "test_data_quality": {
         "matches": 5,
@@ -3879,7 +3909,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "models": [
         {
@@ -3890,7 +3922,7 @@
           ],
           "fit_diagnostics": {
             "n_matches": 41,
-            "n_intervals": 1984,
+            "n_intervals": 1983,
             "fitted": false,
             "note": "market-only baseline uses frozen de-vigged prices directly"
           },
@@ -4010,7 +4042,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1868,
-            "skipped_missing_modality": 116,
+            "skipped_missing_modality": 115,
             "matches_used": 40,
             "fitted": true,
             "l2": 0.5,
@@ -4028,7 +4060,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "calibrated-market-only skipped 116 training intervals because a required modality was unavailable"
+            "calibrated-market-only skipped 115 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -4145,7 +4177,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1846,
-            "skipped_missing_modality": 138,
+            "skipped_missing_modality": 137,
             "matches_used": 40,
             "fitted": true,
             "l2": 0.5,
@@ -4172,7 +4204,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket-state-only skipped 138 training intervals because a required modality was unavailable"
+            "cricket-state-only skipped 137 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -4289,7 +4321,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1914,
-            "skipped_missing_modality": 70,
+            "skipped_missing_modality": 69,
             "matches_used": 40,
             "fitted": true,
             "l2": 0.5,
@@ -4312,7 +4344,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "text-only skipped 70 training intervals because a required modality was unavailable"
+            "text-only skipped 69 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -4430,7 +4462,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1772,
-            "skipped_missing_modality": 212,
+            "skipped_missing_modality": 211,
             "matches_used": 39,
             "fitted": true,
             "l2": 0.5,
@@ -4460,7 +4492,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market skipped 212 training intervals because a required modality was unavailable"
+            "cricket+market skipped 211 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -4579,7 +4611,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1759,
-            "skipped_missing_modality": 225,
+            "skipped_missing_modality": 224,
             "matches_used": 39,
             "fitted": true,
             "l2": 0.5,
@@ -4617,7 +4649,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market+text skipped 225 training intervals because a required modality was unavailable"
+            "cricket+market+text skipped 224 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -4794,16 +4826,18 @@
       ],
       "train_data_quality": {
         "matches": 46,
-        "intervals": 2226,
+        "intervals": 2225,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 121,
-        "intervals_missing_text": 71,
-        "intervals_missing_cricket": 148,
+        "intervals_missing_market": 120,
+        "intervals_missing_text": 70,
+        "intervals_missing_cricket": 147,
         "comments_used": 364391,
         "comments_quarantined": 3178,
         "matches_with_quarantined_comments": 2,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "validation_data_quality": {
         "matches": 5,
@@ -4816,7 +4850,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "test_data_quality": {
         "matches": 5,
@@ -4829,7 +4865,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "models": [
         {
@@ -4840,7 +4878,7 @@
           ],
           "fit_diagnostics": {
             "n_matches": 46,
-            "n_intervals": 2226,
+            "n_intervals": 2225,
             "fitted": false,
             "note": "market-only baseline uses frozen de-vigged prices directly"
           },
@@ -4960,7 +4998,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2105,
-            "skipped_missing_modality": 121,
+            "skipped_missing_modality": 120,
             "matches_used": 45,
             "fitted": true,
             "l2": 0.5,
@@ -4978,7 +5016,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "calibrated-market-only skipped 121 training intervals because a required modality was unavailable"
+            "calibrated-market-only skipped 120 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -5095,7 +5133,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2078,
-            "skipped_missing_modality": 148,
+            "skipped_missing_modality": 147,
             "matches_used": 45,
             "fitted": true,
             "l2": 0.5,
@@ -5122,7 +5160,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket-state-only skipped 148 training intervals because a required modality was unavailable"
+            "cricket-state-only skipped 147 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -5239,7 +5277,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2155,
-            "skipped_missing_modality": 71,
+            "skipped_missing_modality": 70,
             "matches_used": 45,
             "fitted": true,
             "l2": 0.5,
@@ -5262,7 +5300,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "text-only skipped 71 training intervals because a required modality was unavailable"
+            "text-only skipped 70 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -5380,7 +5418,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2004,
-            "skipped_missing_modality": 222,
+            "skipped_missing_modality": 221,
             "matches_used": 44,
             "fitted": true,
             "l2": 0.5,
@@ -5410,7 +5448,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market skipped 222 training intervals because a required modality was unavailable"
+            "cricket+market skipped 221 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -5529,7 +5567,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 1991,
-            "skipped_missing_modality": 235,
+            "skipped_missing_modality": 234,
             "matches_used": 44,
             "fitted": true,
             "l2": 0.5,
@@ -5567,7 +5605,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market+text skipped 235 training intervals because a required modality was unavailable"
+            "cricket+market+text skipped 234 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -5749,16 +5787,18 @@
       ],
       "train_data_quality": {
         "matches": 51,
-        "intervals": 2467,
+        "intervals": 2466,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 133,
-        "intervals_missing_text": 71,
-        "intervals_missing_cricket": 158,
+        "intervals_missing_market": 132,
+        "intervals_missing_text": 70,
+        "intervals_missing_cricket": 157,
         "comments_used": 400040,
         "comments_quarantined": 3178,
         "matches_with_quarantined_comments": 2,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "validation_data_quality": {
         "matches": 5,
@@ -5771,7 +5811,9 @@
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "test_data_quality": {
         "matches": 5,
@@ -5784,7 +5826,9 @@
         "comments_quarantined": 12,
         "matches_with_quarantined_comments": 1,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "models": [
         {
@@ -5795,7 +5839,7 @@
           ],
           "fit_diagnostics": {
             "n_matches": 51,
-            "n_intervals": 2467,
+            "n_intervals": 2466,
             "fitted": false,
             "note": "market-only baseline uses frozen de-vigged prices directly"
           },
@@ -5915,7 +5959,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2334,
-            "skipped_missing_modality": 133,
+            "skipped_missing_modality": 132,
             "matches_used": 50,
             "fitted": true,
             "l2": 0.5,
@@ -5933,7 +5977,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "calibrated-market-only skipped 133 training intervals because a required modality was unavailable"
+            "calibrated-market-only skipped 132 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -6050,7 +6094,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2309,
-            "skipped_missing_modality": 158,
+            "skipped_missing_modality": 157,
             "matches_used": 50,
             "fitted": true,
             "l2": 0.5,
@@ -6077,7 +6121,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket-state-only skipped 158 training intervals because a required modality was unavailable"
+            "cricket-state-only skipped 157 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -6194,7 +6238,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2396,
-            "skipped_missing_modality": 71,
+            "skipped_missing_modality": 70,
             "matches_used": 50,
             "fitted": true,
             "l2": 0.5,
@@ -6217,7 +6261,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "text-only skipped 71 training intervals because a required modality was unavailable"
+            "text-only skipped 70 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -6335,7 +6379,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2228,
-            "skipped_missing_modality": 239,
+            "skipped_missing_modality": 238,
             "matches_used": 49,
             "fitted": true,
             "l2": 0.5,
@@ -6365,7 +6409,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market skipped 239 training intervals because a required modality was unavailable"
+            "cricket+market skipped 238 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -6484,7 +6528,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2215,
-            "skipped_missing_modality": 252,
+            "skipped_missing_modality": 251,
             "matches_used": 49,
             "fitted": true,
             "l2": 0.5,
@@ -6522,7 +6566,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market+text skipped 252 training intervals because a required modality was unavailable"
+            "cricket+market+text skipped 251 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -6709,16 +6753,18 @@
       ],
       "train_data_quality": {
         "matches": 56,
-        "intervals": 2692,
+        "intervals": 2691,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 145,
-        "intervals_missing_text": 71,
-        "intervals_missing_cricket": 168,
+        "intervals_missing_market": 144,
+        "intervals_missing_text": 70,
+        "intervals_missing_cricket": 167,
         "comments_used": 430462,
         "comments_quarantined": 3178,
         "matches_with_quarantined_comments": 2,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "validation_data_quality": {
         "matches": 5,
@@ -6731,20 +6777,24 @@
         "comments_quarantined": 12,
         "matches_with_quarantined_comments": 1,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 0,
+        "matches_with_invalid_intervals": 0
       },
       "test_data_quality": {
         "matches": 5,
-        "intervals": 259,
+        "intervals": 258,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 6,
-        "intervals_missing_text": 57,
-        "intervals_missing_cricket": 10,
+        "intervals_missing_market": 5,
+        "intervals_missing_text": 56,
+        "intervals_missing_cricket": 9,
         "comments_used": 22621,
         "comments_quarantined": 27099,
         "matches_with_quarantined_comments": 2,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "models": [
         {
@@ -6755,7 +6805,7 @@
           ],
           "fit_diagnostics": {
             "n_matches": 56,
-            "n_intervals": 2692,
+            "n_intervals": 2691,
             "fitted": false,
             "note": "market-only baseline uses frozen de-vigged prices directly"
           },
@@ -6775,10 +6825,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 253,
-            "abstained_intervals": 6,
-            "coverage": 0.9768339768339769,
+            "abstained_intervals": 5,
+            "coverage": 0.9806201550387597,
             "interval_brier": 0.14344835345390514,
             "interval_log_loss": 0.4509896590309985,
             "match_mean_brier": 0.14239441542006273,
@@ -6875,7 +6925,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2547,
-            "skipped_missing_modality": 145,
+            "skipped_missing_modality": 144,
             "matches_used": 55,
             "fitted": true,
             "l2": 0.5,
@@ -6893,7 +6943,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "calibrated-market-only skipped 145 training intervals because a required modality was unavailable"
+            "calibrated-market-only skipped 144 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -6910,10 +6960,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 253,
-            "abstained_intervals": 6,
-            "coverage": 0.9768339768339769,
+            "abstained_intervals": 5,
+            "coverage": 0.9806201550387597,
             "interval_brier": 0.21221228956782703,
             "interval_log_loss": 0.6161484311846861,
             "match_mean_brier": 0.21175279994840604,
@@ -7010,7 +7060,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2524,
-            "skipped_missing_modality": 168,
+            "skipped_missing_modality": 167,
             "matches_used": 55,
             "fitted": true,
             "l2": 0.5,
@@ -7037,7 +7087,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket-state-only skipped 168 training intervals because a required modality was unavailable"
+            "cricket-state-only skipped 167 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -7054,10 +7104,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 249,
-            "abstained_intervals": 10,
-            "coverage": 0.9613899613899614,
+            "abstained_intervals": 9,
+            "coverage": 0.9651162790697675,
             "interval_brier": 0.2528154536619799,
             "interval_log_loss": 0.6989406597868618,
             "match_mean_brier": 0.2507809977813285,
@@ -7154,7 +7204,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2621,
-            "skipped_missing_modality": 71,
+            "skipped_missing_modality": 70,
             "matches_used": 55,
             "fitted": true,
             "l2": 0.5,
@@ -7177,7 +7227,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "text-only skipped 71 training intervals because a required modality was unavailable"
+            "text-only skipped 70 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -7194,10 +7244,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 202,
-            "abstained_intervals": 57,
-            "coverage": 0.7799227799227799,
+            "abstained_intervals": 56,
+            "coverage": 0.7829457364341085,
             "interval_brier": 0.2513525380866216,
             "interval_log_loss": 0.6958780587148795,
             "match_mean_brier": 0.2512104287961535,
@@ -7295,7 +7345,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2436,
-            "skipped_missing_modality": 256,
+            "skipped_missing_modality": 255,
             "matches_used": 54,
             "fitted": true,
             "l2": 0.5,
@@ -7325,7 +7375,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market skipped 256 training intervals because a required modality was unavailable"
+            "cricket+market skipped 255 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -7342,10 +7392,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 248,
-            "abstained_intervals": 11,
-            "coverage": 0.9575289575289575,
+            "abstained_intervals": 10,
+            "coverage": 0.9612403100775194,
             "interval_brier": 0.2048200883016653,
             "interval_log_loss": 0.6010376809375835,
             "match_mean_brier": 0.20340595098981393,
@@ -7444,7 +7494,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2423,
-            "skipped_missing_modality": 269,
+            "skipped_missing_modality": 268,
             "matches_used": 54,
             "fitted": true,
             "l2": 0.5,
@@ -7482,7 +7532,7 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market+text skipped 269 training intervals because a required modality was unavailable"
+            "cricket+market+text skipped 268 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
@@ -7499,10 +7549,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 193,
-            "abstained_intervals": 66,
-            "coverage": 0.7451737451737451,
+            "abstained_intervals": 65,
+            "coverage": 0.748062015503876,
             "interval_brier": 0.20746023971416222,
             "interval_log_loss": 0.6062447983575484,
             "match_mean_brier": 0.2053437663175903,
@@ -7673,42 +7723,48 @@
       ],
       "train_data_quality": {
         "matches": 60,
-        "intervals": 2895,
+        "intervals": 2894,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 149,
-        "intervals_missing_text": 71,
-        "intervals_missing_cricket": 197,
+        "intervals_missing_market": 148,
+        "intervals_missing_text": 70,
+        "intervals_missing_cricket": 196,
         "comments_used": 460823,
         "comments_quarantined": 3190,
         "matches_with_quarantined_comments": 3,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "validation_data_quality": {
         "matches": 5,
-        "intervals": 259,
+        "intervals": 258,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 6,
-        "intervals_missing_text": 57,
-        "intervals_missing_cricket": 10,
+        "intervals_missing_market": 5,
+        "intervals_missing_text": 56,
+        "intervals_missing_cricket": 9,
         "comments_used": 22621,
         "comments_quarantined": 27099,
         "matches_with_quarantined_comments": 2,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 1,
+        "matches_with_invalid_intervals": 1
       },
       "test_data_quality": {
         "matches": 5,
-        "intervals": 225,
+        "intervals": 223,
         "matches_missing_outcome": 0,
-        "intervals_missing_market": 5,
-        "intervals_missing_text": 89,
-        "intervals_missing_cricket": 12,
+        "intervals_missing_market": 3,
+        "intervals_missing_text": 87,
+        "intervals_missing_cricket": 10,
         "comments_used": 41462,
         "comments_quarantined": 0,
         "matches_with_quarantined_comments": 0,
         "terminal_intervals_censored": 0,
-        "matches_with_terminal_censoring": 0
+        "matches_with_terminal_censoring": 0,
+        "invalid_intervals_quarantined": 2,
+        "matches_with_invalid_intervals": 2
       },
       "models": [
         {
@@ -7719,7 +7775,7 @@
           ],
           "fit_diagnostics": {
             "n_matches": 60,
-            "n_intervals": 2895,
+            "n_intervals": 2894,
             "fitted": false,
             "note": "market-only baseline uses frozen de-vigged prices directly"
           },
@@ -7727,10 +7783,10 @@
           "validation": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 253,
-            "abstained_intervals": 6,
-            "coverage": 0.9768339768339769,
+            "abstained_intervals": 5,
+            "coverage": 0.9806201550387597,
             "interval_brier": 0.14344835345390514,
             "interval_log_loss": 0.4509896590309985,
             "match_mean_brier": 0.14239441542006273,
@@ -7739,10 +7795,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 225,
+            "total_intervals": 223,
             "scored_intervals": 220,
-            "abstained_intervals": 5,
-            "coverage": 0.9777777777777777,
+            "abstained_intervals": 3,
+            "coverage": 0.9865470852017937,
             "interval_brier": 0.14056495097466817,
             "interval_log_loss": 0.42916560227959666,
             "match_mean_brier": 0.1352295852743281,
@@ -7839,7 +7895,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2746,
-            "skipped_missing_modality": 149,
+            "skipped_missing_modality": 148,
             "matches_used": 59,
             "fitted": true,
             "l2": 0.5,
@@ -7857,15 +7913,15 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "calibrated-market-only skipped 149 training intervals because a required modality was unavailable"
+            "calibrated-market-only skipped 148 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 253,
-            "abstained_intervals": 6,
-            "coverage": 0.9768339768339769,
+            "abstained_intervals": 5,
+            "coverage": 0.9806201550387597,
             "interval_brier": 0.2019509025337828,
             "interval_log_loss": 0.5952306892815833,
             "match_mean_brier": 0.20202926185911674,
@@ -7874,10 +7930,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 225,
+            "total_intervals": 223,
             "scored_intervals": 220,
-            "abstained_intervals": 5,
-            "coverage": 0.9777777777777777,
+            "abstained_intervals": 3,
+            "coverage": 0.9865470852017937,
             "interval_brier": 0.19504575774507701,
             "interval_log_loss": 0.579145739659198,
             "match_mean_brier": 0.1922900371269183,
@@ -7974,7 +8030,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2698,
-            "skipped_missing_modality": 197,
+            "skipped_missing_modality": 196,
             "matches_used": 59,
             "fitted": true,
             "l2": 0.5,
@@ -8001,15 +8057,15 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket-state-only skipped 197 training intervals because a required modality was unavailable"
+            "cricket-state-only skipped 196 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 249,
-            "abstained_intervals": 10,
-            "coverage": 0.9613899613899614,
+            "abstained_intervals": 9,
+            "coverage": 0.9651162790697675,
             "interval_brier": 0.2414302242657918,
             "interval_log_loss": 0.6760666328404844,
             "match_mean_brier": 0.24011443757636008,
@@ -8018,10 +8074,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 225,
+            "total_intervals": 223,
             "scored_intervals": 213,
-            "abstained_intervals": 12,
-            "coverage": 0.9466666666666667,
+            "abstained_intervals": 10,
+            "coverage": 0.9551569506726457,
             "interval_brier": 0.24738747562304175,
             "interval_log_loss": 0.6874906294079602,
             "match_mean_brier": 0.24786516228607122,
@@ -8118,7 +8174,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2824,
-            "skipped_missing_modality": 71,
+            "skipped_missing_modality": 70,
             "matches_used": 59,
             "fitted": true,
             "l2": 0.5,
@@ -8141,15 +8197,15 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "text-only skipped 71 training intervals because a required modality was unavailable"
+            "text-only skipped 70 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 202,
-            "abstained_intervals": 57,
-            "coverage": 0.7799227799227799,
+            "abstained_intervals": 56,
+            "coverage": 0.7829457364341085,
             "interval_brier": 0.24145003079532787,
             "interval_log_loss": 0.6760161241852697,
             "match_mean_brier": 0.24196420288782916,
@@ -8158,10 +8214,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 3,
-            "total_intervals": 225,
+            "total_intervals": 223,
             "scored_intervals": 136,
-            "abstained_intervals": 89,
-            "coverage": 0.6044444444444445,
+            "abstained_intervals": 87,
+            "coverage": 0.6098654708520179,
             "interval_brier": 0.25553672126255056,
             "interval_log_loss": 0.7042255335103182,
             "match_mean_brier": 0.2565950813600939,
@@ -8259,7 +8315,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2610,
-            "skipped_missing_modality": 285,
+            "skipped_missing_modality": 284,
             "matches_used": 58,
             "fitted": true,
             "l2": 0.5,
@@ -8289,15 +8345,15 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market skipped 285 training intervals because a required modality was unavailable"
+            "cricket+market skipped 284 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 248,
-            "abstained_intervals": 11,
-            "coverage": 0.9575289575289575,
+            "abstained_intervals": 10,
+            "coverage": 0.9612403100775194,
             "interval_brier": 0.19507911273678677,
             "interval_log_loss": 0.5810178281253644,
             "match_mean_brier": 0.19422927134074403,
@@ -8306,10 +8362,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 5,
-            "total_intervals": 225,
+            "total_intervals": 223,
             "scored_intervals": 213,
-            "abstained_intervals": 12,
-            "coverage": 0.9466666666666667,
+            "abstained_intervals": 10,
+            "coverage": 0.9551569506726457,
             "interval_brier": 0.1910917358191184,
             "interval_log_loss": 0.5721937674828622,
             "match_mean_brier": 0.1889731189789192,
@@ -8408,7 +8464,7 @@
           ],
           "fit_diagnostics": {
             "eligible_intervals": 2597,
-            "skipped_missing_modality": 298,
+            "skipped_missing_modality": 297,
             "matches_used": 58,
             "fitted": true,
             "l2": 0.5,
@@ -8446,15 +8502,15 @@
             "match_weighting": "each usable match contributes total weight 1 before normalization"
           },
           "fit_warnings": [
-            "cricket+market+text skipped 298 training intervals because a required modality was unavailable"
+            "cricket+market+text skipped 297 training intervals because a required modality was unavailable"
           ],
           "validation": {
             "total_matches": 5,
             "scored_matches": 4,
-            "total_intervals": 259,
+            "total_intervals": 258,
             "scored_intervals": 193,
-            "abstained_intervals": 66,
-            "coverage": 0.7451737451737451,
+            "abstained_intervals": 65,
+            "coverage": 0.748062015503876,
             "interval_brier": 0.1983860390330167,
             "interval_log_loss": 0.5876767374776145,
             "match_mean_brier": 0.19686754667778966,
@@ -8463,10 +8519,10 @@
           "test": {
             "total_matches": 5,
             "scored_matches": 3,
-            "total_intervals": 225,
+            "total_intervals": 223,
             "scored_intervals": 128,
-            "abstained_intervals": 97,
-            "coverage": 0.5688888888888889,
+            "abstained_intervals": 95,
+            "coverage": 0.5739910313901345,
             "interval_brier": 0.17812098664139908,
             "interval_log_loss": 0.5464116999186663,
             "match_mean_brier": 0.17646098682314307,
@@ -8568,10 +8624,10 @@
       "test": {
         "total_matches": 45,
         "scored_matches": 44,
-        "total_intervals": 2178,
+        "total_intervals": 2174,
         "scored_intervals": 2054,
-        "abstained_intervals": 124,
-        "coverage": 0.9430670339761249,
+        "abstained_intervals": 120,
+        "coverage": 0.9448022079116836,
         "interval_brier": 0.17370569169477995,
         "interval_log_loss": 0.51690711399504,
         "match_mean_brier": 0.1699876357336509,
@@ -8671,10 +8727,10 @@
       "test": {
         "total_matches": 45,
         "scored_matches": 44,
-        "total_intervals": 2178,
+        "total_intervals": 2174,
         "scored_intervals": 2054,
-        "abstained_intervals": 124,
-        "coverage": 0.9430670339761249,
+        "abstained_intervals": 120,
+        "coverage": 0.9448022079116836,
         "interval_brier": 0.21280715399952285,
         "interval_log_loss": 0.6164587255480162,
         "match_mean_brier": 0.2105635300423077,
@@ -8774,10 +8830,10 @@
       "test": {
         "total_matches": 45,
         "scored_matches": 44,
-        "total_intervals": 2178,
+        "total_intervals": 2174,
         "scored_intervals": 2011,
-        "abstained_intervals": 167,
-        "coverage": 0.9233241505968779,
+        "abstained_intervals": 163,
+        "coverage": 0.9250229990800368,
         "interval_brier": 0.24714487030297663,
         "interval_log_loss": 0.6874633684538694,
         "match_mean_brier": 0.24658694313681803,
@@ -8877,10 +8933,10 @@
       "test": {
         "total_matches": 45,
         "scored_matches": 41,
-        "total_intervals": 2178,
+        "total_intervals": 2174,
         "scored_intervals": 1968,
-        "abstained_intervals": 210,
-        "coverage": 0.9035812672176309,
+        "abstained_intervals": 206,
+        "coverage": 0.9052437902483901,
         "interval_brier": 0.25486446564778314,
         "interval_log_loss": 0.7031820891061588,
         "match_mean_brier": 0.25478744198154313,
@@ -8981,10 +9037,10 @@
       "test": {
         "total_matches": 45,
         "scored_matches": 43,
-        "total_intervals": 2178,
+        "total_intervals": 2174,
         "scored_intervals": 1933,
-        "abstained_intervals": 245,
-        "coverage": 0.8875114784205693,
+        "abstained_intervals": 241,
+        "coverage": 0.8891444342226311,
         "interval_brier": 0.2055583826397326,
         "interval_log_loss": 0.6019514991902658,
         "match_mean_brier": 0.20453644450146338,
@@ -9086,10 +9142,10 @@
       "test": {
         "total_matches": 45,
         "scored_matches": 40,
-        "total_intervals": 2178,
+        "total_intervals": 2174,
         "scored_intervals": 1786,
-        "abstained_intervals": 392,
-        "coverage": 0.820018365472911,
+        "abstained_intervals": 388,
+        "coverage": 0.8215271389144434,
         "interval_brier": 0.20635149507823733,
         "interval_log_loss": 0.6031873669475961,
         "match_mean_brier": 0.20577020318319805,
