@@ -22,7 +22,7 @@ A careful negative answer is a success. A positive answer must survive held-out 
 
 Measured with `ipl-analyze audit-data` on 2026-12-02:
 
-- 71 of 74 match files are present. Missing ids: 63, 66, 70.
+- 71 match files are present. Ids 63, 66, and 70 have no files because independent denominator validation corroborates them as zero-ball abandonments, not as recoverable ball-by-ball omissions.
 - 3,423 intervals, 567,567 comments, 3,122 odds snapshots, and 17,103 ball-feed rows.
 - 30,289 stored comments (5.337%) are outside their assigned half-open interval window.
 - Matches 32 and 68 are severely malformed: almost all comments are concentrated after the final window boundary. Match 68 has 27,089 excluded comments; match 32 has 3,176.
@@ -116,7 +116,7 @@ Status: standing decision.
 | ID | Hypothesis | Status | Evidence so far |
 |---|---|---|---|
 | H1 | Market prices already capture most publicly visible match-state information. | Supported descriptively in frozen 2024 sabotage corpus, unresolved generally | Raw market-only outperformed simple cricket/text baselines in terminal-censored walk-forward evaluation, but quote provenance remains unverified. |
-| H2 | Crowd sentiment mostly reacts to wickets, boundaries, and score changes rather than leading them. | Untested | Requires cleaned timestamp alignment. |
+| H2 | Crowd sentiment mostly reacts to wickets, boundaries, and score changes rather than leading them. | Tested in frozen 2024; timing inconclusive | Corrected lead/lag scan found same-interval and reaction-direction associations but no statistically defensible evidence that sentiment leads; boundary-contiguous data cannot establish exact ordering. |
 | H3 | Text sentiment adds predictive information beyond market + cricket state in specific high-uncertainty situations. | Exploratory null in frozen 2024; unresolved | Incremental VADER-text differences were near zero with intervals including zero; compromised corpus and simple features prevent a general rejection. |
 | H4 | Jev is better than VADER at support/stance attribution, especially sarcasm and cricket language. | Untested | Agreement metrics are not accuracy. Needs blinded labels. |
 | H5 | Any apparent sentiment edge is strongest when markets are stale or uncertain. | Untested | Requires valid quote age and execution data. |
