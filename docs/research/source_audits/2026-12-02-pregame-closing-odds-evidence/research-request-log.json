@@ -1,0 +1,239 @@
+{
+  "breakdown": {
+    "conservative_total_if_git_fetch_is_counted": 34,
+    "direct_target_retrievals": 29,
+    "discovery_web_searches": 4,
+    "mandatory_git_branch_fetch_not_counted_in_the_33": 1
+  },
+  "budget_cap": 35,
+  "direct_retrievals": [
+    {
+      "evidence_file": "c2d530058687c9d3.txt.gz",
+      "seq": 1,
+      "sha256_uncompressed_saved": "bf02639b76286a0d41a4013a7a61f72eeb83cbb7b0f31531a19bacc90d0f636c",
+      "status": 200,
+      "url": "https://www.betexplorer.com/robots.txt"
+    },
+    {
+      "evidence_file": "bd900ebf923875e1.txt.gz",
+      "seq": 2,
+      "sha256_uncompressed_saved": "ad3255db8c07eb7fbe3f935149f22b6860d10c62fd0f868f8fd82057c277bc5d",
+      "status": 200,
+      "url": "https://www.oddsportal.com/robots.txt"
+    },
+    {
+      "evidence_file": "be0caa4f6056e1c1.html.gz",
+      "seq": 3,
+      "sha256_uncompressed_saved": "87c10328621e120baee26466c872776ad94cc5ff6a75367b1307d57b90d8252d",
+      "status": 200,
+      "url": "https://www.oddsportal.com/terms/"
+    },
+    {
+      "evidence_file": "ab6f59ced08363d0.bin.gz",
+      "seq": 4,
+      "sha256_uncompressed_saved": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 404,
+      "url": "https://www.betexplorer.com/cricket/india/ipl-2024/results/"
+    },
+    {
+      "evidence_file": "9dc8a046ddf2bd28.bin.gz",
+      "seq": 5,
+      "sha256_uncompressed_saved": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 404,
+      "url": "https://www.betexplorer.com/cricket/india/ipl/"
+    },
+    {
+      "evidence_file": "cc3fba5a6694cc28.bin.gz",
+      "seq": 6,
+      "sha256_uncompressed_saved": "e487926d12eb0c0d26c437caa5707f7ad40a5e69a439968d4e5f5febd0cc7b87",
+      "status": 200,
+      "url": "https://www.betexplorer.com/sitemap_index.xml"
+    },
+    {
+      "evidence_file": "b5385de44dbd4d70.bin.gz",
+      "seq": 7,
+      "sha256_uncompressed_saved": "5ef86e464b92a85e052d60834ef8cee29c1146e6da99d0991c730a96b3dd481c",
+      "status": 200,
+      "url": "https://www.betexplorer.com/sitemap/main.xml"
+    },
+    {
+      "evidence_file": "f5bb300e2ef6ec1b.html.gz",
+      "seq": 8,
+      "sha256_uncompressed_saved": "6245babd1b25892d2577fdb5c6c0839a9e8c0f3123a67f278e2dc56179798378",
+      "status": 200,
+      "url": "https://www.betexplorer.com/"
+    },
+    {
+      "evidence_file": "fea609a55f8420ba.html.gz",
+      "seq": 9,
+      "sha256_uncompressed_saved": "b5085cbe689c8a775c2cb73069630d206a0197ec50cf8f93897aef904863accf",
+      "status": 200,
+      "url": "https://www.betexplorer.com/terms-of-service.php"
+    },
+    {
+      "evidence_file": "2718b60b59e32f98.html.gz",
+      "seq": 10,
+      "sha256_uncompressed_saved": "466ab8d769e8c965396109dd25879f49505a658188bdfb4834606f8bcefbb9ff",
+      "status": 200,
+      "url": "https://www.oddsportal.com/cricket/india/ipl/"
+    },
+    {
+      "evidence_file": "28f23f7ac6dc34cf.txt.gz",
+      "seq": 11,
+      "sha256_uncompressed_saved": "3967138e291198422854ce838bf01441278ea211d329db61276cb0b268f0b906",
+      "status": 200,
+      "url": "https://www.odds1x2.com/robots.txt"
+    },
+    {
+      "evidence_file": "854b99c4253fc232.html.gz",
+      "seq": 12,
+      "sha256_uncompressed_saved": "cf467634fe089ce8990f8f111c09f408c78b1b964ce2210be709e65a23ddb2cb",
+      "status": 200,
+      "url": "https://www.odds1x2.com/cricket/ipl/results/2026"
+    },
+    {
+      "evidence_file": "ae171a0c286c080f.html.gz",
+      "seq": 13,
+      "sha256_uncompressed_saved": "d09479d53c796e542c10f8873bff6e7ffe083c36a912cb83538c82705fcaac8c",
+      "status": 200,
+      "url": "https://www.odds1x2.com/cricket/ipl/results/2021"
+    },
+    {
+      "evidence_file": "811c5bcf122b4790.html.gz",
+      "seq": 14,
+      "sha256_uncompressed_saved": "1992b5aef63867f64d112dc4ef9ee04d557cc70ecebe1309860f02748cf20e75",
+      "status": 200,
+      "url": "https://www.odds1x2.com/closing-record/cricket/18995101"
+    },
+    {
+      "evidence_file": "1a5b5b7e5f8db1de.html.gz",
+      "seq": 15,
+      "sha256_uncompressed_saved": "b04cfb9ccbf29c0705b0615a96f57f37f022a6c61cbcfeadb4e1b2bd4cb9ff91",
+      "status": 404,
+      "url": "https://www.odds1x2.com/terms"
+    },
+    {
+      "evidence_file": "6abe846daf659504.html.gz",
+      "seq": 16,
+      "sha256_uncompressed_saved": "24a26ec06901ecbda637db158b8c0aa08094a666089cb39d2938fed26cbd08be",
+      "status": 200,
+      "url": "https://www.odds1x2.com/cricket/ipl/results/2022"
+    },
+    {
+      "evidence_file": "bd27a1a6067ae7f3.html.gz",
+      "seq": 17,
+      "sha256_uncompressed_saved": "11e165bb2192554e453236ae7069e9beb11444876cac8589aa39010a6d48ece6",
+      "status": 200,
+      "url": "https://www.odds1x2.com/cricket/ipl/results/2023"
+    },
+    {
+      "evidence_file": "35b19a9644198e79.html.gz",
+      "seq": 18,
+      "sha256_uncompressed_saved": "8f94a23764d30a937e410af09113a58088a1acd80e300f5840aa63102d77428f",
+      "status": 200,
+      "url": "https://www.odds1x2.com/cricket/ipl/results/2024"
+    },
+    {
+      "evidence_file": "10b53f451b37a253.html.gz",
+      "seq": 19,
+      "sha256_uncompressed_saved": "717e991fd267a97b4eadba5152399e8495de3aded1ee28a2d32ca14d7535a0fb",
+      "status": 200,
+      "url": "https://www.odds1x2.com/cricket/ipl/results/2025"
+    },
+    {
+      "evidence_file": "69c4ed920ab0777e.html.gz",
+      "seq": 20,
+      "sha256_uncompressed_saved": "a769bc30c2126db7f11c1ded300204efc4b89939a295002fb725f19d220af125",
+      "status": 200,
+      "url": "https://openreward.ai/GeneralReasoning/IPLBench"
+    },
+    {
+      "evidence_file": "9cc7c79031109abd.json.gz",
+      "seq": 21,
+      "sha256_uncompressed_saved": "654ebfa6d14244b4a0e01c5f91cae91049e0ea8079b76b473ec94492669c2e8a",
+      "status": 200,
+      "url": "https://api.github.com/search/repositories?q=ipl+odds&per_page=10"
+    },
+    {
+      "evidence_file": "84c43885aafd0668.json.gz",
+      "seq": 22,
+      "sha256_uncompressed_saved": "a298fd3d1a255b0eb21a952212460852e05ba9721d3445fb42d7ad054d88f94a",
+      "status": 404,
+      "url": "https://api.github.com/repos/GeneralReasoning/IPLBench"
+    },
+    {
+      "evidence_file": "7816a1f5063727a4.json.gz",
+      "seq": 23,
+      "sha256_uncompressed_saved": "5063f207ad38cb2f2baa4a8a6ec8b2d91417923c912fc43722134437a6bb61f8",
+      "status": 200,
+      "url": "https://huggingface.co/api/datasets/lavmauryaa/porqsport-indian-sportsbook"
+    },
+    {
+      "evidence_file": "0f189863de979086.html.gz",
+      "seq": 24,
+      "sha256_uncompressed_saved": "e1220cc5b11fb7159be498fd5a8d4fc22a32c849a474a3a6e3d4b42896ad28ea",
+      "status": 200,
+      "url": "https://www.kaggle.com/search?q=ipl+odds+in%3Adatasets"
+    },
+    {
+      "evidence_file": "2279c85444f8ffb2.html.gz",
+      "seq": 25,
+      "sha256_uncompressed_saved": "bdae3784318a037d12146af88a7f3d15941ce98ba03ba05ab04e036bb387531e",
+      "status": 200,
+      "url": "https://betfair-datascientists.github.io/modelling/dataSources/"
+    },
+    {
+      "evidence_file": "0ae79d1100706151.html.gz",
+      "seq": 26,
+      "sha256_uncompressed_saved": "5f3ed614f34efa7af84ee87ad7cfca7b5085ca3737ee51f2e771914bd14162cd",
+      "status": 200,
+      "url": "https://historicdata.betfair.com/"
+    },
+    {
+      "evidence_file": "d32c3a60d9c60f9c.html.gz",
+      "seq": 27,
+      "sha256_uncompressed_saved": "cc66332bd9ff45273aa940ea6c6f23a42e3241807b0db1acb46a3da66bf67a56",
+      "status": 200,
+      "url": "https://odds.school/cricket/archive"
+    },
+    {
+      "evidence_file": "472b6a506e6b70d3.json.gz",
+      "seq": 28,
+      "sha256_uncompressed_saved": "7021b539353e20147a9fa6345b88d60fec2303b52a897302a06df7a8cf1df490",
+      "status": 403,
+      "url": "https://api.github.com/repos/VechamGautham/ipl-odds-scraper/readme"
+    },
+    {
+      "evidence_file": "0f3334c867a1e329.json.gz",
+      "seq": 29,
+      "sha256_uncompressed_saved": "e5b49a9b8875b8201d455f022034b9c81309753b17172858f2485dca75c09be3",
+      "status": 200,
+      "url": "https://api.github.com/repos/aakash98/IPL_Odds_Predictor/readme"
+    }
+  ],
+  "discovery_searches": [
+    {
+      "capture_file": "web-search-01-betexplorer-ipl.txt.gz",
+      "query": "BetExplorer cricket IPL results odds archive closing odds",
+      "seq": 1
+    },
+    {
+      "capture_file": "web-search-02-ipl-historical-datasets.txt.gz",
+      "query": "IPL betting odds historical dataset GitHub Kaggle",
+      "seq": 2
+    },
+    {
+      "capture_file": "web-search-03-iplbench.txt.gz",
+      "query": "IPLBench betting odds dataset GitHub IPL matches odds",
+      "seq": 3
+    },
+    {
+      "capture_file": "web-search-04-betexplorer-domain.txt.gz",
+      "query": "site:betexplorer.com cricket India IPL 2024 results odds",
+      "seq": 4
+    }
+  ],
+  "note": "Final git push is mandatory transport for the deliverable and is not a research target request. Each direct retrieval is one targeted URL; none had redirect hops. No bulk crawling or pagination.",
+  "schema_version": 1,
+  "targeted_research_requests_used": 33
+}
