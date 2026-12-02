@@ -18,6 +18,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text, write_artifact_text
 from ipl_sentiment_trading.eval.experiment import (
     DataQualitySummary,
     ExperimentResult,
@@ -1080,10 +1081,10 @@ def write_phase_sensitivity_reports(
     markdown = root / f"{stem}.md"
     json_path = root / f"{stem}.json"
     markdown.write_text(phase_sensitivity_markdown(result), encoding="utf-8")
-    json_path.write_text(phase_sensitivity_json(result) + "\n", encoding="utf-8")
-    return {"markdown": str(markdown), "json": str(json_path)}
+    stored_json = write_artifact_text(json_path, phase_sensitivity_json(result) + "\n")
+    return {"markdown": str(markdown), "json": str(stored_json)}
 
 
 def load_phase_sensitivity_json(path: str | Path) -> PhaseSensitivityResult:
-    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    payload = json.loads(read_artifact_text(path))
     return PhaseSensitivityResult.model_validate(payload)

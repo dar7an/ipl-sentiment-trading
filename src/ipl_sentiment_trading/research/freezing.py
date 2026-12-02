@@ -16,6 +16,12 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from ipl_sentiment_trading.artifact_store import (
+    artifact_exists,
+    compressed_path_for,
+    read_artifact_text,
+    write_artifact_text,
+)
 from ipl_sentiment_trading.jev.types import DecideFn, DecideResult, Question
 from ipl_sentiment_trading.research.provenance import (
     ProviderMetadata,
@@ -86,7 +92,7 @@ def write_manifest(
     must not be silently revised in place.
     """
     target = Path(path)
-    if target.exists():
+    if artifact_exists(target):
         raise FileExistsError(f"Frozen manifest already exists: {target}")
     arms = []
     for name, (state, questions) in sorted(prompts.items()):
@@ -109,12 +115,12 @@ def write_manifest(
     }
     manifest["manifest_sha256"] = compute_manifest_hash(manifest)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_artifact_text(target, json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     return manifest["manifest_sha256"]
 
 
 def load_manifest(path: str | Path) -> dict[str, Any]:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(read_artifact_text(path))
 
 
 def compute_manifest_hash(manifest: dict[str, Any]) -> str:
@@ -155,17 +161,17 @@ def verify_frozen_record(record: dict[str, Any]) -> bool:
 
 def load_response_records(path: str | Path) -> list[dict[str, Any]]:
     source = Path(path)
-    if not source.exists():
+    if not artifact_exists(source):
         return []
     records = []
-    with source.open("r", encoding="utf-8") as handle:
-        for line_no, line in enumerate(handle, start=1):
-            if not line.strip():
-                continue
-            try:
-                records.append(json.loads(line))
-            except json.JSONDecodeError as exc:
-                raise ValueError(f"Corrupt frozen response record at {source}:{line_no}") from exc
+    resolved_text = read_artifact_text(source)
+    for line_no, line in enumerate(resolved_text.splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            records.append(json.loads(line))
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Corrupt frozen response record at {source}:{line_no}") from exc
     return records
 
 
@@ -220,6 +226,8 @@ def append_frozen_response(
         record["raw_response_sha256"] = sha256_json(safe_raw_response)
     record["record_sha256"] = sha256_json(record)
     target = Path(path)
+    if compressed_path_for(target).exists():
+        raise ValueError(f"Frozen compressed responses are sealed and cannot be appended: {target}")
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n")

@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-jev-contamination-pilot-remediated-strict-cost.json.gz",
+  "compressed_sha256": "0017be7a7173fdb641212c01da0071fb377b8e083afd21f577d0c098860442e0",
+  "compressed_size_bytes": 15813,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-jev-contamination-pilot-remediated-strict-cost.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "f6a78a733b522dbfe6f973bc99247c783a13ec7b9bc7ffdffbc22e3f9d02858e",
+  "uncompressed_size_bytes": 115844
+}

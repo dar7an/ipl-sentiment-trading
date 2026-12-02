@@ -16,6 +16,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from ipl_sentiment_trading.artifact_store import compress_artifact_in_place, write_artifact_text
 from ipl_sentiment_trading.domain.models import TeamRef
 from ipl_sentiment_trading.jev.types import ChoiceA, ChoiceQ, DecideFn, DecideResult, NoulA, Question, ScoreA
 from ipl_sentiment_trading.research.contamination import (
@@ -606,6 +607,7 @@ def run_contamination_experiment(
             }
         output_comparisons[fixture.fixture_id] = row
 
+    compress_artifact_in_place(responses_path)
     response_records = load_response_records(responses_path)
     cache_hit_by_key_replicate = {
         (row.get("arm_name"), row.get("replicate_index")): row.get("cache_hit") is True
@@ -724,5 +726,5 @@ def run_contamination_experiment(
     }
     serializable = _jsonable(report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(serializable, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    write_artifact_text(report_path, json.dumps(serializable, indent=2, sort_keys=True) + "\n")
     return serializable

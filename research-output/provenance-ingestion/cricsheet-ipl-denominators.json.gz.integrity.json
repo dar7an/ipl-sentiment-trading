@@ -1,0 +1,13 @@
+{
+  "compressed_file": "cricsheet-ipl-denominators.json.gz",
+  "compressed_sha256": "f4d38ff140bd3f256f459591e1866fa108302e934072043396c98bf38c911b80",
+  "compressed_size_bytes": 2340,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "cricsheet-ipl-denominators.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "965c97d438dafa61d4271a8dcd86dc529c9b9c42dede811de445a3ff4cfa8b77",
+  "uncompressed_size_bytes": 26493
+}

@@ -16,6 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text, write_artifact_text
 from ipl_sentiment_trading.eval.experiment import ExperimentResult
 from ipl_sentiment_trading.eval.stats import PredictionRecord, summarize_predictions
 
@@ -158,14 +159,13 @@ def write_walkforward_prediction_artifact(
     validate_walkforward_prediction_artifact(artifact)
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(artifact.model_dump_json(indent=2) + "\n", encoding="utf-8")
-    return destination
+    return write_artifact_text(destination, artifact.model_dump_json(indent=2) + "\n")
 
 
 def load_walkforward_prediction_artifact(path: str | Path) -> WalkForwardPredictionArtifact:
     """Load and validate a frozen walk-forward prediction artifact."""
 
-    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    payload = json.loads(read_artifact_text(path))
     artifact = WalkForwardPredictionArtifact.model_validate(payload)
     validate_walkforward_prediction_artifact(artifact)
     return artifact

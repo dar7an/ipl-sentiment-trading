@@ -1,0 +1,13 @@
+{
+  "compressed_file": "report.json.gz",
+  "compressed_sha256": "7e2ee42a126fbad9741713e9a0ea2a98ddfda67a7745b36aff34b38c5f867e3e",
+  "compressed_size_bytes": 3832,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "report.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "b64676c781d1708c2f1eeff8c79d7e3c021bca174e8e43e904cc4be1bef04600",
+  "uncompressed_size_bytes": 29580
+}

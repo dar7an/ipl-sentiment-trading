@@ -24,6 +24,7 @@ from typing import Any
 import httpx
 from pydantic import AwareDatetime, Field, model_validator
 
+from ipl_sentiment_trading.artifact_store import write_artifact_text
 from ipl_sentiment_trading.provenance.cricsheet import (
     CANONICAL_PLAYOFF_KEYS,
     EXPECTED_LEAGUE_MATCHES,
@@ -1267,10 +1268,12 @@ def _json_default(value: Any) -> str:
     raise TypeError(f"not JSON serializable: {type(value).__name__}")
 
 
-def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
-    with path.open("w", encoding="utf-8") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, sort_keys=True, default=_json_default, separators=(",", ":")) + "\n")
+def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> Path:
+    text = "".join(
+        json.dumps(row, sort_keys=True, default=_json_default, separators=(",", ":")) + "\n"
+        for row in rows
+    )
+    return write_artifact_text(path, text)
 
 
 def write_census_outputs(result: RedditThreadCensusResult, output_dir: Path) -> dict[str, Path]:
@@ -1285,21 +1288,25 @@ def write_census_outputs(result: RedditThreadCensusResult, output_dir: Path) -> 
         "denominators": output_dir / "reddit-thread-denominators.json",
         "summary": output_dir / "reddit-thread-census-summary.json",
     }
-    paths["targets"].write_text(
+    paths["targets"] = write_artifact_text(
+        paths["targets"],
         json.dumps([target.model_dump(mode="json") for target in result.targets], indent=2) + "\n",
-        encoding="utf-8",
     )
-    _write_jsonl(paths["probes"], [probe.model_dump(mode="json") for probe in result.probes])
-    _write_jsonl(paths["candidates"], [candidate.model_dump(mode="json") for candidate in result.candidates])
-    _write_jsonl(paths["coverage"], [record.model_dump(mode="json") for record in result.coverage])
-    _write_jsonl(paths["missingness"], [record.model_dump(mode="json") for record in result.missingness])
-    paths["denominators"].write_text(
+    paths["probes"] = _write_jsonl(paths["probes"], [probe.model_dump(mode="json") for probe in result.probes])
+    paths["candidates"] = _write_jsonl(
+        paths["candidates"], [candidate.model_dump(mode="json") for candidate in result.candidates]
+    )
+    paths["coverage"] = _write_jsonl(paths["coverage"], [record.model_dump(mode="json") for record in result.coverage])
+    paths["missingness"] = _write_jsonl(
+        paths["missingness"], [record.model_dump(mode="json") for record in result.missingness]
+    )
+    paths["denominators"] = write_artifact_text(
+        paths["denominators"],
         json.dumps([denominator.model_dump(mode="json") for denominator in result.denominators], indent=2) + "\n",
-        encoding="utf-8",
     )
-    paths["summary"].write_text(
+    paths["summary"] = write_artifact_text(
+        paths["summary"],
         json.dumps(census_summary_payload(result), indent=2, default=_json_default) + "\n",
-        encoding="utf-8",
     )
     return paths
 

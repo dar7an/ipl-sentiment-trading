@@ -19,6 +19,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from ipl_sentiment_trading.artifact_store import (
+    artifact_exists,
+    artifact_payload_sha256,
+    compress_artifact_in_place,
+    compressed_path_for,
+    resolve_artifact_path,
+    verify_compressed_artifact,
+    write_artifact_text,
+)
 from ipl_sentiment_trading.corpus.loader import data_root as resolve_data_root
 from ipl_sentiment_trading.corpus.loader import load_match
 from ipl_sentiment_trading.domain.models import Comment
@@ -386,7 +395,7 @@ class BudgetedDeciderFactory:
     def _check_frozen_budget(self) -> None:
         if self._checked:
             return
-        if not self.manifest_path.exists():
+        if not artifact_exists(self.manifest_path):
             raise PilotBudgetError(f"Frozen manifest does not exist before invocation: {self.manifest_path}")
         manifest = load_manifest(self.manifest_path)
         if not verify_manifest(manifest):
@@ -461,7 +470,7 @@ def _json_safe(value: Any) -> Any:
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(_json_safe(payload), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    write_artifact_text(path, json.dumps(_json_safe(payload), indent=2, sort_keys=True) + "\n")
 
 
 def _arm_summary_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
@@ -781,7 +790,7 @@ def _artifact_integrity(output_dir: Path) -> dict[str, Any]:
         "frozen_response_records": len(records),
         "records_with_raw_response_hash": sum(1 for record in records if "raw_response_sha256" in record),
         "frozen_record_hashes_valid": valid_records,
-        "responses_file_sha256": _sha256_file(responses_path) if responses_path.exists() else "",
+        "responses_file_sha256": artifact_payload_sha256(responses_path) if artifact_exists(responses_path) else "",
     }
 
 
@@ -888,14 +897,14 @@ def _finalize_machine_report(
     pilot["manifest_path"] = output_dir / "manifest.json"
     pilot["responses_path"] = output_dir / "responses.jsonl"
     manifest_path = output_dir / "manifest.json"
-    if manifest_path.exists():
-        pilot["manifest_file_sha256"] = _sha256_file(manifest_path)
+    if artifact_exists(manifest_path):
+        pilot["manifest_file_sha256"] = artifact_payload_sha256(manifest_path)
         if not machine.get("manifest_sha256"):
             machine["manifest_sha256"] = load_manifest(manifest_path).get("manifest_sha256", "")
     preinvocation_path = output_dir / "preinvocation_budget.json"
-    if preinvocation_path.exists():
+    if artifact_exists(preinvocation_path):
         pilot["preinvocation_budget_path"] = preinvocation_path
-        pilot["preinvocation_budget_file_sha256"] = _sha256_file(preinvocation_path)
+        pilot["preinvocation_budget_file_sha256"] = artifact_payload_sha256(preinvocation_path)
     pilot["response_models"] = _response_models(output_dir)
     machine["pilot"] = pilot
     return machine
@@ -917,7 +926,7 @@ def run_pilot(
     """Run a frozen contamination pilot in real-model or offline-validation mode."""
     if mode not in {"auto", "jev", "offline-fake"}:
         raise PilotInputError(f"Unsupported pilot mode: {mode}")
-    if output_dir.exists() and (output_dir / "manifest.json").exists():
+    if output_dir.exists() and artifact_exists(output_dir / "manifest.json"):
         raise PilotInputError(
             f"Refusing to reuse a frozen output directory because manifest.json already exists: {output_dir}"
         )
@@ -1041,6 +1050,10 @@ def run_pilot(
         pilot["offline_validation_only"] = True
         pilot["overall_reason_prefix"] = "Offline fake validates harness mechanics only and is not model evidence."
 
+    for artifact_name in ("manifest.json", "responses.jsonl", "report.json", "preinvocation_budget.json"):
+        artifact_path = output_dir / artifact_name
+        if artifact_path.exists():
+            compress_artifact_in_place(artifact_path)
     machine = _finalize_machine_report(report=report, pilot=pilot, output_dir=output_dir)
     machine["generated_at"] = datetime.now(UTC).isoformat()
     machine["cli_contract"] = {
@@ -1074,6 +1087,19 @@ def _questions_from_manifest_payload(payload: dict[str, Any]) -> dict[str, Quest
         else:
             raise PilotInputError(f"Unknown frozen question type for {key}: {qtype!r}")
     return questions
+
+
+def _storage_verification(path: Path) -> dict[str, Any]:
+    compressed = compressed_path_for(path)
+    if compressed.exists():
+        return verify_compressed_artifact(compressed)
+    return {
+        "path": str(path),
+        "logical_path": str(path),
+        "valid": artifact_exists(path),
+        "errors": [] if artifact_exists(path) else ["artifact is missing"],
+        "storage": "identity",
+    }
 
 
 def verify_frozen_run(
@@ -1136,8 +1162,14 @@ def verify_frozen_run(
         missing_arms = sorted(set(arms_by_name) - successfully_replayed_arms)
         for arm_name in missing_arms:
             replay_errors.append(f"{arm_name}: no frozen response replayed")
+    storage_verification = {
+        "manifest": _storage_verification(manifest_path),
+        "responses": _storage_verification(responses_path),
+    }
+    storage_valid = all(row["valid"] for row in storage_verification.values())
     valid = (
         manifest_valid
+        and storage_valid
         and bool(records)
         and all(row["hash_valid"] for row in record_results)
         and replayed_response_records == len(records)
@@ -1149,6 +1181,8 @@ def verify_frozen_run(
         "run_dir": str(run_dir),
         "valid": valid,
         "manifest_valid": manifest_valid,
+        "artifact_storage_valid": storage_valid,
+        "artifact_storage": storage_verification,
         "manifest_sha256": manifest.get("manifest_sha256", ""),
         "response_records": len(records),
         "record_hashes_valid": sum(1 for row in record_results if row["hash_valid"]),
@@ -1193,7 +1227,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         f"replay_verified={machine.get('replay_verified')}"
     )
     if report_prefix is not None:
-        print(f"wrote {report_prefix.with_suffix('.json')}")
+        print(f"wrote {resolve_artifact_path(report_prefix.with_suffix('.json'))}")
         print(f"wrote {report_prefix.with_suffix('.md')}")
     # A research "fail" verdict is a completed experimental outcome, not a CLI execution failure.
     return 0

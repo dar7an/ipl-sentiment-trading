@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-leadlag-placebo-vader.json.gz",
+  "compressed_sha256": "e45a55cb511563c3d275f27e681d815957b94e8231342548aa814e783e20326d",
+  "compressed_size_bytes": 8000,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-leadlag-placebo-vader.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "e3fec26a17c1a7dec7a7644b57b0dd0cc95eab9a58e6d30226984f89ccac53b6",
+  "uncompressed_size_bytes": 60973
+}

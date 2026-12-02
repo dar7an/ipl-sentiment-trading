@@ -6,6 +6,7 @@ import json
 
 import pytest
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text
 from ipl_sentiment_trading.execution.corpus_experiment import (
     aggregate_profile,
     bootstrap_mean_interval,
@@ -284,7 +285,7 @@ def test_write_reports_creates_machine_and_human_artifacts(tmp_path):
 
     assert paths["json"].is_file()
     assert paths["markdown"].is_file()
-    payload = json.loads(paths["json"].read_text(encoding="utf-8"))
+    payload = json.loads(read_artifact_text(paths["json"]))
     assert payload["reproducibility"]["corpus_fingerprint"] == "abc123"
     assert "simulated-execution experiment" in paths["markdown"].read_text(encoding="utf-8")
 

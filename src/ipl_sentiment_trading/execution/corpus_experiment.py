@@ -18,6 +18,7 @@ from pathlib import Path
 from statistics import mean, median, stdev
 from typing import Any
 
+from ipl_sentiment_trading.artifact_store import write_artifact_text
 from ipl_sentiment_trading.config import TradingParams
 from ipl_sentiment_trading.corpus.loader import (
     CORPUS_GAPS,
@@ -938,6 +939,6 @@ def write_execution_experiment_reports(
     target.mkdir(parents=True, exist_ok=True)
     json_path = target / f"{stem}.json"
     md_path = target / f"{stem}.md"
-    json_path.write_text(json.dumps(artifact, indent=2) + "\n", encoding="utf-8")
+    stored_json = write_artifact_text(json_path, json.dumps(artifact, indent=2) + "\n")
     md_path.write_text(execution_experiment_markdown(artifact), encoding="utf-8")
-    return {"json": json_path, "markdown": md_path}
+    return {"json": stored_json, "markdown": md_path}

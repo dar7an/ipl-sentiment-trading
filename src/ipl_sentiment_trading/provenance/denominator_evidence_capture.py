@@ -18,6 +18,7 @@ from pathlib import Path
 
 import httpx
 
+from ipl_sentiment_trading.artifact_store import write_artifact_text
 from ipl_sentiment_trading.provenance.evidence import (
     EvidenceAccessStatus,
     EvidenceExcerpt,
@@ -519,5 +520,5 @@ def build_immutable_evidence(cache_dir: Path, output_dir: Path) -> Path:
         output_dir / "extraction-spec.json",
         (json.dumps(spec_payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"),
     )
-    write_immutable_bytes(output_dir / "manifest.json", dump_manifest_json(manifest).encode("utf-8"))
+    write_artifact_text(output_dir / "manifest.json", dump_manifest_json(manifest))
     return output_dir / "manifest.json"

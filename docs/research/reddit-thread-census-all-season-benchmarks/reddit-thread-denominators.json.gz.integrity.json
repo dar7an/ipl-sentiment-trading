@@ -1,0 +1,13 @@
+{
+  "compressed_file": "reddit-thread-denominators.json.gz",
+  "compressed_sha256": "4f93a7e59a8b036dfece81d28c3cfd569d2347b3a1a993763c44bd325a13686f",
+  "compressed_size_bytes": 2388,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "reddit-thread-denominators.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "c6dd31a4689a915fa734b5c2cdd8e3f09d06a15b5f3568d522d858bd3ee77aa1",
+  "uncompressed_size_bytes": 27230
+}

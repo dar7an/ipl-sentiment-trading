@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text
 from ipl_sentiment_trading.domain.models import (
     CorpusMatch,
     Interval,
@@ -151,7 +152,7 @@ def test_empty_support_evaluation_writes_machine_readable_reports(tmp_path):
     )
     evaluation = evaluate_corpus_panels([panel], config=config)
     paths = write_leadlag_reports(evaluation, tmp_path, stem="toy")
-    payload = json.loads(paths["json"].read_text(encoding="utf-8"))
+    payload = json.loads(read_artifact_text(paths["json"]))
     markdown = paths["markdown"].read_text(encoding="utf-8")
     assert payload["schema_version"] == "leadlag-eval/v1"
     assert payload["support"]["usable_matches"] == 1
