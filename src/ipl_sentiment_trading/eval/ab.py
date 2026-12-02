@@ -21,10 +21,21 @@ def _rank_correlation(xs: list[float], ys: list[float]) -> float | None:
     return 1.0 - 6.0 * d2 / (n * (n * n - 1))
 
 
-def compare_engines(match: CorpusMatch, decide: DecideFn, sample_k: int = 30) -> dict:
+def compare_engines(
+    match: CorpusMatch,
+    decide: DecideFn,
+    sample_k: int = 30,
+    *,
+    use_upvotes: bool = False,
+) -> dict:
     """Run Jev and VADER over every interval; report agreement statistics."""
-    jev = JevSentimentEngine(decide, match.summary.team_a, match.summary.team_b,
-                             max_candidates=sample_k)
+    jev = JevSentimentEngine(
+        decide,
+        match.summary.team_a,
+        match.summary.team_b,
+        max_candidates=sample_k,
+        use_upvotes=use_upvotes,
+    )
     vader = VaderSentimentAnalyzer()
     diffs, jev_gaps, vader_gaps = [], [], []
     compared_jev_gaps, compared_vader_gaps = [], []
@@ -36,7 +47,10 @@ def compare_engines(match: CorpusMatch, decide: DecideFn, sample_k: int = 30) ->
         excluded_comments += excluded
         j = jev.analyze(iv)
         v = vader.aggregate_interval(
-            iv.comments, match.summary.team_a.name, match.summary.team_b.name
+            iv.comments,
+            match.summary.team_a.name,
+            match.summary.team_b.name,
+            use_upvotes=use_upvotes,
         )
         gj = j.team_a.mean - j.team_b.mean
         gv = v.team_a.mean - v.team_b.mean

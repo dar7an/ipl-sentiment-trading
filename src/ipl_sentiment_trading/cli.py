@@ -333,7 +333,9 @@ def _cmd_eval(args: argparse.Namespace) -> int:
         from ipl_sentiment_trading.corpus.loader import CorpusPaths, load_match
 
         m = load_match(args.match, root=CorpusPaths(data_root) if data_root else None)
-        payload["ab"] = compare_engines(m, decide, sample_k=args.sample_k)
+        payload["ab"] = compare_engines(
+            m, decide, sample_k=args.sample_k, use_upvotes=args.use_upvotes
+        )
     if args.trace and Path(args.trace).exists():
         payload["cost"] = cost_report(args.trace)
     text = json.dumps(payload, indent=2, default=str)
