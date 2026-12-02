@@ -325,8 +325,8 @@ def research_summary() -> dict[str, Any]:
             ("Quote receipt times, ball clocks, XI announcement instants, and official reduced-over/DLS "
                  "targets are unreliable or missing."),
             "Trading output is simulated paper accounting only and is evaluated separately from forecast quality.",
-            ("Cricsheet player lists include replacements and lack publication times; the first-ball roster "
-                 "configuration is a sensitivity scenario, not causal proof."),
+            ("Cricsheet player lists include replacements, lack publication times, and come from a revised "
+                 "rolling snapshot; the first-ball roster configuration is not causal proof."),
             ("Phase-text inference is conditioned on informative joint coverage; five held-out matches "
                  "contribute zero paired rows and match 32 has impossible chronology."),
             ("Reddit thread metadata coverage remains partial: de novo discovery validated containers for "

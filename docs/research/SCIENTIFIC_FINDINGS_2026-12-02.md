@@ -72,6 +72,7 @@ The product should remain a research workbench rather than a tip dashboard. Its 
 | Lead/lag and placebo timing scan | `docs/research/experiments/2026-12-02-leadlag-placebo-vader.json` |
 | Phase-heterogeneity sensitivity | `docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json` ( regenerated offline from `2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json` ) |
 | Phase adversarial review | `docs/research/2026-12-02-phase-heterogeneity-adversarial-review.md` |
+| Player-strength adversarial review | `docs/research/2026-12-02-cricsheet-player-strength-adversarial-review.md` |
 | Corpus-wide execution economics | `docs/research/experiments/2026-12-02-simulated-execution-vader.json` |
 | First contamination pilot and invalidation context | `docs/research/experiments/2026-12-02-jev-contamination-pilot.md` |
 | All-season Reddit benchmark census | `docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json` |
