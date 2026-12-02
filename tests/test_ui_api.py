@@ -62,4 +62,7 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["denominator_evidence"]["request_count"] == 46
     assert payload["denominator_evidence"]["captured_sources"] == 27
     assert payload["denominator_evidence"]["failed_sources"] == 19
+    assert payload["predictive"]["team_strength_artifact"].endswith(
+        "2026-12-02-frozen-walkforward-vader-team-strength.json"
+    )
     assert payload["missing_artifacts"] == []
