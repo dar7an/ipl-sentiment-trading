@@ -41,6 +41,11 @@ def experiment_markdown(result: ExperimentResult) -> str:
         f"Generated: {result.generated_at.isoformat()}",
         f"Schema: `{result.schema_version}`",
         f"Split method: `{result.split_method}`",
+        *(
+            [f"Cricket feature version: `{result.configuration['cricket_feature_version']}`"]
+            if "cricket_feature_version" in result.configuration
+            else []
+        ),
         "",
         "## Scope",
         "",

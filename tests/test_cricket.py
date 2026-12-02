@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 from ipl_sentiment_trading.corpus.loader import load_match
+from ipl_sentiment_trading.cricket.context import (
+    attribute_window_balls,
+    derive_causal_cricket_context,
+)
 from ipl_sentiment_trading.cricket.legal import (
     is_dot,
     is_legal_delivery,
@@ -8,7 +12,7 @@ from ipl_sentiment_trading.cricket.legal import (
     is_wide,
 )
 from ipl_sentiment_trading.cricket.state import CricketTracker
-from ipl_sentiment_trading.domain.models import RawBall, RawBallScore
+from ipl_sentiment_trading.domain.models import CricketState, RawBall, RawBallScore
 
 
 def _ball(runs=1, wicket=False, four=False, six=False, name="", legal=True, team="A"):
@@ -62,3 +66,134 @@ def test_match_74_first_innings_total():
     assert final.team_a_wickets == 10
     assert final.team_b_wickets == 2
     assert final.innings == 2
+
+
+def test_causal_context_first_innings_has_no_target_or_chase_features():
+    state = CricketState(
+        innings=1,
+        batting_team="A",
+        bowling_team="B",
+        innings_runs=80,
+        innings_wickets=2,
+        innings_legal_balls=60,
+        run_rate=8.0,
+        team_a_runs=80,
+        team_a_wickets=2,
+        team_a_legal_balls=60,
+    )
+    context = derive_causal_cricket_context(state, team_a="A", team_b="B")
+    assert context["nominal_target_runs"] is None
+    assert context["nominal_chase_runs_required"] is None
+    assert context["team_a_chasing"] is None
+    assert context["team_a_batting"] is True
+    assert context["team_a_innings_runs_signed"] == 80.0
+    assert context["current_innings_wickets_in_hand"] == 8
+    assert context["current_innings_legal_balls_remaining_upper_bound"] == 60
+    assert context["team_a_current_innings_balls_remaining_signed"] == 60.0
+    assert context["current_innings_completion_fraction_lower_bound"] == 0.5
+    assert context["innings_phase_middle"] is True
+
+
+def test_causal_context_innings_break_exposes_target_without_active_innings_leakage():
+    state = CricketState(
+        innings=1,
+        batting_team="A",
+        bowling_team="B",
+        innings_runs=140,
+        innings_wickets=7,
+        innings_legal_balls=120,
+        team_a_runs=140,
+        team_a_wickets=7,
+        team_a_legal_balls=120,
+        is_innings_break=True,
+    )
+    context = derive_causal_cricket_context(state, team_a="A", team_b="B")
+    assert context["nominal_target_runs"] == 141
+    assert context["nominal_chase_runs_required"] == 141
+    assert context["chase_wickets_in_hand"] == 10
+    assert context["chase_legal_balls_remaining_upper_bound"] == 120
+    assert context["nominal_chase_required_run_rate_lower_bound"] == 7.05
+    assert context["team_a_chasing"] is False
+    assert context["team_a_nominal_target_differential"] == 141.0
+    assert context["team_a_nominal_required_run_rate_pressure"] == -7.05
+    assert context["current_innings_wickets_in_hand"] is None
+    assert context["current_innings_completion_fraction_lower_bound"] is None
+
+
+def test_causal_context_active_chase_is_team_a_oriented():
+    state = CricketState(
+        innings=2,
+        batting_team="B",
+        bowling_team="A",
+        innings_runs=80,
+        innings_wickets=5,
+        innings_legal_balls=60,
+        run_rate=8.0,
+        team_a_runs=140,
+        team_a_wickets=7,
+        team_a_legal_balls=120,
+        team_b_runs=80,
+        team_b_wickets=5,
+        team_b_legal_balls=60,
+    )
+    context = derive_causal_cricket_context(state, team_a="A", team_b="B")
+    assert context["nominal_target_runs"] == 141
+    assert context["nominal_chase_runs_required"] == 61
+    assert context["nominal_chase_required_run_rate_lower_bound"] == 6.1
+    assert context["team_a_chasing"] is False
+    assert context["team_a_nominal_target_differential"] == 61.0
+    assert context["team_a_nominal_required_run_rate_pressure"] == -6.1
+    assert context["team_a_chasing_wickets_signed"] == -5.0
+    assert context["team_a_chase_balls_remaining_signed"] == -60.0
+    assert context["team_a_innings_runs_signed"] == -80.0
+
+    mirrored = state.model_copy(
+        update={
+            "batting_team": "A",
+            "bowling_team": "B",
+            "team_a_runs": 80,
+            "team_a_wickets": 5,
+            "team_a_legal_balls": 60,
+            "team_b_runs": 140,
+            "team_b_wickets": 7,
+            "team_b_legal_balls": 120,
+        }
+    )
+    mirrored_context = derive_causal_cricket_context(mirrored, team_a="A", team_b="B")
+    assert mirrored_context["team_a_chasing"] is True
+    assert mirrored_context["team_a_nominal_target_differential"] == -61.0
+    assert mirrored_context["team_a_nominal_required_run_rate_pressure"] == 6.1
+    assert mirrored_context["team_a_chasing_wickets_signed"] == 5.0
+    assert mirrored_context["team_a_chase_balls_remaining_signed"] == 60.0
+
+
+def test_window_attribution_handles_mixed_innings_without_boundary_bias():
+    balls = [
+        _ball(runs=4, team="A"),
+        _ball(runs=0, wicket=True, team="A"),
+        _ball(runs=6, six=True, team="B"),
+        _ball(runs=1, team="B"),
+    ]
+    attribution = attribute_window_balls(balls, team_a="A", team_b="B")
+    assert attribution["A"] == {"runs": 4, "wickets": 1, "legal_balls": 2}
+    assert attribution["B"] == {"runs": 7, "wickets": 0, "legal_balls": 2}
+
+
+def test_reduced_over_allocation_is_not_fabricated_from_future_state():
+    state = CricketState(
+        innings=1,
+        batting_team="A",
+        bowling_team="B",
+        innings_runs=150,
+        innings_wickets=5,
+        innings_legal_balls=96,
+        team_a_runs=150,
+        team_a_wickets=5,
+        team_a_legal_balls=96,
+    )
+    context = derive_causal_cricket_context(state, team_a="A", team_b="B")
+    # In a rain-reduced innings the causal feed cannot distinguish 96 balls
+    # completed from a still-active regulation innings. The feature therefore
+    # remains an upper bound/lower bound pair rather than exact allocation knowledge.
+    assert context["current_innings_legal_balls_remaining_upper_bound"] == 24
+    assert context["current_innings_completion_fraction_lower_bound"] == 0.8

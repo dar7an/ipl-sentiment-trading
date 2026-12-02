@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from ipl_sentiment_trading.cricket.context import derive_causal_cricket_context
 from ipl_sentiment_trading.domain.models import (
     CricketState,
     MarketQuote,
@@ -37,6 +38,29 @@ LIVE_FEATURE_KEYS = (
     "boundary_run_share",
     "partnership_runs",
     "partnership_legal_balls",
+    "team_a_score_differential",
+    "team_a_batting",
+    "team_a_innings_runs_signed",
+    "team_a_run_rate_signed",
+    "current_innings_wickets_in_hand",
+    "current_innings_legal_balls_remaining_upper_bound",
+    "team_a_current_innings_balls_remaining_signed",
+    "current_innings_completion_fraction_lower_bound",
+    "innings_phase_opening",
+    "innings_phase_middle",
+    "innings_phase_late",
+    "nominal_target_runs",
+    "nominal_chase_runs_required",
+    "chase_wickets_in_hand",
+    "chase_legal_balls_remaining_upper_bound",
+    "nominal_chase_required_run_rate_lower_bound",
+    "team_a_chasing",
+    "team_a_nominal_target_differential",
+    "team_a_nominal_required_run_rate_pressure",
+    "team_a_chasing_wickets_signed",
+    "team_a_chase_balls_remaining_signed",
+    "team_a_window_runs_signed",
+    "team_a_window_wickets_signed",
     "window_runs",
     "window_legal_balls",
     "window_wickets",
@@ -96,8 +120,21 @@ def build_live_features(
     sentiment: SentimentSnapshot,
     signal: Signal,
     sentiment_context_mode: str | None = None,
+    window_attribution: dict[str, dict[str, int]] | None = None,
 ) -> dict:
     verdict = sentiment.interval_verdict
+    cricket_context = derive_causal_cricket_context(cricket, team_a=team_a, team_b=team_b)
+    if window_attribution is None:
+        window_attribution = {
+            team: {"runs": 0, "wickets": 0, "legal_balls": 0}
+            for team in (team_a, team_b)
+        }
+    team_a_window_runs_signed = (
+        window_attribution[team_a]["runs"] - window_attribution[team_b]["runs"]
+    )
+    team_a_window_wickets_signed = (
+        window_attribution[team_b]["wickets"] - window_attribution[team_a]["wickets"]
+    )
     features = {
         "interval": interval_name,
         "start_time": start.isoformat(sep=" "),
@@ -119,6 +156,9 @@ def build_live_features(
         "boundary_run_share": round(cricket.boundary_run_share, 4),
         "partnership_runs": cricket.partnership_runs,
         "partnership_legal_balls": cricket.partnership_legal_balls,
+        **cricket_context,
+        "team_a_window_runs_signed": team_a_window_runs_signed,
+        "team_a_window_wickets_signed": team_a_window_wickets_signed,
         "window_runs": window.runs,
         "window_legal_balls": window.legal_balls,
         "window_wickets": window.wickets,

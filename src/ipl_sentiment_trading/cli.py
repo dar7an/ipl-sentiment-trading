@@ -499,6 +499,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _cmd_walkforward(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.cricket.context import (
+        CAUSAL_CRICKET_FEATURE_ASSUMPTION,
+        CAUSAL_CRICKET_FEATURE_VERSION,
+    )
     from ipl_sentiment_trading.eval.corpus import evaluation_matches_from_corpus
     from ipl_sentiment_trading.eval.experiment import run_walk_forward_experiment
     from ipl_sentiment_trading.eval.research_report import write_experiment_reports
@@ -535,7 +539,13 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
                     output_dir=args.output_dir,
                     data_dir=data_root,
                 ),
-            }
+                "cricket_feature_version": CAUSAL_CRICKET_FEATURE_VERSION,
+                "cricket_allocation_rule": (
+                    "120-ball regulation allocation used only as a causal upper bound; "
+                    "official reduced-over allocations are absent"
+                ),
+            },
+            "assumptions": [*result.assumptions, CAUSAL_CRICKET_FEATURE_ASSUMPTION],
         }
     )
     stem = args.stem

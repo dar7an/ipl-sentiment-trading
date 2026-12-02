@@ -85,6 +85,7 @@ def test_no_lookahead_in_live_features():
     assert m.summary.winner == "Kolkata Knight Riders"  # frozen, eval only
 
 
+
 def test_live_feature_guard_scans_every_forbidden_value_token():
     from datetime import datetime
 
@@ -110,3 +111,20 @@ def test_live_feature_guard_scans_every_forbidden_value_token():
     }
     with pytest.raises(RuntimeError, match="result leak"):
         build_live_features(**kwargs)
+
+
+def test_match_74_live_features_expose_causal_chase_context():
+    res = analyze_match(74, sentiment="none")
+    assert all("team_a_nominal_target_differential" in iv.live_features for iv in res.intervals)
+    assert all("team_a_window_runs_signed" in iv.live_features for iv in res.intervals)
+    assert all("team_a_window_wickets_signed" in iv.live_features for iv in res.intervals)
+    pregame = next(iv for iv in res.intervals if iv.is_pregame)
+    assert pregame.live_features["nominal_target_runs"] is None
+    chase_rows = [iv for iv in res.intervals if iv.live_features["innings"] == 2]
+    assert chase_rows
+    assert all(iv.live_features["nominal_target_runs"] == 114 for iv in chase_rows)
+    assert any(iv.live_features["nominal_chase_runs_required"] is not None for iv in chase_rows)
+    assert all(
+        iv.live_features["chase_legal_balls_remaining_upper_bound"] is not None
+        for iv in chase_rows
+    )
