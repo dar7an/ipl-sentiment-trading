@@ -17,6 +17,7 @@ PLAYER_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricshee
 PLAYER_LINKAGE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricsheet-player-linkage.json"
 PREGAME_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-pregame-cricket-strength-baseline.json"
 CONSTRUCT_VALIDITY_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-vader-construct-validity.json"
+REDDIT_COMMENT_ERA_ARTIFACT = ROOT / "docs/research/reddit-comment-era-provenance-pilot-2016-2026/summary.json"
 EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
 PHASE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json"
 PHASE_PREDICTIONS_ARTIFACT = (
@@ -127,6 +128,7 @@ def research_summary() -> dict[str, Any]:
     player_linkage = _load_json(PLAYER_LINKAGE_ARTIFACT) or {}
     pregame_strength = _load_json(PREGAME_STRENGTH_ARTIFACT) or {}
     construct_validity = _load_json(CONSTRUCT_VALIDITY_ARTIFACT) or {}
+    reddit_comment_era = _load_json(REDDIT_COMMENT_ERA_ARTIFACT) or {}
     execution = _load_json(EXECUTION_ARTIFACT) or {}
     phase = _load_json(PHASE_ARTIFACT) or {}
     phase_predictions = _load_json(PHASE_PREDICTIONS_ARTIFACT) or {}
@@ -166,6 +168,7 @@ def research_summary() -> dict[str, Any]:
             (PLAYER_LINKAGE_ARTIFACT, player_linkage),
             (PREGAME_STRENGTH_ARTIFACT, pregame_strength),
             (CONSTRUCT_VALIDITY_ARTIFACT, construct_validity),
+            (REDDIT_COMMENT_ERA_ARTIFACT, reddit_comment_era),
             (PHASE_ARTIFACT, phase),
             (PHASE_PREDICTIONS_ARTIFACT, phase_predictions),
             (DENOMINATOR_EVIDENCE_ARTIFACT, denominator_evidence),
@@ -372,6 +375,16 @@ def research_summary() -> dict[str, Any]:
             "denominator_match_count": reddit_author_era.get("denominator_match_count"),
             "benchmark_evaluation": reddit_author_era.get("benchmark_evaluation"),
             "de_novo_comparison": reddit_author_era.get("de_novo_comparison"),
+        },
+        "reddit_comment_era_pilot": {
+            "artifact": str(REDDIT_COMMENT_ERA_ARTIFACT.relative_to(ROOT)),
+            "target_slot_denominator": reddit_comment_era.get("target_slot_denominator"),
+            "selected_target_count": reddit_comment_era.get("selected_target_count"),
+            "excluded_target_count": reddit_comment_era.get("excluded_target_count"),
+            "request_accounting": reddit_comment_era.get("request_accounting"),
+            "overall": reddit_comment_era.get("overall"),
+            "causal_provenance_assessment": reddit_comment_era.get("causal_provenance_assessment"),
+            "endpoint_unavailability_vs_absence": reddit_comment_era.get("endpoint_unavailability_vs_absence"),
         },
         "sentiment_construct_validity": {
             "artifact": str(CONSTRUCT_VALIDITY_ARTIFACT.relative_to(ROOT)),

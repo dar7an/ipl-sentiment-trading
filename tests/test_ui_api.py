@@ -91,6 +91,10 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["predictive"]["player_lagged_incremental_brier"]["mean_difference"] > 0
     assert payload["predictive"]["player_lagged_incremental_brier"]["p_value_holm"] > 0.05
     assert payload["predictive"]["player_firstball_incremental_brier"]["p_value_holm"] == 1.0
+    assert payload["reddit_comment_era_pilot"]["request_accounting"]["requests_attempted"] == 17
+    assert payload["reddit_comment_era_pilot"]["overall"]["retrieval_lag_seconds_distribution"]["median"] == 3711073.0
+    comment_assessment = payload["reddit_comment_era_pilot"]["causal_provenance_assessment"]
+    assert comment_assessment["adequate_for_causal_point_in_time_research_across_2016_2026"] is False
     assert payload["sentiment_construct_validity"]["corpus_summary"]["stored_comments"] == 567567
     assert payload["sentiment_construct_validity"]["team_attributed_share"] == 0.155108
     construct_verdict = payload["sentiment_construct_validity"]["verdicts"]["product_consequence"]

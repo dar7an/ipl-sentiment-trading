@@ -61,6 +61,7 @@ export default function ResearchPanel({ summary }) {
           <Row label="phase text effect" value={`second innings ${signed(phaseText.mean_difference)}, Holm p ${fmt(phaseText.p_value_holm, 2)}`} />
           <Row label="phase market effect" value={`second innings ${signed(phaseMarket.mean_difference)}, Holm p ${fmt(phaseMarket.p_value_holm, 2)}`} />
           <Row label="sentiment construct attribution" value={`${pct(constructValidity.team_attributed_share)} team-attributed; verdict: retire aggregate VADER`} />
+          <Row label="cross-era comment retrieval lag" value={`median ~43 days; not causal point-in-time evidence`} />
           <Row label="pregame structural vs intercept" value={`${signed(pregameFull.mean_difference)}, Holm p ${fmt(pregameFull.p_value_holm, 2)}`} />
           <Row label="pregame lagged-player vs intercept" value={`${signed(pregamePlayer.mean_difference)}, Holm p ${fmt(pregamePlayer.p_value_holm, 2)}`} />
           <Row label="pregame scored matches" value={String(pregame.evaluation_scope?.evaluated_decisive_matches ?? '—')} />
@@ -94,7 +95,7 @@ export default function ResearchPanel({ summary }) {
         {(summary.limitations ?? []).map(item => <span key={item} {...stylex.props(st.limitation)}>{item}</span>)}
       </div>
       <div {...stylex.props(st.artifacts)}>
-        Evidence artifacts: {[summary.predictive?.artifact, summary.predictive?.team_strength_artifact, summary.predictive?.player_strength_artifact, summary.phase_heterogeneity?.artifact, summary.timing?.artifact, summary.execution?.artifact, summary.reddit_all_season_census?.artifact, summary.reddit_denovo_census?.artifact, summary.reddit_comment_provenance_pilot?.artifact, summary.pregame_strength?.artifact, summary.reddit_author_era_census?.artifact, summary.sentiment_construct_validity?.artifact].filter(Boolean).map(path => <code key={path} {...stylex.props(st.artifact)}>{path}</code>)}
+        Evidence artifacts: {[summary.predictive?.artifact, summary.predictive?.team_strength_artifact, summary.predictive?.player_strength_artifact, summary.phase_heterogeneity?.artifact, summary.timing?.artifact, summary.execution?.artifact, summary.reddit_all_season_census?.artifact, summary.reddit_denovo_census?.artifact, summary.reddit_comment_provenance_pilot?.artifact, summary.pregame_strength?.artifact, summary.reddit_author_era_census?.artifact, summary.sentiment_construct_validity?.artifact, summary.reddit_comment_era_pilot?.artifact].filter(Boolean).map(path => <code key={path} {...stylex.props(st.artifact)}>{path}</code>)}
       </div>
       <div {...stylex.props(st.note)}>
         Positive score differences mean the candidate is worse. Scores are out-of-sample match-level walk-forward summaries from the compromised frozen corpus. Missing inputs are abstentions; trading economics remain simulated paper accounting and are separate from forecast quality.
