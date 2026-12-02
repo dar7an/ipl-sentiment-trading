@@ -56,6 +56,23 @@ def experiment_markdown(result: ExperimentResult) -> str:
             if key in team_strength_missingness
         ]
 
+    player_missingness = result.configuration.get("player_strength_missingness")
+    player_rows: list[str] = []
+    if isinstance(player_missingness, dict):
+        labels = {
+            "validated_target_join_matches": "Validated target joins",
+            "lagged_feature_matches": "Matches with causal lagged player features",
+            "firstball_scenario_feature_matches": "Matches with first-ball scenario features",
+            "unresolved_player_list_entries": "Unresolved player-list entries",
+            "unresolved_delivery_names": "Unresolved delivery names",
+            "super_over_deliveries_excluded": "Super-over deliveries excluded",
+        }
+        player_rows = [
+            f"| {label} | {player_missingness[key]} |"
+            for key, label in labels.items()
+            if key in player_missingness
+        ]
+
     lines = [
         f"# {result.experiment_name}",
         "",
@@ -112,6 +129,23 @@ def experiment_markdown(result: ExperimentResult) -> str:
                 *team_strength_rows,
             ]
             if team_strength_rows
+            else []
+        ),
+        *(
+            [
+                "",
+                "## Player-list linkage and feature coverage",
+                "",
+                (
+                    "Cricsheet info.players is an official players list including replacements; "
+                    "these rows are coverage diagnostics, not proof of pure-XI or announcement timing."
+                ),
+                "",
+                "| Quantity | Count |",
+                "|---|---:|",
+                *player_rows,
+            ]
+            if player_rows
             else []
         ),
         "",

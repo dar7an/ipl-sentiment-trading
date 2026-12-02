@@ -170,6 +170,10 @@ def _comparison_jobs(model_keys: list[str]) -> list[tuple[str, str]]:
         ("team-strength+market", "calibrated-market-only"),
         ("cricket+market+team-strength", "cricket+market"),
         ("cricket+market+text+team-strength", "cricket+market+text"),
+        ("cricket+market+player-lagged", "cricket+market"),
+        ("cricket+market+player-firstball", "cricket+market"),
+        ("cricket+market+team-strength+player-lagged", "cricket+market+team-strength"),
+        ("cricket+market+team-strength+player-firstball", "cricket+market+team-strength"),
     )
     for candidate, reference in incremental_pairs:
         pair = (candidate, reference)
