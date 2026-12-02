@@ -24,6 +24,7 @@ DENOMINATOR_EVIDENCE_ARTIFACT = ROOT / "research-output/provenance-evidence/deno
 REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
     ROOT / "docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json"
 )
+REDDIT_DENOVO_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-denovo-2016-2026/summary.json"
 
 
 def _load_json(path: Path) -> dict[str, Any] | None:
@@ -114,6 +115,7 @@ def research_summary() -> dict[str, Any]:
     leadlag = _load_json(LEADLAG_ARTIFACT) or {}
     reddit = _load_json(REDDIT_CENSUS_ARTIFACT) or {}
     reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
+    reddit_denovo = _load_json(REDDIT_DENOVO_CENSUS_ARTIFACT) or {}
     team_strength = _load_json(TEAM_STRENGTH_ARTIFACT) or {}
     player_strength = _load_json(PLAYER_STRENGTH_ARTIFACT) or {}
     player_linkage = _load_json(PLAYER_LINKAGE_ARTIFACT) or {}
@@ -144,6 +146,7 @@ def research_summary() -> dict[str, Any]:
             (LEADLAG_ARTIFACT, leadlag),
             (REDDIT_CENSUS_ARTIFACT, reddit),
             (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
+            (REDDIT_DENOVO_CENSUS_ARTIFACT, reddit_denovo),
             (EXECUTION_ARTIFACT, execution),
             (TEAM_STRENGTH_ARTIFACT, team_strength),
             (PLAYER_STRENGTH_ARTIFACT, player_strength),
@@ -303,6 +306,16 @@ def research_summary() -> dict[str, Any]:
             "coverage_state_counts": reddit_all.get("coverage_state_counts"),
             "denominator_match_count": reddit_all.get("denominator_match_count"),
         },
+        "reddit_denovo_census": {
+            "artifact": str(REDDIT_DENOVO_CENSUS_ARTIFACT.relative_to(ROOT)),
+            "requests_attempted": reddit_denovo.get("requests_attempted"),
+            "reddit_requests_attempted": reddit_denovo.get("reddit_requests_attempted"),
+            "benchmark_evaluation": reddit_denovo.get("benchmark_evaluation"),
+            "coverage_state_counts": reddit_denovo.get("coverage_state_counts"),
+            "denominator_match_count": reddit_denovo.get("denominator_match_count"),
+            "fixture_spine_rows": reddit_denovo.get("fixture_spine_rows"),
+            "candidate_count": reddit_denovo.get("candidate_count"),
+        },
         "limitations": [
             "Frozen 2024 data are a development/sabotage corpus, not confirmatory evidence.",
             "Multi-season odds and timestamped sentiment remain absent.",
@@ -313,7 +326,8 @@ def research_summary() -> dict[str, Any]:
                  "configuration is a sensitivity scenario, not causal proof."),
             ("Phase-text inference is conditioned on informative joint coverage; five held-out matches "
                  "contribute zero paired rows and match 32 has impossible chronology."),
-            "Reddit rediscovery is benchmark-conditioned and lacks independent team-spine validation.",
+            ("Reddit thread metadata coverage remains partial: de novo discovery validated containers for "
+                 "198/730 structural rows but did not ingest comments or prove complete thread coverage."),
             ("Execution fill-rate-by-requested-stake is not comparable across profiles; "
                  "order counts are the robust evidence."),
             "The provider-backed remediated pilot is only a data-generating pilot; contamination remains inconclusive.",

@@ -56,6 +56,9 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["reddit_census"]["coverage_state_counts"]["not-scanned"] == 188
     assert payload["reddit_all_season_census"]["benchmarks"]["rediscovered"] == 13
     assert payload["reddit_all_season_census"]["coverage_state_counts"]["not-scanned"] == 708
+    assert payload["reddit_denovo_census"]["benchmark_evaluation"]["benchmark_validated"] == 11
+    assert payload["reddit_denovo_census"]["coverage_state_counts"]["validated-thread-observed"] == 198
+    assert payload["reddit_denovo_census"]["coverage_state_counts"]["not-scanned"] == 345
     assert payload["execution"]["instant_mean_pnl_per_match"] < 0
     assert payload["execution"]["conservative_fills"] == 0
     assert payload["predictive"]["team_strength_incremental_brier"]["p_value_holm"] == 1.0
