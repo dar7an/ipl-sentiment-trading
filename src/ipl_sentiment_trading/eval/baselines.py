@@ -54,7 +54,10 @@ BASELINE_REGISTRY: dict[str, BaselineSpec] = {
         key="cricket-state-only",
         label="Cricket state only",
         feature_groups=("cricket",),
-        description="Ridge logistic baseline over point-in-time innings and window state.",
+        description=(
+            "Ridge logistic baseline over point-in-time innings, target/chase, resource-bound, "
+            "and team-A-oriented window state."
+        ),
     ),
     "text-only": BaselineSpec(
         key="text-only",
@@ -118,27 +121,37 @@ def extract_baseline_features(
     raw = interval.features
     features: dict[str, float | None] = {}
     if "cricket" in feature_groups:
-        innings = _number(raw.get("innings"))
-        batting_team = raw.get("batting_team")
-        team_a = raw.get("team_a") or match.team_a
+        del match  # all orientation is encoded in leak-guarded interval features
         features.update(
             {
-                "cricket_innings": innings,
+                "cricket_innings": _number(raw.get("innings")),
+                "cricket_is_pregame": _bool_number(raw.get("is_pregame")),
+                "cricket_is_innings_break": _bool_number(raw.get("is_innings_break")),
                 "cricket_legal_balls": _number(raw.get("innings_legal_balls")),
-                "cricket_runs": _number(raw.get("innings_runs")),
-                "cricket_wickets": _number(raw.get("innings_wickets")),
-                "cricket_run_rate": _number(raw.get("run_rate")),
-                "cricket_dot_ball_pct": _number(raw.get("dot_ball_pct")),
-                "cricket_boundary_ball_pct": _number(raw.get("boundary_ball_pct")),
-                "cricket_partnership_runs": _number(raw.get("partnership_runs")),
-                "cricket_window_runs": _number(raw.get("window_runs")),
-                "cricket_window_wickets": _number(raw.get("window_wickets")),
-                "cricket_batting_team_a": (
-                    None if batting_team is None else float(batting_team == team_a)
+                "cricket_team_a_balls_remaining_signed": _number(
+                    raw.get("team_a_current_innings_balls_remaining_signed")
                 ),
-                "cricket_chasing": (
-                    None if innings is None else float(innings >= 2)
+                "cricket_phase_opening": _bool_number(raw.get("innings_phase_opening")),
+                "cricket_phase_middle": _bool_number(raw.get("innings_phase_middle")),
+                "cricket_phase_late": _bool_number(raw.get("innings_phase_late")),
+                "cricket_team_a_batting": _bool_number(raw.get("team_a_batting")),
+                "cricket_team_a_chasing": _bool_number(raw.get("team_a_chasing")),
+                "cricket_team_a_innings_runs_signed": _number(raw.get("team_a_innings_runs_signed")),
+                "cricket_team_a_run_rate_signed": _number(raw.get("team_a_run_rate_signed")),
+                "cricket_team_a_score_differential": _number(raw.get("team_a_score_differential")),
+                "cricket_nominal_target_runs": _number(raw.get("nominal_target_runs")),
+                "cricket_team_a_nominal_target_differential": _number(raw.get("team_a_nominal_target_differential")),
+                "cricket_team_a_chase_balls_remaining_signed": _number(
+                    raw.get("team_a_chase_balls_remaining_signed")
                 ),
+                "cricket_team_a_nominal_required_run_rate_pressure": _number(
+                    raw.get("team_a_nominal_required_run_rate_pressure")
+                ),
+                "cricket_team_a_chasing_wickets_signed": _number(
+                    raw.get("team_a_chasing_wickets_signed")
+                ),
+                "cricket_team_a_window_runs_signed": _number(raw.get("team_a_window_runs_signed")),
+                "cricket_team_a_window_wickets_signed": _number(raw.get("team_a_window_wickets_signed")),
             }
         )
     if "market" in feature_groups:

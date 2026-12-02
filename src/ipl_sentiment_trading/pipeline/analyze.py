@@ -12,6 +12,7 @@ from pathlib import Path
 from ipl_sentiment_trading.config import TradingParams
 from ipl_sentiment_trading.corpus.ball_order import canonical_ball_order
 from ipl_sentiment_trading.corpus.loader import CorpusPaths, load_match
+from ipl_sentiment_trading.cricket.context import attribute_window_balls
 from ipl_sentiment_trading.cricket.state import CricketTracker
 from ipl_sentiment_trading.domain.models import (
     AnalysisResult,
@@ -156,6 +157,7 @@ def analyze_match(
                 break
             feed.append(balls[cursor])
             cursor += 1
+        window_attribution = attribute_window_balls(feed, team_a=team_a.name, team_b=team_b.name)
         window = tracker.apply_balls(feed)
         cricket = tracker.snapshot(
             is_pregame=iv.is_pregame, is_innings_break=iv.is_innings_break
@@ -197,6 +199,7 @@ def analyze_match(
             sentiment=sent,
             signal=signal,
             sentiment_context_mode=jev_context if engine_kind == "jev" else None,
+            window_attribution=window_attribution,
         )
         mark = book.mark(quote)
         fill, execution_outcome = propose_execution(

@@ -12,6 +12,7 @@ import pytest
 
 from ipl_sentiment_trading.eval.baselines import (
     BASELINE_REGISTRY,
+    extract_baseline_features,
     make_baseline,
     predict_matches,
 )
@@ -253,6 +254,47 @@ def test_baseline_registry_separates_input_modalities():
         "market",
         "text",
     )
+
+
+def test_cricket_baseline_features_are_team_a_oriented_and_outcome_independent():
+    winning = tiny_match(1, 1)
+    losing = tiny_match(2, 0)
+    causal_values = {
+        "is_pregame": False,
+        "is_innings_break": False,
+        "current_innings_completion_fraction_lower_bound": 0.5,
+        "team_a_current_innings_balls_remaining_signed": -60.0,
+        "innings_phase_opening": False,
+        "innings_phase_middle": True,
+        "innings_phase_late": False,
+        "team_a_batting": False,
+        "team_a_chasing": False,
+        "team_a_innings_runs_signed": -80.0,
+        "team_a_run_rate_signed": -8.0,
+        "team_a_score_differential": 60,
+        "nominal_target_runs": 141,
+        "team_a_nominal_target_differential": 61.0,
+        "team_a_chase_balls_remaining_signed": -60.0,
+        "team_a_nominal_required_run_rate_pressure": -6.1,
+        "chase_wickets_in_hand": 5,
+        "team_a_chasing_wickets_signed": -5.0,
+        "team_a_window_runs_signed": -9.0,
+        "team_a_window_wickets_signed": 1.0,
+    }
+    winning.intervals[0].features.update(causal_values)
+    losing.intervals[0].features.update(causal_values)
+    winning_row = extract_baseline_features(winning, winning.intervals[0], ("cricket",))
+    losing_row = extract_baseline_features(losing, losing.intervals[0], ("cricket",))
+    assert winning_row == losing_row
+    assert winning_row["cricket_team_a_nominal_target_differential"] == 61.0
+    assert winning_row["cricket_team_a_nominal_required_run_rate_pressure"] == -6.1
+    assert winning_row["cricket_team_a_chasing_wickets_signed"] == -5.0
+    assert "cricket_completion_lower_bound" not in winning_row
+    assert winning_row["cricket_team_a_balls_remaining_signed"] == -60.0
+    assert winning_row["cricket_team_a_chase_balls_remaining_signed"] == -60.0
+    assert winning_row["cricket_team_a_window_runs_signed"] == -9.0
+    assert winning_row["cricket_team_a_window_wickets_signed"] == 1.0
+    assert "cricket_wickets" not in winning_row
 
 
 def test_market_baseline_uses_market_probability_and_abstains_when_missing():
