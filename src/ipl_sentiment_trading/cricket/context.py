@@ -22,7 +22,7 @@ from ipl_sentiment_trading.domain.models import CricketState, RawBall
 REGULATION_T20_LEGAL_BALLS = 120
 WICKETS_PER_INNINGS = 10
 
-CAUSAL_CRICKET_FEATURE_VERSION = "causal-target-context/v2"
+CAUSAL_CRICKET_FEATURE_VERSION = "causal-target-context/v3"
 CAUSAL_CRICKET_FEATURE_ASSUMPTION = (
     "Cricket target and chase features use only cumulative state visible at the interval boundary; "
     "because official reduced-over allocations are absent from the frozen feed, legal balls remaining "
@@ -125,13 +125,16 @@ def derive_causal_cricket_context(
         and innings_complete
         and (cricket.innings == 2 or not cricket.is_innings_break)
     )
-    current_innings_visible = active or completed
     balls = cricket.innings_legal_balls
     wickets_in_hand = max(WICKETS_PER_INNINGS - cricket.innings_wickets, 0)
 
     team_a_batting = None
-    if current_innings_visible and cricket.batting_team in (team_a, team_b):
+    if active and cricket.batting_team in (team_a, team_b):
         team_a_batting = cricket.batting_team == team_a
+    team_a_innings_side = None
+    innings_score_visible = active or innings_complete
+    if innings_score_visible and cricket.batting_team in (team_a, team_b):
+        team_a_innings_side = cricket.batting_team == team_a
 
     if active:
         innings_balls_remaining = max(REGULATION_T20_LEGAL_BALLS - balls, 0)
@@ -209,12 +212,12 @@ def derive_causal_cricket_context(
         "team_a_score_differential": cricket.team_a_runs - cricket.team_b_runs,
         "team_a_batting": team_a_batting,
         "team_a_innings_runs_signed": _signed_for_team_a(
-            cricket.innings_runs if current_innings_visible else None,
-            team_a_batting,
+            cricket.innings_runs if innings_score_visible else None,
+            team_a_innings_side,
         ),
         "team_a_run_rate_signed": _signed_for_team_a(
-            cricket.run_rate if current_innings_visible else None,
-            team_a_batting,
+            cricket.run_rate if innings_score_visible else None,
+            team_a_innings_side,
         ),
         "current_innings_wickets_in_hand": current_wickets_in_hand,
         "current_innings_legal_balls_remaining_upper_bound": innings_balls_remaining,

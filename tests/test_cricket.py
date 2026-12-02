@@ -102,6 +102,7 @@ def test_causal_context_innings_break_exposes_target_without_active_innings_leak
         innings_runs=140,
         innings_wickets=7,
         innings_legal_balls=120,
+        run_rate=7.0,
         team_a_runs=140,
         team_a_wickets=7,
         team_a_legal_balls=120,
@@ -116,6 +117,9 @@ def test_causal_context_innings_break_exposes_target_without_active_innings_leak
     assert context["team_a_chasing"] is False
     assert context["team_a_nominal_target_differential"] == 141.0
     assert context["team_a_nominal_required_run_rate_pressure"] == -7.05
+    assert context["team_a_batting"] is None
+    assert context["team_a_innings_runs_signed"] == 140.0
+    assert context["team_a_run_rate_signed"] == 7.0
     assert context["current_innings_wickets_in_hand"] is None
     assert context["current_innings_completion_fraction_lower_bound"] is None
 
@@ -262,7 +266,7 @@ def test_completed_first_innings_score_is_visible_before_break_flag():
         team_a_legal_balls=120,
     )
     context = derive_causal_cricket_context(state, team_a="A", team_b="B")
-    assert context["team_a_batting"] is True
+    assert context["team_a_batting"] is None
     assert context["team_a_innings_runs_signed"] == 140.0
     assert context["team_a_run_rate_signed"] == 7.0
     assert context["current_innings_completion_fraction_lower_bound"] == 1.0
