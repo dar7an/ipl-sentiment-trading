@@ -19,6 +19,7 @@ from ipl_sentiment_trading.eval.phase_sensitivity import (
     PHASE_SECOND_INNINGS,
     build_phase_sensitivity_from_prediction_artifact,
     build_phase_sensitivity_result,
+    build_phase_sensitivity_result_from_labels,
     causal_phase_label,
     load_phase_sensitivity_json,
     phase_labels_for_matches,
@@ -189,6 +190,28 @@ def test_degenerate_phase_outcomes_are_explicitly_inconclusive():
     ]
     assert pregame_contrasts
     assert all(row.status == "phase_effect_unavailable" for row in pregame_contrasts)
+
+
+def test_unknown_phase_labels_fail_instead_of_silently_dropping_rows():
+    matches = _phase_matches(8)
+    experiment, predictions = run_walk_forward_experiment_with_predictions(
+        matches,
+        model_keys=["market-only", "cricket+market", "cricket+market+text"],
+        min_train_matches=3,
+        validation_matches=1,
+        test_matches=2,
+        bootstrap_replicates=100,
+    )
+    labels = phase_labels_for_matches(matches)
+    labels[next(iter(labels))] = "first-innings"
+    with pytest.raises(ValueError, match="unknown causal phase labels"):
+        build_phase_sensitivity_result_from_labels(
+            experiment,
+            predictions,
+            labels,
+            {match.match_id: match.outcome_a for match in matches},
+            min_matches_for_inference=2,
+        )
 
 
 def test_prediction_artifact_roundtrip_regenerates_tiny_phase_result(tmp_path):
