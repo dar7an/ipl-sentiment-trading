@@ -611,7 +611,7 @@ def run_era_comment_pilot(
     comment_limit: int = FIXED_COMMENT_LIMIT,
     vader_scorer: Callable[[str], dict[str, float]] | None = project_vader_polarity,
     hmac_key: bytes | None = None,
-    policy: BackoffPolicy = BackoffPolicy(),
+    policy: BackoffPolicy | None = None,
     monotonic: Callable[[], float] = time.monotonic,
     sleeper: Callable[[float], None] = time.sleep,
     clock: Callable[[], datetime] | None = None,
@@ -622,7 +622,7 @@ def run_era_comment_pilot(
         raise ValueError("generated_at must be timezone-aware")
     if comment_limit != FIXED_COMMENT_LIMIT:
         raise ValueError("the cross-era design fixes comment limit at 10")
-    pacer = RequestPacer(policy=policy, monotonic=monotonic, sleeper=sleeper)
+    pacer = RequestPacer(policy=policy or BackoffPolicy(), monotonic=monotonic, sleeper=sleeper)
     hasher = EphemeralCommentHasher(hmac_key)
     probes: list[EraCommentProbe] = []
     probes_by_target: dict[str, list[EraCommentProbe]] = defaultdict(list)
