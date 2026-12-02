@@ -143,6 +143,7 @@ def research_summary() -> dict[str, Any]:
             "requests_attempted": reddit.get("requests_attempted"),
             "benchmarks": reddit.get("benchmarks"),
             "target_state_counts": reddit.get("target_state_counts"),
+            "coverage_state_counts": reddit.get("coverage_state_counts"),
             "denominator_match_count": reddit.get("denominator_match_count"),
         },
         "limitations": [

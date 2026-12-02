@@ -53,4 +53,5 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["predictive"]["incremental_text_brier"]["mean_difference"] > 0
     assert payload["timing"]["strongest_reaction"]["offset"] == -1
     assert payload["reddit_census"]["benchmarks"]["rediscovered"] == 3
+    assert payload["reddit_census"]["coverage_state_counts"]["not-scanned"] == 188
     assert payload["missing_artifacts"] == []
