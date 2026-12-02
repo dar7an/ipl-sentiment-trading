@@ -87,6 +87,14 @@ Reason: interval rows inside a match are correlated, raw-market improvement can 
 
 Status: implemented as a framework prototype in `ipl_sentiment_trading.eval`; details are in [`LEAK_SAFE_EVALUATION_FRAMEWORK.md`](LEAK_SAFE_EVALUATION_FRAMEWORK.md). No confirmatory IPL experiment has yet been run with it.
 
+### 2026-12-02 — Censor post-completion and not-yet-known outcomes
+
+Decision: terminal intervals ending at or after the terminal canonical delivery's update time are removed from predictive scoring as post-completion prediction occasions, with the count preserved in source notes. Walk-forward training may use a match outcome only when its result was available before the evaluation block began.
+
+Reason: a forecast made after the match has ended is not a prediction, and overlapping matches can otherwise leak future results into fitted coefficients. The terminal timestamp remains a proxy because exact completion time is not stored and correction timestamps can be late.
+
+Status: implemented in the evaluation adapter and walk-forward splitter. Match 44 now censors three terminal intervals rather than retaining post-result rows; matches with irreducibly inconsistent date alignment remain a corpus-quality limitation.
+
 ### 2026-12-02 — Separate forecast probability from executable paper price
 
 Decision: simulated execution now has explicit conservative assumptions for decision latency, effective quote age, price cost, minimum post-cost edge, capacity, suspension/missingness, partial fills, and no-fill outcomes. The instant no-added-cost mode remains only as a labeled legacy baseline. No real-money execution exists.
@@ -107,9 +115,9 @@ Status: standing decision.
 
 | ID | Hypothesis | Status | Evidence so far |
 |---|---|---|---|
-| H1 | Market prices already capture most publicly visible match-state information. | Untested | Plausible baseline; no valid test yet. |
+| H1 | Market prices already capture most publicly visible match-state information. | Supported descriptively in frozen 2024 sabotage corpus, unresolved generally | Raw market-only outperformed simple cricket/text baselines in terminal-censored walk-forward evaluation, but quote provenance remains unverified. |
 | H2 | Crowd sentiment mostly reacts to wickets, boundaries, and score changes rather than leading them. | Untested | Requires cleaned timestamp alignment. |
-| H3 | Text sentiment adds predictive information beyond market + cricket state in specific high-uncertainty situations. | Untested | Current data cannot support or refute it. |
+| H3 | Text sentiment adds predictive information beyond market + cricket state in specific high-uncertainty situations. | Exploratory null in frozen 2024; unresolved | Incremental VADER-text differences were near zero with intervals including zero; compromised corpus and simple features prevent a general rejection. |
 | H4 | Jev is better than VADER at support/stance attribution, especially sarcasm and cricket language. | Untested | Agreement metrics are not accuracy. Needs blinded labels. |
 | H5 | Any apparent sentiment edge is strongest when markets are stale or uncertain. | Untested | Requires valid quote age and execution data. |
 | H6 | LLM historical-memory contamination materially changes Jev decisions. | Untested | Risk identified; no canary experiment yet. |
@@ -124,6 +132,8 @@ Status: standing decision.
 | 2026-12-02 | Comment timestamp census | 30,289 comments outside assigned windows; severe corruption in matches 32 and 68 | Confirmed data-integrity defect | Regression-tested by data audit |
 | 2026-12-02 | Point-in-time comment quarantine | Match 68 chunk_56 uses 0 eligible comments instead of 27,087 stored comments | Prevents direct future-comment use without editing raw files | Regression-tested |
 | 2026-12-02 | Post-quarantine corpus-wide VADER sabotage replay | 66 of 71 matches produced paired rows; pooled Brier change −0.000128; mean per-match change −0.000250 with match-bootstrap interval [−0.001922, +0.001489]; paper PnL −83.63 | No demonstrated edge; uncertainty includes zero and the corpus is compromised, so neither confirmation nor rejection | Superseded pre-ball-causality baseline; see `experiments/2026-12-02-vader-frozen-corpus.md` |
+| 2026-12-02 | Terminal-censored match-level walk-forward baseline comparison | 71 matches, 9 folds. Incremental VADER text over cricket+market: Brier difference +0.0013 [−0.0026, +0.0060], log-loss difference +0.0023 [−0.0058, +0.0119], Holm p=1.0. Text-only was worse than market-only. | No statistically defensible incremental text benefit in this compromised development corpus; uncertainty is wide and model features are simple, so this is not a season-general rejection | Exploratory evidence; see `experiments/2026-12-02-frozen-walkforward-vader.md` |
+| 2026-12-02 | Post-completion inclusion sensitivity | Keeping terminal prediction occasions changed the incremental-text result only slightly: Brier +0.0012 [−0.0027, +0.0057], log-loss +0.0021 [−0.0060, +0.0115] | The null incremental result is not created by terminal censoring, but post-completion rows remain invalid and are excluded from the primary run | Sensitivity only; see `experiments/2026-12-02-frozen-walkforward-vader-include-postcompletion.md` |
 
 ## Methodological threats under active investigation
 
