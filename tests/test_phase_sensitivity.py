@@ -362,3 +362,27 @@ def test_phase_sensitivity_from_artifact_cli_is_offline_and_writes_reports(tmp_p
     assert row.comparison is not None
     assert math.isclose(row.comparison.mean_difference, 0.03714257182626181, abs_tol=1e-12)
     assert math.isclose(row.comparison.p_value_holm, 0.021995600879824034, abs_tol=1e-12)
+
+
+def test_phase_sensitivity_from_artifact_cli_rejects_reference_hash_mismatch(tmp_path, capsys):
+    from ipl_sentiment_trading.cli import main
+
+    altered_reference = tmp_path / "altered-reference.json"
+    altered_reference.write_text(
+        FROZEN_EXPERIMENT_PATH.read_text(encoding="utf-8") + "\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit) as exc:
+        main(
+            [
+                "phase-sensitivity-from-artifact",
+                "--input",
+                str(FROZEN_PREDICTIONS_PATH),
+                "--reference-artifact",
+                str(altered_reference),
+                "--output-dir",
+                str(tmp_path),
+            ]
+        )
+    assert exc.value.code == 1
+    assert "source experiment sha256 differs" in capsys.readouterr().err
