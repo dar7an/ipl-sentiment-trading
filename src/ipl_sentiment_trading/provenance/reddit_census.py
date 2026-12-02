@@ -706,6 +706,10 @@ def parse_match_thread_title(title: str) -> tuple[bool, int | None, str | None, 
     ordinal = re.search(r"\b(\d+)(?:st|nd|rd|th) match\b", normalized)
     if ordinal:
         match_number = int(ordinal.group(1))
+    else:
+        numbered = re.search(r"\bmatch\s+(\d+)\b", normalized)
+        if numbered:
+            match_number = int(numbered.group(1))
 
     stage: str | None = None
     if re.search(r"\belimination final\b|\beliminator\b", normalized):
