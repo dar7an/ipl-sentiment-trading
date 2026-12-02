@@ -124,6 +124,11 @@ PHASE_LIMITATIONS = [
         "Innings-0 non-pregame rows reflect ball-feed visibility lag and are grouped with first "
         "innings by elimination; they do not prove that the first delivery had already occurred."
     ),
+    (
+        "The aggregate frozen walk-forward JSON does not contain interval-level predictions; "
+        "regeneration without refitting requires the companion frozen prediction-panel artifact, "
+        "which is reconciled against the aggregate experiment before use."
+    ),
 ]
 
 
