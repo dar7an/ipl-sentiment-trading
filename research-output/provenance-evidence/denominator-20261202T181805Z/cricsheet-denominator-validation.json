@@ -1,0 +1,1609 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T18:42:27.127539+00:00",
+  "scope": "Structural season denominators only: match counts, league-number cardinality, playoff stages, and explicitly evidenced zero-ball or partial-play no-results. Not ball clocks, score correctness, odds, sentiment, or official persistent IDs.",
+  "seasons": [
+    {
+      "season": 2016,
+      "status": "corroborated",
+      "independent_match_count": 60,
+      "prototype_match_count": 60,
+      "cricsheet_file_count": 60,
+      "expected_cricsheet_file_count": 60,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [],
+      "playoff_stages_observed": [
+        "Elimination Final",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2016-m56-playoffs",
+        "espn-schedule-2016"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2016-m56-playoffs"
+      ],
+      "evidence_failed_source_ids": [
+        "espn-schedule-2016"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: espn-schedule-2016. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      ]
+    },
+    {
+      "season": 2017,
+      "status": "corroborated",
+      "independent_match_count": 60,
+      "prototype_match_count": 60,
+      "cricsheet_file_count": 59,
+      "expected_cricsheet_file_count": 59,
+      "missing_league_match_numbers": [
+        29
+      ],
+      "corroborated_zero_ball_matches": [
+        29
+      ],
+      "partial_no_result_matches": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2017-fixtures",
+        "ipl2017-60-matches",
+        "ipl2017-playoffs",
+        "ipl2017-match29-official",
+        "ipl2017-match29-espn",
+        "espn-schedule-2017"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2017-fixtures",
+        "ipl2017-60-matches",
+        "ipl2017-playoffs",
+        "ipl2017-match29-official"
+      ],
+      "evidence_failed_source_ids": [
+        "ipl2017-match29-espn",
+        "espn-schedule-2017"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: ipl2017-match29-espn,espn-schedule-2017. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      ]
+    },
+    {
+      "season": 2018,
+      "status": "corroborated",
+      "independent_match_count": 60,
+      "prototype_match_count": 60,
+      "cricsheet_file_count": 60,
+      "expected_cricsheet_file_count": 60,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2018-60-matches",
+        "ipl2018-m56",
+        "ipl2018-playoffs",
+        "espn-schedule-2018"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2018-60-matches",
+        "ipl2018-m56",
+        "ipl2018-playoffs"
+      ],
+      "evidence_failed_source_ids": [
+        "espn-schedule-2018"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: espn-schedule-2018. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      ]
+    },
+    {
+      "season": 2019,
+      "status": "corroborated",
+      "independent_match_count": 60,
+      "prototype_match_count": 60,
+      "cricsheet_file_count": 60,
+      "expected_cricsheet_file_count": 60,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [
+        49
+      ],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2019-league-schedule",
+        "ipl2019-playoffs",
+        "nr2019-49",
+        "espn-schedule-2019"
+      ],
+      "uncertainty": [
+        "The official article supports the 56-match league denominator through eight teams in home-and-away format; ESPNcricinfo's enumeration is the direct independent numbering cross-check."
+      ],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2019-league-schedule",
+        "ipl2019-playoffs"
+      ],
+      "evidence_failed_source_ids": [
+        "nr2019-49",
+        "espn-schedule-2019"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: nr2019-49,espn-schedule-2019. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated",
+        "Partial-play no-result explanatory evidence remains unverified for matches 49; those matches do not reduce the structural denominator."
+      ]
+    },
+    {
+      "season": 2020,
+      "status": "corroborated",
+      "independent_match_count": 60,
+      "prototype_match_count": 60,
+      "cricsheet_file_count": 60,
+      "expected_cricsheet_file_count": 60,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2020-league-schedule",
+        "ipl2020-playoffs",
+        "espn-schedule-2020"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2020-league-schedule",
+        "ipl2020-playoffs"
+      ],
+      "evidence_failed_source_ids": [
+        "espn-schedule-2020"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: espn-schedule-2020. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      ]
+    },
+    {
+      "season": 2021,
+      "status": "corroborated",
+      "independent_match_count": 60,
+      "prototype_match_count": 60,
+      "cricsheet_file_count": 60,
+      "expected_cricsheet_file_count": 60,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2021-schedule",
+        "ipl2021-remainder",
+        "espn-schedule-2021"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2021-schedule",
+        "ipl2021-remainder"
+      ],
+      "evidence_failed_source_ids": [
+        "espn-schedule-2021"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: espn-schedule-2021. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      ]
+    },
+    {
+      "season": 2022,
+      "status": "corroborated",
+      "independent_match_count": 74,
+      "prototype_match_count": 74,
+      "cricsheet_file_count": 74,
+      "expected_cricsheet_file_count": 74,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2022-schedule",
+        "ipl2022-playoffs",
+        "espn-schedule-2022"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2022-schedule",
+        "ipl2022-playoffs"
+      ],
+      "evidence_failed_source_ids": [
+        "espn-schedule-2022"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: espn-schedule-2022. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      ]
+    },
+    {
+      "season": 2023,
+      "status": "corroborated",
+      "independent_match_count": 74,
+      "prototype_match_count": 74,
+      "cricsheet_file_count": 74,
+      "expected_cricsheet_file_count": 74,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [
+        45
+      ],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2023-schedule",
+        "ipl2023-playoffs",
+        "nr2023-45",
+        "espn-schedule-2023"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2023-schedule",
+        "ipl2023-playoffs"
+      ],
+      "evidence_failed_source_ids": [
+        "nr2023-45",
+        "espn-schedule-2023"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: nr2023-45,espn-schedule-2023. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated",
+        "Partial-play no-result explanatory evidence remains unverified for matches 45; those matches do not reduce the structural denominator."
+      ]
+    },
+    {
+      "season": 2024,
+      "status": "corroborated",
+      "independent_match_count": 74,
+      "prototype_match_count": 74,
+      "cricsheet_file_count": 71,
+      "expected_cricsheet_file_count": 71,
+      "missing_league_match_numbers": [
+        63,
+        66,
+        70
+      ],
+      "corroborated_zero_ball_matches": [
+        63,
+        66,
+        70
+      ],
+      "partial_no_result_matches": [],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2024-schedule-pdf",
+        "ipl2024-match63-official",
+        "ipl2024-match66-official",
+        "ipl2024-match70-official",
+        "ipl2024-match70-espn",
+        "espn-schedule-2024"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2024-schedule-pdf",
+        "ipl2024-match63-official",
+        "ipl2024-match66-official",
+        "ipl2024-match70-official"
+      ],
+      "evidence_failed_source_ids": [
+        "ipl2024-match70-espn",
+        "espn-schedule-2024"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: ipl2024-match70-espn,espn-schedule-2024. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      ]
+    },
+    {
+      "season": 2025,
+      "status": "corroborated",
+      "independent_match_count": 74,
+      "prototype_match_count": 74,
+      "cricsheet_file_count": 74,
+      "expected_cricsheet_file_count": 74,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [
+        44,
+        55,
+        58
+      ],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2025-schedule",
+        "ipl2025-playoffs",
+        "nr2025-44",
+        "nr2025-55",
+        "nr2025-58",
+        "espn-schedule-2025"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2025-schedule",
+        "ipl2025-playoffs"
+      ],
+      "evidence_failed_source_ids": [
+        "nr2025-44",
+        "nr2025-55",
+        "nr2025-58",
+        "espn-schedule-2025"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: nr2025-44,nr2025-55,nr2025-58,espn-schedule-2025. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated",
+        "Partial-play no-result explanatory evidence remains unverified for matches 44,55,58; those matches do not reduce the structural denominator."
+      ]
+    },
+    {
+      "season": 2026,
+      "status": "corroborated",
+      "independent_match_count": 74,
+      "prototype_match_count": 74,
+      "cricsheet_file_count": 74,
+      "expected_cricsheet_file_count": 74,
+      "missing_league_match_numbers": [],
+      "corroborated_zero_ball_matches": [],
+      "partial_no_result_matches": [
+        12
+      ],
+      "playoff_stages_observed": [
+        "Eliminator",
+        "Final",
+        "Qualifier 1",
+        "Qualifier 2"
+      ],
+      "issues": [],
+      "source_ids": [
+        "ipl2026-first-phase",
+        "ipl2026-second-phase",
+        "ipl2026-playoffs",
+        "nr2026-12",
+        "espn-schedule-2026"
+      ],
+      "uncertainty": [],
+      "immutable_evidence_status": "verified",
+      "evidence_manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+      "evidence_verified_source_ids": [
+        "ipl2026-first-phase",
+        "ipl2026-second-phase",
+        "ipl2026-playoffs"
+      ],
+      "evidence_failed_source_ids": [
+        "nr2026-12",
+        "espn-schedule-2026"
+      ],
+      "evidence_issues": [],
+      "evidence_limitations": [
+        "Registered source evidence that failed immutable retrieval/excerpt verification was not used for corroboration: nr2026-12,espn-schedule-2026. Reasons recorded: public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated",
+        "Partial-play no-result explanatory evidence remains unverified for matches 12; those matches do not reduce the structural denominator."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ipl2016-m56-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/preview-m56-dd-vs-rcb-1djq1chj",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Calls match 56 the final league fixture of IPL 2016.",
+        "Lists the playoff sequence as Qualifier 1, Eliminator, Qualifier 2, and Grand Final."
+      ],
+      "does_not_establish": [
+        "Does not enumerate every league fixture or prove the correctness of any ball-by-ball payload."
+      ]
+    },
+    {
+      "source_id": "ipl2017-fixtures",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/vivo-indian-premier-league-2017-fixtures-announced",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Says each IPL 2017 team was scheduled for 14 matches, seven at home."
+      ],
+      "does_not_establish": [
+        "Does not by itself enumerate all match numbers or prove which matches were abandoned."
+      ]
+    },
+    {
+      "source_id": "ipl2017-60-matches",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/vivo-ipl-lines-up-the-best-global-broadcasters-for-fans-across-the-world-6lwx3kia",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Describes IPL 2017 as a 60-match tournament."
+      ],
+      "does_not_establish": [
+        "Does not split the total into league and playoff matches."
+      ]
+    },
+    {
+      "source_id": "ipl2017-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/venues-for-vivo-ipl-2017-playoff-matches-confirmed",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Lists four IPL 2017 playoff matches: Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not establish league-stage numbering or total season count."
+      ]
+    },
+    {
+      "source_id": "ipl2018-60-matches",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/vivo-ipl-lines-up-the-best-global-broadcasters-for-fans-across-the-world",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Describes IPL 2018 as a 60-match tournament."
+      ],
+      "does_not_establish": [
+        "Does not split the total into league and playoff matches."
+      ]
+    },
+    {
+      "source_id": "ipl2018-m56",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/preview-m56-csk-vs-kxip",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Calls match 56 the final league fixture of IPL 2018."
+      ],
+      "does_not_establish": [
+        "Does not enumerate every league fixture."
+      ]
+    },
+    {
+      "source_id": "ipl2018-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/two-playoff-matches-to-be-played-at-eden-gardens-kolkata",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Lists four IPL 2018 playoff matches: Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not establish league-stage numbering or total season count."
+      ]
+    },
+    {
+      "source_id": "ipl2019-league-schedule",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-full-schedule-for-league-stage-of-vivo-ipl-2019",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Announces the full IPL 2019 league-stage schedule and says each of the eight franchises would play seven home games in a home-and-away format."
+      ],
+      "does_not_establish": [
+        "The article itself does not print the arithmetic result 56 or enumerate playoff matches."
+      ]
+    },
+    {
+      "source_id": "ipl2019-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/ipl-announces-venues-for-the-vivo-ipl-2019-playoffs-and-final",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Lists four IPL 2019 playoff matches: Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not establish league-stage numbering or total season count."
+      ]
+    },
+    {
+      "source_id": "ipl2020-league-schedule",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-for-dream11-ipl-2020",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Allocates the IPL 2020 league-stage fixtures as 24 matches in Dubai, 20 in Abu Dhabi, and 12 in Sharjah, totaling 56 league matches."
+      ],
+      "does_not_establish": [
+        "Does not itself enumerate playoff stages or prove every fixture was completed."
+      ]
+    },
+    {
+      "source_id": "ipl2020-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-and-venue-details-for-playoffs-and-womens-t20-challenge-2020",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Lists four IPL 2020 playoff matches: Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not establish league-stage numbering or total season count."
+      ]
+    },
+    {
+      "source_id": "ipl2021-schedule",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-for-vivo-ipl-2021",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Explicitly says IPL 2021 had 56 league matches in the original schedule."
+      ],
+      "does_not_establish": [
+        "Does not reflect the later UAE resumption or establish actual completion."
+      ]
+    },
+    {
+      "source_id": "ipl2021-remainder",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-for-remainder-of-vivo-ipl-2021-in-uae",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Says 31 remaining matches were scheduled after suspension, names the final league game, and lists Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not enumerate all 56 league match numbers in the article text."
+      ]
+    },
+    {
+      "source_id": "ipl2022-schedule",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-for-tata-ipl-2022",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Explicitly says IPL 2022 would have 70 league matches and 4 playoff games."
+      ],
+      "does_not_establish": [
+        "At announcement time it did not name all playoff venues or prove actual completion."
+      ]
+    },
+    {
+      "source_id": "ipl2022-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-and-venue-details-for-tata-ipl-playoffs-and-womens-t20-challenge-2022",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Lists four IPL 2022 playoff matches: Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not establish league-stage numbering."
+      ]
+    },
+    {
+      "source_id": "ipl2023-schedule",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-for-tata-ipl-2023",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Explicitly says IPL 2023 would have 70 league-stage matches."
+      ],
+      "does_not_establish": [
+        "At announcement time it did not name playoff venues or prove actual completion."
+      ]
+    },
+    {
+      "source_id": "ipl2023-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-and-venue-details-for-tata-ipl-2023-playoffs-and-final",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Lists four IPL 2023 playoff matches: Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not establish league-stage numbering."
+      ]
+    },
+    {
+      "source_id": "ipl2024-schedule-pdf",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/5IJ3WQSvV6qNcSdb9SmK80/1eb887bd527570021a74ea2f08123150/1711346895837_TATA_IPL_2024_Schedule_F.pdf",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "The official schedule table numbers rows 1-70 as league fixtures and rows 71-74 as Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "It is a schedule, not proof that every fixture was played; rows may change under BCCI discretion."
+      ]
+    },
+    {
+      "source_id": "ipl2025-schedule",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-for-tata-ipl-2025",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Explicitly describes IPL 2025 as a 74-match season and names the playoff stages."
+      ],
+      "does_not_establish": [
+        "The original playoff venues/dates were later revised after suspension; the count claim remains separate."
+      ]
+    },
+    {
+      "source_id": "ipl2025-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/schedule-for-tata-ipl-2025-playoffs-announced",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Says the playoffs followed 70 league-stage matches and lists Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not enumerate league match numbers."
+      ]
+    },
+    {
+      "source_id": "ipl2026-first-phase",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-for-first-phase-of-tata-ipl-2026",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Says the first IPL 2026 league-schedule phase contained 20 matches."
+      ],
+      "does_not_establish": [
+        "Does not alone establish the full-season denominator."
+      ]
+    },
+    {
+      "source_id": "ipl2026-second-phase",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/bcci-announces-schedule-for-second-phase-of-tata-ipl-2026",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Says the remainder of the IPL 2026 league stage comprised 50 matches."
+      ],
+      "does_not_establish": [
+        "Does not name playoff stages or prove final completion."
+      ]
+    },
+    {
+      "source_id": "ipl2026-playoffs",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/schedule-for-tata-ipl-2026-playoffs-announced-ahmedabad-to-host-grand-finale",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Refers to 70 IPL 2026 league-stage matches and lists Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not enumerate league match numbers."
+      ]
+    },
+    {
+      "source_id": "ipl2017-match29-official",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/matches/0c42ae3c-bcfd-4240-bdcf-69f59788eef4/royal-chal-bangalore-vs-sunrisers-hyderabad/match-details",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Official match centre identifies RCB vs SRH as Match 29 on 25 Apr 2017 and says it was abandoned without a ball bowled."
+      ],
+      "does_not_establish": [
+        "Does not state whether a Cricsheet JSON should exist."
+      ]
+    },
+    {
+      "source_id": "ipl2017-match29-espn",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2017-1078425/royal-challengers-bangalore-vs-sunrisers-hyderabad-29th-match-1082619/match-report",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Independently reports Match 29 as abandoned without a toss after rain."
+      ],
+      "does_not_establish": [
+        "Does not state whether a Cricsheet JSON should exist."
+      ]
+    },
+    {
+      "source_id": "ipl2024-match63-official",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/tata-ipl-2024-match-63-gt-vs-kkr-match-report",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Says IPL 2024 Match 63, GT vs KKR, was abandoned without a ball bowled after persistent rain."
+      ],
+      "does_not_establish": [
+        "Does not state whether a Cricsheet JSON should exist."
+      ]
+    },
+    {
+      "source_id": "ipl2024-match66-official",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/tata-ipl-2024-match-66-srh-vs-gt-match-report",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Says IPL 2024 Match 66, SRH vs GT, was washed out without a ball bowled and without a toss."
+      ],
+      "does_not_establish": [
+        "Does not state whether a Cricsheet JSON should exist."
+      ]
+    },
+    {
+      "source_id": "ipl2024-match70-official",
+      "publisher": "IPLT20/BCCI",
+      "url": "https://www.iplt20.com/news/article/tata-ipl-2024-match-70-rr-vs-kkr-match-report",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Says IPL 2024 Match 70, RR vs KKR, was abandoned without a ball bowled; unlike matches 63/66, a toss occurred and the match had been reduced to seven overs a side."
+      ],
+      "does_not_establish": [
+        "Does not state whether a Cricsheet JSON should exist."
+      ]
+    },
+    {
+      "source_id": "ipl2024-match70-espn",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/indian-premier-league-2024-1410320/rajasthan-royals-vs-kolkata-knight-riders-70th-match-1426308/match-report",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Independently confirms the Match 70 washout, late toss, and no play."
+      ],
+      "does_not_establish": [
+        "Does not state whether a Cricsheet JSON should exist."
+      ]
+    },
+    {
+      "source_id": "nr2019-49",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2019-1165643/royal-challengers-bangalore-vs-rajasthan-royals-49th-match-1178424/full-scorecard",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "IPL 2019 Match 49 was a no-result after partial play, so ball-by-ball records can exist despite no result."
+      ],
+      "does_not_establish": [
+        "Does not bear on whether unrelated zero-ball matches should have Cricsheet JSON files."
+      ]
+    },
+    {
+      "source_id": "nr2023-45",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/indian-premier-league-2023-1345038/lucknow-super-giants-vs-chennai-super-kings-45th-match-1359519/match-report",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "IPL 2023 Match 45 was a no-result after 19.2 overs of the first innings."
+      ],
+      "does_not_establish": [
+        "Does not bear on whether unrelated zero-ball matches should have Cricsheet JSON files."
+      ]
+    },
+    {
+      "source_id": "nr2025-44",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2025-1449924/kolkata-knight-riders-vs-punjab-kings-44th-match-1473481/match-report",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "IPL 2025 Match 44 was a no-result after partial play, so ball-by-ball records can exist despite no result."
+      ],
+      "does_not_establish": [
+        "Does not bear on whether unrelated zero-ball matches should have Cricsheet JSON files."
+      ]
+    },
+    {
+      "source_id": "nr2025-55",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2025-1449924/sunrisers-hyderabad-vs-delhi-capitals-55th-match-1473492/match-report",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "IPL 2025 Match 55 was abandoned after the first innings, leaving a no-result with ball data."
+      ],
+      "does_not_establish": [
+        "Does not bear on whether unrelated zero-ball matches should have Cricsheet JSON files."
+      ]
+    },
+    {
+      "source_id": "nr2025-58",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/story/ipl-2025-pbks-dc-match-in-dharamsala-abandoned-after-floodlight-failure-1485421",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "IPL 2025 Match 58 was abandoned after 10.1 overs because of a significant technical/floodlight failure."
+      ],
+      "does_not_establish": [
+        "Does not bear on whether unrelated zero-ball matches should have Cricsheet JSON files."
+      ]
+    },
+    {
+      "source_id": "nr2026-12",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2026-1510719/kolkata-knight-riders-vs-punjab-kings-12th-match-1527685/full-scorecard",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "IPL 2026 Match 12 was a no-result after 3.4 overs, so ball-by-ball records can exist despite no result."
+      ],
+      "does_not_establish": [
+        "Does not bear on whether unrelated zero-ball matches should have Cricsheet JSON files."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2016",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2016-968923/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 56, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2017",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2017-1078425/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 56, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2018",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2018-1131611/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 56, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2019",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2019-1165643/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 56, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2020",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2020-21-1210595/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 56, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2021",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2021-1249214/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 56, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2022",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/indian-premier-league-2022-1298423/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 70, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2023",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/indian-premier-league-2023-1345038/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 70, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2024",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/indian-premier-league-2024-1410320/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 70, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2025",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2025-1449924/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 70, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    },
+    {
+      "source_id": "espn-schedule-2026",
+      "publisher": "ESPNcricinfo",
+      "url": "https://www.espncricinfo.com/series/ipl-2026-1510719/match-schedule-fixtures-and-results",
+      "retrieved_on": "2026-12-02",
+      "establishes": [
+        "Season schedule/results enumerate league matches numbered through 70, followed by Qualifier 1, Eliminator, Qualifier 2, and Final."
+      ],
+      "does_not_establish": [
+        "Does not assign the repository's prototype match keys, validate Cricsheet payload contents, or explain source omissions by itself."
+      ]
+    }
+  ],
+  "immutable_evidence": {
+    "status": "offline-verified",
+    "manifest_path": "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json",
+    "capture_id": "denominator-20261202T181805Z",
+    "generated_at": "2026-12-02T18:35:04.822359+00:00",
+    "request_count": 46,
+    "max_requests": 60,
+    "request_count_note": "Conservative count of one targeted GET per registered source URL; no redirects occurred, no retries or crawling were performed, and probe responses already in the cache were reused.",
+    "sources_payload_sha256": "902a3e1311dbb6a682d602ab2aba4ddf04ff3251b702864116759d38bf7f57db",
+    "verification_scope": "Offline hash and exact excerpt byte-range verification only. Semantic claim assignment remains reviewable curation, and no ball clocks, odds, sentiment, scores, or persistent IDs are validated.",
+    "source_verification": [
+      {
+        "source_id": "ipl2016-m56-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:56",
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "league-m56-final",
+          "playoff-schedule"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2017-fixtures",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-format:14-matches-per-team"
+        ],
+        "verified_excerpt_ids": [
+          "fourteen-per-team"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2017-60-matches",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "season-total:60"
+        ],
+        "verified_excerpt_ids": [
+          "season-total-60"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2017-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "playoff-table"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2018-60-matches",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "season-total:60"
+        ],
+        "verified_excerpt_ids": [
+          "season-total-60"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2018-m56",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:56"
+        ],
+        "verified_excerpt_ids": [
+          "league-m56-final"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2018-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "playoff-sequence"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2019-league-schedule",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:56"
+        ],
+        "verified_excerpt_ids": [
+          "home-away-arithmetic"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2019-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "playoff-sequence"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2020-league-schedule",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:56"
+        ],
+        "verified_excerpt_ids": [
+          "venue-sum-56"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2020-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "playoff-sequence"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2021-schedule",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:56"
+        ],
+        "verified_excerpt_ids": [
+          "explicit-56-league"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2021-remainder",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "playoff-sequence"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2022-schedule",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:70",
+          "playoff-count:4"
+        ],
+        "verified_excerpt_ids": [
+          "explicit-70-plus-4"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2022-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "playoff-sequence"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2023-schedule",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:70"
+        ],
+        "verified_excerpt_ids": [
+          "explicit-70-league"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2023-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "playoff-sequence"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2024-schedule-pdf",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:70",
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "league-row-70",
+          "playoff-rows-71-74"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2025-schedule",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "season-total:74"
+        ],
+        "verified_excerpt_ids": [
+          "season-total-74"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2025-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:70",
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "league-70-playoff-sequence"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2026-first-phase",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-phase-count:20"
+        ],
+        "verified_excerpt_ids": [
+          "first-phase-20"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2026-second-phase",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-phase-count:50"
+        ],
+        "verified_excerpt_ids": [
+          "second-phase-50"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2026-playoffs",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "league-count:70",
+          "playoff-count:4",
+          "playoff-stage:eliminator",
+          "playoff-stage:final",
+          "playoff-stage:qualifier-1",
+          "playoff-stage:qualifier-2"
+        ],
+        "verified_excerpt_ids": [
+          "league-70-playoff-sequence"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2017-match29-official",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "zero-ball:29"
+        ],
+        "verified_excerpt_ids": [
+          "match29-zero-ball"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2017-match29-espn",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "ipl2024-match63-official",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "zero-ball:63"
+        ],
+        "verified_excerpt_ids": [
+          "match63-zero-ball"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2024-match66-official",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "zero-ball:66"
+        ],
+        "verified_excerpt_ids": [
+          "match66-zero-ball"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2024-match70-official",
+        "verified": true,
+        "access_status": "captured",
+        "claim_keys": [
+          "zero-ball:70"
+        ],
+        "verified_excerpt_ids": [
+          "match70-zero-ball"
+        ],
+        "issues": [],
+        "failure_reason": ""
+      },
+      {
+        "source_id": "ipl2024-match70-espn",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "nr2019-49",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "nr2023-45",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "nr2025-44",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "nr2025-55",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "nr2025-58",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "nr2026-12",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2016",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2017",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2018",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2019",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2020",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2021",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2022",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2023",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2024",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2025",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      },
+      {
+        "source_id": "espn-schedule-2026",
+        "verified": false,
+        "access_status": "http-error",
+        "claim_keys": [],
+        "verified_excerpt_ids": [],
+        "issues": [],
+        "failure_reason": "public retrieval failed honestly (HTTP 403); no corroborating excerpt was fabricated"
+      }
+    ]
+  }
+}

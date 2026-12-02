@@ -12,6 +12,8 @@ from __future__ import annotations
 import re
 from datetime import UTC, date, datetime
 from enum import StrEnum
+from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, model_validator
 
@@ -20,9 +22,38 @@ from ipl_sentiment_trading.provenance.cricsheet import (
     PLAYOFF_STAGE_KEYS,
     CricsheetArchiveInspection,
 )
+from ipl_sentiment_trading.provenance.evidence import (
+    EvidenceManifest,
+    VerifiedSourceEvidence,
+    load_evidence_manifest,
+    verify_evidence_manifest,
+)
 from ipl_sentiment_trading.provenance.schemas import MatchCoverageDenominator, ProvenanceModel
 
 RETRIEVED_ON = date(2026, 12, 2)
+EVIDENCE_MANIFEST_DISPLAY_PATH = "research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json"
+
+
+def _repository_root() -> Path:
+    return Path(__file__).resolve().parents[3]
+
+
+def default_evidence_manifest_path() -> Path:
+    return _repository_root() / EVIDENCE_MANIFEST_DISPLAY_PATH
+
+
+@lru_cache(maxsize=1)
+def _default_evidence() -> tuple[EvidenceManifest | None, dict[str, VerifiedSourceEvidence]]:
+    path = default_evidence_manifest_path()
+    if not path.is_file():
+        return None, {}
+    return load_evidence_manifest(path), verify_evidence_manifest(path)
+
+
+class ImmutableEvidenceStatus(StrEnum):
+    VERIFIED = "verified"
+    INSUFFICIENT = "insufficient"
+    UNAVAILABLE = "unavailable"
 
 
 class StructuralValidationStatus(StrEnum):
@@ -612,18 +643,111 @@ class SeasonDenominatorValidation(ProvenanceModel):
     issues: tuple[str, ...] = ()
     source_ids: tuple[str, ...] = ()
     uncertainty: tuple[str, ...] = ()
+    immutable_evidence_status: ImmutableEvidenceStatus = ImmutableEvidenceStatus.UNAVAILABLE
+    evidence_manifest_path: str | None = None
+    evidence_verified_source_ids: tuple[str, ...] = ()
+    evidence_failed_source_ids: tuple[str, ...] = ()
+    evidence_issues: tuple[str, ...] = ()
+    evidence_limitations: tuple[str, ...] = ()
+
+
+def _assess_immutable_evidence(
+    record: IndependentSeasonDenominator,
+    evidence: dict[str, VerifiedSourceEvidence],
+) -> tuple[
+    ImmutableEvidenceStatus,
+    tuple[str, ...],
+    tuple[str, ...],
+    tuple[str, ...],
+    tuple[str, ...],
+]:
+    """Assess whether verified immutable excerpts support only structural claims."""
+    verified_ids: list[str] = []
+    failed_ids: list[str] = []
+    missing_ids: list[str] = []
+    claims: set[str] = set()
+    for source_id in record.source_ids:
+        item = evidence.get(source_id)
+        if item is None:
+            missing_ids.append(source_id)
+        elif item.verified:
+            verified_ids.append(source_id)
+            claims.update(item.claim_keys)
+        else:
+            failed_ids.append(source_id)
+
+    issues: list[str] = []
+    limitations: list[str] = []
+    if not evidence:
+        issues.append("No immutable source-evidence manifest verification was supplied.")
+    else:
+        playoff_claims = tuple(f"playoff-stage:{stage}" for stage in record.playoff_stages)
+        league_direct = f"league-count:{record.league_match_count}" in claims
+        league_from_total = (
+            f"season-total:{record.total_match_count}" in claims
+            and "playoff-count:4" in claims
+        )
+        if not (league_direct or league_from_total):
+            issues.append(
+                f"No verified immutable excerpt establishes league-count:{record.league_match_count} "
+                "directly or by explicit season-total minus four playoffs."
+            )
+        missing_playoff = [claim for claim in playoff_claims if claim not in claims]
+        if missing_playoff:
+            issues.append("Verified immutable excerpts do not cover playoff stages: " + ",".join(missing_playoff))
+        missing_zero = [number for number in record.zero_ball_matches if f"zero-ball:{number}" not in claims]
+        if missing_zero:
+            issues.append(
+                "Verified immutable excerpts do not cover zero-ball matches: " + ",".join(map(str, missing_zero))
+            )
+
+    if failed_ids:
+        reasons = sorted(
+            {
+                evidence[source_id].failure_reason
+                for source_id in failed_ids
+                if evidence[source_id].failure_reason
+            }
+        )
+        detail = f" Reasons recorded: {'; '.join(reasons)}" if reasons else ""
+        limitations.append(
+            "Registered source evidence that failed immutable retrieval/excerpt verification was not used "
+            f"for corroboration: {','.join(failed_ids)}.{detail}"
+        )
+    if missing_ids:
+        limitations.append(
+            "Registered source evidence absent from the immutable manifest was not used for corroboration: "
+            + ",".join(missing_ids)
+        )
+    unverified_partial = [
+        number for number in record.partial_no_result_matches if f"partial-no-result:{number}" not in claims
+    ]
+    if unverified_partial:
+        limitations.append(
+            "Partial-play no-result explanatory evidence remains unverified for matches "
+            + ",".join(map(str, unverified_partial))
+            + "; those matches do not reduce the structural denominator."
+        )
+
+    status = ImmutableEvidenceStatus.VERIFIED if evidence and not issues else ImmutableEvidenceStatus.INSUFFICIENT
+    if not evidence:
+        status = ImmutableEvidenceStatus.UNAVAILABLE
+    return status, tuple(verified_ids), tuple(failed_ids), tuple(issues), tuple(limitations)
 
 
 def validate_cricsheet_denominators(
     inspection: CricsheetArchiveInspection,
     denominators: tuple[MatchCoverageDenominator, ...],
     independent_records: tuple[IndependentSeasonDenominator, ...] = INDEPENDENT_DENOMINATORS,
+    evidence_verification: dict[str, VerifiedSourceEvidence] | None = None,
 ) -> tuple[SeasonDenominatorValidation, ...]:
     """Compare archive structure and prototype keys against independent records.
 
     A corroborated result means the structural denominator is a defensible
     inference-only scaffold. It does not make the prototype keys official IDs.
     """
+    if evidence_verification is None:
+        _, evidence_verification = _default_evidence()
     facts_by_season = {facts.season: facts for facts in inspection.seasons}
     records_by_season = {record.season: record for record in independent_records}
     validations: list[SeasonDenominatorValidation] = []
@@ -688,12 +812,23 @@ def validate_cricsheet_denominators(
                 f"Cricsheet file count {facts.observed_file_count} does not equal expected count "
                 f"{expected_file_count} after zero-ball abandonments."
             )
+        (
+            immutable_status,
+            evidence_verified_ids,
+            evidence_failed_ids,
+            evidence_issues,
+            evidence_limitations,
+        ) = _assess_immutable_evidence(record, evidence_verification)
+        if issues:
+            status = StructuralValidationStatus.CONTRADICTED
+        elif evidence_issues:
+            status = StructuralValidationStatus.UNVALIDATED
+        else:
+            status = StructuralValidationStatus.CORROBORATED
         validations.append(
             SeasonDenominatorValidation(
                 season=season,
-                status=StructuralValidationStatus.CORROBORATED
-                if not issues
-                else StructuralValidationStatus.CONTRADICTED,
+                status=status,
                 independent_match_count=record.total_match_count,
                 prototype_match_count=len(denominator.match_keys),
                 cricsheet_file_count=facts.observed_file_count,
@@ -705,6 +840,12 @@ def validate_cricsheet_denominators(
                 issues=tuple(issues),
                 source_ids=record.source_ids,
                 uncertainty=record.uncertainty,
+                immutable_evidence_status=immutable_status,
+                evidence_manifest_path=EVIDENCE_MANIFEST_DISPLAY_PATH if evidence_verification else None,
+                evidence_verified_source_ids=evidence_verified_ids,
+                evidence_failed_source_ids=evidence_failed_ids,
+                evidence_issues=evidence_issues,
+                evidence_limitations=evidence_limitations,
             )
         )
     return tuple(validations)
@@ -716,7 +857,35 @@ def denominator_validation_payload(
     *,
     generated_at: datetime,
 ) -> dict[str, object]:
-    validations = validate_cricsheet_denominators(inspection, denominators)
+    evidence_manifest, evidence_verification = _default_evidence()
+    validations = validate_cricsheet_denominators(
+        inspection,
+        denominators,
+        evidence_verification=evidence_verification,
+    )
+    immutable_evidence: dict[str, object]
+    if evidence_manifest is None:
+        immutable_evidence = {
+            "status": "unavailable",
+            "manifest_path": EVIDENCE_MANIFEST_DISPLAY_PATH,
+            "corroboration_policy": "no immutable retrieval evidence means no structural corroboration",
+        }
+    else:
+        immutable_evidence = {
+            "status": "offline-verified",
+            "manifest_path": EVIDENCE_MANIFEST_DISPLAY_PATH,
+            "capture_id": evidence_manifest.capture_id,
+            "generated_at": evidence_manifest.generated_at.isoformat(),
+            "request_count": evidence_manifest.request_count,
+            "max_requests": evidence_manifest.max_requests,
+            "request_count_note": evidence_manifest.request_count_note,
+            "sources_payload_sha256": evidence_manifest.sources_payload_sha256,
+            "verification_scope": (
+                "Offline hash and exact excerpt byte-range verification only. Semantic claim assignment remains "
+                "reviewable curation, and no ball clocks, odds, sentiment, scores, or persistent IDs are validated."
+            ),
+            "source_verification": [row.model_dump(mode="json") for row in evidence_verification.values()],
+        }
     return {
         "schema_version": 1,
         "generated_at": generated_at.astimezone(UTC).isoformat(),
@@ -727,6 +896,7 @@ def denominator_validation_payload(
         ),
         "seasons": [row.model_dump(mode="json") for row in validations],
         "sources": [source.model_dump(mode="json") for source in SOURCES.values()],
+        "immutable_evidence": immutable_evidence,
     }
 
 
@@ -737,12 +907,27 @@ def denominator_validation_markdown(
     generated_at: datetime,
 ) -> str:
     """Render an offline provenance validation report with bounded source claims."""
-    validations = validate_cricsheet_denominators(inspection, denominators)
+    evidence_manifest, evidence_verification = _default_evidence()
+    validations = validate_cricsheet_denominators(
+        inspection,
+        denominators,
+        evidence_verification=evidence_verification,
+    )
+    retrieval_records = (
+        {source.source_id: source for source in evidence_manifest.sources} if evidence_manifest is not None else {}
+    )
+    evidence_summary = (
+        f"immutable manifest `{EVIDENCE_MANIFEST_DISPLAY_PATH}` "
+        f"({evidence_manifest.request_count}/{evidence_manifest.max_requests} targeted requests)"
+        if evidence_manifest is not None
+        else "no immutable evidence manifest available"
+    )
     lines = [
         "# Independent validation of Cricsheet IPL structural denominators",
         "",
         f"Generated: `{generated_at.astimezone(UTC).isoformat()}`",
-        f"Public-source retrieval date recorded for the curated evidence: `{RETRIEVED_ON.isoformat()}`",
+        f"Public-source retrieval evidence: {evidence_summary}",
+        f"Curated claim-inventory date retained for traceability: `{RETRIEVED_ON.isoformat()}`",
         "",
         (
             "Scope: scheduled-match structure only. This report does not validate delivery clocks, score correctness, "
@@ -802,9 +987,13 @@ def denominator_validation_markdown(
     for row in validations:
         for issue in row.issues:
             lines.append(f"- {row.season}: contradiction — {issue}")
+        for issue in row.evidence_issues:
+            lines.append(f"- {row.season}: immutable-evidence insufficiency — {issue}")
         for uncertainty in row.uncertainty:
             lines.append(f"- {row.season}: uncertainty — {uncertainty}")
-    if not any(row.issues or row.uncertainty for row in validations):
+        for limitation in row.evidence_limitations:
+            lines.append(f"- {row.season}: immutable-evidence limitation — {limitation}")
+    if not any(row.issues or row.evidence_issues or row.uncertainty or row.evidence_limitations for row in validations):
         lines.append(
             "- No contradiction or season-specific unresolved uncertainty was identified within this narrow "
             "structural scope."
@@ -825,5 +1014,27 @@ def denominator_validation_markdown(
             )
             if source.does_not_establish:
                 lines.append(f"  - Does not establish: {' '.join(source.does_not_establish)}")
+            retrieval = retrieval_records.get(source_id)
+            verification = evidence_verification.get(source_id)
+            if retrieval is not None:
+                lines.append(
+                    "  - Immutable retrieval: "
+                    f"`{retrieval.raw_artifact_path}`; retrieved `{retrieval.retrieved_at.isoformat()}`; "
+                    f"HTTP `{retrieval.http_status}`; response sha256 `{retrieval.response_sha256}`"
+                )
+                if retrieval.excerpts:
+                    for excerpt in retrieval.excerpts:
+                        lines.append(
+                            f"  - Exact excerpt `{excerpt.excerpt_id}` "
+                            f"(claims: {', '.join(excerpt.claim_keys)}; "
+                            f"text sha256 `{excerpt.text_sha256}`; bytes {excerpt.start_byte}-{excerpt.end_byte}):"
+                        )
+                        lines.extend(f"    > {quote_line}" for quote_line in excerpt.quote.splitlines())
+                        if excerpt.support_note:
+                            lines.append(f"    - Interpretation note: {excerpt.support_note}")
+                elif retrieval.failure_reason:
+                    lines.append(f"  - Retrieval/extraction failure recorded: {retrieval.failure_reason}")
+            elif verification is not None and verification.failure_reason:
+                lines.append(f"  - Retrieval/extraction failure recorded: {verification.failure_reason}")
         lines.append("")
     return "\n".join(lines)
