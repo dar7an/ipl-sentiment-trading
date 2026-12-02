@@ -106,7 +106,7 @@ Reproduce the main offline experiment artifacts with:
 .venv/bin/ipl-analyze execution-experiment --output-dir research-output --stem simulated-execution-vader
 ```
 
-Read `docs/research/SCIENTIFIC_FINDINGS_2026-12-02.md` for the current evidence synthesis, `docs/research/RESEARCH_LEDGER.md` for the running research record, and `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline.
+Read `docs/research/SCIENTIFIC_FINDINGS_2026-12-02.md` for the current evidence synthesis, `docs/research/RESEARCH_LEDGER.md` for the running research record, `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline, and `research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json` for hash-pinned season-denominator evidence.
 
 ## Words you might not know
 
