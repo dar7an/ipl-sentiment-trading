@@ -942,9 +942,20 @@ def verify_frozen_run(
                 "raw_response_sha256": record.get("raw_response_sha256"),
             }
         )
+    replayed_response_records = 0
     if manifest_valid:
-        for arm in manifest.get("arms", []):
-            arm_name = str(arm.get("name", ""))
+        arms_by_name = {str(arm.get("name", "")): arm for arm in manifest.get("arms", [])}
+        successfully_replayed_arms: set[str] = set()
+        for record in records:
+            arm_name = str(record.get("arm_name", ""))
+            arm = arms_by_name.get(arm_name)
+            if arm is None:
+                replay_errors.append(f"{arm_name}: response record is not bound to a manifest arm")
+                continue
+            replicate_index = record.get("replicate_index")
+            if not isinstance(replicate_index, int) or replicate_index < 0:
+                replay_errors.append(f"{arm_name}: invalid replicate index {replicate_index!r}")
+                continue
             try:
                 questions = _questions_from_manifest_payload(arm.get("questions", {}))
                 replay = FrozenReplayDecide(
@@ -952,28 +963,24 @@ def verify_frozen_run(
                     requested_model=requested_model,
                     arm_name=arm_name,
                     manifest_path=manifest_path,
-                    replicate_index=0,
+                    replicate_index=replicate_index,
                 )
                 result = replay(str(arm.get("state", "")), questions)
-                expected = next(
-                    (
-                        record
-                        for record in records
-                        if record.get("arm_name") == arm_name and record.get("replicate_index") == 0
-                    ),
-                    None,
-                )
-                if expected is None:
-                    raise KeyError(f"No frozen response for arm {arm_name}")
-                if sha256_json(result.model_dump(mode="json")) != expected.get("response_sha256"):
+                if sha256_json(result.model_dump(mode="json")) != record.get("response_sha256"):
                     raise ValueError(f"Replayed response digest mismatch for arm {arm_name}")
-                replayed_arms += 1
+                replayed_response_records += 1
+                successfully_replayed_arms.add(arm_name)
             except (KeyError, ValueError, PilotInputError) as exc:
-                replay_errors.append(f"{arm_name}: {exc}")
+                replay_errors.append(f"{arm_name} replicate {replicate_index}: {exc}")
+        replayed_arms = len(successfully_replayed_arms)
+        missing_arms = sorted(set(arms_by_name) - successfully_replayed_arms)
+        for arm_name in missing_arms:
+            replay_errors.append(f"{arm_name}: no frozen response replayed")
     valid = (
         manifest_valid
         and bool(records)
         and all(row["hash_valid"] for row in record_results)
+        and replayed_response_records == len(records)
         and replayed_arms == len(manifest.get("arms", []))
         and not replay_errors
     )
@@ -988,6 +995,7 @@ def verify_frozen_run(
         "records_with_raw_response_hash": sum(1 for row in record_results if row["raw_response_sha256"]),
         "arms_in_manifest": len(manifest.get("arms", [])),
         "replayed_arms": replayed_arms,
+        "replayed_response_records": replayed_response_records,
         "replay_errors": replay_errors,
         "record_results": record_results,
         "offline_only": True,

@@ -105,10 +105,19 @@ def derive_causal_cricket_context(
         team_a: cricket.team_a_runs,
         team_b: cricket.team_b_runs,
     }
-    active = _active_innings(cricket)
+    chase_target_achieved = False
+    if cricket.innings == 2 and cricket.batting_team and cricket.bowling_team:
+        first_innings_score = scores.get(cricket.bowling_team)
+        chasing_score_now = scores.get(cricket.batting_team)
+        chase_target_achieved = (
+            first_innings_score is not None
+            and chasing_score_now is not None
+            and chasing_score_now >= first_innings_score + 1
+        )
+    active = _active_innings(cricket) and not chase_target_achieved
     completed = (
         cricket.innings in (1, 2)
-        and _completed_regulation_innings(cricket)
+        and (_completed_regulation_innings(cricket) or chase_target_achieved)
         and not cricket.is_innings_break
     )
     current_innings_visible = active or completed

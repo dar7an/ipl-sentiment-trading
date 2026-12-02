@@ -222,3 +222,6 @@ def test_all_out_or_completed_chase_has_no_playable_nominal_balls_remaining():
     completed = derive_causal_cricket_context(CricketState(**won), team_a="A", team_b="B")
     assert completed["chase_legal_balls_remaining_upper_bound"] == 0
     assert completed["nominal_chase_required_run_rate_lower_bound"] == 0.0
+    assert completed["current_innings_legal_balls_remaining_upper_bound"] == 0
+    assert completed["current_innings_completion_fraction_lower_bound"] == 1.0
+    assert completed["innings_phase_middle"] is False
