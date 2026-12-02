@@ -28,7 +28,12 @@ export default function DataQualityPanel({ result, row }) {
     .reduce((sum, iv) => sum + (iv.sentiment?.excluded_comments ?? 0), 0)
   const currentQuarantined = row?.sentiment?.excluded_comments ?? 0
   const verdict = row?.sentiment?.interval_verdict
-  const execution = row?.live_features?.execution ?? {}
+  const proposalExecution = row?.live_features?.execution ?? {}
+  const executionEvents = row?.live_features?.execution_events ?? []
+  const activationExecution = row?.fill
+    ? executionEvents.find(event => event.order_id && event.order_id === row.fill.order_id)
+    : null
+  const execution = activationExecution ?? proposalExecution
   const boundaryUnverified = provenance.boundary_quotes_unverified
   const boundaryTotal = provenance.boundary_quotes
 
@@ -80,7 +85,7 @@ export default function DataQualityPanel({ result, row }) {
         {limitations.map(item => <span key={item} {...stylex.props(st.limitation)}>{item}</span>)}
       </div>
       <div {...stylex.props(st.note)}>
-        Execution liquidity and costs are explicit assumptions, not observed market depth. Missing or stale quotes are not replaced with fabricated prices.
+        Execution liquidity and costs are explicit assumptions, not observed market depth. Pending simulated orders do not affect the ledger before their execution timestamp; missing or stale quotes are not replaced with fabricated prices.
       </div>
     </div>
   )

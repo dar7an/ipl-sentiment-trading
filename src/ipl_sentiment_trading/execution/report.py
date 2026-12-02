@@ -8,9 +8,20 @@ from typing import Any
 
 from ipl_sentiment_trading.domain.models import AnalysisResult
 
+NON_FILL_ORDER_STATUSES = {"no_fill", "cancelled", "expired"}
+
 
 def _round(value: float | None, digits: int = 3) -> float | None:
     return None if value is None else round(value, digits)
+
+
+def _order_key(outcome: dict[str, Any]) -> str:
+    if outcome.get("order_id"):
+        return str(outcome["order_id"])
+    return "|".join(
+        str(outcome.get(part, ""))
+        for part in ("interval_name", "decision_time", "team")
+    )
 
 
 def analysis_payload(result: AnalysisResult) -> dict[str, Any]:
@@ -30,33 +41,69 @@ def analysis_payload(result: AnalysisResult) -> dict[str, Any]:
 
 
 def summarize_execution(result: AnalysisResult) -> dict[str, Any]:
-    """Summarize paper-execution outcomes recorded in interval live features."""
-    outcomes = [
-        iv.live_features.get("execution", {})
-        for iv in result.intervals
-        if isinstance(iv.live_features.get("execution"), dict)
-    ]
-    status_counts = Counter(str(o.get("status", "missing")) for o in outcomes)
+    """Summarize proposal outcomes and pending-order lifecycle events.
+
+    `status_counts` is a final disposition for each decision interval: a pending
+    proposal is replaced by its later activation/cancellation/expiry event when
+    one exists. Lifecycle events are also counted separately so the timing of
+    simulated accounting remains visible.
+    """
+    proposal_rows: list[dict[str, Any]] = []
+    transition_rows: list[dict[str, Any]] = []
+    for iv in result.intervals:
+        execution = iv.live_features.get("execution", {})
+        if isinstance(execution, dict):
+            proposal_rows.append(execution)
+        events = iv.live_features.get("execution_events", [])
+        if isinstance(events, list):
+            transition_rows.extend(row for row in events if isinstance(row, dict))
+
+    transitions_by_order: dict[str, dict[str, Any]] = {}
+    lifecycle_event_counts = Counter()
+    for row in transition_rows:
+        transitions_by_order[_order_key(row)] = row
+        lifecycle_event_counts[str(row.get("status", "missing"))] += 1
+
+    final_rows: list[dict[str, Any]] = []
+    for row in proposal_rows:
+        if row.get("status") == "pending":
+            final_rows.append(transitions_by_order.get(_order_key(row), row))
+        else:
+            final_rows.append(row)
+
+    status_counts = Counter(str(o.get("status", "missing")) for o in final_rows)
     reason_counts = Counter(
         str(o.get("reason", "unknown"))
-        for o in outcomes
+        for o in final_rows
         if o.get("status") == "no_fill"
     )
-    proposed = [o for o in outcomes if o.get("status") != "not_proposed"]
+    non_fill_reason_counts = Counter(
+        str(o.get("reason", "unknown"))
+        for o in final_rows
+        if o.get("status") in NON_FILL_ORDER_STATUSES
+    )
+    proposed = [o for o in proposal_rows if o.get("status") != "not_proposed"]
     ages = [
         float(o["effective_quote_age_seconds"])
         for o in proposed
         if o.get("effective_quote_age_seconds") is not None
     ]
     requested = sum(float(o.get("requested_stake") or 0.0) for o in proposed)
-    filled = sum(float(o.get("filled_stake") or 0.0) for o in proposed)
-    unfilled = sum(float(o.get("unfilled_stake") or 0.0) for o in proposed)
-    profiles = sorted({str(o.get("assumptions_profile")) for o in outcomes if o.get("assumptions_profile")})
+    final_order_rows = [
+        o for o in final_rows if o.get("status") != "not_proposed"
+    ]
+    filled = sum(float(o.get("filled_stake") or 0.0) for o in final_order_rows)
+    unfilled = sum(float(o.get("unfilled_stake") or 0.0) for o in final_order_rows)
+    profiles = sorted(
+        {str(o.get("assumptions_profile")) for o in proposal_rows if o.get("assumptions_profile")}
+    )
     return {
         "profiles": profiles,
-        "intervals_with_execution_features": len(outcomes),
+        "intervals_with_execution_features": len(proposal_rows),
         "status_counts": dict(sorted(status_counts.items())),
+        "lifecycle_event_counts": dict(sorted(lifecycle_event_counts.items())),
         "no_fill_reasons": dict(sorted(reason_counts.items())),
+        "non_fill_reasons": dict(sorted(non_fill_reason_counts.items())),
         "proposals": len(proposed),
         "requested_stake_total": round(requested, 4),
         "filled_stake_total": round(filled, 4),

@@ -44,7 +44,10 @@ class TradingParams:
                 f"Stake = min({self.kelly_fraction:.2f}*Kelly, {self.max_stake_frac:.0%} "
                 f"of equity, cash, remaining exposure room), min {self.min_stake:.0f} "
                 f"paper units. No pyramiding the same side; total exposure capped at "
-                f"{self.max_exposure_frac:.0%} of starting bankroll. Fees = {self.fees:.0f}."
+                f"{self.max_exposure_frac:.0%} of starting bankroll. Positive-latency "
+                "simulated orders do not consume cash or exposure before activation; "
+                "these risk constraints are checked again when the order activates. "
+                f"Fees = {self.fees:.0f}."
             ),
             "mark_and_settle": (
                 "Open fills are marked to the current de-vigged probability: "
