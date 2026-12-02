@@ -21,7 +21,7 @@ from fastapi.staticfiles import StaticFiles
 
 from ipl_sentiment_trading.config import TradingParams
 from ipl_sentiment_trading.corpus.audit import audit_match
-from ipl_sentiment_trading.corpus.loader import available_match_ids, load_match
+from ipl_sentiment_trading.corpus.loader import available_match_ids, data_root, load_match
 from ipl_sentiment_trading.execution import ExecutionAssumptions, analysis_payload
 from ipl_sentiment_trading.pipeline.analyze import analyze_match
 
@@ -35,20 +35,30 @@ def _team_name(v: Any) -> str:
     return v.get("name", "?") if isinstance(v, dict) else str(v)
 
 
+def _archive_odds_path(base: Path, match: int) -> Path:
+    archive_root = base.parent / "archive" / "data_collection" / "the_odds_api"
+    candidates = sorted(archive_root.glob(f"*/{match}.json"))
+    if candidates:
+        return candidates[0]
+    return archive_root / "2024" / f"{match}.json"
+
+
 def _data_quality(match: int) -> dict[str, Any]:
-    corpus_match = load_match(match)
-    archive_path = (
-        ROOT / "archive" / "data_collection" / "the_odds_api" / "2024" / f"{match}.json"
+    base = data_root()
+    corpus_match = load_match(match, root=base)
+    return audit_match(
+        corpus_match,
+        archive_odds_path=_archive_odds_path(base, match),
     )
-    return audit_match(corpus_match, archive_odds_path=archive_path)
 
 
 @app.get("/api/matches")
 def matches() -> list[dict[str, Any]]:
     rows = []
-    for mid in available_match_ids():
+    base = data_root()
+    for mid in available_match_ids(base):
         try:
-            info = json.loads((ROOT / "data" / "chunks" / f"{mid}.json").read_text()).get(
+            info = json.loads((base / "chunks" / f"{mid}.json").read_text()).get(
                 "match_info", {}
             )
             label = f"{mid} · {_team_name(info.get('team1', '?'))} vs {_team_name(info.get('team2', '?'))}"

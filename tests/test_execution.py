@@ -108,6 +108,25 @@ def test_zero_cost_instant_fills_differ_from_conservative_execution():
     assert conservative_outcome.effective_quote_age_seconds == pytest.approx(20.0)
 
 
+def test_vetoed_capacity_limited_trade_marks_full_request_unfilled():
+    from ipl_sentiment_trading.jev.types import DecideResult, NoulA, Usage
+
+    def veto_gate(state, questions):
+        return DecideResult(
+            model="fake",
+            answers={"gate": NoulA(type="noul", noul=0.1)},
+            usage=Usage(input_tokens=1),
+        )
+
+    fill, outcome = propose(ExecutionAssumptions.conservative(), gate=veto_gate)
+    assert fill is None
+    assert outcome.status == "no_fill"
+    assert outcome.reason == "jev-gate-veto"
+    assert outcome.requested_stake == pytest.approx(50.0)
+    assert outcome.filled_stake == 0
+    assert outcome.unfilled_stake == pytest.approx(50.0)
+
+
 def test_conservative_execution_treats_stale_quote_as_suspended_or_unexecutable():
     stale_quote = synthetic_quote(as_of=datetime(2024, 5, 26, 20, 4, 0))
     fill, outcome = propose(

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from ipl_sentiment_trading.ui.server import app
+from ipl_sentiment_trading.ui.server import _archive_odds_path, app
 
 
 def test_keyless_explicit_jev_returns_actionable_client_error():
@@ -33,3 +33,11 @@ def test_analyze_response_includes_data_quality_and_execution_diagnostics():
     assert payload["formula_notes"]["execution"].startswith("conservative simulated execution")
     assert all("execution" in row["live_features"] for row in payload["intervals"])
     assert payload["intervals"][0]["live_features"]["execution"]["status"] == "not_proposed"
+
+
+def test_archive_path_follows_custom_data_root(tmp_path):
+    base = tmp_path / "data"
+    archive = tmp_path / "archive" / "data_collection" / "the_odds_api" / "2025" / "74.json"
+    archive.parent.mkdir(parents=True)
+    archive.write_text("[]")
+    assert _archive_odds_path(base, 74) == archive

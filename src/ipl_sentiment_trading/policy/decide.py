@@ -241,7 +241,7 @@ def propose_execution(
                     "no_fill",
                     "jev-gate-veto",
                     requested_stake=requested_stake,
-                    unfilled_stake=stake,
+                    unfilled_stake=requested_stake,
                     gate_result=gate_result,
                 )
         else:
