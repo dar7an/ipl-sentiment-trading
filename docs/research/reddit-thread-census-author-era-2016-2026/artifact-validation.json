@@ -1,0 +1,37 @@
+{
+  "artifact_directory": "docs/research/reddit-thread-census-author-era-2016-2026",
+  "benchmark_ids_in_discovery_urls": {
+    "benchmark_id_count": 22,
+    "violations": []
+  },
+  "derived_compressed_artifact_checks": {
+    "checked": 10,
+    "failed": 0,
+    "failures": [],
+    "files": [
+      "candidate-assessments.jsonl.gz",
+      "coverage.jsonl.gz",
+      "denominators.json.gz",
+      "denovo-comparison.jsonl.gz",
+      "derivation-lineage.jsonl.gz",
+      "fixture-spine.jsonl.gz",
+      "http-probes.jsonl.gz",
+      "missingness.jsonl.gz",
+      "scan-units.jsonl.gz",
+      "thread-candidates.jsonl.gz"
+    ]
+  },
+  "notes": [
+    "Hash checks verify gzip round-trip integrity for every raw artifact referenced by retained probe records.",
+    "Benchmark-ID URL independence is checked only against post-hoc evaluation labels; no benchmark ID is a scan input."
+  ],
+  "orphaned_raw_artifacts": [],
+  "probe_hash_checks": {
+    "checked": 101,
+    "failed": 0,
+    "failures": []
+  },
+  "raw_file_count": 85,
+  "referenced_unique_raw_artifact_count": 85,
+  "schema_version": 1
+}
