@@ -55,6 +55,18 @@ The economics test is separately unfavorable. Under identical point-in-time repl
 
 The product should remain a research workbench rather than a tip dashboard. Its useful output is not a confident betting signal; it is an auditable chain showing what was known, when it was known, what was missing, what was quarantined, how the forecast was scored, and why an apparent edge may not be executable or causal.
 
+## Primary evidence artifacts
+
+| Evidence | Artifact |
+|---|---|
+| Walk-forward forecast comparison | `docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json` |
+| Team-strength sensitivity | `docs/research/experiments/2026-12-02-frozen-walkforward-vader-team-strength.json` |
+| Lead/lag and placebo timing scan | `docs/research/experiments/2026-12-02-leadlag-placebo-vader.json` |
+| Corpus-wide execution economics | `docs/research/experiments/2026-12-02-simulated-execution-vader.json` |
+| First contamination pilot and invalidation context | `docs/research/experiments/2026-12-02-jev-contamination-pilot.md` |
+| All-season Reddit benchmark census | `docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json` |
+| Immutable denominator evidence | `research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json` |
+
 ## Next scientific milestones
 
 1. Run the smallest zero-price Betfair Basic Cricket one-month IPL probe in a permitted jurisdiction before any paid acquisition; require IPL event attribution and inspect actual files before considering Advanced/Pro.
