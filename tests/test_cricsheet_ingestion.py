@@ -11,6 +11,7 @@ from pathlib import Path
 import httpx
 import pytest
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text
 from ipl_sentiment_trading.provenance.cricsheet import (
     CricsheetAccessError,
     download_cricsheet_zip,
@@ -137,7 +138,7 @@ def test_ingestion_preserves_hash_retrieval_time_missingness_and_clock_quarantin
     assert all(record.reason is MissingnessReason.NOT_COLLECTED for record in odds_missing)
 
     manifest_rows = [
-        json.loads(line) for line in paths["observations"].read_text(encoding="utf-8").splitlines()
+        json.loads(line) for line in read_artifact_text(paths["observations"]).splitlines()
     ]
     assert len(manifest_rows) == 2
     assert all("payload" not in row for row in manifest_rows)
@@ -151,7 +152,7 @@ def test_ingestion_preserves_hash_retrieval_time_missingness_and_clock_quarantin
     report = paths["markdown"].read_text(encoding="utf-8")
     assert "no ball clock, odds print, comment, timestamp, or match statistic is imputed" in report
     assert "not an independent official season denominator" in report
-    validation = json.loads(paths["denominator_validation"].read_text(encoding="utf-8"))
+    validation = json.loads(read_artifact_text(paths["denominator_validation"]))
     assert validation["scope"].startswith("Structural season denominators only")
     assert validation["seasons"][0]["season"] == 2017
     assert "Independent validation" in paths["denominator_validation_markdown"].read_text(encoding="utf-8")

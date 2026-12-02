@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 import pytest
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text
 from ipl_sentiment_trading.provenance.reddit_census import (
     ArcticShiftClient,
     RequestBudget,
@@ -165,11 +166,11 @@ def test_opening_discovery_selects_benchmark_and_preserves_exact_probe_provenanc
     assert "comment ingestion is outside" in target_missing.detail
 
     paths = write_census_outputs(result, tmp_path)
-    assert len(paths["coverage"].read_text(encoding="utf-8").splitlines()) == 74
-    assert len(paths["missingness"].read_text(encoding="utf-8").splitlines()) == 74
-    probes = [json.loads(line) for line in paths["probes"].read_text(encoding="utf-8").splitlines()]
+    assert len(read_artifact_text(paths["coverage"]).splitlines()) == 74
+    assert len(read_artifact_text(paths["missingness"]).splitlines()) == 74
+    probes = [json.loads(line) for line in read_artifact_text(paths["probes"]).splitlines()]
     assert probes[0]["response_sha256"] == probe.response_sha256
-    summary = json.loads(paths["summary"].read_text(encoding="utf-8"))
+    summary = json.loads(read_artifact_text(paths["summary"]))
     assert summary["requests_attempted"] == 1
     assert summary["benchmarks"]["rediscovered"] == 1
     assert summary["coverage_state_counts"]["not-scanned"] == 73

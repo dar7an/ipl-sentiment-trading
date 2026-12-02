@@ -19,6 +19,7 @@ from typing import Any
 
 from pydantic import AwareDatetime, Field, model_validator
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text
 from ipl_sentiment_trading.provenance.schemas import ProvenanceModel, payload_hash
 
 
@@ -157,7 +158,7 @@ def read_evidence_bytes(path: Path, *, encoding: str) -> bytes:
 
 
 def load_evidence_manifest(path: Path) -> EvidenceManifest:
-    return EvidenceManifest.model_validate(json.loads(path.read_text(encoding="utf-8")))
+    return EvidenceManifest.model_validate(json.loads(read_artifact_text(path)))
 
 
 def verify_evidence_manifest(manifest_path: Path) -> dict[str, VerifiedSourceEvidence]:

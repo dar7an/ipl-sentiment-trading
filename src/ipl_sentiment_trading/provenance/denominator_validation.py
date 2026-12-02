@@ -17,6 +17,7 @@ from pathlib import Path
 
 from pydantic import Field, model_validator
 
+from ipl_sentiment_trading.artifact_store import artifact_exists
 from ipl_sentiment_trading.provenance.cricsheet import (
     CANONICAL_PLAYOFF_KEYS,
     PLAYOFF_STAGE_KEYS,
@@ -45,7 +46,7 @@ def default_evidence_manifest_path() -> Path:
 @lru_cache(maxsize=1)
 def _default_evidence() -> tuple[EvidenceManifest | None, dict[str, VerifiedSourceEvidence]]:
     path = default_evidence_manifest_path()
-    if not path.is_file():
+    if not artifact_exists(path):
         return None, {}
     return load_evidence_manifest(path), verify_evidence_manifest(path)
 

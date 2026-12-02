@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+from ipl_sentiment_trading.artifact_store import artifact_exists, read_artifact_text
 from ipl_sentiment_trading.domain.models import TeamRef
 from ipl_sentiment_trading.jev.types import ChoiceA, ChoiceQ, DecideResult, NoulA, NoulQ, ScoreA, ScoreQ
 from ipl_sentiment_trading.research.contamination import CANARY_UNKNOWN
@@ -60,7 +61,7 @@ def test_offline_experiment_runner_passes_instruction_following_fake(tmp_path):
     def factory(arm_name, prompt_kind):
         assert arm_name
         assert prompt_kind in {"main", "canary"}
-        assert manifest_path.exists()  # prompts are frozen before any decider invocation
+        assert artifact_exists(manifest_path)  # prompts are frozen before any decider invocation
         return _positive_control_aware_factory(arm_name, prompt_kind)
 
     report = run_contamination_experiment(
@@ -77,8 +78,8 @@ def test_offline_experiment_runner_passes_instruction_following_fake(tmp_path):
     )
     assert report["positive_control"]["status"] == "sufficient"
     assert report["text_only_audit_findings"] == {}
-    assert (tmp_path / "report.json").exists()
-    assert json.loads((tmp_path / "report.json").read_text())["overall_status"] == "pass"
+    assert artifact_exists(tmp_path / "report.json")
+    assert json.loads(read_artifact_text(tmp_path / "report.json"))["overall_status"] == "pass"
     records = load_response_records(tmp_path / "responses.jsonl")
     assert len(records) == 121
     assert {record["replicate_index"] for record in records} == {0}
@@ -215,7 +216,7 @@ def test_future_manifest_freezes_canary_ground_truth_and_option_order(tmp_path):
         output_dir=tmp_path,
         decider_factory=_positive_control_aware_factory,
     )
-    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    manifest = json.loads(read_artifact_text(tmp_path / "manifest.json"))
     arms = {arm["name"]: arm for arm in manifest["arms"]}
 
     identified = arms["fixture-0__identified__canary"]["metadata"]

@@ -13,6 +13,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from ipl_sentiment_trading.artifact_store import artifact_exists, read_artifact_bytes, verify_artifact_index
 from ipl_sentiment_trading.config import TradingParams
 from ipl_sentiment_trading.corpus.loader import (
     CORPUS_GAPS,
@@ -609,7 +610,38 @@ def build_parser() -> argparse.ArgumentParser:
     ex.add_argument("--seed", type=int, default=20261202)
     ex.set_defaults(func=_cmd_execution_experiment)
 
+    artifact_index = sub.add_parser(
+        "verify-artifact-index",
+        help="Offline-verify compressed research artifacts and their hash-bound index",
+    )
+    artifact_index.add_argument(
+        "--index",
+        type=Path,
+        default=Path("docs/research/artifact-index.jsonl"),
+        help="Repository-relative compressed artifact index JSONL",
+    )
+    artifact_index.set_defaults(func=_cmd_verify_artifact_index)
+
     return parser
+
+
+def _cmd_verify_artifact_index(args: argparse.Namespace) -> int:
+    repo = Path(__file__).resolve().parents[2]
+    index_path = args.index if args.index.is_absolute() else repo / args.index
+    try:
+        result = verify_artifact_index(index_path, root=repo)
+    except (OSError, ValueError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(
+        f"valid={result['valid']} entries={result['entries']} "
+        f"valid_entries={result['valid_entries']} offline_only=True"
+    )
+    for error in result["errors"][:10]:
+        print(f"artifact-index error: {error}", file=sys.stderr)
+    if len(result["errors"]) > 10:
+        print(f"artifact-index errors truncated: {len(result['errors']) - 10} more", file=sys.stderr)
+    return 0 if result["valid"] else 1
 
 
 def _cmd_walkforward(args: argparse.Namespace) -> int:
@@ -845,9 +877,9 @@ def _cmd_phase_sensitivity(args: argparse.Namespace) -> int:
     if args.predictions_output is not None:
         source_hash = None
         source_name = None
-        if args.reference_artifact is not None and args.reference_artifact.exists():
+        if args.reference_artifact is not None and artifact_exists(args.reference_artifact):
             source_name = str(args.reference_artifact)
-            source_hash = hashlib.sha256(args.reference_artifact.read_bytes()).hexdigest()
+            source_hash = hashlib.sha256(read_artifact_bytes(args.reference_artifact)).hexdigest()
         prediction_artifact = build_walkforward_prediction_artifact(
             experiment,
             pooled_predictions,
@@ -904,7 +936,7 @@ def _cmd_phase_sensitivity_from_artifact(args: argparse.Namespace) -> int:
             print(f"prediction artifact reconciliation failed: {error}", file=sys.stderr)
         return 1
     if artifact.source_experiment_sha256 is not None:
-        reference_hash = hashlib.sha256(args.reference_artifact.read_bytes()).hexdigest()
+        reference_hash = hashlib.sha256(read_artifact_bytes(args.reference_artifact)).hexdigest()
         if reference_hash != artifact.source_experiment_sha256:
             print(
                 "prediction artifact reconciliation failed: source experiment sha256 differs",
@@ -1089,7 +1121,7 @@ def main(argv: list[str] | None = None) -> None:
         and argv[0] not in {
             "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
             "walkforward", "leadlag", "phase-sensitivity", "phase-sensitivity-from-artifact",
-            "execution-experiment", "-h", "--help",
+            "execution-experiment", "verify-artifact-index", "-h", "--help",
         }
         and not argv[0].startswith("-")
     ):

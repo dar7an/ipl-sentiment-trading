@@ -20,6 +20,7 @@ from typing import Any
 import httpx
 from pydantic import Field
 
+from ipl_sentiment_trading.artifact_store import write_artifact_text
 from ipl_sentiment_trading.provenance.ingestion import (
     ArtifactStoreError,
     require_aware_datetime,
@@ -733,10 +734,12 @@ def _json_default(value: Any) -> str:
     raise TypeError(f"not JSON serializable: {type(value).__name__}")
 
 
-def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
-    with path.open("w", encoding="utf-8") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, sort_keys=True, default=_json_default, separators=(",", ":")) + "\n")
+def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> Path:
+    text = "".join(
+        json.dumps(row, sort_keys=True, default=_json_default, separators=(",", ":")) + "\n"
+        for row in rows
+    )
+    return write_artifact_text(path, text)
 
 
 def _facet_summary_payload(panel: SeasonPanel) -> dict[str, dict[str, Any]]:
@@ -958,30 +961,31 @@ def write_ingestion_outputs(
             "payload_sha256 is the SHA-256 of those unmodified member bytes"
         )
         observation_rows.append(row)
-    _write_jsonl(paths["observations"], observation_rows)
-    _write_jsonl(
+    paths["observations"] = _write_jsonl(paths["observations"], observation_rows)
+    paths["quarantine"] = _write_jsonl(
         paths["quarantine"],
         [decision.model_dump(mode="json") for decision in result.quarantine_decisions],
     )
-    _write_jsonl(
+    paths["missingness"] = _write_jsonl(
         paths["missingness"],
         [record.model_dump(mode="json") for record in result.missingness_records],
     )
-    paths["denominators"].write_text(
+    paths["denominators"] = write_artifact_text(
+        paths["denominators"],
         json.dumps(
             [denominator.model_dump(mode="json") for denominator in result.denominators],
             indent=2,
             default=_json_default,
         )
         + "\n",
-        encoding="utf-8",
     )
     from ipl_sentiment_trading.provenance.denominator_validation import (
         denominator_validation_markdown,
         denominator_validation_payload,
     )
 
-    paths["denominator_validation"].write_text(
+    paths["denominator_validation"] = write_artifact_text(
+        paths["denominator_validation"],
         json.dumps(
             denominator_validation_payload(
                 result.inspection,
@@ -992,7 +996,6 @@ def write_ingestion_outputs(
             default=_json_default,
         )
         + "\n",
-        encoding="utf-8",
     )
     paths["denominator_validation_markdown"].write_text(
         denominator_validation_markdown(
@@ -1002,9 +1005,9 @@ def write_ingestion_outputs(
         ),
         encoding="utf-8",
     )
-    paths["summary"].write_text(
+    paths["summary"] = write_artifact_text(
+        paths["summary"],
         json.dumps(ingestion_summary_payload(result), indent=2, default=_json_default) + "\n",
-        encoding="utf-8",
     )
     paths["markdown"].write_text(coverage_report_markdown(result), encoding="utf-8")
     return paths

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from ipl_sentiment_trading.artifact_store import compress_artifact_in_place, read_artifact_bytes, read_artifact_text
 from ipl_sentiment_trading.eval.experiment import run_walk_forward_experiment_with_predictions
 from ipl_sentiment_trading.eval.phase_sensitivity import (
     CANONICAL_PHASES,
@@ -208,8 +209,11 @@ def test_prediction_artifact_roundtrip_regenerates_tiny_phase_result(tmp_path):
         phase_label_rule=PHASE_LABEL_RULE,
     )
     path = write_walkforward_prediction_artifact(artifact, tmp_path / "predictions.json")
+    compressed = compress_artifact_in_place(path, force_compress=True)
+    assert compressed.name == "predictions.json.gz"
     loaded = load_walkforward_prediction_artifact(path)
     assert loaded == artifact
+    assert load_walkforward_prediction_artifact(compressed) == artifact
     assert reconciliation_errors(loaded, experiment) == []
 
     direct = build_phase_sensitivity_result(
@@ -256,7 +260,7 @@ def test_frozen_prediction_artifact_reconciles_and_regresses_key_statistics():
     reference = load_experiment_json(FROZEN_EXPERIMENT_PATH)
     assert artifact.source_experiment_artifact == str(FROZEN_EXPERIMENT_PATH)
     assert artifact.source_experiment_sha256 == hashlib.sha256(
-        FROZEN_EXPERIMENT_PATH.read_bytes()
+        read_artifact_bytes(FROZEN_EXPERIMENT_PATH)
     ).hexdigest()
     assert reconciliation_errors(artifact, reference) == []
     assert len(artifact.interval_predictions) == 2123
@@ -369,7 +373,7 @@ def test_phase_sensitivity_from_artifact_cli_rejects_reference_hash_mismatch(tmp
 
     altered_reference = tmp_path / "altered-reference.json"
     altered_reference.write_text(
-        FROZEN_EXPERIMENT_PATH.read_text(encoding="utf-8") + "\n",
+        read_artifact_text(FROZEN_EXPERIMENT_PATH) + "\n",
         encoding="utf-8",
     )
     with pytest.raises(SystemExit) as exc:

@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from ipl_sentiment_trading.artifact_store import artifact_exists, compress_artifact_in_place, read_artifact_text
 from ipl_sentiment_trading.jev.types import DecideCall, DecideResult, NoulA, NoulQ, Usage
 from ipl_sentiment_trading.research.contamination_pilot import (
     BudgetedDeciderFactory,
@@ -172,7 +173,7 @@ def test_offline_pilot_run_is_replayable_and_not_real_model_evidence(tmp_path, m
     assert machine["replay_verified"] is True
     assert machine["pilot"]["frozen_response_records"] == 121
     assert machine["positive_control"]["status"] == "insufficient"
-    assert report_prefix.with_suffix(".json").exists()
+    assert artifact_exists(report_prefix.with_suffix(".json"))
     assert report_prefix.with_suffix(".md").exists()
 
     verification = verify_frozen_run(output_dir, requested_model="offline-injected-decider")
@@ -180,7 +181,7 @@ def test_offline_pilot_run_is_replayable_and_not_real_model_evidence(tmp_path, m
     assert verification["response_records"] == 121
     assert verification["replayed_arms"] == 121
 
-    written = json.loads(report_prefix.with_suffix(".json").read_text())
+    written = json.loads(read_artifact_text(report_prefix.with_suffix(".json")))
     assert written["pilot"]["selections"][0]["upvotes_used"] is False
     assert written["pilot"]["selections"][0]["candidate_timestamps"]
     markdown = report_prefix.with_suffix(".md").read_text()
@@ -255,3 +256,37 @@ def test_verify_frozen_run_replays_every_replicate_record(tmp_path):
     assert verification["response_records"] == 2
     assert verification["replayed_response_records"] == 2
     assert verification["replayed_arms"] == 1
+
+
+def test_verify_frozen_run_replays_compressed_manifest_and_responses(tmp_path):
+    state = "compressed replay prompt"
+    questions = {"q": NoulQ(instructions="Is this cricket?")}
+    manifest_path = tmp_path / "manifest.json"
+    responses_path = tmp_path / "responses.jsonl"
+    write_manifest(
+        manifest_path,
+        experiment_id="verify-compressed",
+        requested_model="jev-test",
+        prompts={"arm": (state, questions)},
+    )
+    append_frozen_response(
+        responses_path,
+        manifest_path=manifest_path,
+        arm_name="arm",
+        requested_model="jev-test",
+        state=state,
+        questions=questions,
+        result=DecideResult(model="offline-fake", answers={"q": NoulA(type="noul", noul=0.5)}),
+        provider=ProviderMetadata(provider="offline-fake", requested_model="jev-test"),
+    )
+
+    compress_artifact_in_place(manifest_path, force_compress=True)
+    compress_artifact_in_place(responses_path, force_compress=True)
+    verification = verify_frozen_run(tmp_path, requested_model="jev-test")
+
+    assert verification["valid"] is True
+    assert verification["artifact_storage_valid"] is True
+    assert verification["artifact_storage"]["manifest"]["valid"] is True
+    assert verification["artifact_storage"]["responses"]["valid"] is True
+    assert verification["response_records"] == 1
+    assert verification["replayed_response_records"] == 1

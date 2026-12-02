@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text, write_artifact_text
 from ipl_sentiment_trading.eval.experiment import ExperimentResult
 from ipl_sentiment_trading.eval.stats import CalibrationBin
 
@@ -270,8 +271,7 @@ def experiment_markdown(result: ExperimentResult) -> str:
 def write_experiment_json(result: ExperimentResult, path: str | Path) -> Path:
     output = Path(path)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(experiment_json(result) + "\n", encoding="utf-8")
-    return output
+    return write_artifact_text(output, experiment_json(result) + "\n")
 
 
 def write_experiment_markdown(result: ExperimentResult, path: str | Path) -> Path:
@@ -295,5 +295,5 @@ def write_experiment_reports(
 def load_experiment_json(path: str | Path) -> ExperimentResult:
     """Load a schema-validated experiment result from disk."""
 
-    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    payload = json.loads(read_artifact_text(path))
     return ExperimentResult.model_validate(payload)

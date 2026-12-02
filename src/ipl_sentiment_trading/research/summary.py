@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from ipl_sentiment_trading.artifact_store import read_artifact_text
+
 ROOT = Path(__file__).resolve().parents[3]
 WALKFORWARD_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json"
 LEADLAG_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-leadlag-placebo-vader.json"
@@ -24,7 +26,7 @@ REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
 
 def _load_json(path: Path) -> dict[str, Any] | None:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(read_artifact_text(path))
     except (OSError, ValueError):
         return None
 
