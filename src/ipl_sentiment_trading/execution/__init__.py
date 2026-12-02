@@ -10,6 +10,11 @@ from ipl_sentiment_trading.execution.assumptions import (
     not_proposed_feature,
 )
 from ipl_sentiment_trading.execution.report import analysis_payload, summarize_execution
+from ipl_sentiment_trading.execution.state_machine import (
+    ExecutionStateMachine,
+    ExecutionTransition,
+    PendingExecutionOrder,
+)
 
 __all__ = [
     "ExecutableQuote",
@@ -17,6 +22,9 @@ __all__ = [
     "ExecutionStatus",
     "ExecutionFill",
     "ExecutionOutcome",
+    "ExecutionStateMachine",
+    "ExecutionTransition",
+    "PendingExecutionOrder",
     "evaluate_executable_quote",
     "not_proposed_feature",
     "analysis_payload",

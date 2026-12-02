@@ -190,6 +190,13 @@ def write_markdown(result, handle) -> None:
                     f"; effective quote age {execution_row.get('effective_quote_age_seconds'):.0f}s"
                 )
             handle.write("\n")
+        for event in row.live_features.get("execution_events", []):
+            handle.write(
+                "- Execution event: "
+                f"{event.get('status', 'unknown')} — {event.get('reason', 'unknown')} "
+                f"for order {event.get('interval_name', 'unknown')} "
+                f"(execution {event.get('execution_time', 'unknown')})\n"
+            )
         if row.fill:
             f = row.fill
             gate = f" (gate p={f.gate.p_genuine:.2f})" if f.gate else ""

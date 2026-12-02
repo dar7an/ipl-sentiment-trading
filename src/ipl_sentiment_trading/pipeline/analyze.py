@@ -19,7 +19,11 @@ from ipl_sentiment_trading.domain.models import (
     IntervalResult,
     SentimentSnapshot,
 )
-from ipl_sentiment_trading.execution import ExecutionAssumptions, not_proposed_feature
+from ipl_sentiment_trading.execution import (
+    ExecutionAssumptions,
+    ExecutionStateMachine,
+    not_proposed_feature,
+)
 from ipl_sentiment_trading.jev.types import DecideFn
 from ipl_sentiment_trading.ledger.book import PaperBook, max_drawdown
 from ipl_sentiment_trading.market.odds import latest_snapshot_as_of, quote_as_of
@@ -119,6 +123,7 @@ def analyze_match(
         jev_context=jev_context,
     )
     book = PaperBook(params)
+    order_machine = ExecutionStateMachine(book)
     tracker = CricketTracker(team_a.name, team_b.name)
     narrator = None
     if narrate:
@@ -167,6 +172,16 @@ def analyze_match(
         if snap is not None:
             prev_snap = snap
 
+        activation_transitions = order_machine.activate_due(
+            replay_time=end,
+            interval_name=iv.name,
+            market_available=quote is not None,
+        )
+        activated_fill = next(
+            (transition.fill for transition in activation_transitions if transition.fill is not None),
+            None,
+        )
+
         if engine_kind == "jev":
             sent = engine.analyze(research_iv, cricket, quote)
         elif engine_kind == "vader":
@@ -209,6 +224,7 @@ def analyze_match(
             params=params,
             gate=decide_fn if trade_gate else None,
             execution=execution,
+            order_machine=order_machine,
         )
         features["execution"] = (
             execution_outcome.to_feature()
@@ -224,7 +240,18 @@ def analyze_match(
             narrative_text = narrator.narrate(research_iv, features, sent)
 
         if idx == n_iv - 1:
+            activation_transitions = [
+                *activation_transitions,
+                *order_machine.expire_remaining(replay_time=end, interval_name=iv.name),
+            ]
             mark = book.settle(m.summary.winner)
+
+        if activation_transitions:
+            features["execution_events"] = [
+                transition.outcome.to_feature()
+                for transition in activation_transitions
+            ]
+        interval_fill = activated_fill or fill
 
         intervals.append(
             IntervalResult(
@@ -238,7 +265,7 @@ def analyze_match(
                 market=quote,
                 sentiment=sent,
                 signal=signal,
-                fill=fill,
+                fill=interval_fill,
                 ledger=mark,
                 live_features=features,
                 narrative=narrative_text,

@@ -194,7 +194,7 @@ def evaluation_match_from_analysis(result: AnalysisResult) -> EvaluationMatch:
                 features={
                     key: value
                     for key, value in interval.live_features.items()
-                    if key != "execution"
+                    if key not in {"execution", "execution_events"}
                 },
                 comments_used=interval.sentiment.total_comments,
                 comments_quarantined=interval.sentiment.excluded_comments,

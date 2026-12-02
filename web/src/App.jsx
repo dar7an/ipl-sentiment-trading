@@ -65,6 +65,11 @@ export default function App() {
   const ivs = result?.intervals ?? []
   const row = ivs[cursor - 1]
   const execution = row?.live_features?.execution
+  const executionEvents = row?.live_features?.execution_events ?? []
+  const activationExecution = row?.fill
+    ? executionEvents.find(event => event.order_id && event.order_id === row.fill.order_id)
+    : null
+  const displayedExecution = activationExecution ?? execution
   const a = result?.team_a, b = result?.team_b
   const aAbbr = result?.team_a_abbr, bAbbr = result?.team_b_abbr
 
@@ -166,20 +171,20 @@ export default function App() {
 
               <div {...stylex.props(g.card)}>
                 <div {...stylex.props(g.cardTitle)}>Simulated execution — paper only</div>
-                {row && execution ? <>
-                  <Stat label="Status" value={`${execution.status} · ${execution.reason}`} />
-                  <Stat label="Forecast p(win)" value={pct(execution.forecast_probability)} />
-                  <Stat label="Executable break-even" value={pct(execution.executable_implied_probability)} />
-                  <Stat label="Quoted → executable" value={`${dec(execution.quoted_decimal_odds)} → ${dec(execution.executable_decimal_odds)}`} />
-                  <Stat label="Quote age + latency" value={execution.effective_quote_age_seconds == null ? '—' : `${Number(execution.effective_quote_age_seconds).toFixed(0)}s`} />
-                  <Stat label="Capacity limit" value={execution.capacity_limit == null ? '—' : Number(execution.capacity_limit).toFixed(2)} />
+                {row && displayedExecution ? <>
+                  <Stat label="Status" value={`${displayedExecution.status} · ${displayedExecution.reason}`} />
+                  <Stat label="Forecast p(win)" value={pct(displayedExecution.forecast_probability)} />
+                  <Stat label="Executable break-even" value={pct(displayedExecution.executable_implied_probability)} />
+                  <Stat label="Quoted → executable" value={`${dec(displayedExecution.quoted_decimal_odds)} → ${dec(displayedExecution.executable_decimal_odds)}`} />
+                  <Stat label="Quote age + latency" value={displayedExecution.effective_quote_age_seconds == null ? '—' : `${Number(displayedExecution.effective_quote_age_seconds).toFixed(0)}s`} />
+                  <Stat label="Capacity limit" value={displayedExecution.capacity_limit == null ? '—' : Number(displayedExecution.capacity_limit).toFixed(2)} />
                   {row.fill ? (
                     <div {...stylex.props(st.fillBox)}>
-                      {execution.status === 'partially_filled' ? 'Partial fill' : 'Fill'} — back <b>{row.fill.team}</b> @ executable {row.fill.decimal_odds.toFixed(2)} for {row.fill.stake.toFixed(2)}
-                      {execution.requested_stake > row.fill.stake && <div {...stylex.props(st.dim)}>requested {execution.requested_stake.toFixed(2)} · fill ratio {(execution.fill_ratio * 100).toFixed(0)}%</div>}
+                      {displayedExecution.status === 'partially_filled' ? 'Partial fill' : 'Fill'} — back <b>{row.fill.team}</b> @ executable {row.fill.decimal_odds.toFixed(2)} for {row.fill.stake.toFixed(2)}
+                      {displayedExecution.requested_stake > row.fill.stake && <div {...stylex.props(st.dim)}>requested {displayedExecution.requested_stake.toFixed(2)} · fill ratio {(displayedExecution.fill_ratio * 100).toFixed(0)}%</div>}
                       {row.fill.gate && <div {...stylex.props(st.dim)}>gate p_genuine {row.fill.gate.p_genuine.toFixed(2)}</div>}
                     </div>
-                  ) : <div {...stylex.props(st.dim)}>No executable paper fill: {execution.reason}.</div>}
+                  ) : <div {...stylex.props(st.dim)}>No active paper fill: {displayedExecution.reason}.</div>}
                 </> : <div {...stylex.props(st.dim)}>No execution diagnostics for this interval.</div>}
               </div>
 

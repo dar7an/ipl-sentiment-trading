@@ -22,7 +22,7 @@ An independent SWE-2.1 reviewer attempted to invalidate the integrated research 
 
 | Finding | Disposition |
 |---|---|
-| M1. Latency-delayed fills were booked immediately | **Unresolved limitation.** The execution workbench remains a scenario simulator, not a full pending-order state machine. This is medium severity because the current five-minute interval spacing makes the practical distortion small, but it must be fixed before high-frequency or capacity-sensitive execution claims. |
+| M1. Latency-delayed fills were booked immediately | **Fixed.** Positive-latency proposals now remain pending simulated orders until the first replay boundary at or after their execution timestamp. They do not affect cash, exposure, equity, or no-pyramiding before activation; activation revalidates account and market-availability constraints, and orders still pending at replay end expire unfilled. The remaining limitation is replay-boundary granularity rather than immediate booking. |
 | M2. Gate-veto accounting under-reported unfilled stake after capacity reduction | **Fixed earlier.** Vetoes now report the full requested stake as unfilled. |
 | M3. Jev aggregation used hard argmax attribution despite claiming probability attribution | **Fixed.** Team probability mass now contributes to the corresponding team even when another team is the argmax; hard volume remains a separate count. |
 | M4. One-match paired comparisons emitted zero-width confidence intervals | **Fixed.** Single-cluster uncertainty intervals are now reported as not estimable. |

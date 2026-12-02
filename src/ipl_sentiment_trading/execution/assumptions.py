@@ -15,7 +15,14 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ipl_sentiment_trading.domain.models import Fill, MarketQuote, TradeGate
 
-ExecutionStatus = Literal["filled", "partially_filled", "no_fill"]
+ExecutionStatus = Literal[
+    "filled",
+    "partially_filled",
+    "no_fill",
+    "pending",
+    "cancelled",
+    "expired",
+]
 
 
 class ExecutionAssumptions(BaseModel):
@@ -84,8 +91,11 @@ class ExecutionAssumptions(BaseModel):
             f"post-cost edge {self.min_executable_edge:.1%}, {capacity}{carry}. "
             "Missing or stale quotes are treated as suspended/unexecutable; no "
             "historical prices are fabricated and no real-money order is placed. "
-            "The quoted raw implied probability already embeds the observed "
-            "overround, so no separate spread is invented."
+            "Positive-latency proposals remain pending accounting entries until "
+            "replay time reaches their execution timestamp; entries still pending "
+            "at the end of replay expire unfilled. The quoted raw implied "
+            "probability already embeds the observed overround, so no separate "
+            "spread is invented."
         )
 
 
@@ -185,6 +195,9 @@ def evaluate_executable_quote(
 class ExecutionFill(Fill):
     """A paper fill annotated with the execution assumptions that produced it."""
 
+    order_id: str = ""
+    decision_time: datetime | None = None
+    forecast_probability: float = 0.0
     execution_status: ExecutionStatus = "filled"
     requested_stake: float = 0.0
     unfilled_stake: float = 0.0
@@ -210,6 +223,7 @@ class ExecutionOutcome(BaseModel):
     decision_time: datetime
     execution_time: datetime
     team: str
+    order_id: str = ""
     status: ExecutionStatus
     reason: str
     assumptions_profile: str
@@ -229,6 +243,8 @@ class ExecutionOutcome(BaseModel):
     unfilled_stake: float = 0.0
     fill_ratio: float = 0.0
     capacity_limit: float | None = None
+    activation_interval_name: str | None = None
+    activation_replay_time: datetime | None = None
     gate: TradeGate | None = None
     rejection_reasons: list[str] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)

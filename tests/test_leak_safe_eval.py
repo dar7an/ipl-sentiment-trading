@@ -157,6 +157,7 @@ def test_overlap_scan_advances_one_match_until_a_valid_fold_exists():
 
 
 def test_analysis_adapter_removes_execution_and_disabled_text():
+    from ipl_sentiment_trading.execution import ExecutionAssumptions
     from ipl_sentiment_trading.pipeline.analyze import analyze_match
 
     result = analyze_match(74, sentiment="none")
@@ -164,6 +165,25 @@ def test_analysis_adapter_removes_execution_and_disabled_text():
     row = next(iv for iv in converted.intervals if iv.comments_used > 0)
     assert row.text_available is False
     assert "execution" not in row.features
+
+    traded = analyze_match(
+        74,
+        sentiment="vader",
+        execution=ExecutionAssumptions(
+            profile="latency-test",
+            decision_latency_seconds=20.0,
+        ),
+    )
+    assert any(
+        "execution_events" in interval.live_features
+        for interval in traded.intervals
+    )
+    converted_traded = evaluation_match_from_analysis(traded)
+    assert all(
+        "execution" not in interval.features
+        and "execution_events" not in interval.features
+        for interval in converted_traded.intervals
+    )
 
 
 def test_negative_duration_intervals_are_explicitly_quarantined():

@@ -14,6 +14,7 @@ from ipl_sentiment_trading.execution import (
     ExecutionAssumptions,
     ExecutionFill,
     ExecutionOutcome,
+    ExecutionStateMachine,
     ExecutionStatus,
     evaluate_executable_quote,
 )
@@ -69,12 +70,15 @@ def propose_execution(
     params: TradingParams,
     gate: DecideFn | None = None,
     execution: ExecutionAssumptions | None = None,
+    order_machine: ExecutionStateMachine | None = None,
 ) -> tuple[Fill | None, ExecutionOutcome | None]:
-    """Propose, size, and simulate execution of one paper fill.
+    """Propose, size, and route one paper order through the state machine.
 
     The predictive probability (`signal.p_view_a`) is never overwritten. Kelly
     sizing and the fill price use the executable decimal odds after explicit
-    cost, latency, staleness, and capacity assumptions.
+    cost, latency, staleness, and capacity assumptions. A positive-latency
+    proposal returns no fill until the supplied state machine activates it at a
+    replay timestamp that has reached the execution timestamp.
     """
     assumptions = execution or ExecutionAssumptions.instant()
     if signal.reason != "ok" or signal.side is None:
@@ -83,6 +87,7 @@ def propose_execution(
         return None, None
 
     team = signal.side
+    order_id = f"{interval_name}:{as_of.isoformat()}:{team}"
     p_win = signal.p_view_a if signal.edge_a > 0 else 1.0 - signal.p_view_a
     executable = evaluate_executable_quote(
         team=team,
@@ -126,6 +131,7 @@ def propose_execution(
             decision_time=as_of,
             execution_time=executable.execution_time,
             team=team,
+            order_id=order_id,
             status=status,
             reason=reason,
             assumptions_profile=assumptions.profile,
@@ -251,6 +257,9 @@ def propose_execution(
         interval_name=interval_name,
         as_of=executable.execution_time,
         team=team,
+        order_id=order_id,
+        decision_time=as_of,
+        forecast_probability=p_win,
         decimal_odds=decimal,
         stake=stake,
         kelly_raw=f_star,
@@ -268,14 +277,21 @@ def propose_execution(
         capacity_limit=capacity_limit,
         assumptions_profile=assumptions.profile,
     )
-    recorded = book.record_fill(fill)
-    return recorded, outcome(
+    proposal_outcome = outcome(
         execution_status,
-        "executed",
+        "accepted-for-execution",
         requested_stake=requested_stake,
         filled_stake=stake,
         gate_result=gate_result,
     )
+    machine = order_machine
+    if machine is None:
+        if executable.execution_time > as_of:
+            raise ValueError(
+                "positive-latency execution requires an ExecutionStateMachine"
+            )
+        machine = ExecutionStateMachine(book)
+    return machine.submit(fill, proposal_outcome)
 
 
 def propose_fill(
@@ -290,7 +306,12 @@ def propose_fill(
     gate: DecideFn | None = None,
     execution: ExecutionAssumptions | None = None,
 ) -> Fill | None:
-    """Backward-compatible wrapper returning only the fill, if any."""
+    """Backward-compatible zero-latency wrapper returning only an active fill.
+
+    Positive-latency assumptions require an explicit long-lived
+    ExecutionStateMachine so pending orders can be activated by later replay
+    time; use `propose_execution` in that case.
+    """
     fill, _ = propose_execution(
         interval_name=interval_name,
         as_of=as_of,
