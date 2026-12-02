@@ -98,6 +98,7 @@ class MissingnessReason(StrEnum):
     NOT_COLLECTED = "not-collected"
     DENOMINATOR_UNKNOWN = "denominator-unknown"
     RETRIEVAL_UNVERIFIED = "retrieval-unverified"
+    SOURCE_IDENTITY_UNVALIDATED = "source-identity-unvalidated"
     UNEXPLAINED_ABSENCE = "unexplained-absence"
 
 
