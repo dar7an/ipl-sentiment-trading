@@ -3,11 +3,12 @@ import * as stylex from '@stylexjs/stylex'
 import { tokens, global as g, TEAM_COLORS as C } from './theme.stylex'
 import LineChart from './LineChart'
 import JevPanel from './JevPanel'
+import DataQualityPanel from './DataQualityPanel'
 
 const api = {
   matches: () => fetch('/api/matches').then(r => r.json()),
-  analyze: (match, sentiment, narrative, bankroll, trace) =>
-    fetch(`/api/analyze?match=${match}&sentiment=${sentiment}&narrative=${narrative}&bankroll=${bankroll}&trace=${trace}`)
+  analyze: (match, sentiment, narrative, bankroll, trace, execution) =>
+    fetch(`/api/analyze?match=${match}&sentiment=${sentiment}&narrative=${narrative}&bankroll=${bankroll}&trace=${trace}&execution=${execution}`)
       .then(r => { if (!r.ok) throw new Error(`analyze failed: ${r.status}`); return r.json() }),
 }
 
@@ -30,12 +31,16 @@ function Stat({ label, value }) {
   )
 }
 
+const pct = (v, digits = 1) => v == null ? '—' : `${(v * 100).toFixed(digits)}%`
+const dec = (v, digits = 2) => v == null ? '—' : Number(v).toFixed(digits)
+
 export default function App() {
   const [matches, setMatches] = useState([])
   const [matchId, setMatchId] = useState(74)
   const [engine, setEngine] = useState('auto')
   const [narrative, setNarrative] = useState(false)
   const [trace, setTrace] = useState(true)
+  const [executionProfile, setExecutionProfile] = useState('conservative')
   const [bankroll, setBankroll] = useState(1000)
   const [result, setResult] = useState(null)
   const [cursor, setCursor] = useState(1)
@@ -51,7 +56,7 @@ export default function App() {
 
   const run = () => {
     setLoading(true); setError(null)
-    api.analyze(matchId, engine, narrative, bankroll, trace)
+    api.analyze(matchId, engine, narrative, bankroll, trace, executionProfile)
       .then(r => { setResult(r); setCursor(1) })
       .catch(e => setError(String(e)))
       .finally(() => setLoading(false))
@@ -59,6 +64,7 @@ export default function App() {
 
   const ivs = result?.intervals ?? []
   const row = ivs[cursor - 1]
+  const execution = row?.live_features?.execution
   const a = result?.team_a, b = result?.team_b
   const aAbbr = result?.team_a_abbr, bAbbr = result?.team_b_abbr
 
@@ -73,6 +79,10 @@ export default function App() {
             </select>
             <select {...stylex.props(st.select)} value={engine} onChange={e => setEngine(e.target.value)}>
               {['auto', 'jev', 'vader', 'none'].map(o => <option key={o}>{o}</option>)}
+            </select>
+            <select {...stylex.props(st.select)} value={executionProfile} onChange={e => setExecutionProfile(e.target.value)}>
+              <option value="conservative">conservative execution</option>
+              <option value="instant">instant no-added-cost baseline</option>
             </select>
             <label {...stylex.props(st.check)}><input type="checkbox" checked={narrative} onChange={e => setNarrative(e.target.checked)} /> Narrate</label>
             <label {...stylex.props(st.check)}><input type="checkbox" checked={trace} onChange={e => setTrace(e.target.checked)} /> Trace</label>
@@ -89,7 +99,7 @@ export default function App() {
           <div {...stylex.props(st.empty)}>
             <div {...stylex.props(st.emptyTitle)}>Pick a frozen match, press Analyze.</div>
             <p>Replayed IPL 2024 paper trading. Jev types every judgment — crowd read, regime, gate vetoes —
-               while de-vig, Kelly sizing and settlement stay deterministic. VADER works fully offline.</p>
+               while de-vig, Kelly sizing and settlement stay deterministic. Conservative execution is the default; instant no-added-cost fills are an explicit baseline. VADER works fully offline.</p>
           </div>
         )}
 
@@ -102,6 +112,7 @@ export default function App() {
                   {[result.round, result.date, result.venue].filter(Boolean).map((t, i) =>
                     <span key={i} {...stylex.props(g.chip)}>{t}</span>)}
                   <span {...stylex.props(g.chip, st.accentChip)}>engine: {result.sentiment_source}</span>
+                  <span {...stylex.props(g.chip)}>execution: {executionProfile}</span>
                   {result.narrative_provider && <span {...stylex.props(g.chip)}>narrator: {result.narrative_provider}</span>}
                 </div>
               </div>
@@ -139,30 +150,45 @@ export default function App() {
               </div>
 
               <div {...stylex.props(g.card)}>
-                <div {...stylex.props(g.cardTitle)}>Paper signal</div>
+                <div {...stylex.props(g.cardTitle)}>Predictive signal — forecast only</div>
                 {row && <>
                   <Stat label="Reason" value={row.signal.reason} />
                   {row.signal.p_view_a != null && <>
-                    <Stat label="p* market" value={`${(row.signal.p_market_a * 100).toFixed(1)}%`} />
-                    <Stat label="p_sent" value={`${(row.signal.p_sent_a * 100).toFixed(1)}%`} />
-                    <Stat label="p_view" value={`${(row.signal.p_view_a * 100).toFixed(1)}%`} />
-                    <Stat label="edge" value={`${(row.signal.edge_a * 100).toFixed(1)}%`} />
+                    <Stat label="p* market" value={pct(row.signal.p_market_a)} />
+                    <Stat label="p_sent" value={pct(row.signal.p_sent_a)} />
+                    <Stat label="p_view forecast" value={pct(row.signal.p_view_a)} />
+                    <Stat label="edge vs fair p*" value={pct(row.signal.edge_a)} />
                     <Stat label="α (shrink)" value={row.signal.alpha.toFixed(2)} />
                   </>}
-                  {row.fill ? (
-                    <div {...stylex.props(st.fillBox)}>
-                      Fill — back <b>{row.fill.team}</b> @ {row.fill.decimal_odds.toFixed(2)} for {row.fill.stake.toFixed(2)}
-                      {row.fill.gate && <div {...stylex.props(st.dim)}>gate p_genuine {row.fill.gate.p_genuine.toFixed(2)}</div>}
-                    </div>
-                  ) : <div {...stylex.props(st.dim)}>No fill this interval.</div>}
+                  <div {...stylex.props(st.dim)}>Forecast quality is evaluated separately (for example with Brier score); it is not a trading return.</div>
                 </>}
               </div>
 
               <div {...stylex.props(g.card)}>
-                <div {...stylex.props(g.cardTitle)}>Crowd ({row?.sentiment.source})</div>
+                <div {...stylex.props(g.cardTitle)}>Simulated execution — paper only</div>
+                {row && execution ? <>
+                  <Stat label="Status" value={`${execution.status} · ${execution.reason}`} />
+                  <Stat label="Forecast p(win)" value={pct(execution.forecast_probability)} />
+                  <Stat label="Executable break-even" value={pct(execution.executable_implied_probability)} />
+                  <Stat label="Quoted → executable" value={`${dec(execution.quoted_decimal_odds)} → ${dec(execution.executable_decimal_odds)}`} />
+                  <Stat label="Quote age + latency" value={execution.effective_quote_age_seconds == null ? '—' : `${Number(execution.effective_quote_age_seconds).toFixed(0)}s`} />
+                  <Stat label="Capacity limit" value={execution.capacity_limit == null ? '—' : Number(execution.capacity_limit).toFixed(2)} />
+                  {row.fill ? (
+                    <div {...stylex.props(st.fillBox)}>
+                      {execution.status === 'partially_filled' ? 'Partial fill' : 'Fill'} — back <b>{row.fill.team}</b> @ executable {row.fill.decimal_odds.toFixed(2)} for {row.fill.stake.toFixed(2)}
+                      {execution.requested_stake > row.fill.stake && <div {...stylex.props(st.dim)}>requested {execution.requested_stake.toFixed(2)} · fill ratio {(execution.fill_ratio * 100).toFixed(0)}%</div>}
+                      {row.fill.gate && <div {...stylex.props(st.dim)}>gate p_genuine {row.fill.gate.p_genuine.toFixed(2)}</div>}
+                    </div>
+                  ) : <div {...stylex.props(st.dim)}>No executable paper fill: {execution.reason}.</div>}
+                </> : <div {...stylex.props(st.dim)}>No execution diagnostics for this interval.</div>}
+              </div>
+
+              <div {...stylex.props(g.card)}>
+                <div {...stylex.props(g.cardTitle)}>Crowd evidence ({row?.sentiment.source})</div>
                 {row && <>
                   <Stat label={aAbbr} value={`${row.sentiment.team_a.mean >= 0 ? '+' : ''}${row.sentiment.team_a.mean.toFixed(3)} · n=${row.sentiment.team_a.volume} · eff ${(row.sentiment.team_a.effective_volume ?? 0).toFixed(0)}`} />
                   <Stat label={bAbbr} value={`${row.sentiment.team_b.mean >= 0 ? '+' : ''}${row.sentiment.team_b.mean.toFixed(3)} · n=${row.sentiment.team_b.volume} · eff ${(row.sentiment.team_b.effective_volume ?? 0).toFixed(0)}`} />
+                  <Stat label="quarantined comments" value={String(row.sentiment.excluded_comments ?? 0)} />
                   {[...(row.sentiment.team_a.sample_positive || []), ...(row.sentiment.team_b.sample_negative || [])].slice(0, 3).map((q, i) =>
                     <div key={i} {...stylex.props(st.quote)}>“{q}”</div>)}
                 </>}
@@ -175,8 +201,10 @@ export default function App() {
               </div>
             </div>
 
+            <DataQualityPanel result={result} row={row} />
+
             <div {...stylex.props(g.card)}>
-              <div {...stylex.props(g.cardTitle)}>Market p* vs sentiment view — click to replay</div>
+              <div {...stylex.props(g.cardTitle)}>Predictive probabilities — not trading returns</div>
               <LineChart pct yMin={0} yMax={100} cursor={cursor} onPick={i => setCursor(i + 1)} series={[
                 { name: `${aAbbr} p*`, color: C.teamA, values: ivs.map(r => r.market ? r.market.p_fair[a] * 100 : null) },
                 { name: `${bAbbr} p*`, color: C.teamB, values: ivs.map(r => r.market ? r.market.p_fair[b] * 100 : null) },
@@ -198,7 +226,7 @@ export default function App() {
                 ]} />
               </div>
               <div {...stylex.props(g.card)}>
-                <div {...stylex.props(g.cardTitle)}>Equity (cash + MTM)</div>
+                <div {...stylex.props(g.cardTitle)}>Paper equity after execution assumptions</div>
                 <LineChart cursor={cursor} onPick={i => setCursor(i + 1)} series={[
                   { name: 'equity', color: C.accent, width: 2.2, values: ivs.map(r => r.ledger.equity) },
                   { name: 'cash', color: C.muted, width: 1.4, dash: '4 3', values: ivs.map(r => r.ledger.cash) },
@@ -211,7 +239,7 @@ export default function App() {
             <JevPanel result={result} row={row} />
 
             <div {...stylex.props(g.card)}>
-              <div {...stylex.props(g.cardTitle)}>Ledger</div>
+              <div {...stylex.props(g.cardTitle)}>Simulated trading economics</div>
               <div {...stylex.props(st.metrics)}>
                 <Metric label="Settled PnL" value={`${result.realized_pnl >= 0 ? '+' : ''}${result.realized_pnl.toFixed(2)}`}
                   tone={result.realized_pnl > 0 ? 'good' : result.realized_pnl < 0 ? 'bad' : undefined} />
@@ -238,7 +266,7 @@ export default function App() {
                   </tbody>
                 </table>
               </div>
-              <div {...stylex.props(st.dim)}>cash + exposure = bankroll + realized PnL (fees 0). Final interval settles on frozen winner {result.winner ? `(${result.winner})` : ''} — never visible to live features.</div>
+              <div {...stylex.props(st.dim)}>{result.formula_notes?.execution} Final interval settles on frozen winner {result.winner ? `(${result.winner})` : ''} — never visible to live features.</div>
             </div>
           </>
         )}

@@ -18,11 +18,12 @@ from ipl_sentiment_trading.domain.models import (
     IntervalResult,
     SentimentSnapshot,
 )
+from ipl_sentiment_trading.execution import ExecutionAssumptions, not_proposed_feature
 from ipl_sentiment_trading.jev.types import DecideFn
 from ipl_sentiment_trading.ledger.book import PaperBook, max_drawdown
 from ipl_sentiment_trading.market.odds import latest_snapshot_as_of, quote_as_of
 from ipl_sentiment_trading.pipeline.features import build_live_features
-from ipl_sentiment_trading.policy.decide import propose_fill
+from ipl_sentiment_trading.policy.decide import propose_execution
 from ipl_sentiment_trading.signal.view import compute_view
 
 
@@ -91,8 +92,10 @@ def analyze_match(
     decide: DecideFn | None = None,
     use_upvotes: bool = False,
     trade_gate: bool = False,
+    execution: ExecutionAssumptions | None = None,
 ) -> AnalysisResult:
     params = params or TradingParams()
+    execution = execution or ExecutionAssumptions.conservative()
     m: CorpusMatch = (
         match
         if isinstance(match, CorpusMatch)
@@ -181,7 +184,7 @@ def analyze_match(
             signal=signal,
         )
         mark = book.mark(quote)
-        fill = propose_fill(
+        fill, execution_outcome = propose_execution(
             interval_name=iv.name,
             as_of=end,
             signal=signal,
@@ -190,6 +193,12 @@ def analyze_match(
             book=book,
             params=params,
             gate=decide_fn if trade_gate else None,
+            execution=execution,
+        )
+        features["execution"] = (
+            execution_outcome.to_feature()
+            if execution_outcome is not None
+            else not_proposed_feature(signal.reason, execution)
         )
         if fill is not None:
             mark = book.mark(quote)
@@ -249,7 +258,7 @@ def analyze_match(
         narrative_provider=(narrator.provider_name if narrator else "off"),
         intervals=intervals,
         fills=book.fills,
-        formula_notes=params.notes,
+        formula_notes=params.notes | {"execution": execution.note()},
         missing_xi=m.summary.missing_xi,
         jev_usage=usage,
         sentiment_source=engine_kind,
