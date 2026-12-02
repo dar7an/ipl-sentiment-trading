@@ -486,6 +486,15 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Legacy sensitivity mode: keep intervals at/after terminal-ball proxy")
     wf.set_defaults(func=_cmd_walkforward)
 
+    ll = sub.add_parser("leadlag", help="Offline match-clustered lead/lag/placebo scan")
+    ll.add_argument("--output-dir", type=Path, default=Path("research-output"))
+    ll.add_argument("--stem", default="leadlag-vader")
+    ll.add_argument("--jobs", type=int, default=4)
+    ll.add_argument("--bootstrap-replicates", type=int, default=2000)
+    ll.add_argument("--min-pairs-per-match", type=int, default=15)
+    ll.add_argument("--min-team-volume", type=int, default=5)
+    ll.set_defaults(func=_cmd_leadlag)
+
     return parser
 
 
@@ -538,6 +547,33 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
     print(
         f"matches={result.n_matches} folds={len(result.folds)} "
         f"comparisons={len(result.comparisons)} warnings={len(result.warnings)}"
+    )
+    return 0
+
+
+def _cmd_leadlag(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.research.leadlag_eval import (
+        LeadLagConfig,
+        build_corpus_panels,
+        evaluate_corpus_panels,
+        write_leadlag_reports,
+    )
+
+    config = LeadLagConfig(
+        min_team_volume=args.min_team_volume,
+        min_pairs_per_match=args.min_pairs_per_match,
+        bootstrap_replicates=args.bootstrap_replicates,
+    )
+    data_root = args.data_dir or _data_root_from_env()
+    panels = build_corpus_panels(data_root=data_root, config=config, jobs=args.jobs)
+    evaluation = evaluate_corpus_panels(panels, config=config)
+    paths = write_leadlag_reports(evaluation, args.output_dir, stem=args.stem)
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['json']}")
+    print(
+        f"usable_matches={evaluation.support['usable_matches']} "
+        f"test_matches={evaluation.support['walkforward_test_matches']} "
+        f"folds={len(evaluation.walk_forward)} warnings={len(evaluation.warnings)}"
     )
     return 0
 
@@ -627,7 +663,7 @@ def main(argv: list[str] | None = None) -> None:
         argv
         and argv[0] not in {
             "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
-            "walkforward", "-h", "--help",
+            "walkforward", "leadlag", "-h", "--help",
         }
         and not argv[0].startswith("-")
     ):
