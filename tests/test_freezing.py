@@ -170,6 +170,33 @@ def test_replicates_are_indexed_and_replay_stays_strict(tmp_path):
         FrozenReplayDecide(responses_path, requested_model="jev-test", arm_name="baseline")
 
 
+def test_tampered_frozen_response_fails_replay_integrity(tmp_path):
+    state = "repeatable frozen prompt"
+    questions = _questions()
+    manifest_path = tmp_path / "manifest.json"
+    responses_path = tmp_path / "responses.jsonl"
+    write_manifest(
+        manifest_path,
+        experiment_id="replay-integrity",
+        requested_model="jev-test",
+        prompts={"baseline": (state, questions)},
+    )
+    freezing = FreezingDecide(
+        _fake_decide(),
+        responses_path=responses_path,
+        manifest_path=manifest_path,
+        arm_name="baseline",
+        requested_model="jev-test",
+        provider=ProviderMetadata(provider="offline-fake", requested_model="jev-test"),
+    )
+    freezing(state, questions)
+    rows = [json.loads(line) for line in responses_path.read_text(encoding="utf-8").splitlines()]
+    rows[0]["response"]["answers"]["edge_is_real"]["noul"] = 0.99
+    responses_path.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="integrity verification"):
+        FrozenReplayDecide(responses_path, requested_model="jev-test", arm_name="baseline")
+
+
 def test_provider_metadata_from_injected_decide_is_explicitly_non_secret():
     metadata = metadata_from_decide(_fake_decide())
     assert metadata.provider == "injected"

@@ -119,6 +119,21 @@ def manifest_arm(manifest: dict[str, Any], arm_name: str) -> dict[str, Any]:
     raise KeyError(f"Unknown frozen prompt arm: {arm_name}")
 
 
+def compute_record_hash(record: dict[str, Any]) -> str:
+    """Hash the immutable record content, excluding the stored hash field itself."""
+    payload = {key: value for key, value in record.items() if key != "record_sha256"}
+    return sha256_json(payload)
+
+
+def verify_frozen_record(record: dict[str, Any]) -> bool:
+    """Verify internal request, response, and record integrity hashes."""
+    if record.get("record_sha256") != compute_record_hash(record):
+        return False
+    if record.get("prompt_sha256") != sha256_json(record.get("request")):
+        return False
+    return record.get("response_sha256") == sha256_json(record.get("response"))
+
+
 def load_response_records(path: str | Path) -> list[dict[str, Any]]:
     source = Path(path)
     if not source.exists():
@@ -231,6 +246,8 @@ class FrozenReplayDecide:
         for record in self.records:
             if arm_name is not None and record.get("arm_name") != arm_name:
                 continue
+            if not verify_frozen_record(record):
+                raise ValueError("Frozen response record failed integrity verification")
             key = str(record.get("prompt_sha256", ""))
             if key in self._by_prompt:
                 raise ValueError(f"Duplicate frozen response for prompt hash {key}")
