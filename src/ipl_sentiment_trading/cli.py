@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -191,6 +192,74 @@ def write_markdown(result, handle) -> None:
         handle.write(f"- **{key}**: {note}\n")
 
 
+def _parse_aware_datetime_arg(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise argparse.ArgumentTypeError("datetime must include a timezone offset or Z")
+    return parsed
+
+
+def _cmd_ingest_cricsheet(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.provenance.cricsheet import (
+        CricsheetAccessError,
+        CricsheetIngestionError,
+        ingest_cricsheet_zip,
+    )
+    from ipl_sentiment_trading.provenance.ingestion import ArtifactStoreError
+
+    try:
+        result, paths = ingest_cricsheet_zip(
+            zip_path=args.zip_path,
+            output_dir=args.output_dir,
+            retrieved_at=args.retrieved_at,
+            expected_sha256=args.expected_sha256,
+            retrieval_notes=args.retrieval_notes,
+        )
+    except (ArtifactStoreError, CricsheetAccessError, CricsheetIngestionError, ValueError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    print(
+        f"Ingested {len(result.envelopes)} Cricsheet match observations across "
+        f"{len(result.panels)} seasons; quarantine={len(result.quarantine_decisions)} "
+        f"missingness={len(result.missingness_records)}"
+    )
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['summary']}")
+    return 0
+
+
+def _cmd_fetch_cricsheet(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.provenance.cricsheet import (
+        CricsheetAccessError,
+        CricsheetIngestionError,
+        download_cricsheet_zip,
+        ingest_cricsheet_zip,
+    )
+    from ipl_sentiment_trading.provenance.ingestion import ArtifactStoreError
+
+    try:
+        zip_path, retrieved_at = download_cricsheet_zip(
+            destination_dir=args.output_dir / "raw" / "downloads"
+        )
+        result, paths = ingest_cricsheet_zip(
+            zip_path=zip_path,
+            output_dir=args.output_dir,
+            retrieved_at=retrieved_at,
+            retrieval_notes="downloaded by the ingest-cricsheet fetch command from the public URL",
+        )
+    except (ArtifactStoreError, CricsheetAccessError, CricsheetIngestionError, ValueError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    print(
+        f"Ingested {len(result.envelopes)} Cricsheet match observations across "
+        f"{len(result.panels)} seasons; quarantine={len(result.quarantine_decisions)} "
+        f"missingness={len(result.missingness_records)}"
+    )
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['summary']}")
+    return 0
+
+
 def _cmd_list(args: argparse.Namespace) -> int:
     try:
         root = args.data_dir or _data_root_from_env()
@@ -318,6 +387,42 @@ def build_parser() -> argparse.ArgumentParser:
     audit.add_argument("-o", "--output", help="Write audit output to this path")
     audit.add_argument("--format", choices=("json", "md"), default="json")
     audit.set_defaults(func=_cmd_audit_data)
+
+    ingest = sub.add_parser(
+        "ingest-cricsheet",
+        help="Ingest a locally downloaded immutable Cricsheet IPL zip with provenance",
+    )
+    ingest.add_argument("zip_path", type=Path, help="Browser/manually downloaded ipl_json.zip")
+    ingest.add_argument(
+        "--retrieved-at",
+        required=True,
+        type=_parse_aware_datetime_arg,
+        help="Timezone-aware UTC/ISO instant when the artifact was retrieved",
+    )
+    ingest.add_argument("--expected-sha256", help="Optional integrity pin for the zip artifact")
+    ingest.add_argument(
+        "--retrieval-notes",
+        default="artifact supplied locally; retrieval instant explicitly provided by the operator",
+    )
+    ingest.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("research-output/provenance-ingestion"),
+        help="Output directory for immutable raw store and compact derived reports",
+    )
+    ingest.set_defaults(func=_cmd_ingest_cricsheet)
+
+    fetch = sub.add_parser(
+        "fetch-cricsheet",
+        help="Download the public Cricsheet IPL zip without bypassing access controls, then ingest it",
+    )
+    fetch.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("research-output/provenance-ingestion"),
+        help="Output directory for immutable raw store and compact derived reports",
+    )
+    fetch.set_defaults(func=_cmd_fetch_cricsheet)
 
     wf = sub.add_parser("walkforward", help="Match-level walk-forward predictive experiment")
     wf.add_argument("--output-dir", type=Path, default=Path("research-output"))
@@ -467,7 +572,10 @@ def main(argv: list[str] | None = None) -> None:
     parser = build_parser()
     if (
         argv
-        and argv[0] not in {"list", "analyze", "eval", "audit-data", "walkforward", "-h", "--help"}
+        and argv[0] not in {
+            "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
+            "walkforward", "-h", "--help",
+        }
         and not argv[0].startswith("-")
     ):
         if len(argv) >= 2 and not argv[1].startswith("-") and (

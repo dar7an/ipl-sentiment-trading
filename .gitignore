@@ -22,6 +22,8 @@ env/
 *.csv
 analysis-*.json
 analysis-*.md
+research-output/provenance-ingestion/raw/
+research-output/provenance-ingestion/*.jsonl
 
 # IDE and OS files
 .idea/
