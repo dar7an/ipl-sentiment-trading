@@ -35,6 +35,7 @@ def compare_engines(
         match.summary.team_b,
         max_candidates=sample_k,
         use_upvotes=use_upvotes,
+        context_mode="text_only",
     )
     vader = VaderSentimentAnalyzer()
     diffs, jev_gaps, vader_gaps = [], [], []

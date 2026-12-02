@@ -106,6 +106,19 @@ def test_cache_hit_skips_network(tmp_path):
     assert totals["cache_hits"] == 1
 
 
+def test_trace_logs_provider_model_and_prompt_response_hashes(tmp_path):
+    tracer = JsonlTracer(tmp_path / "trace.jsonl")
+    client = _client(lambda r: httpx.Response(200, json=_payload()), tracer=tracer)
+    client.decide("state text", {"ok": NoulQ(instructions="fine?")})
+    entry = tracer.entries[0]
+    assert entry.provider == "typesafe-systemone"
+    assert entry.endpoint == OFFICIAL_URL
+    assert entry.requested_model == "jev-latest"
+    assert entry.response_model == "jev-1.13.0"
+    assert len(entry.prompt_sha256) == 64
+    assert len(entry.response_sha256) == 64
+
+
 def test_jsonl_cache_persists(tmp_path):
     path = tmp_path / "cache.jsonl"
     cache = JsonlCache(path)

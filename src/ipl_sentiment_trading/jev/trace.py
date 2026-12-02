@@ -6,6 +6,8 @@ and feeds eval.report's cost/latency analysis.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -23,6 +25,12 @@ class TraceEntry(BaseModel):
     cache_hit: bool = False
     state_chars: int = 0
     answers_digest: dict[str, Any] = Field(default_factory=dict)
+    provider: str = ""
+    endpoint: str = ""
+    requested_model: str = ""
+    response_model: str = ""
+    prompt_sha256: str = ""
+    response_sha256: str = ""
 
 
 def digest_answers(answers: dict[str, Any]) -> dict[str, Any]:
@@ -35,6 +43,11 @@ def digest_answers(answers: dict[str, Any]) -> dict[str, Any]:
             value = getattr(ans, "score", None)
         digest[key] = value
     return digest
+
+
+def digest_model_payload(payload: Any) -> str:
+    blob = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
 class JsonlTracer:

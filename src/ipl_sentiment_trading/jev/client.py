@@ -15,8 +15,9 @@ from typing import Any, Self
 import httpx
 
 from ipl_sentiment_trading.jev.cache import Cache, cache_key
-from ipl_sentiment_trading.jev.trace import JsonlTracer, TraceEntry, digest_answers
+from ipl_sentiment_trading.jev.trace import JsonlTracer, TraceEntry, digest_answers, digest_model_payload
 from ipl_sentiment_trading.jev.types import DecideResult, Question
+from ipl_sentiment_trading.research.provenance import infer_provider, sanitize_endpoint
 
 OFFICIAL_URL = "https://api.typesafe.ai/v1/systemone"
 PROXY_URL = "https://jevtypesafeai.com/api/v1/decide"
@@ -80,7 +81,7 @@ class DecideClient:
         if self.cache is not None:
             hit = self.cache.get(key)
             if hit is not None:
-                self._record(state, questions, hit, started, cache_hit=True)
+                self._record(state, questions, hit, started, cache_hit=True, prompt_key=key)
                 return hit
         body = {
             "model": self.model,
@@ -90,7 +91,7 @@ class DecideClient:
         result = self._post_with_retries(body)
         if self.cache is not None:
             self.cache.set(key, result)
-        self._record(state, questions, result, started, cache_hit=False)
+        self._record(state, questions, result, started, cache_hit=False, prompt_key=key)
         return result
 
     def _post_with_retries(self, body: dict[str, Any]) -> DecideResult:
@@ -137,6 +138,7 @@ class DecideClient:
         result: DecideResult,
         started: float,
         cache_hit: bool,
+        prompt_key: str,
     ) -> None:
         if self.tracer is None:
             return
@@ -150,6 +152,12 @@ class DecideClient:
                 cache_hit=cache_hit,
                 state_chars=len(state),
                 answers_digest=digest_answers(result.answers),
+                provider=infer_provider(self.base_url),
+                endpoint=sanitize_endpoint(self.base_url),
+                requested_model=self.model,
+                response_model=result.model,
+                prompt_sha256=prompt_key,
+                response_sha256=digest_model_payload(result.model_dump(mode="json")),
             )
         )
 

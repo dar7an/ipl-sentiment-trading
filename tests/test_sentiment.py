@@ -100,7 +100,7 @@ def test_select_candidates_ignores_retrospective_upvotes_by_default():
 
 def test_jev_engine_one_call_verdicts():
     decide = _fake_decide()
-    engine = JevSentimentEngine(decide, TEAM_A, TEAM_B)
+    engine = JevSentimentEngine(decide, TEAM_A, TEAM_B, context_mode="legacy_joint")
     snap = engine.analyze(_interval())
     assert len(decide.calls) == 1
     assert snap.source == "jev"
