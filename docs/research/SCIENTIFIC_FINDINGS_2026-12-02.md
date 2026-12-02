@@ -22,6 +22,10 @@ This is not proof that sentiment can never contain information. It is a defensib
 | Can historical sentiment be reconstructed? | Reddit text provenance is partial and uneven. 2024–2026 metadata are strongest; earlier seasons often depend on retrieval days or months later. Upvotes are retrospective in every season | Surviving text can be timestamped in some seasons, but complete point-in-time crowd coverage is not established |
 | Can historical odds be reconstructed? | No verified free/public research-grade in-play odds source covers every 2016–2026 IPL season. Betfair Advanced/Pro is the only plausible all-season route, with unverified IPL catalog coverage | Multi-season market inference is blocked until coverage is verified or an alternative source is proven |
 
+## Forecast-quality detail
+
+Out-of-sample scores reinforce the caution rather than rescue the feature models. Raw market-only had match-mean Brier/log loss 0.1728/0.5155 with mean absolute calibration gap 0.0663 over 2,009 scored intervals. Cricket+market was worse at 0.1981/0.5843 with calibration gap 0.1455 over 1,888 intervals. Adding text gave 0.2002/0.5883 with calibration gap 0.1256 over 1,744 intervals. Coverage declines as modalities are added because missing inputs are abstentions rather than silently imputed values. These are interval-level scores aggregated to equal-weight match means; they are not independent interval samples.
+
 ## What the platform now does differently
 
 1. **Point-in-time replay controls.** Market snapshots and ball updates require strict `< t` availability. Future-dated or structurally impossible comments are quarantined rather than repaired.
