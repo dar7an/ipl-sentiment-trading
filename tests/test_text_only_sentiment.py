@@ -10,6 +10,7 @@ from ipl_sentiment_trading.domain.models import (
     TeamRef,
 )
 from ipl_sentiment_trading.jev.types import ChoiceA, DecideResult, NoulA, ScoreA
+from ipl_sentiment_trading.research.contamination import audit_text_only_prompt
 from ipl_sentiment_trading.sentiment.jev_engine import JevSentimentEngine, market_context_state
 
 TEAM_A = TeamRef(name="Sunrisers Hyderabad", abbreviation="SRH")
@@ -95,6 +96,7 @@ def test_text_only_mode_excludes_privileged_context_and_context_questions():
     assert "odds_stale" not in questions
     assert "regime" not in questions
     assert "narrate" not in questions
+    assert audit_text_only_prompt(state, questions) == []
     assert snap.interval_verdict is None
     assert snap.team_a.volume == 1
     assert snap.team_b.volume == 1
@@ -111,6 +113,7 @@ def test_separate_mode_isolates_comment_extraction_from_market_aware_call():
     assert "De-vigged market probabilities" not in text_state
     assert "odds_stale" not in text_questions
     assert "signal_quality" in text_questions
+    assert audit_text_only_prompt(text_state, text_questions) == []
     assert "Match situation:" in context_state
     assert "De-vigged market probabilities" in context_state
     assert "SRH look finished" not in context_state

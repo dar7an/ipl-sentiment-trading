@@ -9,7 +9,7 @@ precise instant. They do not infer timezone correctness.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from typing import Literal
 
@@ -161,6 +161,34 @@ def point_from_window(
         label=label,
         metadata=metadata or {},
     )
+
+
+def circular_value_placebo(
+    points: list[SeriesPoint] | tuple[SeriesPoint, ...],
+    *,
+    shift: int = 1,
+) -> tuple[SeriesPoint, ...]:
+    """Rotate values across fixed timestamps as a deterministic placebo series.
+
+    This preserves the marginal value distribution and observation times while
+    breaking their original pairing. It is a null-control construction, not a
+    causal proof: autocorrelated series can still show nonzero placebo effects.
+    """
+    ordered = tuple(sorted(points, key=lambda point: point.time.nominal))
+    n = len(ordered)
+    if n < 2:
+        raise ValueError("At least two points are required for a circular placebo")
+    shift %= n
+    if shift == 0:
+        raise ValueError("Placebo shift must be non-zero after modulo series length")
+    values = [point.value for point in ordered]
+    rotated = values[-shift:] + values[:-shift]
+    output = []
+    for point, value in zip(ordered, rotated, strict=True):
+        metadata = dict(point.metadata)
+        metadata["placebo"] = f"circular_value_shift_{shift}"
+        output.append(replace(point, value=value, metadata=metadata))
+    return tuple(output)
 
 
 @dataclass(frozen=True)

@@ -9,6 +9,7 @@ from ipl_sentiment_trading.research.leadlag import (
     TimestampUncertainty,
     align_series,
     build_experiment_grid,
+    circular_value_placebo,
     parse_resolution,
     point_from_window,
 )
@@ -65,6 +66,20 @@ def _point(minute: int, second: int, value: float, label: str) -> SeriesPoint:
         value=value,
         label=label,
     )
+
+
+def test_circular_value_placebo_rotates_values_without_moving_timestamps():
+    points = [
+        _point(0, 0, 0.1, "first"),
+        _point(1, 0, 0.2, "second"),
+        _point(2, 0, 0.3, "third"),
+    ]
+    placebo = circular_value_placebo(points, shift=1)
+    assert [point.value for point in placebo] == [0.3, 0.1, 0.2]
+    assert [point.time.nominal for point in placebo] == [point.time.nominal for point in points]
+    assert placebo[0].metadata["placebo"] == "circular_value_shift_1"
+    with pytest.raises(ValueError):
+        circular_value_placebo(points, shift=3)
 
 
 def test_strict_lead_alignment_accepts_definitely_ordered_pair():

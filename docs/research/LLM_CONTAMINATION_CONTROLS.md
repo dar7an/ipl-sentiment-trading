@@ -56,6 +56,7 @@ Two identity-only canary families are implemented:
 - configurable resolutions (`30s`, `5min`, `1h`, seconds as numbers, or `timedelta`);
 - `TimestampUncertainty`, which carries a nominal time plus earliest/latest bounds in the corpus's naive wall clock;
 - signed experiment arms: positive offsets test sentiment-before-target (leading), negative offsets test sentiment-after-target (lagging), and explicitly labeled placebo shifts;
+- circular value placebo series that preserve timestamps and marginal distributions while breaking original time pairings;
 - strict alignment that drops pairs when uncertainty intervals overlap enough that temporal ordering is unknowable.
 
 The loader strips timezone labels rather than converting them. Therefore these utilities do not claim absolute UTC accuracy; they make ordering uncertainty inside the corpus clock explicit.
