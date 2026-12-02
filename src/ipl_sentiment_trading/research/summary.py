@@ -282,6 +282,9 @@ def research_summary() -> dict[str, Any]:
             "instant_mean_pnl_per_match": instant_profile.get("mean_realized_pnl_per_match"),
             "instant_fills": instant_profile.get("fills"),
             "conservative_fills": conservative_profile.get("fills"),
+            "instant_order_level_rates": instant_profile.get("execution", {}).get("order_level_rates"),
+            "conservative_order_level_rates": conservative_profile.get("execution", {}).get("order_level_rates"),
+            "fill_rate_scope": conservative_profile.get("execution", {}).get("fill_rate_by_requested_stake_scope"),
             "conservative_non_fill_reasons": conservative_profile.get("execution", {}).get("non_fill_reasons"),
             "paired_mean_difference": paired_execution.get("mean_realized_pnl_difference_per_match"),
             "paired_ci_lower": paired_execution.get("ci_lower"),
@@ -328,8 +331,8 @@ def research_summary() -> dict[str, Any]:
                  "contribute zero paired rows and match 32 has impossible chronology."),
             ("Reddit thread metadata coverage remains partial: de novo discovery validated containers for "
                  "198/730 structural rows but did not ingest comments or prove complete thread coverage."),
-            ("Execution fill-rate-by-requested-stake is not comparable across profiles; "
-                 "order counts are the robust evidence."),
+            ("Execution order-level rates are descriptive over signal-generated proposals only; "
+                 "the conditional requested-stake ratio is explicitly not cross-profile participation evidence."),
             "The provider-backed remediated pilot is only a data-generating pilot; contamination remains inconclusive.",
         ],
         "missing_artifacts": missing_artifacts,

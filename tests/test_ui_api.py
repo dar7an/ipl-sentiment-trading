@@ -61,6 +61,11 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["reddit_denovo_census"]["coverage_state_counts"]["not-scanned"] == 345
     assert payload["execution"]["instant_mean_pnl_per_match"] < 0
     assert payload["execution"]["conservative_fills"] == 0
+    assert payload["execution"]["instant_order_level_rates"]["denominator_count"] == 550
+    assert payload["execution"]["instant_order_level_rates"]["fill_participation"]["numerator_count"] == 120
+    assert payload["execution"]["conservative_order_level_rates"]["fill_participation"]["numerator_count"] == 0
+    assert payload["execution"]["conservative_order_level_rates"]["no_fill"]["numerator_count"] == 549
+    assert payload["execution"]["conservative_order_level_rates"]["cancellation"]["numerator_count"] == 1
     assert payload["predictive"]["team_strength_incremental_brier"]["p_value_holm"] == 1.0
     assert payload["denominator_evidence"]["request_count"] == 46
     assert payload["denominator_evidence"]["captured_sources"] == 27

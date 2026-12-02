@@ -75,6 +75,7 @@ export default function ResearchPanel({ summary }) {
           <Row label="denominator evidence" value={`${summary.denominator_evidence?.captured_sources ?? '—'} captured / ${summary.denominator_evidence?.failed_sources ?? '—'} failed`} />
           <Row label="player-list joins" value={`${predictive.player_validated_joins ?? '—'}/${predictive.player_join_frozen_matches ?? '—'} validated`} />
           <Row label="instant baseline PnL/match" value={fmt(summary.execution?.instant_mean_pnl_per_match, 2)} />
+          <Row label="fill participation" value={`${summary.execution?.instant_order_level_rates?.fill_participation?.numerator_count ?? '—'}/${summary.execution?.instant_order_level_rates?.denominator_count ?? '—'} instant; ${summary.execution?.conservative_order_level_rates?.fill_participation?.numerator_count ?? '—'}/${summary.execution?.conservative_order_level_rates?.denominator_count ?? '—'} conservative`} />
           <Row label="conservative fills" value={String(summary.execution?.conservative_fills ?? '—')} />
         </div>
       </div>

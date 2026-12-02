@@ -55,7 +55,7 @@ The economics test is separately unfavorable. Under identical point-in-time repl
 - The contamination pilot is small, purposive, single-replicate, and limited to identity-canary recovery. It cannot measure all forms of outcome-memory use. The remediated design is itself still invalidated as sensitivity evidence because its fixture-clustered null assumes within-fixture independence and its identified-prompt control tests instruction following rather than masked-arm memorization detection.
 - The lead/lag data are boundary-contiguous, so even strong adjacent-interval correlations cannot be ordered reliably.
 - Multi-season odds and comment-level sentiment are still absent. Cricsheet validates match structure, not timing, market prices, or crowd text. The de novo scan immutably retains thread-metadata response bodies, but it did not ingest comments, left 345/730 rows unscanned and 130 partial-scan, and does not establish licensing/deletion-compliant text use.
-- Execution fill-rate-by-requested-stake uses endogenous, inconsistent denominators across profiles. Robust execution evidence is order counts/reasons, per-match PnL, and the paired bootstrap—not that ratio.
+- Execution order-level rates are descriptive over signal-generated order proposals only (550/profile) and exclude no-proposal intervals. The retained requested-stake fill ratio is explicitly a sizing-conditional diagnostic, not cross-profile participation evidence; execution remains scenario-based without order-book depth or verified receipt times.
 
 ## Interpretation for the product
 
