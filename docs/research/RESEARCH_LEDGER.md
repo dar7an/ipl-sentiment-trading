@@ -31,7 +31,7 @@ Measured with `ipl-analyze audit-data` on 2026-12-02:
 - All 3,122 boundary quotes are defined by bookmaker `last_update` values that the archived capture only observed later. The archive cannot prove those exact prices were visible at the decision boundary. Median archived snapshot lag was 42 seconds; maximum was 882 seconds.
 - Archived bookmaker identity is inconsistent: FanDuel for 66 matches, DraftKings for matches 10, 36, 52, 60, and 62.
 - Match 31's odds file is for the wrong match: all 51 stored snapshots price Delhi Capitals vs Gujarat Titans rather than Kolkata Knight Riders vs Rajasthan Royals.
-- Ball timestamps are not monotonic in the stored feed: 90 adjacent inversions and 5 duplicate timestamps. Under a conservative causal-prefix reading, 1,947 balls are delayed because an earlier ball in the delivery sequence has a later update time; the maximum such ambiguity is 1,234.2 minutes.
+- Ball timestamps are not monotonic in the stored feed: 94 adjacent inversions and 5 duplicate timestamps in reconstructed delivery order. Under a conservative causal-prefix reading, 1,975 balls are delayed because an earlier ball in the delivery sequence has a later update time; the maximum such ambiguity is 1,234.2 minutes.
 - Timestamps are naive local wall-clock values. Reddit text and upvotes were collected retrospectively, so the upvotes are not point-in-time evidence.
 
 Consequence: the frozen corpus is a development and sabotage-test corpus. It is not yet a confirmatory dataset.
@@ -62,6 +62,15 @@ Reason: the gate is an intervention, not part of the forecasting model. It also 
 
 Status: implemented. Gate-on/gate-off must be reported as separate configurations in future experiments.
 
+
+### 2026-12-02 — Preserve ball order with a causal-prefix cutoff
+
+Decision: the replay reconstructs innings and legal-delivery order rather than sorting balls by timestamp or trusting correction-row file position. A ball enters only when every earlier ball in the sequence is available at the decision boundary.
+
+Reason: Sportmonks `updated_at` is an update time, not a proven delivery time, and some corrections arrive hours later or are appended after later overs. Sorting only by that field can reorder innings, while trusting file position can apply later overs before missing earlier deliveries. The conservative rule exposes missingness instead of pretending the alignment is exact.
+
+Status: implemented. Match 74 still uses all 184 balls; match 48 now places the late 18th-over correction rows before over 19 and uses all rows by the final boundary; match 16 uses only 38 of 244 because a single early correction timestamp makes the later causal sequence unavailable at match-time cutoffs.
+
 ### 2026-12-02 — Treat existing performance numbers as exploratory only
 
 Decision: no Brier improvement, paper PnL, veto example, or final-match narrative from the current corpus may be presented as evidence of predictive advantage.
@@ -90,7 +99,7 @@ Status: standing decision.
 | 2026-12-02 | Independent methodology audit of offline replay | Corpus-wide descriptive Brier change −0.000102, log-loss change +0.000200; paper PnL −83.63 on 1,049.65 staked | Essentially null under compromised data; cannot support either direction | Use as baseline sabotage comparison |
 | 2026-12-02 | Comment timestamp census | 30,289 comments outside assigned windows; severe corruption in matches 32 and 68 | Confirmed data-integrity defect | Regression-tested by data audit |
 | 2026-12-02 | Point-in-time comment quarantine | Match 68 chunk_56 uses 0 eligible comments instead of 27,087 stored comments | Prevents direct future-comment use without editing raw files | Regression-tested |
-| 2026-12-02 | Post-quarantine corpus-wide VADER sabotage replay | 66 of 71 matches produced paired rows; pooled Brier change −0.000128; mean per-match change −0.000250 with match-bootstrap interval [−0.001922, +0.001489]; paper PnL −83.63 | No demonstrated edge; uncertainty includes zero and the corpus is compromised, so neither confirmation nor rejection | Exploratory regression baseline only; see `experiments/2026-12-02-vader-frozen-corpus.md` |
+| 2026-12-02 | Post-quarantine corpus-wide VADER sabotage replay | 66 of 71 matches produced paired rows; pooled Brier change −0.000128; mean per-match change −0.000250 with match-bootstrap interval [−0.001922, +0.001489]; paper PnL −83.63 | No demonstrated edge; uncertainty includes zero and the corpus is compromised, so neither confirmation nor rejection | Superseded pre-ball-causality baseline; see `experiments/2026-12-02-vader-frozen-corpus.md` |
 
 ## Methodological threats under active investigation
 

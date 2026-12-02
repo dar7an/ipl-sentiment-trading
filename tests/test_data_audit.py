@@ -41,6 +41,21 @@ def test_audit_markdown_names_quarantine_candidates():
     assert "no-source-provenance" not in text  # prose limitation, not a per-match issue tag
 
 
+def test_match_48_late_correction_rows_create_causal_delay():
+    audit = audit_match(load_match(48))
+    assert audit["balls_delayed_by_prior_update"] == 6
+    assert audit["max_causal_delay_minutes"] == 16.2
+    assert "ball-causality-delay" in audit["issues"]
+
+
+def test_empty_corpus_audit_returns_zero_match_report(tmp_path):
+    (tmp_path / "chunks").mkdir()
+    report = audit_corpus(tmp_path)
+    assert report["matches_available"] == 0
+    assert report["totals"]["comments"] == 0
+    assert report["totals"]["max_causal_delay_minutes"] == 0.0
+
+
 def test_missing_archive_still_counts_boundary_quotes_as_unverified():
     audit = audit_match(load_match(74))
     provenance = audit["odds_provenance"]

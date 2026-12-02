@@ -13,9 +13,9 @@ This audit measures the stored files as they are. It does not repair timestamps 
 - Odds snapshots: 3122
 - Odds snapshots for the wrong pair of teams: 51
 - Ball rows: 17103
-- Ball timestamp inversions: 90
+- Ball timestamp inversions: 94
 - Duplicate ball timestamps: 5
-- Balls whose own update time is earlier than a prior ball's update (causal-order delay): 1947; maximum 1234.2 minutes
+- Balls whose own update time is earlier than a prior ball's update (causal-order delay): 1975; maximum 1234.2 minutes
 - Boundary quotes without archived proof of availability at the decision boundary: 3122 of 3122
 - Matches without comments: 69, 71
 - Bookmakers in archived source: draftkings (5 matches); fanduel (66 matches)
@@ -56,6 +56,7 @@ This audit measures the stored files as they are. It does not repair timestamps 
 | 45 | Gujarat Titans vs Royal Challengers Bengaluru | nonmonotonic-ball-timestamps, ball-causality-delay | 0 |
 | 46 | Chennai Super Kings vs Sunrisers Hyderabad | nonmonotonic-ball-timestamps, ball-causality-delay | 0 |
 | 47 | Delhi Capitals vs Kolkata Knight Riders | nonmonotonic-ball-timestamps, ball-causality-delay | 0 |
+| 48 | Mumbai Indians vs Lucknow Super Giants | nonmonotonic-ball-timestamps, ball-causality-delay | 0 |
 | 50 | Sunrisers Hyderabad vs Rajasthan Royals | nonmonotonic-ball-timestamps, ball-causality-delay | 0 |
 | 51 | Kolkata Knight Riders vs Mumbai Indians | nonmonotonic-ball-timestamps, ball-causality-delay | 0 |
 | 52 | Gujarat Titans vs Royal Challengers Bengaluru | nonmonotonic-ball-timestamps, ball-causality-delay | 0 |

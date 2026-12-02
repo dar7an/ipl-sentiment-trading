@@ -309,3 +309,6 @@ class AnalysisResult(BaseModel):
     corpus_gaps: list[int] = Field(default_factory=lambda: [63, 66, 70])
     jev_usage: dict[str, Any] = Field(default_factory=dict)  # calls, tokens, latency
     sentiment_source: str = "none"
+    ball_feed_rows_total: int = 0
+    ball_feed_rows_used: int = 0
+    ball_feed_rows_quarantined: int = 0

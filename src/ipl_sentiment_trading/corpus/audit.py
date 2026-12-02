@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
+from ipl_sentiment_trading.corpus.ball_order import canonical_ball_order
 from ipl_sentiment_trading.corpus.loader import (
     CORPUS_GAPS,
     available_match_ids,
@@ -133,7 +134,8 @@ def audit_match(
             elif comment.timestamp >= iv.end_time:
                 after_end += 1
 
-    ball_times = [ball.updated_at for ball in match.balls if ball.updated_at is not None]
+    ordered_balls = canonical_ball_order(match.balls)
+    ball_times = [ball.updated_at for ball in ordered_balls if ball.updated_at is not None]
     ball_timestamp_inversions = sum(
         1 for prev, cur in zip(ball_times, ball_times[1:], strict=False) if cur < prev
     )
@@ -142,7 +144,7 @@ def audit_match(
     balls_delayed_by_prior_update = 0
     max_causal_delay_seconds = 0.0
     latest_prior_update = None
-    for ball in match.balls:
+    for ball in ordered_balls:
         updated = ball.updated_at
         if updated is None:
             continue
@@ -289,7 +291,7 @@ def audit_corpus(root: Path | str | None = None) -> dict[str, Any]:
                 m["balls_delayed_by_prior_update"] for m in matches
             ),
             "max_causal_delay_minutes": _round(max(
-                m["max_causal_delay_minutes"] or 0 for m in matches
+                (m["max_causal_delay_minutes"] or 0 for m in matches), default=0
             ), 1),
             "boundary_quotes": sum(
                 m["odds_provenance"].get("boundary_quotes", 0) for m in matches

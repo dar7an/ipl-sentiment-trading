@@ -59,6 +59,18 @@ def test_future_dated_comments_are_quarantined_at_replay_time():
     assert sum(iv.sentiment.excluded_comments for iv in res.intervals) == 27089
 
 
+def test_causal_ball_prefix_quarantines_timestamp_disordered_suffixes():
+    clean = analyze_match(74, sentiment="none")
+    assert clean.ball_feed_rows_total == 184
+    assert clean.ball_feed_rows_used == 184
+    assert clean.ball_feed_rows_quarantined == 0
+
+    corrupted = analyze_match(16, sentiment="none")
+    assert corrupted.ball_feed_rows_total == 244
+    assert corrupted.ball_feed_rows_used == 38
+    assert corrupted.ball_feed_rows_quarantined == 206
+
+
 def test_no_lookahead_in_live_features():
     res = analyze_match(74, sentiment="none")
     for iv in res.intervals:

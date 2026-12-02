@@ -10,6 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from ipl_sentiment_trading.config import TradingParams
+from ipl_sentiment_trading.corpus.ball_order import canonical_ball_order
 from ipl_sentiment_trading.corpus.loader import CorpusPaths, load_match
 from ipl_sentiment_trading.cricket.state import CricketTracker
 from ipl_sentiment_trading.domain.models import (
@@ -119,11 +120,12 @@ def analyze_match(
             match=m.summary,
         )
 
-    # Complete ball feed ordered for windowed consumption.
-    balls = sorted(
-        m.balls, key=lambda b: (b.updated_at is None, b.updated_at or b.ball, b.ball)
-    )
+    # Reconstruct innings/delivery order without editing immutable raw rows. A
+    # ball may enter the replay only when every earlier ball in that causal
+    # sequence is available at the decision boundary.
+    balls = canonical_ball_order(m.balls)
     cursor = 0
+    latest_ball_update = None
     prev_snap = None
     intervals: list[IntervalResult] = []
     n_iv = len(m.intervals)
@@ -134,8 +136,12 @@ def analyze_match(
         tracker.note_interval_flags(is_innings_break=iv.is_innings_break)
         feed: list = []
         while cursor < len(balls):
-            u = balls[cursor].updated_at
-            if u is not None and u > end:
+            updated = balls[cursor].updated_at
+            if updated is None:
+                break
+            if latest_ball_update is None or updated > latest_ball_update:
+                latest_ball_update = updated
+            if latest_ball_update > end:
                 break
             feed.append(balls[cursor])
             cursor += 1
@@ -253,4 +259,7 @@ def analyze_match(
         missing_xi=m.summary.missing_xi,
         jev_usage=usage,
         sentiment_source=engine_kind,
+        ball_feed_rows_total=len(balls),
+        ball_feed_rows_used=cursor,
+        ball_feed_rows_quarantined=len(balls) - cursor,
     )

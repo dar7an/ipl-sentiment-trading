@@ -1,6 +1,6 @@
 # Exploratory frozen-corpus VADER replay — 2026-12-02
 
-Status: **exploratory sabotage test, not confirmatory evidence**.
+Status: **exploratory sabotage test, not confirmatory evidence**. Superseded as a current-code baseline by the later causal-ball-ordering fix; preserved here as the first post-quarantine run.
 
 ## Purpose
 
@@ -70,6 +70,7 @@ The aggregate output is stored beside this file as `2026-12-02-vader-frozen-corp
 8. Text attribution is heuristic and may confuse teams, players, sarcasm, and match-level commentary.
 9. Market comparison uses the same possibly stale or incorrectly carried-forward quotes as the sentiment view.
 10. Economic diagnostics use unrealistic execution.
+11. This run used the pre-fix ball ordering path. A later integrity change preserves source delivery order and applies a conservative causal-prefix cutoff, so this output must not be treated as the current pipeline baseline.
 
 ## Decision
 
