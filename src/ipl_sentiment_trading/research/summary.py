@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 WALKFORWARD_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json"
 LEADLAG_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-leadlag-placebo-vader.json"
 REDDIT_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-pilot/reddit-thread-census-summary.json"
+EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
 REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
     ROOT / "docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json"
 )
@@ -75,6 +76,11 @@ def research_summary() -> dict[str, Any]:
     leadlag = _load_json(LEADLAG_ARTIFACT) or {}
     reddit = _load_json(REDDIT_CENSUS_ARTIFACT) or {}
     reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
+    execution = _load_json(EXECUTION_ARTIFACT) or {}
+    execution_profiles = execution.get("profiles", {})
+    instant_profile = execution_profiles.get("instant", {})
+    conservative_profile = execution_profiles.get("conservative", {})
+    paired_execution = execution.get("paired_comparison", {})
     comparisons = walkforward.get("comparisons", [])
     models = [_model_row(row) for row in walkforward.get("models", [])]
     strongest_reaction = next(
@@ -94,6 +100,7 @@ def research_summary() -> dict[str, Any]:
             (LEADLAG_ARTIFACT, leadlag),
             (REDDIT_CENSUS_ARTIFACT, reddit),
             (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
+            (EXECUTION_ARTIFACT, execution),
         )
         if not payload
     ]
@@ -141,6 +148,20 @@ def research_summary() -> dict[str, Any]:
                 "The real-model pilot recorded zero hard identity selections, but explicit "
                 "residual clues, circular residual detection, probability-mass signal, dependent "
                 "canary trials, and missing positive controls invalidate calling it a pass."
+            ),
+        },
+        "execution": {
+            "artifact": str(EXECUTION_ARTIFACT.relative_to(ROOT)),
+            "instant_mean_pnl_per_match": instant_profile.get("mean_realized_pnl_per_match"),
+            "instant_fills": instant_profile.get("fills"),
+            "conservative_fills": conservative_profile.get("fills"),
+            "conservative_non_fill_reasons": conservative_profile.get("execution", {}).get("non_fill_reasons"),
+            "paired_mean_difference": paired_execution.get("mean_realized_pnl_difference_per_match"),
+            "paired_ci_lower": paired_execution.get("ci_lower"),
+            "paired_ci_upper": paired_execution.get("ci_upper"),
+            "interpretation": (
+                "Even the zero-added-cost instant sensitivity baseline lost money on average; "
+                "the conservative profile had zero fills, so there is no executable return stream."
             ),
         },
         "reddit_census": {
