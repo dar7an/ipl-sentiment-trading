@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
+from ipl_sentiment_trading.corpus.teams import canonicalize_team
 from ipl_sentiment_trading.domain.models import RawBall
+
+
+def _canonical_feed_team(ball: RawBall) -> str:
+    return canonicalize_team(ball.name) or ball.name
 
 
 def innings_segments(balls: Iterable[RawBall]) -> list[list[RawBall]]:
@@ -15,12 +20,13 @@ def innings_segments(balls: Iterable[RawBall]) -> list[list[RawBall]]:
     contiguous file runs are not sufficient evidence of innings membership.
     """
     rows = list(balls)
+    canonical_names = [_canonical_feed_team(ball) for ball in rows]
     team_order: list[str] = []
-    for ball in rows:
-        if ball.name not in team_order:
-            team_order.append(ball.name)
+    for team in canonical_names:
+        if team not in team_order:
+            team_order.append(team)
     return [
-        [ball for ball in rows if ball.name == team]
+        [ball for ball, ball_team in zip(rows, canonical_names, strict=True) if ball_team == team]
         for team in team_order
     ]
 

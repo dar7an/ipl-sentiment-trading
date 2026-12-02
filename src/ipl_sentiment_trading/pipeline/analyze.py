@@ -183,6 +183,7 @@ def analyze_match(
                 as_of=end,
                 assumptions=execution,
             ),
+            activation_quote=quote,
         )
         activated_fill = next(
             (transition.fill for transition in activation_transitions if transition.fill is not None),

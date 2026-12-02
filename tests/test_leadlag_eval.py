@@ -3,7 +3,14 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta
 
-from ipl_sentiment_trading.domain.models import CorpusMatch, Interval, MatchSummary, TeamRef
+from ipl_sentiment_trading.domain.models import (
+    CorpusMatch,
+    Interval,
+    MatchSummary,
+    RawBall,
+    RawBallScore,
+    TeamRef,
+)
 from ipl_sentiment_trading.research.leadlag_eval import (
     LeadLagConfig,
     LeadLagMatchPanel,
@@ -150,3 +157,42 @@ def test_empty_support_evaluation_writes_machine_readable_reports(tmp_path):
     assert "\n\n## Bottom line\n" in markdown
     assert "not confirmatory" in markdown
     assert "chronological train/validation/test blocks measure temporal stability" in markdown
+
+
+def test_mixed_innings_window_targets_use_per_ball_attribution():
+    team_a = TeamRef(name="Team A", abbreviation="TA")
+    team_b = TeamRef(name="Team B", abbreviation="TB")
+    start = datetime(2024, 5, 26, 20, 0)
+    intervals = [
+        Interval(name="chunk_1", start_time=start, end_time=start + timedelta(minutes=5)),
+        Interval(
+            name="chunk_2",
+            start_time=start + timedelta(minutes=5),
+            end_time=start + timedelta(minutes=10),
+        ),
+    ]
+    balls = [
+        RawBall(
+            ball=1.0,
+            updated_at=start + timedelta(minutes=6),
+            name="Team A",
+            score=RawBallScore(runs=4, four=True, ball=True),
+        ),
+        RawBall(
+            ball=1.0,
+            updated_at=start + timedelta(minutes=7),
+            name="Team B",
+            score=RawBallScore(runs=1, ball=True),
+        ),
+    ]
+    match = CorpusMatch(
+        summary=MatchSummary(match_id=998, team_a=team_a, team_b=team_b),
+        intervals=intervals,
+        odds=[],
+        balls=balls,
+    )
+    panel = build_match_panel(match)
+    assert panel.usable
+    row = panel.rows[1]
+    assert row.targets["pro_a_runs"] == 3.0
+    assert row.targets["pro_a_wickets"] == 0.0

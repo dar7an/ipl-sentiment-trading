@@ -281,7 +281,9 @@ def build_season_panel(
                 match_key=expected.match_key,
                 facets=facet_rows,
                 core_ready=core_ready,
-                has_any_core_evidence=not blocking,
+                has_any_core_evidence=any(
+                    facet_rows[facet].observation_ids for facet in CORE_FACETS
+                ),
                 insufficient_core_facets=insufficient,
                 weighted_sentiment_ready=(
                     facet_rows[ObservationFacet.SENTIMENT_SCORE].state is CoverageState.OBSERVED

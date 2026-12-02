@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 
+from ipl_sentiment_trading.domain.models import MarketQuote
 from ipl_sentiment_trading.execution.assumptions import (
     ExecutionFill,
     ExecutionOutcome,
@@ -101,6 +102,7 @@ class ExecutionStateMachine:
         replay_time: datetime,
         interval_name: str,
         market_available: bool = True,
+        activation_quote: MarketQuote | None = None,
     ) -> list[ExecutionTransition]:
         """Activate every pending order whose execution time replay has reached."""
         due = [
@@ -118,6 +120,7 @@ class ExecutionStateMachine:
                 replay_time=replay_time,
                 interval_name=interval_name,
                 market_available=market_available,
+                activation_quote=activation_quote,
             )
             for order in sorted(
                 due,
@@ -165,12 +168,14 @@ class ExecutionStateMachine:
         replay_time: datetime,
         interval_name: str,
         market_available: bool,
+        activation_quote: MarketQuote | None = None,
     ) -> ExecutionTransition:
         fill = order.fill
         proposal = order.proposal
         cancellation_reason = self._activation_cancellation_reason(
             fill,
             market_available=market_available,
+            activation_quote=activation_quote,
         )
         if cancellation_reason is not None:
             return ExecutionTransition(
@@ -217,9 +222,14 @@ class ExecutionStateMachine:
         fill: ExecutionFill,
         *,
         market_available: bool,
+        activation_quote: MarketQuote | None = None,
     ) -> str | None:
         if not market_available:
             return "market-suspended-at-activation"
+        if activation_quote is not None:
+            activation_decimal = activation_quote.decimal.get(fill.team)
+            if activation_decimal is None or activation_decimal + 1e-9 < fill.decimal_odds:
+                return "activation-price-no-longer-supports-order"
         if self.book.has_open_on(fill.team):
             return "existing-open-position-at-execution"
         tolerance = 1e-9

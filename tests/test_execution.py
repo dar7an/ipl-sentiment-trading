@@ -181,6 +181,41 @@ def test_pending_order_activates_only_when_replay_reaches_execution_time():
     assert book.exposure == pytest.approx(transitions[0].fill.stake)
 
 
+def test_activation_rejects_price_that_no_longer_supports_exact_order():
+    book = PaperBook(PARAMS)
+    machine = ExecutionStateMachine(book)
+    _, outcome = submit_pending_order(book, machine)
+    fill = machine.pending_orders[0].fill
+
+    adverse_quote = synthetic_quote().model_copy(
+        update={"decimal": {TEAM_A: fill.decimal_odds - 0.01, TEAM_B: 2.0}}
+    )
+    adverse = machine.activate_due(
+        replay_time=outcome.execution_time,
+        interval_name="adverse-price",
+        activation_quote=adverse_quote,
+    )[0]
+    assert adverse.fill is None
+    assert adverse.outcome.status == "cancelled"
+    assert adverse.outcome.reason == "activation-price-no-longer-supports-order"
+    assert book.fills == []
+
+    book = PaperBook(PARAMS)
+    machine = ExecutionStateMachine(book)
+    _, outcome = submit_pending_order(book, machine)
+    fill = machine.pending_orders[0].fill
+    supportive_quote = synthetic_quote().model_copy(
+        update={"decimal": {TEAM_A: fill.decimal_odds + 0.01, TEAM_B: 2.0}}
+    )
+    supportive = machine.activate_due(
+        replay_time=outcome.execution_time,
+        interval_name="supportive-price",
+        activation_quote=supportive_quote,
+    )[0]
+    assert supportive.fill is not None
+    assert supportive.outcome.status in {"filled", "partially_filled"}
+
+
 def test_pending_orders_do_not_pyramid_before_execution_and_resolve_conservatively():
     book = PaperBook(PARAMS)
     machine = ExecutionStateMachine(book)
