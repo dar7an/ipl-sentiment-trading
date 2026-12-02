@@ -161,11 +161,11 @@ def research_summary() -> dict[str, Any]:
         },
         "contamination": {
             "status": "inconclusive",
-            "artifact": "docs/research/2026-12-02-independent-adversarial-review.md",
+            "artifact": "docs/research/experiments/2026-12-02-jev-contamination-pilot-remediated-strict-cost.md",
             "summary": (
-                "The real-model pilot recorded zero hard identity selections, but explicit "
-                "residual clues, circular residual detection, probability-mass signal, dependent "
-                "canary trials, and missing positive controls invalidate calling it a pass."
+                "A 121-call strict-cost pilot completed under $0.05, but residual clues, "
+                "correct-team probability-mass signal, invalid within-fixture dependence handling, "
+                "and an instruction-following-only positive control leave contamination inconclusive."
             ),
         },
         "denominator_evidence": {
@@ -220,7 +220,7 @@ def research_summary() -> dict[str, Any]:
             "Reddit rediscovery is benchmark-conditioned and lacks independent team-spine validation.",
             ("Execution fill-rate-by-requested-stake is not comparable across profiles; "
                  "order counts are the robust evidence."),
-            "No valid provider-backed remediated contamination pilot exists yet; prior controls remain inconclusive.",
+            "The provider-backed remediated pilot is only a data-generating pilot; contamination remains inconclusive.",
         ],
         "missing_artifacts": missing_artifacts,
     }
