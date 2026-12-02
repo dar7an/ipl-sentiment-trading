@@ -1,7 +1,7 @@
 # Frozen IPL 2024 corpus-wide simulated-execution experiment
 
-Generated: 2026-12-02T18:28:08.444111+00:00
-Schema: `simulated-execution-corpus/v1`
+Generated: 2026-12-02T20:36:57.439040+00:00
+Schema: `simulated-execution-corpus/v2`
 
 ## Scope and interpretation
 
@@ -21,7 +21,7 @@ The instant profile is a legacy no-added-cost sensitivity/reference baseline, no
 | Matches available | 71 |
 | Known corpus gaps | 63, 66, 70 |
 | Corpus fingerprint | `fac2eb81f509ba12d2254f0f827379d49dfb36ed54d5ef237286d633a6d4ad6c` |
-| Git commit at generation | `da25c37011ea11a8b3bc4e93ec1bcf333df0e62e` |
+| Git commit at generation | `bc5ca029b2d3156f78c10fbf6047018f62677cee` |
 | Git dirty at generation | `False` (worktree excluding experiment output directory) |
 
 Execution assumptions:
@@ -51,7 +51,7 @@ Each match starts with the same bankroll independently. Totals are accounting su
 | Expirations | 0 | 0 |
 | Requested stake | 1129.78 | 6.38 |
 | Filled stake | 1127.53 | 0.00 |
-| Fill ratio by requested stake | 99.8% | 0.0% |
+| Conditional fill ratio by requested stake | 99.8% | 0.0% |
 | Capacity-reduced unfilled stake | 0.00 | 0.00 |
 | Total realized PnL | -54.65 | 0.00 |
 | Total ending equity | 70945.35 | 71000.00 |
@@ -61,9 +61,22 @@ Each match starts with the same bankroll independently. Totals are accounting su
 | Worst max drawdown | 1.9% | 0.0% |
 | Hit rate | 47.5% | — |
 
+The conditional requested-stake ratio is retained only as a sizing-conditional diagnostic. Because upstream no-fills can be rejected before requested stake exists, it is not valid cross-profile participation evidence.
+
+## Order-level outcomes on a common proposal denominator
+
+All signal-generated order proposals, including no-fill outcomes rejected before stake sizing; intervals without a proposal (`not_proposed`) are excluded.
+
+| Metric | Instant | Conservative |
+|---|---:|---:|
+| Fill participation | 120/550 (21.8%) | 0/550 (0.0%) |
+| No-fill orders | 430/550 (78.2%) | 549/550 (99.8%) |
+| Cancellations | 0/550 (0.0%) | 1/550 (0.2%) |
+| Expirations | 0/550 (0.0%) | 0/550 (0.0%) |
+
 ## Final dispositions and friction diagnostics
 
-`not_proposed` rows are intervals without a sized trading candidate; they are not order failures.
+`not_proposed` rows are intervals where the signal layer did not generate an order candidate; they are not order failures. Order proposals rejected before sizing remain inside the order-proposal denominator.
 
 | Diagnostic | Instant | Conservative |
 |---|---:|---:|
@@ -110,11 +123,11 @@ Bootstrap uncertainty resamples whole matches, but matches are only approximatel
 - The instant/no-added-cost sensitivity baseline had negative mean per-match realized PnL (-0.77 paper units), so even the least-friction reference does not show a positive economic result.
 - The conservative profile produced zero filled orders corpus-wide; there is no simulated execution return stream to evaluate beyond flat equity.
 - The match-cluster bootstrap interval for the conservative-minus-instant per-match PnL difference crosses zero; the paired economic difference is inconclusive.
-- The conservative profile did not fully fill requested stake (aggregate fill ratio 0.0%), so execution frictions materially reduced executable participation; the reason table identifies which frictions dominated.
 
 ## Warnings
 
 - The instant profile is a sensitivity/reference baseline, not executable truth: it assumes immediate accounting and adds no explicit latency, cost, or capacity constraint.
+- The requested-stake fill ratio is conditional on profile-specific upstream gates and is not comparable as cross-profile participation; use order-level rates over the explicit order-proposal denominator for participation, no-fill, cancellation, and expiry comparisons.
 
 ## Limitations
 
