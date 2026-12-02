@@ -1,0 +1,13 @@
+{
+  "compressed_file": "fixture-spine.jsonl.gz",
+  "compressed_sha256": "24e86243cd9951c56ff2d46c325a67842a6cbea84c80fd17bb7d97bc359a9161",
+  "compressed_size_bytes": 42508,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "fixture-spine.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "b855db52dfcd67db27e23edab3743a58dfdb7985c5911ba1e34f101f67573c26",
+  "uncompressed_size_bytes": 313621
+}

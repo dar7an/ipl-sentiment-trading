@@ -1,0 +1,13 @@
+{
+  "compressed_file": "candidate-assessments.jsonl.gz",
+  "compressed_sha256": "fbf972b846b7e85f85e9279eab134586d8e299eafd13c1d67e69bfc7b0d7e310",
+  "compressed_size_bytes": 209734,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "candidate-assessments.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "c6b27d16baa71df1de14d14e504eb9da89619ca5d4132f8085271b756693c2ee",
+  "uncompressed_size_bytes": 804460
+}

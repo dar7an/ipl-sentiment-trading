@@ -1,0 +1,13 @@
+{
+  "compressed_file": "denovo-comparison.jsonl.gz",
+  "compressed_sha256": "09ec5a225412cd6d9c9b4ac02234655ed987dcf01151fbfb51f1ba71551237f0",
+  "compressed_size_bytes": 10465,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "denovo-comparison.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "53322e6f4d0f373ae38e90cc696d65c9827cf31bb76dd07a72b5972e95a5f223",
+  "uncompressed_size_bytes": 470272
+}

@@ -1,0 +1,63 @@
+{
+  "combined_targeted_arctic_shift_operation_equivalents": 106,
+  "disclosure": "Post-hoc reconstruction from session shell logs for negative-result disclosure. These six operations preceded the immutable census harness; exact request timestamps and response headers were not captured. They did not contribute candidates, validation evidence, or formal census scan units.",
+  "formal_census_post_requests": 100,
+  "operations": [
+    {
+      "endpoint": "/api/posts/search",
+      "exact_url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=Cricket&author=CricinfoBot&after=2018-04-07+00%3A00%3A00&before=2018-05-28+00%3A00%3A00&limit=100&sort=asc&fields=id%2Ctitle%2Ccreated_utc%2Csubreddit%2Cauthor%2Cnum_comments%2Cscore%2Curl%2Cretrieved_on&title=Chennai",
+      "note": "pre-harness server-side title feasibility probe; shared timeout body",
+      "operation_index": 1,
+      "response_sha256": "af6731f56741b0fa8252ea340ecc272e8dc9db6a5b1dee0a39fc4f956248ab23",
+      "returned_payload_count": 0,
+      "status_code": 422
+    },
+    {
+      "endpoint": "/api/posts/search",
+      "exact_url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=Cricket&author=CricinfoBot&after=2018-04-07+00%3A00%3A00&before=2018-05-28+00%3A00%3A00&limit=100&sort=asc&fields=id%2Ctitle%2Ccreated_utc%2Csubreddit%2Cauthor%2Cnum_comments%2Cscore%2Curl%2Cretrieved_on&title=Chennai+OR+Challengers+OR+Mumbai+OR+Kolkata+OR+Sunrisers+OR+Capitals+OR+Punjab+OR+Rajasthan",
+      "note": "pre-harness server-side OR-title feasibility probe; shared timeout body",
+      "operation_index": 2,
+      "response_sha256": "af6731f56741b0fa8252ea340ecc272e8dc9db6a5b1dee0a39fc4f956248ab23",
+      "returned_payload_count": 0,
+      "status_code": 422
+    },
+    {
+      "endpoint": "/api/posts/search",
+      "exact_url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=Cricket&author=CricinfoBot&after=2018-04-07+00%3A00%3A00&before=2018-05-01+00%3A00%3A00&limit=100&sort=asc&fields=id%2Ctitle%2Ccreated_utc%2Csubreddit%2Cauthor%2Cnum_comments%2Cscore%2Curl%2Cretrieved_on&title=Chennai",
+      "note": "pre-harness narrower server-side title feasibility probe; shared timeout body",
+      "operation_index": 3,
+      "response_sha256": "af6731f56741b0fa8252ea340ecc272e8dc9db6a5b1dee0a39fc4f956248ab23",
+      "returned_payload_count": 0,
+      "status_code": 422
+    },
+    {
+      "endpoint": "/api/posts/search/aggregate",
+      "exact_url": "https://arctic-shift.photon-reddit.com/api/posts/search/aggregate?author=CricketMatchBot&subreddit=Cricket&after=2024-03-22+00%3A00%3A00&before=2024-05-27+00%3A00%3A00&aggregate=created_utc&frequency=day",
+      "note": "pre-harness aggregate feasibility probe outside the formal post-endpoint-only census harness; shared timeout body",
+      "operation_index": 4,
+      "response_sha256": "af6731f56741b0fa8252ea340ecc272e8dc9db6a5b1dee0a39fc4f956248ab23",
+      "returned_payload_count": 0,
+      "status_code": 422
+    },
+    {
+      "endpoint": "/api/posts/search",
+      "exact_url": "https://arctic-shift.photon-reddit.com/api/posts/search?author=CricketMatchBot&subreddit=Cricket&after=2020-09-01+00%3A00%3A00&before=2020-10-01+00%3A00%3A00&limit=100&sort=asc&fields=id%2Ctitle%2Ccreated_utc%2Csubreddit%2Cauthor%2Cnum_comments%2Cscore%2Curl%2Cretrieved_on",
+      "note": "pre-harness author-only September 2020 feasibility probe",
+      "operation_index": 5,
+      "response_sha256": "74341328ca778acd487c4579070add37408f750deba44dc86fedcc1704d0996e",
+      "returned_payload_count": 49,
+      "status_code": 200
+    },
+    {
+      "endpoint": "/api/posts/search",
+      "exact_url": "https://arctic-shift.photon-reddit.com/api/posts/search?author=CricketMatchBot&subreddit=Cricket&after=2020-09-19+00%3A00%3A00&before=2020-11-11+00%3A00%3A00&limit=100&sort=asc&fields=id%2Ctitle%2Ccreated_utc%2Csubreddit%2Cauthor%2Cnum_comments%2Cscore%2Curl%2Cretrieved_on",
+      "note": "pre-harness author-only full-season verbosity feasibility probe",
+      "operation_index": 6,
+      "response_sha256": "b18c97dee477ca397ba84a7126b5603c90a1de3a7607fd30be43e4eedb1c0018",
+      "returned_payload_count": 100,
+      "status_code": 200
+    }
+  ],
+  "preflight_targeted_arctic_shift_operations": 6,
+  "schema_version": 1
+}

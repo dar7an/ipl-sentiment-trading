@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T21:53:12.544624+00:00",
+  "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "author_era_informed": true,
+  "de_novo_independence_claimed": false,
+  "request_budget_maximum": 100,
+  "targeted_http_requests_attempted": 100,
+  "reddit_post_requests_attempted": 100,
+  "spine_requests_attempted": 0,
+  "denominator_match_count": 730,
+  "fixture_spine_rows": 726,
+  "probe_count": 101,
+  "scan_unit_count": 100,
+  "candidate_count": 2422,
+  "assessment_count": 1488,
+  "coverage_rows": 730,
+  "coverage_state_counts": {
+    "ambiguous-match-thread-candidates": 1,
+    "missing-no-thread-observed": 1,
+    "not-scanned": 4,
+    "unvalidated-match-thread-candidates": 5,
+    "validated-thread-observed": 719
+  },
+  "season_state_counts": {
+    "2016": {
+      "unvalidated-match-thread-candidates": 2,
+      "validated-thread-observed": 58
+    },
+    "2017": {
+      "not-scanned": 1,
+      "unvalidated-match-thread-candidates": 1,
+      "validated-thread-observed": 58
+    },
+    "2018": {
+      "validated-thread-observed": 60
+    },
+    "2019": {
+      "validated-thread-observed": 60
+    },
+    "2020": {
+      "validated-thread-observed": 60
+    },
+    "2021": {
+      "validated-thread-observed": 60
+    },
+    "2022": {
+      "validated-thread-observed": 74
+    },
+    "2023": {
+      "ambiguous-match-thread-candidates": 1,
+      "unvalidated-match-thread-candidates": 1,
+      "validated-thread-observed": 72
+    },
+    "2024": {
+      "not-scanned": 3,
+      "validated-thread-observed": 71
+    },
+    "2025": {
+      "missing-no-thread-observed": 1,
+      "unvalidated-match-thread-candidates": 1,
+      "validated-thread-observed": 72
+    },
+    "2026": {
+      "validated-thread-observed": 74
+    }
+  },
+  "era_authors": {
+    "2026": [
+      "cricket-match"
+    ],
+    "2025": [
+      "cricket-match"
+    ],
+    "2024": [
+      "CricketMatchBot"
+    ],
+    "2023": [
+      "CricketMatchBot"
+    ],
+    "2022": [
+      "CricketMatchBot"
+    ],
+    "2021": [
+      "CricketMatchBot"
+    ],
+    "2020": [
+      "CricketMatchBot"
+    ],
+    "2019": [
+      "CricketMatchBot"
+    ],
+    "2018": [
+      "CricinfoBot"
+    ],
+    "2017": [
+      "CricinfoBot"
+    ],
+    "2016": [
+      "rCricketBot"
+    ]
+  },
+  "observed_manual_authors": {
+    "2017": [
+      "ViratKolhi"
+    ]
+  },
+  "benchmark_evaluation": {
+    "rows": 22,
+    "benchmark_observed": 22,
+    "benchmark_validated": 19,
+    "note": "Benchmark IDs are post-hoc evaluation labels only, not discovery inputs."
+  },
+  "de_novo_comparison": {
+    "rows": 730,
+    "prior_de_novo_validated_rows": 198,
+    "author_era_validated_rows": 719,
+    "both_validated_rows": 198,
+    "author_era_only_validated_rows": 521,
+    "de_novo_only_validated_rows": 0,
+    "validated_thread_id_intersection_rows": 199,
+    "note": "Coverage comparison only; author-era scan used author priors and is not de novo independent."
+  },
+  "limitations": [
+    "This is author-era-informed discovery, not de novo discovery; documented author eras are scan priors and no de novo independence is claimed.",
+    "Canonical-author scanning does not exhaustively scan arbitrary manual or duplicate authors; 2017 receives one opening subreddit scan plus observed-manual-author expansion. Supplemental unresolved-row daytime r/Cricket scans are targeted completeness probes, not exhaustive manual-author discovery, so unobserved manual authorship remains outside the scan design.",
+    "Negative rows mean no candidate was observed inside the explicit scan design; they do not prove absence from Reddit, r/Cricket, alternate authors, deleted/private content, or other subreddits.",
+    "Fixture dates are Cricsheet date-only values. Validation is exact at UTC calendar-date granularity, not official scheduled-start-instant granularity.",
+    "Thread num_comments and score are mutable archive-time diagnostics, not point-in-time measurements or validation evidence.",
+    "Arctic Shift inherits heterogeneous historical Reddit/Pushshift retention and has no completeness guarantee; retrieval-time metadata is heterogeneous or absent.",
+    "No comment endpoints were called, no comment bodies were ingested, and no sentiment observations were created.",
+    "Benchmark thread IDs and prior de novo coverage rows are evaluation labels loaded after coverage derivation; neither was an input to scan planning, author selection, parsing, or validation.",
+    "Reddit user-content licensing, deletion compliance, private/quarantined content, and retrospective-edit constraints remain unresolved."
+  ]
+}

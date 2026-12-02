@@ -378,6 +378,11 @@ class CapturedHttpClient:
     def budget_maximum(self) -> int:
         return self._budget.maximum
 
+    def seed_requests_attempted(self, count: int) -> None:
+        if count < 0 or count > self._budget.maximum:
+            raise ValueError("seeded request count must be within the request budget")
+        self._budget.attempted = count
+
     def get(
         self,
         *,
