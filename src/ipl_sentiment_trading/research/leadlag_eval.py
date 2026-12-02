@@ -907,6 +907,7 @@ def evaluate_corpus_panels(
          "market timing uncertainty is unresolved and may be large."),
         "Ball updated_at is a visibility/update proxy, not a verified event occurrence time.",
         ("The circular placebo breaks time pairing while preserving observed sentiment values and timestamps; "
+         "pairs whose rotated sentiment originated in the target interval itself are excluded; "
          "it is a control, not a causal null proof."),
         ("Match clusters are approximately independent, but shared teams, venues, tournament stage, "
          "and season drift remain."),
@@ -1079,8 +1080,10 @@ def markdown_report(evaluation: LeadLagEvaluation) -> str:
         ),
         (
             "- Placebo: sentiment values use quarter/half/three-quarter circular rotations "
-            "within each match while in-scope timestamps and targets remain fixed; the placebo-adjusted "
-            "estimand is the matched real-minus-placebo correlation difference."
+            "within each match while in-scope timestamps and targets remain fixed. A rotated pair is "
+            "discarded when its sentiment value originated in the target interval itself, so the placebo "
+            "cannot reuse a genuine same-interval pairing. The placebo-adjusted estimand is the matched "
+            "real-minus-placebo correlation difference."
         ),
         (
             "- Timestamp uncertainty: adjacent intervals sharing a boundary are counted as "
