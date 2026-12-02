@@ -31,9 +31,9 @@ from ipl_sentiment_trading.eval.pregame_strength import (
 REPORT_LIMITATIONS = [
     SNAPSHOT_LIMITATION,
     (
-        "Dates are the finest reliable time resolution in the archive; same-day matches are excluded "
+        "Dates are the finest reliable time resolution in the archive; same-availability-date matches are excluded "
         "from one another's history, which is conservative but discards information from completed "
-        "first matches on doubleheader days."
+        "first matches on doubleheader days. Multi-date matches are available only on their last listed date."
     ),
     (
         "The binary estimand is alphabetically first canonical team win versus loss among decisive "
@@ -53,7 +53,8 @@ REPORT_LIMITATIONS = [
     ),
     (
         "Logistic coefficients are refit only at chronological block boundaries to keep the multi-season "
-        "evaluation tractable; pregame feature state still updates using strictly prior dates inside each block."
+        "evaluation tractable; pregame feature state still updates using strictly prior availability "
+        "dates inside each block."
     ),
     (
         "Match-level bootstrap and sign-flip inference treat matches as approximately independent despite "
@@ -80,6 +81,15 @@ def _metric(value: float | None) -> str:
 
 def _signed(value: float | None) -> str:
     return "null" if value is None else f"{value:+.6f}"
+
+
+def has_significant_improvement(comparisons: list[dict[str, Any]]) -> bool:
+    return any(
+        comparison.get("p_value_holm") is not None
+        and float(comparison["p_value_holm"]) < 0.05
+        and float(comparison["mean_difference"]) < 0.0
+        for comparison in comparisons
+    )
 
 
 def _negative_results(comparisons: list[dict[str, Any]]) -> list[str]:
@@ -132,7 +142,9 @@ def build_experiment_artifact(
         },
         "causality": {
             "statement": CAUSALITY_STATEMENT,
-            "primary_configuration": "strictly prior dates only; no target roster, toss, outcome, or deliveries",
+            "primary_configuration": (
+                "strictly prior availability dates only; no target roster, toss, outcome, or deliveries"
+            ),
             "noncausal_sensitivity_models": {
                 key: spec["label"] for key, spec in NONCAUSAL_MODEL_SPECS.items()
             },
@@ -178,7 +190,8 @@ def write_markdown_report(artifact: dict[str, Any], path: Path) -> None:
         "",
     ]
     primary_negative = artifact["negative_results"]
-    if primary_negative:
+    significant_improvement = has_significant_improvement(comparisons)
+    if not significant_improvement:
         lines.extend(
             [
                 (
@@ -224,9 +237,10 @@ def write_markdown_report(artifact: dict[str, Any], path: Path) -> None:
                 f"{scope['evaluated_no_result_matches_preserved_unscored']} no-result rows preserved but unscored)."
             ),
             (
-                "- Exact same-day start/end times are absent, so same-day matches are never used in one "
+                "- Exact same-day start/end times are absent, so same-availability-date matches are never used in one "
                 "another's feature history. Same-day Elo changes are batch-applied only for later dates. "
-                f"The archive has {feature_diagnostics['same_date_multi_match_dates']} multi-match dates."
+                f"The archive has {feature_diagnostics['same_date_multi_match_dates']} multi-match availability dates "
+                f"and {feature_diagnostics['multi_date_matches']} multi-date matches."
             ),
             (
                 f"- Walk-forward burn-in required {configuration['min_train_decisive_matches']} decisive "
