@@ -91,6 +91,10 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["predictive"]["player_lagged_incremental_brier"]["mean_difference"] > 0
     assert payload["predictive"]["player_lagged_incremental_brier"]["p_value_holm"] > 0.05
     assert payload["predictive"]["player_firstball_incremental_brier"]["p_value_holm"] == 1.0
+    assert payload["sentiment_construct_validity"]["corpus_summary"]["stored_comments"] == 567567
+    assert payload["sentiment_construct_validity"]["team_attributed_share"] == 0.155108
+    construct_verdict = payload["sentiment_construct_validity"]["verdicts"]["product_consequence"]
+    assert construct_verdict.startswith("Retire aggregate VADER")
     assert payload["pregame_strength"]["evaluation_scope"]["evaluated_decisive_matches"] == 1133
     assert payload["pregame_strength"]["evaluation_scope"]["evaluated_no_result_matches_preserved_unscored"] == 9
     assert payload["pregame_strength"]["team_plus_player_vs_intercept_brier"]["p_value_holm"] == 1.0

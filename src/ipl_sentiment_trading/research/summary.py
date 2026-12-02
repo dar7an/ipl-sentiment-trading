@@ -16,6 +16,7 @@ TEAM_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-wal
 PLAYER_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricsheet-player-strength-sensitivity.json"
 PLAYER_LINKAGE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricsheet-player-linkage.json"
 PREGAME_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-pregame-cricket-strength-baseline.json"
+CONSTRUCT_VALIDITY_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-vader-construct-validity.json"
 EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
 PHASE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json"
 PHASE_PREDICTIONS_ARTIFACT = (
@@ -125,10 +126,14 @@ def research_summary() -> dict[str, Any]:
     player_strength = _load_json(PLAYER_STRENGTH_ARTIFACT) or {}
     player_linkage = _load_json(PLAYER_LINKAGE_ARTIFACT) or {}
     pregame_strength = _load_json(PREGAME_STRENGTH_ARTIFACT) or {}
+    construct_validity = _load_json(CONSTRUCT_VALIDITY_ARTIFACT) or {}
     execution = _load_json(EXECUTION_ARTIFACT) or {}
     phase = _load_json(PHASE_ARTIFACT) or {}
     phase_predictions = _load_json(PHASE_PREDICTIONS_ARTIFACT) or {}
     denominator_evidence = _load_json(DENOMINATOR_EVIDENCE_ARTIFACT) or {}
+    construct_directionality = construct_validity.get("directionality") or {}
+    construct_text_corpus = construct_validity.get("text_quality", {}).get("corpus") or {}
+    construct_event_arms = construct_validity.get("event_consistency", {}).get("arms") or {}
     execution_profiles = execution.get("profiles", {})
     instant_profile = execution_profiles.get("instant", {})
     conservative_profile = execution_profiles.get("conservative", {})
@@ -160,6 +165,7 @@ def research_summary() -> dict[str, Any]:
             (PLAYER_STRENGTH_ARTIFACT, player_strength),
             (PLAYER_LINKAGE_ARTIFACT, player_linkage),
             (PREGAME_STRENGTH_ARTIFACT, pregame_strength),
+            (CONSTRUCT_VALIDITY_ARTIFACT, construct_validity),
             (PHASE_ARTIFACT, phase),
             (PHASE_PREDICTIONS_ARTIFACT, phase_predictions),
             (DENOMINATOR_EVIDENCE_ARTIFACT, denominator_evidence),
@@ -366,6 +372,37 @@ def research_summary() -> dict[str, Any]:
             "denominator_match_count": reddit_author_era.get("denominator_match_count"),
             "benchmark_evaluation": reddit_author_era.get("benchmark_evaluation"),
             "de_novo_comparison": reddit_author_era.get("de_novo_comparison"),
+        },
+        "sentiment_construct_validity": {
+            "artifact": str(CONSTRUCT_VALIDITY_ARTIFACT.relative_to(ROOT)),
+            "corpus_summary": construct_validity.get("corpus_summary"),
+            "team_attributed_share": construct_directionality.get("team_attributed_share"),
+            "in_window_shares": construct_directionality.get("in_window_shares"),
+            "mean_lexical_cancellation_share": (
+                (construct_directionality.get("interval_cancellation_share_distribution") or {}).get("mean")
+            ),
+            "opposing_signed_camp_intervals": (
+                construct_directionality.get("opposing_signed_camp_intervals")
+            ),
+            "quality": {
+                "any_quality_flag": (
+                    construct_text_corpus.get("any_quality_flag")
+                ),
+                "stored_comments": (
+                    construct_text_corpus.get("stored_comments")
+                ),
+                "shares_of_stored": (
+                    construct_text_corpus.get("shares_of_stored")
+                ),
+            },
+            "raw_vader_event_reactions": {
+                key: (
+                    construct_event_arms.get(key, {}).get("metrics", {}).get("raw_vader")
+                )
+                for key in ("boundary", "wicket", "quiet_control", "terminal")
+            },
+            "trivial_baseline_correlation": (construct_validity.get("baseline_comparison") or {}).get("pooled_pearson"),
+            "verdicts": construct_validity.get("verdicts"),
         },
         "limitations": [
             "Frozen 2024 data are a development/sabotage corpus, not confirmatory evidence.",
