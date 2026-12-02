@@ -363,6 +363,10 @@ def write_markdown_report(artifact: dict[str, Any], path: Path) -> None:
                 f"performance aggregates: {dataset['super_over_deliveries_excluded']}."
             ),
             (
+                "- Team win/Elo states use decisive matches only; observed no-result deliveries still contribute "
+                "to team run-rate and player performance states because they are valid pre-target play."
+            ),
+            (
                 "- Null feature values are preserved at construction and represented inside ridge logistic models "
                 "by train-fold missingness indicators rather than silently treating absent history as zero performance."
             ),

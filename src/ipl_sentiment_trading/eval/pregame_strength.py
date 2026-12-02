@@ -712,25 +712,26 @@ def build_pregame_feature_rows(matches: tuple[PregameMatch, ...]) -> FeatureCons
 
         elo_deltas: dict[str, float] = defaultdict(float)
         for match in day_matches:
-            if match.outcome_a is None:
-                continue
-            rating_a = elo_ratings.get(match.team_a, ELO_INITIAL)
-            rating_b = elo_ratings.get(match.team_b, ELO_INITIAL)
-            expected_a = 1.0 / (1.0 + 10.0 ** (-(rating_a - rating_b) / 400.0))
-            score_a = float(match.outcome_a)
-            delta = ELO_K * (score_a - expected_a)
-            elo_deltas[match.team_a] += delta
-            elo_deltas[match.team_b] -= delta
+            decisive = match.outcome_a is not None
+            if decisive:
+                rating_a = elo_ratings.get(match.team_a, ELO_INITIAL)
+                rating_b = elo_ratings.get(match.team_b, ELO_INITIAL)
+                expected_a = 1.0 / (1.0 + 10.0 ** (-(rating_a - rating_b) / 400.0))
+                score_a = float(match.outcome_a)
+                delta = ELO_K * (score_a - expected_a)
+                elo_deltas[match.team_a] += delta
+                elo_deltas[match.team_b] -= delta
 
             for team, opponent, won in (
                 (match.team_a, match.team_b, match.winner == match.team_a),
                 (match.team_b, match.team_a, match.winner == match.team_b),
             ):
                 accumulator = team_stats.setdefault(team, _TeamAccumulator())
-                accumulator.decisive_matches += 1
-                accumulator.wins += int(won)
-                accumulator.recent_results.append(int(won))
-                accumulator.recent_results[:] = accumulator.recent_results[-5:]
+                if decisive:
+                    accumulator.decisive_matches += 1
+                    accumulator.wins += int(won)
+                    accumulator.recent_results.append(int(won))
+                    accumulator.recent_results[:] = accumulator.recent_results[-5:]
                 totals = match.team_totals.get(team, TeamTotals())
                 opponent_totals = match.team_totals.get(opponent, TeamTotals())
                 accumulator.runs_for += totals.runs
