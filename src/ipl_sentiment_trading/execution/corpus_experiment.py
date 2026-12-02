@@ -28,10 +28,10 @@ from ipl_sentiment_trading.corpus.loader import (
 )
 from ipl_sentiment_trading.domain.models import AnalysisResult
 from ipl_sentiment_trading.execution.assumptions import ExecutionAssumptions
-from ipl_sentiment_trading.execution.report import summarize_execution
+from ipl_sentiment_trading.execution.report import order_level_metrics, summarize_execution
 from ipl_sentiment_trading.pipeline.analyze import analyze_match
 
-SCHEMA_VERSION = "simulated-execution-corpus/v1"
+SCHEMA_VERSION = "simulated-execution-corpus/v2"
 OFFLINE_SENTIMENT_ENGINES = {"vader", "none"}
 
 
@@ -318,6 +318,17 @@ def aggregate_profile(pairs: list[dict[str, Any]], profile: str) -> dict[str, An
     profitable = sum(1 for value in realized if value > 0)
     losing = sum(1 for value in realized if value < 0)
     flat = len(realized) - profitable - losing
+    proposal_count = sum(int(row["execution"].get("proposals") or 0) for row in rows)
+    filled_order_count = sum(int(row["execution"].get("filled_order_count") or 0) for row in rows)
+    final_disposition_count = sum(
+        count for status, count in status_counts.items() if status != "not_proposed"
+    )
+    order_metrics = order_level_metrics(
+        proposal_count=proposal_count,
+        final_disposition_count=final_disposition_count,
+        filled_order_count=filled_order_count,
+        status_counts=status_counts,
+    )
     return {
         "profile": profile,
         "matches": len(rows),
@@ -345,10 +356,9 @@ def aggregate_profile(pairs: list[dict[str, Any]], profile: str) -> dict[str, An
             "lifecycle_event_counts": dict(sorted(lifecycle_counts.items())),
             "no_fill_reasons": dict(sorted(no_fill_reasons.items())),
             "non_fill_reasons": dict(sorted(non_fill_reasons.items())),
-            "proposals": sum(int(row["execution"].get("proposals") or 0) for row in rows),
-            "filled_order_count": sum(
-                int(row["execution"].get("filled_order_count") or 0) for row in rows
-            ),
+            "proposals": proposal_count,
+            "filled_order_count": filled_order_count,
+            "order_level_rates": order_metrics,
             "non_fill_order_count": sum(
                 int(row["execution"].get("non_fill_order_count") or 0) for row in rows
             ),
@@ -356,6 +366,12 @@ def aggregate_profile(pairs: list[dict[str, Any]], profile: str) -> dict[str, An
             "filled_stake_total": filled_stake,
             "unfilled_stake_total": unfilled_stake,
             "fill_rate_by_requested_stake": filled_stake / requested if requested else None,
+            "fill_rate_by_requested_stake_scope": (
+                "Conditional stake-weighted ratio over requested stake from proposals that reached "
+                "stake sizing under the profile's upstream quote/edge/account gates; upstream no-fills "
+                "rejected before sizing carry zero requested stake, so this is not a cross-profile "
+                "order-participation metric."
+            ),
             "capacity_reduced_order_count": sum(
                 int(row["execution"].get("capacity_reduced_order_count") or 0) for row in rows
             ),
@@ -502,13 +518,6 @@ def _negative_results(artifact_profiles: dict[str, Any], comparison: dict[str, A
             "The match-cluster bootstrap interval for the conservative-minus-instant per-match PnL "
             "difference crosses zero; the paired economic difference is inconclusive."
         )
-    fill_rate = conservative["execution"].get("fill_rate_by_requested_stake")
-    if fill_rate is not None and fill_rate < 1.0:
-        results.append(
-            "The conservative profile did not fully fill requested stake "
-            f"(aggregate fill ratio {fill_rate:.1%}), so execution frictions materially reduced "
-            "executable participation; the reason table identifies which frictions dominated."
-        )
     if not results:
         results.append(
             "No negative economic result was observed in this limited scenario, but this remains a "
@@ -560,6 +569,11 @@ def build_execution_artifact(
     warnings.append(
         "The instant profile is a sensitivity/reference baseline, not executable truth: it assumes "
         "immediate accounting and adds no explicit latency, cost, or capacity constraint."
+    )
+    warnings.append(
+        "The requested-stake fill ratio is conditional on profile-specific upstream gates and is "
+        "not comparable as cross-profile participation; use order-level rates over the explicit "
+        "order-proposal denominator for participation, no-fill, cancellation, and expiry comparisons."
     )
     limitations = [
         (
@@ -776,7 +790,12 @@ def execution_experiment_markdown(artifact: dict[str, Any]) -> str:
         ("Expirations", ix["status_counts"].get("expired", 0), cx["status_counts"].get("expired", 0), 0),
         ("Requested stake", ix["requested_stake_total"], cx["requested_stake_total"], 2),
         ("Filled stake", ix["filled_stake_total"], cx["filled_stake_total"], 2),
-        ("Fill ratio by requested stake", ix["fill_rate_by_requested_stake"], cx["fill_rate_by_requested_stake"], None),
+        (
+            "Conditional fill ratio by requested stake",
+            ix["fill_rate_by_requested_stake"],
+            cx["fill_rate_by_requested_stake"],
+            None,
+        ),
         (
             "Capacity-reduced unfilled stake",
             ix["capacity_reduced_unfilled_stake_total"],
@@ -797,18 +816,58 @@ def execution_experiment_markdown(artifact: dict[str, Any]) -> str:
         ("Hit rate", instant["hit_rate"], conservative["hit_rate"], None),
     ]
     for label, instant_value, conservative_value, digits in metric_rows:
-        if label in {"Fill ratio by requested stake", "Mean max drawdown", "Worst max drawdown", "Hit rate"}:
+        if label in {
+            "Conditional fill ratio by requested stake",
+            "Mean max drawdown",
+            "Worst max drawdown",
+            "Hit rate",
+        }:
             left = _pct(instant_value)
             right = _pct(conservative_value)
         else:
             left = _fmt(instant_value, digits or 0)
             right = _fmt(conservative_value, digits or 0)
         lines.append(f"| {label} | {left} | {right} |")
+
+    def order_rate_cell(execution: dict[str, Any], key: str) -> str:
+        rates = execution["order_level_rates"]
+        metric = rates[key]
+        return (
+            f"{metric['numerator_count']}/{rates['denominator_count']} "
+            f"({_pct(metric['rate'])})"
+        )
+
+    lines.extend([
+        "",
+        (
+            "The conditional requested-stake ratio is retained only as a sizing-conditional diagnostic. "
+            "Because upstream no-fills can be rejected before requested stake exists, it is not valid "
+            "cross-profile participation evidence."
+        ),
+        "",
+        "## Order-level outcomes on a common proposal denominator",
+        "",
+        ix["order_level_rates"]["denominator_definition"],
+        "",
+        "| Metric | Instant | Conservative |",
+        "|---|---:|---:|",
+    ])
+    for label, key in (
+        ("Fill participation", "fill_participation"),
+        ("No-fill orders", "no_fill"),
+        ("Cancellations", "cancellation"),
+        ("Expirations", "expiration"),
+    ):
+        lines.append(f"| {label} | {order_rate_cell(ix, key)} | {order_rate_cell(cx, key)} |")
     lines.extend([
         "",
         "## Final dispositions and friction diagnostics",
         "",
-        "`not_proposed` rows are intervals without a sized trading candidate; they are not order failures.",
+        (
+            "`not_proposed` rows are intervals where the signal layer did not generate an order "
+            "candidate; they are not order failures. Order proposals rejected before sizing remain "
+            "inside the order-proposal denominator."
+        ),
         "",
         "| Diagnostic | Instant | Conservative |",
         "|---|---:|---:|",
