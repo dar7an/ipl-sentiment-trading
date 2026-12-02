@@ -211,6 +211,54 @@ def test_same_day_history_is_excluded_and_target_match_fields_do_not_change_caus
     assert low_target["causal_features"]["player_lagged_involvement_coverage_min"] is None
 
 
+def test_no_result_deliveries_update_run_rate_proxy_but_not_win_results(tmp_path: Path):
+    players = _two_team_players("A", "G")
+    no_result = _payload(
+        match_date="2024-03-20",
+        match_number=1,
+        teams=("Alpha", "Gamma"),
+        players=players,
+        winner=None,
+        batter_runs=6,
+    )
+    decisive = _payload(
+        match_date="2024-03-21",
+        match_number=2,
+        teams=("Alpha", "Gamma"),
+        players=players,
+        winner="Alpha",
+    )
+    no_result["innings"].append(
+        {
+            "team": "Gamma",
+            "overs": [
+                {
+                    "over": 0,
+                    "deliveries": [
+                        {
+                            "actual_delivery": "0.1",
+                            "batter": "G0",
+                            "bowler": "A10",
+                            "non_striker": "G0",
+                            "runs": {"batter": 2, "extras": 0, "total": 2},
+                        }
+                    ],
+                }
+            ],
+        }
+    )
+    zip_path = tmp_path / "players.zip"
+    _write_zip(zip_path, {"9001.json": no_result, "9002.json": decisive})
+    dataset = load_pregame_dataset(zip_path, expected_sha256=sha256_file(zip_path))
+    rows = build_pregame_feature_rows(dataset.matches).rows
+    target = next(row for row in rows if row["source_id"] == "9002")
+
+    assert target["causal_features"]["team_win_rate_diff"] is None
+    assert target["causal_features"]["team_recent_win_rate_diff"] is None
+    assert target["causal_features"]["team_elo_diff"] == 0.0
+    assert target["causal_features"]["team_net_run_rate_proxy_diff"] == pytest.approx(48.0)
+
+
 def test_no_result_rows_are_preserved_but_not_binary_scored(tmp_path: Path):
     matches = {
         "9001.json": _payload(
