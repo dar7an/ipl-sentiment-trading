@@ -1,0 +1,13 @@
+{
+  "compressed_file": "frozen-comparison-rows.jsonl.gz",
+  "compressed_sha256": "6b0dd594b61687e707f1129f1f9158ecc1ebcf5a00ca1fdc0e39d032c0c6e5ff",
+  "compressed_size_bytes": 603353,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "frozen-comparison-rows.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "962a9429f5438487f0de69d3d1b05fadf9f441d1c7ae92b94c2858cfbcc47724",
+  "uncompressed_size_bytes": 6455378
+}

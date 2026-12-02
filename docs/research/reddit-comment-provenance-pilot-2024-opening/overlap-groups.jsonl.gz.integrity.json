@@ -1,0 +1,13 @@
+{
+  "compressed_file": "overlap-groups.jsonl.gz",
+  "compressed_sha256": "614363195cf4e5985a38e96a18a809896e4450c23a5dd5ab050e21f1f973404c",
+  "compressed_size_bytes": 1886,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "overlap-groups.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "cb5f9ec6b6a5d8d9ca98197d11ec38a18087bfc0783f0b592f89d20d061ba8fd",
+  "uncompressed_size_bytes": 7843
+}
