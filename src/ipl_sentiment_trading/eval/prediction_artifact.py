@@ -9,6 +9,7 @@ the reconciliation reference.  Abstentions remain explicit ``null`` probabilitie
 from __future__ import annotations
 
 import json
+import math
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -16,7 +17,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from ipl_sentiment_trading.eval.experiment import ExperimentResult
-from ipl_sentiment_trading.eval.stats import PredictionRecord
+from ipl_sentiment_trading.eval.stats import PredictionRecord, summarize_predictions
 
 
 class FrozenIntervalPrediction(BaseModel):
@@ -209,6 +210,42 @@ def outcomes_from_artifact(artifact: WalkForwardPredictionArtifact) -> dict[int,
     return {row.match_id: row.outcome_a for row in artifact.interval_predictions}
 
 
+def _summary_reconciliation_errors(
+    actual,
+    expected,
+    *,
+    label: str,
+) -> list[str]:
+    errors = []
+    for field in (
+        "total_matches",
+        "scored_matches",
+        "total_intervals",
+        "scored_intervals",
+        "abstained_intervals",
+    ):
+        if getattr(actual, field) != getattr(expected, field):
+            errors.append(f"{label} {field} differs")
+    for field in (
+        "coverage",
+        "interval_brier",
+        "interval_log_loss",
+        "match_mean_brier",
+        "match_mean_log_loss",
+    ):
+        left = getattr(actual, field)
+        right = getattr(expected, field)
+        none_mismatch = (left is None) != (right is None)
+        value_mismatch = (
+            left is not None
+            and right is not None
+            and not math.isclose(left, right, rel_tol=0.0, abs_tol=1e-12)
+        )
+        if none_mismatch or value_mismatch:
+            errors.append(f"{label} {field} differs")
+    return errors
+
+
 def reconciliation_errors(
     artifact: WalkForwardPredictionArtifact,
     reference: ExperimentResult,
@@ -217,7 +254,8 @@ def reconciliation_errors(
 
     The comparison is intentionally limited to identities and predictive summaries
     that must be invariant when predictions are correct: match count, data quality,
-    fold membership, model keys, and pooled/fold test score summaries.
+    fold membership, model keys, embedded pooled summaries, and pooled test score
+    summaries recomputed from interval-level rows.
     """
 
     errors = []
@@ -243,9 +281,25 @@ def reconciliation_errors(
     right_models = {model.model_key: model for model in reference.models}
     if set(left_models) != set(right_models):
         errors.append("pooled model keys differ")
+    heldout_match_ids = {
+        match_id for fold in reference.folds for match_id in fold.test_match_ids
+    }
+    artifact_match_ids = {row.match_id for row in artifact.interval_predictions}
+    if not artifact_match_ids <= heldout_match_ids:
+        errors.append("interval predictions contain non-held-out match ids")
+    pooled_rows = pooled_predictions_from_artifact(artifact)
     for key in sorted(set(left_models) & set(right_models)):
         if left_models[key].test != right_models[key].test:
             errors.append(f"pooled test summary differs for {key}")
         if left_models[key].calibration_test != right_models[key].calibration_test:
             errors.append(f"pooled calibration differs for {key}")
+        if key in pooled_rows:
+            recomputed = summarize_predictions(pooled_rows[key])
+            errors.extend(
+                _summary_reconciliation_errors(
+                    recomputed,
+                    right_models[key].test,
+                    label=f"recomputed pooled test summary for {key}",
+                )
+            )
     return errors
