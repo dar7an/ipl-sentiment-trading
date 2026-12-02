@@ -1,0 +1,13 @@
+{
+  "compressed_file": "missingness.jsonl.gz",
+  "compressed_sha256": "c0bd6cdc15f5c82df4b31125d4a026601e22c70b029913b207a2e83cae6af6f1",
+  "compressed_size_bytes": 35937,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "missingness.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "e596d1e35defb99ad9691f85c972f1e868d6dbd10aba7fb7a730ec791c7e9147",
+  "uncompressed_size_bytes": 379507
+}

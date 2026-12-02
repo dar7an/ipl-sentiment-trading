@@ -54,6 +54,7 @@ Immutable capture validation is machine-recorded in `reddit-thread-census-denovo
 - 43 gzip files exist under `raw/`; 42 unique raw artifacts are referenced by probe records.
 - The one orphan is the preserved pre-harness Cricsheet access-verification failure.
 - 56 probe-to-artifact hash checks passed; 0 failed.
+- 9 compressed derived-artifact integrity checks passed; 0 failed. The repository artifact index has 49/49 valid entries.
 - None of the 22 benchmark thread IDs occurs in any retained discovery URL or query-parameter record.
 
 ## Benchmark-conditioned comparison
@@ -117,7 +118,7 @@ These are central results, not incidental implementation details:
 
 ## Machine artifacts
 
-Machine-readable artifacts are in [`reddit-thread-census-denovo-2016-2026/`](reddit-thread-census-denovo-2016-2026/):
+Machine-readable artifacts are in [`reddit-thread-census-denovo-2016-2026/`](reddit-thread-census-denovo-2016-2026/). Large derived JSON/JSONL artifacts use the repository's deterministic gzip storage with `.integrity.json` sidecars; logical filenames below remain the artifact identities. Compressed derived artifacts are indexed in `docs/research/artifact-index.jsonl`.
 
 - `summary.json` — top-level counts, benchmark evaluation, limitations
 - `artifact-validation.json` — raw gzip/hash verification and benchmark-ID URL independence checks

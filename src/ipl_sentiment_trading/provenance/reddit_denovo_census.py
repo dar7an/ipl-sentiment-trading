@@ -26,6 +26,7 @@ from typing import Any
 import httpx
 from pydantic import AwareDatetime, Field, model_validator
 
+from ipl_sentiment_trading.artifact_store import write_artifact_text
 from ipl_sentiment_trading.provenance.cricsheet import CRICSHEET_IPL_JSON_URL, structural_match_key
 from ipl_sentiment_trading.provenance.reddit_census import (
     ARCTIC_SHIFT_BASE_URL,
@@ -1494,10 +1495,12 @@ def _json_default(value: Any) -> str:
     raise TypeError(f"not JSON serializable: {type(value).__name__}")
 
 
-def _write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> None:
-    with path.open("w", encoding="utf-8") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, sort_keys=True, default=_json_default, separators=(",", ":")) + "\n")
+def _write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> Path:
+    text = "".join(
+        json.dumps(row, sort_keys=True, default=_json_default, separators=(",", ":")) + "\n"
+        for row in rows
+    )
+    return write_artifact_text(path, text)
 
 
 def write_denovo_outputs(result: DeNovoCensusResult, output_dir: Path) -> dict[str, Path]:
@@ -1516,22 +1519,33 @@ def write_denovo_outputs(result: DeNovoCensusResult, output_dir: Path) -> dict[s
         "denominators": output_dir / "denominators.json",
         "summary": output_dir / "summary.json",
     }
-    _write_jsonl(paths["spine"], [row.model_dump(mode="json") for row in result.spine_matches])
-    _write_jsonl(paths["probes"], [row.model_dump(mode="json") for row in result.probes])
-    _write_jsonl(paths["scan_units"], [row.model_dump(mode="json") for row in result.scan_units])
-    _write_jsonl(paths["author_discovery"], [row.model_dump(mode="json") for row in result.author_discoveries])
-    _write_jsonl(paths["candidates"], [row.model_dump(mode="json") for row in result.candidates])
-    _write_jsonl(paths["assessments"], [row.model_dump(mode="json") for row in result.assessments])
-    _write_jsonl(paths["coverage"], [row.model_dump(mode="json") for row in result.coverage])
-    _write_jsonl(paths["missingness"], [row.model_dump(mode="json") for row in result.missingness])
-    _write_jsonl(paths["benchmark_comparison"], [row.model_dump(mode="json") for row in result.benchmark_comparisons])
-    _write_jsonl(paths["derivation_lineage"], [row.model_dump(mode="json") for row in result.derivation_lineage])
-    paths["denominators"].write_text(
-        json.dumps([row.model_dump(mode="json") for row in result.denominators], indent=2) + "\n",
-        encoding="utf-8",
+    paths["spine"] = _write_jsonl(paths["spine"], [row.model_dump(mode="json") for row in result.spine_matches])
+    paths["probes"] = _write_jsonl(paths["probes"], [row.model_dump(mode="json") for row in result.probes])
+    paths["scan_units"] = _write_jsonl(paths["scan_units"], [row.model_dump(mode="json") for row in result.scan_units])
+    paths["author_discovery"] = _write_jsonl(
+        paths["author_discovery"], [row.model_dump(mode="json") for row in result.author_discoveries]
     )
-    paths["summary"].write_text(
-        json.dumps(summary_payload(result), indent=2, default=_json_default) + "\n", encoding="utf-8"
+    paths["candidates"] = _write_jsonl(paths["candidates"], [row.model_dump(mode="json") for row in result.candidates])
+    paths["assessments"] = _write_jsonl(
+        paths["assessments"], [row.model_dump(mode="json") for row in result.assessments]
+    )
+    paths["coverage"] = _write_jsonl(paths["coverage"], [row.model_dump(mode="json") for row in result.coverage])
+    paths["missingness"] = _write_jsonl(
+        paths["missingness"], [row.model_dump(mode="json") for row in result.missingness]
+    )
+    paths["benchmark_comparison"] = _write_jsonl(
+        paths["benchmark_comparison"], [row.model_dump(mode="json") for row in result.benchmark_comparisons]
+    )
+    paths["derivation_lineage"] = _write_jsonl(
+        paths["derivation_lineage"], [row.model_dump(mode="json") for row in result.derivation_lineage]
+    )
+    paths["denominators"] = write_artifact_text(
+        paths["denominators"],
+        json.dumps([row.model_dump(mode="json") for row in result.denominators], indent=2) + "\n",
+    )
+    paths["summary"] = write_artifact_text(
+        paths["summary"],
+        json.dumps(summary_payload(result), indent=2, default=_json_default) + "\n",
     )
     return paths
 
