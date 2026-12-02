@@ -381,8 +381,9 @@ def research_summary() -> dict[str, Any]:
                  "contribute zero paired rows and match 32 has impossible chronology."),
             ("Reddit thread-container coverage is strong but not comment coverage: author-era-informed scanning "
                  "validated 719/730 structural rows, while comments, deletion/licensing compliance, and "
-                 "point-in-time original-text proof remain unresolved; the scan exceeded its session request "
-                 "cap by six disclosed pre-harness operations."),
+                 "point-in-time original-text proof remain unresolved; comment overlap is internally consistent "
+                 "but not independently replayable, and the scan exceeded its session request cap by six "
+                 "disclosed pre-harness operations."),
             ("Execution order-level rates are descriptive over signal-generated proposals only; "
                  "the conditional requested-stake ratio is explicitly not cross-profile participation evidence."),
             "The provider-backed remediated pilot is only a data-generating pilot; contamination remains inconclusive.",
