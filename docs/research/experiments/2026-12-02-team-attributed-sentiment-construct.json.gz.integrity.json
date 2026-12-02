@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-team-attributed-sentiment-construct.json.gz",
+  "compressed_sha256": "70b4cfbd814bcbbd5c8437f44d3054eee8cb60a22a8bd231180c8e81b7120134",
+  "compressed_size_bytes": 748453,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-team-attributed-sentiment-construct.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "e656e2834466c414a595b34a322a5b5c1ab4c2500bc6ee45ecb5edabf6787a28",
+  "uncompressed_size_bytes": 13984405
+}
