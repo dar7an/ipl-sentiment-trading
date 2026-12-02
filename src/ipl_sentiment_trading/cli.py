@@ -546,6 +546,21 @@ def build_parser() -> argparse.ArgumentParser:
     ll.add_argument("--min-team-volume", type=int, default=5)
     ll.set_defaults(func=_cmd_leadlag)
 
+    phase = sub.add_parser(
+        "phase-sensitivity",
+        help="Offline causal phase-heterogeneity sensitivity analysis of walk-forward predictions",
+    )
+    phase.add_argument("--output-dir", type=Path, default=Path("docs/research/experiments"))
+    phase.add_argument("--stem", default="phase-sensitivity-vader")
+    phase.add_argument("--sentiment", choices=("vader", "none"), default="vader")
+    phase.add_argument("--jobs", type=int, default=4)
+    phase.add_argument("--min-train-matches", type=int, default=20)
+    phase.add_argument("--validation-matches", type=int, default=5)
+    phase.add_argument("--test-matches", type=int, default=5)
+    phase.add_argument("--bootstrap-replicates", type=int, default=1000)
+    phase.add_argument("--min-phase-matches", type=int, default=12)
+    phase.set_defaults(func=_cmd_phase_sensitivity)
+
     ex = sub.add_parser(
         "execution-experiment",
         help="Offline corpus-wide comparison of instant-reference and conservative simulated execution",
@@ -718,6 +733,77 @@ def _cmd_leadlag(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_phase_sensitivity(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.cricket.context import (
+        CAUSAL_CRICKET_FEATURE_ASSUMPTION,
+        CAUSAL_CRICKET_FEATURE_VERSION,
+    )
+    from ipl_sentiment_trading.eval.corpus import evaluation_matches_from_corpus
+    from ipl_sentiment_trading.eval.phase_sensitivity import (
+        run_phase_sensitivity,
+        write_phase_sensitivity_reports,
+    )
+
+    data_root = args.data_dir or _data_root_from_env()
+    matches = evaluation_matches_from_corpus(
+        data_root=data_root,
+        sentiment=args.sentiment,
+        censor_post_completion=True,
+        jobs=args.jobs,
+    )
+    result = run_phase_sensitivity(
+        matches,
+        experiment_name=(
+            "frozen IPL 2024 walk-forward predictive baseline comparison "
+            f"({args.sentiment}, terminal-censored=True)"
+        ),
+        min_train_matches=args.min_train_matches,
+        validation_matches=args.validation_matches,
+        test_matches=args.test_matches,
+        bootstrap_replicates=args.bootstrap_replicates,
+        min_matches_for_inference=args.min_phase_matches,
+        sentiment_label=args.sentiment.upper(),
+    )
+    resolved_data = resolve_corpus_data_root(data_root)
+    walkforward_config = dict(result.configuration["walkforward"])
+    walkforward_config.update(
+        {
+            "sentiment": args.sentiment,
+            "terminal_censoring": True,
+            "terminal_censoring_rule": "drop intervals ending at or after terminal canonical ball updated_at",
+            "corpus": "frozen IPL 2024 development/sabotage corpus",
+            "reproducibility": _git_reproducibility_metadata(
+                output_dir=args.output_dir,
+                data_dir=resolved_data,
+            ),
+            "cricket_feature_version": CAUSAL_CRICKET_FEATURE_VERSION,
+            "cricket_allocation_rule": (
+                "120-ball regulation allocation used only as a causal upper bound; "
+                "official reduced-over allocations are absent"
+            ),
+        }
+    )
+    result = result.model_copy(
+        update={
+            "configuration": {
+                **result.configuration,
+                "walkforward": walkforward_config,
+            },
+            "assumptions": [*result.assumptions, CAUSAL_CRICKET_FEATURE_ASSUMPTION],
+        }
+    )
+    paths = write_phase_sensitivity_reports(result, args.output_dir, stem=args.stem)
+    compared = sum(1 for row in result.comparisons if row.status == "compared")
+    inconclusive = len(result.comparisons) - compared
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['json']}")
+    print(
+        f"matches={result.n_matches} folds={result.n_walkforward_folds} "
+        f"phase_comparisons={compared} inconclusive={inconclusive}"
+    )
+    return 0
+
+
 def _cmd_execution_experiment(args: argparse.Namespace) -> int:
     from ipl_sentiment_trading.execution.corpus_experiment import (
         build_execution_artifact,
@@ -851,7 +937,7 @@ def main(argv: list[str] | None = None) -> None:
         argv
         and argv[0] not in {
             "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
-            "walkforward", "leadlag", "execution-experiment", "-h", "--help",
+            "walkforward", "leadlag", "phase-sensitivity", "execution-experiment", "-h", "--help",
         }
         and not argv[0].startswith("-")
     ):

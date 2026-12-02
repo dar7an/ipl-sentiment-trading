@@ -178,7 +178,7 @@ def _comparison_jobs(model_keys: list[str]) -> list[tuple[str, str]]:
     return jobs
 
 
-def run_walk_forward_experiment(
+def run_walk_forward_experiment_with_predictions(
     matches: list[EvaluationMatch],
     *,
     experiment_name: str = "walk-forward predictive baseline comparison",
@@ -190,9 +190,10 @@ def run_walk_forward_experiment(
     confidence_level: float = 0.95,
     seed: int = 202412,
     calibration_bins: int = 10,
+    include_comparisons: bool = True,
     limitations: list[str] | None = None,
-) -> ExperimentResult:
-    """Fit and score registered baselines in expanding walk-forward folds.
+) -> tuple[ExperimentResult, dict[str, list[PredictionRecord]]]:
+    """Fit and score baselines, returning both the experiment and pooled test predictions.
 
     Test blocks are non-overlapping because the step is fixed to the test block
     size. This makes pooled test predictions a coherent out-of-sample evaluation
@@ -274,27 +275,29 @@ def run_walk_forward_experiment(
     ]
 
     raw_comparisons: list[PairedComparison] = []
-    for model_key, reference_key in _comparison_jobs(keys):
-        for metric in ("brier", "log_loss"):
-            try:
-                raw_comparisons.append(
-                    paired_comparison(
-                        pooled_predictions[model_key],
-                        pooled_predictions[reference_key],
-                        metric=metric,  # type: ignore[arg-type]
-                        bootstrap_replicates=bootstrap_replicates,
-                        confidence_level=confidence_level,
-                        seed=seed,
+    if include_comparisons:
+        for model_key, reference_key in _comparison_jobs(keys):
+            for metric in ("brier", "log_loss"):
+                try:
+                    raw_comparisons.append(
+                        paired_comparison(
+                            pooled_predictions[model_key],
+                            pooled_predictions[reference_key],
+                            metric=metric,  # type: ignore[arg-type]
+                            bootstrap_replicates=bootstrap_replicates,
+                            confidence_level=confidence_level,
+                            seed=seed,
+                        )
                     )
-                )
-            except ValueError as exc:
-                warnings.append(
-                    f"comparison {model_key} vs {reference_key} on {metric} was not possible: {exc}"
-                )
+                except ValueError as exc:
+                    warnings.append(
+                        f"comparison {model_key} vs {reference_key} on {metric} was not possible: {exc}"
+                    )
     comparisons = apply_holm_correction(raw_comparisons)
-    comparison_warning = multiple_comparison_warning(len(comparisons))
-    if comparison_warning:
-        warnings.append(comparison_warning)
+    if include_comparisons:
+        comparison_warning = multiple_comparison_warning(len(comparisons))
+        if comparison_warning:
+            warnings.append(comparison_warning)
     if len(folds) < 3:
         warnings.append(
             "fewer than three walk-forward folds; temporal stability cannot be assessed reliably"
@@ -312,7 +315,7 @@ def run_walk_forward_experiment(
         "Proper scores evaluate probability forecasts only; no trading performance is included.",
         *BOOTSTRAP_ASSUMPTIONS,
     ]
-    return ExperimentResult(
+    result = ExperimentResult(
         experiment_name=experiment_name,
         generated_at=datetime.now(UTC),
         split_method="expanding_match_level_walk_forward",
@@ -327,6 +330,7 @@ def run_walk_forward_experiment(
             "confidence_level": confidence_level,
             "seed": seed,
             "calibration_bins": calibration_bins,
+            "include_comparisons": include_comparisons,
         },
         assumptions=assumptions,
         limitations=list(limitations or []),
@@ -336,3 +340,41 @@ def run_walk_forward_experiment(
         models=pooled_models,
         comparisons=comparisons,
     )
+    return result, pooled_predictions
+
+
+def run_walk_forward_experiment(
+    matches: list[EvaluationMatch],
+    *,
+    experiment_name: str = "walk-forward predictive baseline comparison",
+    model_keys: list[str] | None = None,
+    min_train_matches: int = 20,
+    validation_matches: int = 5,
+    test_matches: int = 5,
+    bootstrap_replicates: int = 2000,
+    confidence_level: float = 0.95,
+    seed: int = 202412,
+    calibration_bins: int = 10,
+    limitations: list[str] | None = None,
+) -> ExperimentResult:
+    """Fit and score registered baselines in expanding walk-forward folds.
+
+    Test blocks are non-overlapping because the step is fixed to the test block
+    size. This makes pooled test predictions a coherent out-of-sample evaluation
+    set while preserving the chronological ordering inside every fold.
+    """
+
+    result, _ = run_walk_forward_experiment_with_predictions(
+        matches,
+        experiment_name=experiment_name,
+        model_keys=model_keys,
+        min_train_matches=min_train_matches,
+        validation_matches=validation_matches,
+        test_matches=test_matches,
+        bootstrap_replicates=bootstrap_replicates,
+        confidence_level=confidence_level,
+        seed=seed,
+        calibration_bins=calibration_bins,
+        limitations=limitations,
+    )
+    return result
