@@ -44,3 +44,24 @@ def test_reproducibility_metadata_records_data_override(tmp_path, monkeypatch):
     assert metadata["data_dir_env"] == str(tmp_path)
     assert metadata["output_dir"] == "research-output"
     assert metadata["git_dirty_scope"] == "worktree excluding experiment output directory"
+
+
+
+def test_reproducibility_metadata_does_not_mask_overlapping_corpus(tmp_path):
+    from pathlib import Path
+
+    from ipl_sentiment_trading.cli import _git_reproducibility_metadata
+
+    corpus = Path("data")
+    output = corpus / "generated-reports"
+    metadata = _git_reproducibility_metadata(output_dir=output, data_dir=corpus)
+    assert metadata["git_dirty_scope"] == (
+        "worktree including output directory because it overlaps the corpus"
+    )
+
+    nested_output = Path("research-output")
+    nested_data = nested_output / "data"
+    metadata = _git_reproducibility_metadata(output_dir=nested_output, data_dir=nested_data)
+    assert metadata["git_dirty_scope"] == (
+        "worktree including output directory because it overlaps the corpus"
+    )

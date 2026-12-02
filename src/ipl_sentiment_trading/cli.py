@@ -57,23 +57,39 @@ def _git_reproducibility_metadata(
 
     commit = git("rev-parse", "HEAD")
     status_args = ["status", "--porcelain", "--", "."]
+    output_excluded = False
+    output_overlaps_data = False
     if output_dir is not None:
         resolved_output = output_dir.resolve()
+        if data_dir is not None:
+            resolved_data = data_dir.resolve()
+            output_overlaps_data = (
+                resolved_output == resolved_data
+                or resolved_output.is_relative_to(resolved_data)
+                or resolved_data.is_relative_to(resolved_output)
+            )
         try:
             relative_output = resolved_output.relative_to(repo.resolve())
         except ValueError:
             relative_output = None
-        if relative_output is not None and str(relative_output) != ".":
+        if (
+            relative_output is not None
+            and str(relative_output) != "."
+            and not output_overlaps_data
+        ):
             status_args.append(f":(exclude){relative_output.as_posix()}")
+            output_excluded = True
     dirty = git(*status_args)
+    if output_excluded:
+        dirty_scope = "worktree excluding experiment output directory"
+    elif output_overlaps_data:
+        dirty_scope = "worktree including output directory because it overlaps the corpus"
+    else:
+        dirty_scope = "worktree"
     return {
         "git_commit": commit,
         "git_dirty": None if dirty is None else bool(dirty),
-        "git_dirty_scope": (
-            "worktree excluding experiment output directory"
-            if output_dir is not None
-            else "worktree"
-        ),
+        "git_dirty_scope": dirty_scope,
         "cli_argv": sys.argv,
         "data_dir": None if data_dir is None else str(data_dir),
         "data_dir_env": os.getenv("IPL_DATA_DIR"),
