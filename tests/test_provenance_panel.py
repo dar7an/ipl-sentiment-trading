@@ -220,6 +220,35 @@ def test_out_of_denominator_observations_are_rejected():
         )
 
 
+def test_panel_lineage_changes_when_quarantine_inputs_change():
+    obs = observation(
+        "comment-lineage",
+        "m1",
+        (ObservationFacet.SENTIMENT_TEXT, ObservationFacet.SENTIMENT_SCORE),
+        field_provenance=(
+            instant_field(ObservationFacet.SENTIMENT_TEXT),
+            FieldProvenance(
+                facet=ObservationFacet.SENTIMENT_SCORE,
+                field_path="score",
+                timestamp_semantics=TimestampSemantics.UTC_INSTANT,
+                measurement_time_role=MeasurementTimeRole.RETRIEVAL_TIME,
+                mutability=Mutability.MUTABLE,
+            ),
+        ),
+    )
+    decisions = automatic_quarantine_decisions([obs], decided_at=BUILT_AT)
+    kwargs = {
+        "season": 2099,
+        "expected_matches": [ExpectedMatch(season=2099, match_key="m1")],
+        "observations": [obs],
+        "built_at": BUILT_AT,
+    }
+    active_panel = build_season_panel(**kwargs, quarantine_decisions=decisions)
+    inactive = [decision.model_copy(update={"active": False}) for decision in decisions]
+    inactive_panel = build_season_panel(**kwargs, quarantine_decisions=inactive)
+    assert active_panel.derivation.derived_record_id != inactive_panel.derivation.derived_record_id
+
+
 def test_markdown_report_shows_missingness_not_zero_fill():
     panel = build_season_panel(
         season=2099,

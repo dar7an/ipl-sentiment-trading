@@ -7,6 +7,7 @@ represented as a MissingnessRecord with an explicit confidence level.
 
 from __future__ import annotations
 
+import json
 from datetime import date, datetime
 
 from pydantic import AwareDatetime, Field
@@ -291,13 +292,27 @@ def build_season_panel(
             facet.value: summary.model_dump(mode="json") for facet, summary in coverage_by_facet.items()
         },
     }
+    input_fingerprint = json.dumps(
+        {
+            "observations": sorted(
+                obs.model_dump_json() for obs in observations
+            ),
+            "quarantine_decisions": sorted(
+                decision.model_dump_json() for decision in quarantine_decisions
+            ),
+            "missingness": sorted(
+                record.model_dump_json() for record in all_missingness
+            ),
+        },
+        sort_keys=True,
+    )
     derivation_id = sha256_text(
         (
             "season-panel",
             str(season),
             ",".join(sorted(keys)),
             built_at.isoformat(),
-            ",".join(sorted(obs.observation_id for obs in observations)),
+            input_fingerprint,
         )
     )
     derivation = DerivedRecord(
