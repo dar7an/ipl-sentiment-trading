@@ -42,16 +42,42 @@ def _resolve_decide(decide: DecideFn | None):
     return client.decide, getattr(client, "tracer", None)
 
 
-def _build_sentiment_engine(sentiment: str, decide, team_a, team_b, sample_k):
+def _build_sentiment_engine(
+    sentiment: str, decide, team_a, team_b, sample_k, *, use_upvotes: bool
+):
     if sentiment == "none":
         return "none", None
     if sentiment == "vader" or (sentiment == "auto" and decide is None):
         from ipl_sentiment_trading.sentiment.vader import VaderSentimentAnalyzer
 
         return "vader", VaderSentimentAnalyzer()
+    if decide is None:
+        raise ValueError("sentiment='jev' requires a Jev client or injected DecideFn")
     from ipl_sentiment_trading.sentiment.jev_engine import JevSentimentEngine
 
-    return "jev", JevSentimentEngine(decide, team_a, team_b, max_candidates=sample_k)
+    return "jev", JevSentimentEngine(
+        decide,
+        team_a,
+        team_b,
+        max_candidates=sample_k,
+        use_upvotes=use_upvotes,
+    )
+
+
+def _point_in_time_interval(interval):
+    """Keep only comments whose timestamps belong to this half-open window.
+
+    The frozen files pre-assign comments to chunks. A small number of rows are
+    dated outside their assigned chunk; using them would violate the decision
+    cutoff, so they are quarantined at replay time and counted explicitly.
+    """
+    eligible = [
+        comment
+        for comment in interval.comments
+        if interval.start_time <= comment.timestamp < interval.end_time
+    ]
+    excluded = len(interval.comments) - len(eligible)
+    return interval.model_copy(update={"comments": eligible}), excluded
 
 
 def analyze_match(
@@ -63,6 +89,8 @@ def analyze_match(
     narrate: bool = False,
     sample_k: int = 30,
     decide: DecideFn | None = None,
+    use_upvotes: bool = False,
+    trade_gate: bool = False,
 ) -> AnalysisResult:
     params = params or TradingParams()
     m: CorpusMatch = (
@@ -74,7 +102,7 @@ def analyze_match(
 
     decide_fn, tracer = _resolve_decide(decide)
     engine_kind, engine = _build_sentiment_engine(
-        sentiment, decide_fn, team_a, team_b, sample_k
+        sentiment, decide_fn, team_a, team_b, sample_k, use_upvotes=use_upvotes
     )
     book = PaperBook(params)
     tracker = CricketTracker(team_a.name, team_b.name)
@@ -100,6 +128,7 @@ def analyze_match(
 
     for idx, iv in enumerate(m.intervals):
         end = iv.end_time
+        research_iv, excluded_comments = _point_in_time_interval(iv)
         tracker.note_interval_flags(is_innings_break=iv.is_innings_break)
         feed: list = []
         while cursor < len(balls):
@@ -120,15 +149,19 @@ def analyze_match(
             prev_snap = snap
 
         if engine_kind == "jev":
-            sent = engine.analyze(iv, cricket, quote)
+            sent = engine.analyze(research_iv, cricket, quote)
         elif engine_kind == "vader":
             sent = engine.aggregate_interval(
-                iv.comments, team_a.name, team_b.name,
+                research_iv.comments, team_a.name, team_b.name,
                 player_team=dict(tracker.player_team),
+                use_upvotes=use_upvotes,
             )
             sent.source = "vader"
         else:
-            sent = SentimentSnapshot(total_comments=len(iv.comments), source="none")
+            sent = SentimentSnapshot(
+                total_comments=len(research_iv.comments), source="none"
+            )
+        sent.excluded_comments = excluded_comments
 
         signal = compute_view(quote, sent, team_a.name, team_b.name, params)
         features = build_live_features(
@@ -154,7 +187,7 @@ def analyze_match(
             sentiment=sent,
             book=book,
             params=params,
-            gate=decide_fn,
+            gate=decide_fn if trade_gate else None,
         )
         if fill is not None:
             mark = book.mark(quote)
@@ -162,7 +195,7 @@ def analyze_match(
         narrative_text = None
         verdict = sent.interval_verdict
         if narrator is not None and verdict is not None and verdict.narrate >= 0.5:
-            narrative_text = narrator.narrate(iv, features, sent)
+            narrative_text = narrator.narrate(research_iv, features, sent)
 
         if idx == n_iv - 1:
             mark = book.settle(m.summary.winner)

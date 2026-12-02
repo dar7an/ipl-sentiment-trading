@@ -23,6 +23,31 @@ def _data_root_from_env() -> Path | None:
     return Path(raw) if raw else None
 
 
+def _jev_key_present() -> bool:
+    return bool(os.getenv("TYPESAFE_API_KEY") or os.getenv("JEV_API_KEY"))
+
+
+def _cmd_audit_data(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.corpus.audit import audit_corpus, audit_markdown
+
+    try:
+        report = audit_corpus(args.data_dir or _data_root_from_env())
+    except (FileNotFoundError, MatchLoadError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    text = (
+        audit_markdown(report)
+        if args.format == "md"
+        else json.dumps(report, indent=2, default=str)
+    )
+    if args.output:
+        Path(args.output).write_text(text + "\n", encoding="utf-8")
+        print(f"Wrote {args.output}")
+    else:
+        print(text)
+    return 0
+
+
 def write_markdown(result, handle) -> None:
     a, b = result.team_a_abbr, result.team_b_abbr
     handle.write(f"# IPL 2024 paper book — match {result.match_id}\n\n")
@@ -90,11 +115,16 @@ def write_markdown(result, handle) -> None:
             f" [eff {s.team_a.effective_volume:.0f}/{s.team_b.effective_volume:.0f}]"
             if s.source == "jev" else ""
         )
+        excluded = (
+            f"; quarantined outside window {s.excluded_comments}"
+            if s.excluded_comments
+            else ""
+        )
         handle.write(
             f"- Sentiment ({s.source}): {a} mean {s.team_a.mean:+.3f} (n={s.team_a.volume}); "
             f"{b} mean {s.team_b.mean:+.3f} (n={s.team_b.volume}); "
             f"match-level {s.match_level.mean:+.3f}; "
-            f"total comments {s.total_comments}{extra}\n"
+            f"eligible comments {s.total_comments}{extra}{excluded}\n"
         )
         v = s.interval_verdict
         if v:
@@ -148,8 +178,13 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     params = TradingParams(starting_bankroll=args.bankroll)
     data_root = args.data_dir or _data_root_from_env()
 
+    key_present = _jev_key_present()
+    if args.sentiment == "jev" and not key_present:
+        print("sentiment='jev' requires TYPESAFE_API_KEY or JEV_API_KEY", file=sys.stderr)
+        return 2
+
     decide = None
-    if args.decisions_jsonl or args.jev_cache:
+    if key_present and (args.decisions_jsonl or args.jev_cache):
         from ipl_sentiment_trading.jev.client import open_traced_client
 
         client = open_traced_client(
@@ -166,6 +201,8 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
             narrate=args.narrative,
             sample_k=args.sample_k,
             decide=decide,
+            use_upvotes=args.use_upvotes,
+            trade_gate=args.trade_gate,
         )
     except (MissingMatchError, MatchLoadError, FileNotFoundError) as exc:
         print(exc, file=sys.stderr)
@@ -213,6 +250,10 @@ def build_parser() -> argparse.ArgumentParser:
     an.add_argument("--narrative", action="store_true",
                     help="Gemma 4 prose on Jev-narrate-gated intervals (needs GEMINI_API_KEY)")
     an.add_argument("--bankroll", type=float, default=1000.0)
+    an.add_argument("--use-upvotes", action="store_true",
+                    help="Legacy replication only: frozen-corpus upvotes are retrospective")
+    an.add_argument("--trade-gate", action="store_true",
+                    help="Ask Jev to veto proposed paper fills (disabled by default)")
     an.set_defaults(func=_cmd_analyze)
 
     ev = sub.add_parser("eval", help="A/B + cost + Brier report for one match")
@@ -223,7 +264,16 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--trace", type=Path, default=None,
                     help="Where the Jev decision trace was/should be written")
     ev.add_argument("--bankroll", type=float, default=1000.0)
+    ev.add_argument("--use-upvotes", action="store_true",
+                    help="Legacy replication only: frozen-corpus upvotes are retrospective")
+    ev.add_argument("--trade-gate", action="store_true",
+                    help="Ask Jev to veto proposed paper fills (disabled by default)")
     ev.set_defaults(func=_cmd_eval)
+
+    audit = sub.add_parser("audit-data", help="Audit frozen corpus integrity and coverage")
+    audit.add_argument("-o", "--output", help="Write audit output to this path")
+    audit.add_argument("--format", choices=("json", "md"), default="json")
+    audit.set_defaults(func=_cmd_audit_data)
 
     return parser
 
@@ -233,8 +283,12 @@ def _cmd_eval(args: argparse.Namespace) -> int:
     from ipl_sentiment_trading.eval.report import brier_report, cost_report
 
     data_root = args.data_dir or _data_root_from_env()
+    key_present = _jev_key_present()
+    if args.sentiment == "jev" and not key_present:
+        print("sentiment='jev' requires TYPESAFE_API_KEY or JEV_API_KEY", file=sys.stderr)
+        return 2
     decide = None
-    if args.sentiment in {"auto", "jev"}:
+    if key_present and args.sentiment in {"auto", "jev"}:
         from ipl_sentiment_trading.jev.client import open_traced_client
 
         client = open_traced_client(
@@ -250,6 +304,8 @@ def _cmd_eval(args: argparse.Namespace) -> int:
             narrate=False,
             sample_k=args.sample_k,
             decide=decide,
+            use_upvotes=args.use_upvotes,
+            trade_gate=args.trade_gate,
         )
     except (MissingMatchError, MatchLoadError, FileNotFoundError) as exc:
         print(exc, file=sys.stderr)
@@ -295,7 +351,7 @@ def main(argv: list[str] | None = None) -> None:
     load_dotenv()
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
-    if argv and argv[0] not in {"list", "analyze", "eval", "-h", "--help"}:
+    if argv and argv[0] not in {"list", "analyze", "eval", "audit-data", "-h", "--help"}:
         if len(argv) >= 2 and not argv[0].startswith("-") and not argv[1].startswith("-"):
             if argv[1].endswith(".md") or argv[1].endswith(".json"):
                 argv = [

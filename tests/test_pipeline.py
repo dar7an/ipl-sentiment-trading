@@ -50,6 +50,15 @@ def test_analyze_match_74_with_fake_jev():
     assert any(s.interval_verdict for s in snaps)
 
 
+def test_future_dated_comments_are_quarantined_at_replay_time():
+    res = analyze_match(68, sentiment="none")
+    by_name = {iv.name: iv for iv in res.intervals}
+    assert by_name["chunk_56"].sentiment.total_comments == 0
+    assert by_name["chunk_56"].sentiment.excluded_comments == 27087
+    assert by_name["chunk_56"].live_features["sent_comments_excluded"] == 27087
+    assert sum(iv.sentiment.excluded_comments for iv in res.intervals) == 27089
+
+
 def test_no_lookahead_in_live_features():
     res = analyze_match(74, sentiment="none")
     for iv in res.intervals:

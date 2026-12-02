@@ -33,7 +33,13 @@ _SIGNAL_LEVELS = [
 ]
 
 
-def comments_state(comments: list[Comment], team_a: TeamRef, team_b: TeamRef) -> str:
+def comments_state(
+    comments: list[Comment],
+    team_a: TeamRef,
+    team_b: TeamRef,
+    *,
+    include_upvotes: bool = False,
+) -> str:
     """Numbered candidate comments for one interval — the `state` for
     `comment_questions`. Indices must match the candidates' positions."""
     lines = [
@@ -45,7 +51,8 @@ def comments_state(comments: list[Comment], team_a: TeamRef, team_b: TeamRef) ->
     ]
     for i, c in enumerate(comments):
         text = " ".join(c.text.split())
-        lines.append(f"[{i}] (+{c.upvotes}) {text}")
+        vote = f" (+{c.upvotes})" if include_upvotes else ""
+        lines.append(f"[{i}]{vote} {text}")
     return "\n".join(lines)
 
 

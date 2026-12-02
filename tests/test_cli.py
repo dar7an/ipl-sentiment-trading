@@ -1,0 +1,23 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from ipl_sentiment_trading.cli import main
+
+
+def test_eval_auto_without_jev_key_stays_offline(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["eval", "74", "--sentiment", "auto"])
+    assert exc.value.code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["sentiment_source"] == "vader"
+    assert "ab" not in payload
+
+
+def test_explicit_jev_without_key_is_actionable_error(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["analyze", "74", "--sentiment", "jev"])
+    assert exc.value.code == 2
+    assert "requires TYPESAFE_API_KEY or JEV_API_KEY" in capsys.readouterr().err

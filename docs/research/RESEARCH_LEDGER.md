@@ -1,0 +1,127 @@
+# IPL sentiment research ledger
+
+This file is the running memory of the research project. It records what we believe, what we tested, what failed, and what remains unknown. Update it whenever an experiment, data decision, or architectural decision changes the evidence.
+
+## The question
+
+Does crowd sentiment add useful information after accounting for cricket state, player and team strength, and market prices?
+
+A careful negative answer is a success. A positive answer must survive held-out matches, realistic timing, and independent review.
+
+## Standing rules
+
+1. Frozen source files are evidence, not material to edit. Repairs and exclusions belong in versioned derived data with a visible reason.
+2. A replay may use only information verifiably available at the decision time.
+3. Missing data is a result. It must not be silently filled with synthetic data.
+4. Forecast quality and paper-trading economics are separate questions.
+5. Every negative, null, and failed experiment stays in the register.
+6. The unit of statistical evidence is the match, not the interval. Intervals inside one match are highly correlated.
+7. LLM outputs are not trusted as independent historical evidence until outcome-contamination controls pass.
+
+## Current evidence baseline — frozen IPL 2024 corpus
+
+Measured with `ipl-analyze audit-data` on 2026-12-02:
+
+- 71 of 74 match files are present. Missing ids: 63, 66, 70.
+- 3,423 intervals, 567,567 comments, 3,122 odds snapshots, and 17,103 ball-feed rows.
+- 30,289 stored comments (5.337%) are outside their assigned half-open interval window.
+- Matches 32 and 68 are severely malformed: almost all comments are concentrated after the final window boundary. Match 68 has 27,089 excluded comments; match 32 has 3,176.
+- Matches 69 and 71 have no comments.
+- Every match lacks playing-XI data.
+- All 3,122 boundary quotes are defined by bookmaker `last_update` values that the archived capture only observed later. The archive cannot prove those exact prices were visible at the decision boundary. Median archived snapshot lag was 42 seconds; maximum was 882 seconds.
+- Archived bookmaker identity is inconsistent: FanDuel for 66 matches, DraftKings for matches 10, 36, 52, 60, and 62.
+- Ball timestamps are not monotonic in the stored feed: 90 adjacent inversions and 5 duplicate timestamps.
+- Timestamps are naive local wall-clock values. Reddit text and upvotes were collected retrospectively, so the upvotes are not point-in-time evidence.
+
+Consequence: the frozen corpus is a development and sabotage-test corpus. It is not yet a confirmatory dataset.
+
+## Decisions already made
+
+### 2026-12-02 — Quarantine impossible comment timing at replay time
+
+Decision: comments outside their assigned half-open interval window are excluded from replay inputs and counted as `excluded_comments`. Raw files remain unchanged.
+
+Reason: using a future-dated comment violates the decision cutoff. Because the cause of the timestamp mismatch is unresolved, silently repairing dates would be worse.
+
+Status: implemented in the replay pipeline and tested on match 68.
+
+### 2026-12-02 — Remove retrospective upvotes from default inference
+
+Decision: candidate selection, Jev prompt text, and aggregation weights ignore upvotes by default. `--use-upvotes` remains only as an explicit legacy replication mode.
+
+Reason: the stored vote counts were fetched after the matches. They encode later attention and outcomes, not what a fan or model could see live.
+
+Status: implemented. This intentionally changes historical outputs.
+
+### 2026-12-02 — Make the Jev trade gate explicit
+
+Decision: the trade gate is off unless `--trade-gate` / `trade_gate=True` is selected.
+
+Reason: the gate is an intervention, not part of the forecasting model. It also used to run implicitly when API keys existed, making VADER runs provider-dependent and compromising controlled comparisons.
+
+Status: implemented. Gate-on/gate-off must be reported as separate configurations in future experiments.
+
+### 2026-12-02 — Treat existing performance numbers as exploratory only
+
+Decision: no Brier improvement, paper PnL, veto example, or final-match narrative from the current corpus may be presented as evidence of predictive advantage.
+
+Reason: point-in-time violations, retrospective metadata, missing provenance, in-sample evaluation, and unrealistic execution assumptions affect the entire measurement chain.
+
+Status: standing decision.
+
+## Hypothesis register
+
+| ID | Hypothesis | Status | Evidence so far |
+|---|---|---|---|
+| H1 | Market prices already capture most publicly visible match-state information. | Untested | Plausible baseline; no valid test yet. |
+| H2 | Crowd sentiment mostly reacts to wickets, boundaries, and score changes rather than leading them. | Untested | Requires cleaned timestamp alignment. |
+| H3 | Text sentiment adds predictive information beyond market + cricket state in specific high-uncertainty situations. | Untested | Current data cannot support or refute it. |
+| H4 | Jev is better than VADER at support/stance attribution, especially sarcasm and cricket language. | Untested | Agreement metrics are not accuracy. Needs blinded labels. |
+| H5 | Any apparent sentiment edge is strongest when markets are stale or uncertain. | Untested | Requires valid quote age and execution data. |
+| H6 | LLM historical-memory contamination materially changes Jev decisions. | Untested | Risk identified; no canary experiment yet. |
+| H7 | Upvote-weighted crowd signals outperform unweighted text volume/stance. | Rejected for frozen 2024 as primary evidence | Stored upvotes are retrospective. A future point-in-time dataset could reopen this. |
+
+## Experiment register
+
+| Date | Experiment | Result | Interpretation | Reuse |
+|---|---|---|---|---|
+| 2026-12-02 | Independent engineering audit of corpus-wide offline VADER replay | 35 of 68 scorable matches improved Brier, 33 worsened; mean per-match Brier change −0.0006604 | Descriptive in-sample evidence only; not leak-safe and no uncertainty interval | Do not cite as confirmation |
+| 2026-12-02 | Independent methodology audit of offline replay | Corpus-wide descriptive Brier change −0.000102, log-loss change +0.000200; paper PnL −83.63 on 1,049.65 staked | Essentially null under compromised data; cannot support either direction | Use as baseline sabotage comparison |
+| 2026-12-02 | Comment timestamp census | 30,289 comments outside assigned windows; severe corruption in matches 32 and 68 | Confirmed data-integrity defect | Regression-tested by data audit |
+| 2026-12-02 | Point-in-time comment quarantine | Match 68 chunk_56 uses 0 eligible comments instead of 27,087 stored comments | Prevents direct future-comment use without editing raw files | Regression-tested |
+
+## Methodological threats under active investigation
+
+1. **Quote availability.** Bookmaker `last_update` is not archived receipt time. Need provider publication, snapshot, request, and revision timestamps.
+2. **Comment timing.** Corrupted dates may be date-labeling errors rather than truly future comments, but either way the rows are not reliable causal inputs.
+3. **Retrospective text and votes.** Comment edits, deletions, and vote histories are unavailable.
+4. **LLM outcome memory.** Team names, IPL 2024, players, and distinctive scorelines may identify historical matches.
+5. **Market circularity.** Jev currently sees score and market probabilities while labeling sentiment; this can contaminate sentiment extraction with market state.
+6. **Execution realism.** Instant fills at displayed prices are not executable trades.
+7. **Selection bias.** Missing matches, empty threads, high-engagement windows, and complete-case collection may correlate with outcomes or liquidity.
+8. **Multiple comparisons.** Existing thresholds and prompts were not preregistered; trial history is incomplete.
+
+## Next experiments in priority order
+
+1. Rebuild a season panel with explicit source timestamps, provenance, coverage, and immutable row IDs.
+2. Create a data-quality report for every scheduled match, including missing/no-result matches in the denominator.
+3. Build matched baselines: market-only, calibrated market-only, cricket-state-only, cricket+market, text-only, and cricket+market+text.
+4. Use chronological match-level train/validation/test splits or walk-forward evaluation. Never tune on final holdout.
+5. Score paired Brier and log loss with match-clustered or calendar-block bootstrap intervals. Report coverage/abstention separately.
+6. Run sentiment lead/lag and placebo tests only at the time resolution the data can defend.
+7. Evaluate LLM contamination with identity-only canaries, anonymized prompts, counterfactual identities, and provider/output freezing. Keep narration outside research.
+8. Only after predictive value survives, test economics with executable quote age, latency, suspensions, costs, capacity, and settlement rules.
+
+## Data acquisition position from the first feasibility audit
+
+- Cricsheet is the preferred canonical cricket backbone for 2016–2026 coverage, but it lacks per-delivery wall-clock timestamps.
+- Sportmonks `updated_at` is currently the only known per-ball timestamp source; whether older-season values were captured live is unverified.
+- Betfair historical exchange data is the most plausible 2016–2019 odds source, but IPL coverage must be probed before committing.
+- The Odds API begins in 2020 and is too coarse for ball-level in-play claims.
+- Reddit archives can supply timestamps and replies, but licensing, deletion compliance, thread matching, and retrospective metadata remain unresolved.
+- X full-archive acquisition is currently cost-prohibitive.
+- No trustworthy structured source was found for timestamped pre-toss injury/availability news.
+
+## Product direction
+
+Build an offline-first research workbench, not a betting tip dashboard. The product must show coverage, missingness, quarantined rows, quote age, model abstentions, failed experiments, formulas, and uncertainty beside every visually impressive result.

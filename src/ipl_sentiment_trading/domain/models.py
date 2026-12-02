@@ -195,7 +195,8 @@ class SentimentSnapshot(BaseModel):
     team_a: SentimentBucket = Field(default_factory=SentimentBucket)
     team_b: SentimentBucket = Field(default_factory=SentimentBucket)
     match_level: SentimentBucket = Field(default_factory=SentimentBucket)
-    total_comments: int = 0
+    total_comments: int = 0  # comments eligible at the decision cutoff
+    excluded_comments: int = 0  # stored comments outside the interval's point-in-time window
     source: Literal["jev", "vader", "none"] = "none"
     verdicts: list[CommentVerdict] = Field(default_factory=list)
     interval_verdict: IntervalVerdict | None = None

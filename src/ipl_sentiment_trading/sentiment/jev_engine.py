@@ -38,8 +38,10 @@ def _interval_state(
     team_b: TeamRef,
     cricket: CricketState | None,
     market: MarketQuote | None,
+    *,
+    include_upvotes: bool = False,
 ) -> str:
-    state = comments_state(candidates, team_a, team_b)
+    state = comments_state(candidates, team_a, team_b, include_upvotes=include_upvotes)
     ctx = []
     if cricket is not None and cricket.innings > 0:
         ctx.append(
@@ -66,11 +68,13 @@ class JevSentimentEngine:
         team_a: TeamRef,
         team_b: TeamRef,
         max_candidates: int = 30,
+        use_upvotes: bool = False,
     ) -> None:
         self.decide = decide
         self.team_a = team_a
         self.team_b = team_b
         self.max_candidates = max_candidates
+        self.use_upvotes = use_upvotes
 
     def analyze(
         self,
@@ -78,13 +82,22 @@ class JevSentimentEngine:
         cricket: CricketState | None = None,
         market: MarketQuote | None = None,
     ) -> SentimentSnapshot:
-        selected = select_candidates(interval.comments, self.max_candidates)
+        selected = select_candidates(
+            interval.comments, self.max_candidates, use_upvotes=self.use_upvotes
+        )
         if not selected:
             return SentimentSnapshot(
                 total_comments=len(interval.comments), source="jev"
             )
         cand_comments = [c for _, c in selected]
-        state = _interval_state(cand_comments, self.team_a, self.team_b, cricket, market)
+        state = _interval_state(
+            cand_comments,
+            self.team_a,
+            self.team_b,
+            cricket,
+            market,
+            include_upvotes=self.use_upvotes,
+        )
         questions = {
             **comment_questions(cand_comments, self.team_a, self.team_b),
             **interval_questions(self.team_a, self.team_b),
@@ -123,4 +136,10 @@ class JevSentimentEngine:
             odds_stale=stale_a.noul if isinstance(stale_a, NoulA) else 0.0,
             narrate=narrate_a.noul if isinstance(narrate_a, NoulA) else 0.0,
         )
-        return aggregate(verdicts, by_index, source="jev", interval_verdict=interval_verdict)
+        return aggregate(
+            verdicts,
+            by_index,
+            source="jev",
+            interval_verdict=interval_verdict,
+            use_upvotes=self.use_upvotes,
+        )

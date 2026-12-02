@@ -73,6 +73,7 @@ export TYPESAFE_API_KEY=...   # turns on Jev
 export GEMINI_API_KEY=...     # turns on the commentary writer
 .venv/bin/ipl-analyze analyze 74 --sentiment jev --narrative
 .venv/bin/ipl-analyze eval 74 --sentiment jev      # Jev vs. baseline + cost report
+.venv/bin/ipl-analyze audit-data --format md       # measure frozen-data integrity
 
 cd web && npm ci && npm run build && cd ..        # build the locked UI
 .venv/bin/ipl-ui              # open http://localhost:8000
@@ -94,6 +95,18 @@ certifi 2026.10.19+ and NLTK 3.10.4+, so this also upgrades older pip installs.
 To reproduce the exact Python versions tested by CI, use `uv sync --locked`
 instead. A lockfile change alone does not update an existing environment.
 Restart the app only after the updated environment passes its checks.
+
+## Research integrity
+
+The saved 2024 data is useful for development, but it is **not yet clean enough to prove or disprove a predictive edge**. The audit shows wrong or unverifiable timestamps in parts of the corpus, retrospective Reddit upvotes, missing playing XIs, mixed bookmakers, and prices whose exact availability time is not proven.
+
+The replay therefore makes conservative choices by default:
+
+- comments outside their assigned time window are quarantined and counted;
+- retrospective upvotes are ignored unless `--use-upvotes` is explicitly requested for a legacy replication run;
+- the optional Jev trade gate is off unless `--trade-gate` is explicitly requested.
+
+Read `docs/research/RESEARCH_LEDGER.md` for the running research record and `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline.
 
 ## Words you might not know
 

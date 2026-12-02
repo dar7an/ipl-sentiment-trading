@@ -58,7 +58,9 @@ def analyze(
 ) -> JSONResponse:
     decide = None
     trace_path: Path | None = None
-    if os.getenv("TYPESAFE_API_KEY") or os.getenv("JEV_API_KEY"):
+    if sentiment in {"auto", "jev"} and (
+        os.getenv("TYPESAFE_API_KEY") or os.getenv("JEV_API_KEY")
+    ):
         from ipl_sentiment_trading.jev.client import open_traced_client
 
         fd, raw = tempfile.mkstemp(prefix=f"jev_trace_{match}_", suffix=".jsonl")
