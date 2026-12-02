@@ -11,6 +11,7 @@ This audit measures the stored files as they are. It does not repair timestamps 
 - Comments: 567567
 - Comments outside their assigned interval window: 30289 (5.34%)
 - Odds snapshots: 3122
+- Odds snapshots for the wrong pair of teams: 51
 - Ball rows: 17103
 - Ball timestamp inversions: 90
 - Duplicate ball timestamps: 5
@@ -42,7 +43,7 @@ This audit measures the stored files as they are. It does not repair timestamps 
 | 27 | Punjab Kings vs Rajasthan Royals | nonmonotonic-ball-timestamps | 0 |
 | 28 | Lucknow Super Giants vs Kolkata Knight Riders | nonmonotonic-ball-timestamps | 0 |
 | 30 | Sunrisers Hyderabad vs Royal Challengers Bengaluru | nonmonotonic-ball-timestamps | 0 |
-| 31 | Kolkata Knight Riders vs Rajasthan Royals | nonmonotonic-ball-timestamps | 0 |
+| 31 | Kolkata Knight Riders vs Rajasthan Royals | odds-team-mismatch, nonmonotonic-ball-timestamps | 0 |
 | 32 | Gujarat Titans vs Delhi Capitals | inverted-interval-times, nonmonotonic-interval-times, comments-outside-interval-window, nonmonotonic-ball-timestamps | 3176 |
 | 33 | Mumbai Indians vs Punjab Kings | nonmonotonic-ball-timestamps | 0 |
 | 35 | Sunrisers Hyderabad vs Delhi Capitals | nonmonotonic-ball-timestamps | 0 |

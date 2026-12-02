@@ -18,6 +18,12 @@ def test_match_74_has_aligned_comment_windows():
     assert "inverted-interval-times" not in audit["issues"]
 
 
+def test_match_31_odds_are_for_the_wrong_teams():
+    audit = audit_match(load_match(31))
+    assert audit["odds_team_mismatches"] == 51
+    assert "odds-team-mismatch" in audit["issues"]
+
+
 def test_corpus_audit_summary_documents_frozen_coverage():
     report = audit_corpus()
     assert report["matches_available"] == 71

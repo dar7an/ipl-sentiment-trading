@@ -146,7 +146,12 @@ def audit_match(
         for prev, cur in zip(odds_times, odds_times[1:], strict=False)
     ]
     overrounds: list[float] = []
+    expected_teams = {match.summary.team_a.name, match.summary.team_b.name}
+    odds_team_mismatches = 0
     for snap in match.odds:
+        if {price.team for price in snap.prices} != expected_teams:
+            odds_team_mismatches += 1
+            continue
         quote = quote_for_teams(snap, match.summary.team_a.name, match.summary.team_b.name)
         if quote is not None:
             overrounds.append(quote.overround)
@@ -162,6 +167,8 @@ def audit_match(
         issues.append("no-comments")
     if not match.odds:
         issues.append("no-odds")
+    if odds_team_mismatches:
+        issues.append("odds-team-mismatch")
     if not match.balls:
         issues.append("no-ball-feed")
     if missing_ball_timestamps:
@@ -201,6 +208,7 @@ def audit_match(
         "comments": total_comments,
         "zero_comment_intervals": zero_comment_intervals,
         "odds_snapshots": len(match.odds),
+        "odds_team_mismatches": odds_team_mismatches,
         "ball_feed_rows": len(match.balls),
         "chunk_embedded_ball_rows": sum(len(iv.balls) for iv in intervals),
         "inverted_intervals": inverted,
@@ -254,6 +262,7 @@ def audit_corpus(root: Path | str | None = None) -> dict[str, Any]:
                 100.0 * misplaced / total_comments, 3
             ) if total_comments else 0.0,
             "odds_snapshots": sum(m["odds_snapshots"] for m in matches),
+            "odds_team_mismatches": sum(m["odds_team_mismatches"] for m in matches),
             "ball_feed_rows": sum(m["ball_feed_rows"] for m in matches),
             "ball_timestamp_inversions": sum(m["ball_timestamp_inversions"] for m in matches),
             "duplicate_ball_timestamps": sum(m["duplicate_ball_timestamps"] for m in matches),
@@ -269,6 +278,9 @@ def audit_corpus(root: Path | str | None = None) -> dict[str, Any]:
             m["match_id"]: m["issues"] for m in matches if m["issues"]
         },
         "matches_without_comments": [m["match_id"] for m in matches if m["comments"] == 0],
+        "matches_with_odds_team_mismatch": [
+            m["match_id"] for m in matches if m["odds_team_mismatches"]
+        ],
         "matches_missing_playing_xi": [
             m["match_id"] for m in matches if m["missing_playing_xi"]
         ],
@@ -297,6 +309,7 @@ def audit_markdown(report: dict[str, Any]) -> str:
             f"({totals['comments_outside_interval_window_pct']:.2f}%)"
         ),
         f"- Odds snapshots: {totals['odds_snapshots']}",
+        f"- Odds snapshots for the wrong pair of teams: {totals['odds_team_mismatches']}",
         f"- Ball rows: {totals['ball_feed_rows']}",
         f"- Ball timestamp inversions: {totals['ball_timestamp_inversions']}",
         f"- Duplicate ball timestamps: {totals['duplicate_ball_timestamps']}",

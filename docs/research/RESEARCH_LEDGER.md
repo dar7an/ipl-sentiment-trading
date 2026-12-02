@@ -1,6 +1,6 @@
 # IPL sentiment research ledger
 
-This file is the running memory of the research project. It records what we believe, what we tested, what failed, and what remains unknown. Update it whenever an experiment, data decision, or architectural decision changes the evidence.
+This file is the running memory of the research project. It records what we believe, what we tested, what failed, and what remains unknown. Update it whenever an experiment, data decision, or architectural decision changes the evidence. The standing analysis plan is in [`EXPERIMENT_PROTOCOL.md`](EXPERIMENT_PROTOCOL.md).
 
 ## The question
 
@@ -30,6 +30,7 @@ Measured with `ipl-analyze audit-data` on 2026-12-02:
 - Every match lacks playing-XI data.
 - All 3,122 boundary quotes are defined by bookmaker `last_update` values that the archived capture only observed later. The archive cannot prove those exact prices were visible at the decision boundary. Median archived snapshot lag was 42 seconds; maximum was 882 seconds.
 - Archived bookmaker identity is inconsistent: FanDuel for 66 matches, DraftKings for matches 10, 36, 52, 60, and 62.
+- Match 31's odds file is for the wrong match: all 51 stored snapshots price Delhi Capitals vs Gujarat Titans rather than Kolkata Knight Riders vs Rajasthan Royals.
 - Ball timestamps are not monotonic in the stored feed: 90 adjacent inversions and 5 duplicate timestamps.
 - Timestamps are naive local wall-clock values. Reddit text and upvotes were collected retrospectively, so the upvotes are not point-in-time evidence.
 
@@ -89,6 +90,7 @@ Status: standing decision.
 | 2026-12-02 | Independent methodology audit of offline replay | Corpus-wide descriptive Brier change −0.000102, log-loss change +0.000200; paper PnL −83.63 on 1,049.65 staked | Essentially null under compromised data; cannot support either direction | Use as baseline sabotage comparison |
 | 2026-12-02 | Comment timestamp census | 30,289 comments outside assigned windows; severe corruption in matches 32 and 68 | Confirmed data-integrity defect | Regression-tested by data audit |
 | 2026-12-02 | Point-in-time comment quarantine | Match 68 chunk_56 uses 0 eligible comments instead of 27,087 stored comments | Prevents direct future-comment use without editing raw files | Regression-tested |
+| 2026-12-02 | Post-quarantine corpus-wide VADER sabotage replay | 66 of 71 matches produced paired rows; pooled Brier change −0.000128; mean per-match change −0.000250 with match-bootstrap interval [−0.001922, +0.001489]; paper PnL −83.63 | No demonstrated edge; uncertainty includes zero and the corpus is compromised, so neither confirmation nor rejection | Exploratory regression baseline only; see `experiments/2026-12-02-vader-frozen-corpus.md` |
 
 ## Methodological threats under active investigation
 

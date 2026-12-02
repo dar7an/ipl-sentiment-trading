@@ -1,0 +1,1370 @@
+{
+  "default": {
+    "use_upvotes": false,
+    "matches_available": 71,
+    "matches_scored": 66,
+    "errors": [],
+    "interval_rows": 2686,
+    "market_brier": 0.1661571570931135,
+    "view_brier": 0.16628500062042287,
+    "brier_improvement": -0.00012784352730937045,
+    "mean_abs_view_minus_market": 0.01845533963087513,
+    "excluded_comments": 24,
+    "zero_comment_rows": 0,
+    "paper": {
+      "ending_equity_sum_starting_1000_each": 65916.370261,
+      "realized_pnl_sum": -83.629739,
+      "fills": 110,
+      "profitable_matches": 26,
+      "losing_matches": 39
+    },
+    "per_match": [
+      {
+        "match_id": 1,
+        "n_intervals": 46,
+        "market_brier": 0.10716848935213318,
+        "view_brier": 0.09820934965526214,
+        "brier_improvement": 0.008959139696871031,
+        "excluded_comments": 0,
+        "realized_pnl": 6.479050000000001,
+        "n_fills": 2
+      },
+      {
+        "match_id": 2,
+        "n_intervals": 36,
+        "market_brier": 0.20235282011517747,
+        "view_brier": 0.2204366975918609,
+        "brier_improvement": -0.018083877476683455,
+        "excluded_comments": 0,
+        "realized_pnl": -9.770409999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 3,
+        "n_intervals": 50,
+        "market_brier": 0.15774310842835043,
+        "view_brier": 0.16666117409456824,
+        "brier_improvement": -0.008918065666217804,
+        "excluded_comments": 0,
+        "realized_pnl": -5.124511999999999,
+        "n_fills": 2
+      },
+      {
+        "match_id": 4,
+        "n_intervals": 40,
+        "market_brier": 0.10514351191862441,
+        "view_brier": 0.10696696032815815,
+        "brier_improvement": -0.0018234484095337503,
+        "excluded_comments": 0,
+        "realized_pnl": -11.3857,
+        "n_fills": 1
+      },
+      {
+        "match_id": 5,
+        "n_intervals": 46,
+        "market_brier": 0.4280651319671371,
+        "view_brier": 0.4032790423613558,
+        "brier_improvement": 0.024786089605781263,
+        "excluded_comments": 0,
+        "realized_pnl": 7.606964999999997,
+        "n_fills": 2
+      },
+      {
+        "match_id": 6,
+        "n_intervals": 42,
+        "market_brier": 0.15781235154172316,
+        "view_brier": 0.14908576893144218,
+        "brier_improvement": 0.008726582610280968,
+        "excluded_comments": 0,
+        "realized_pnl": -6.300354,
+        "n_fills": 2
+      },
+      {
+        "match_id": 7,
+        "n_intervals": 46,
+        "market_brier": 0.07362226272511924,
+        "view_brier": 0.07879534455568858,
+        "brier_improvement": -0.005173081830569351,
+        "excluded_comments": 0,
+        "realized_pnl": -5.5566,
+        "n_fills": 1
+      },
+      {
+        "match_id": 8,
+        "n_intervals": 45,
+        "market_brier": 0.06215319197132338,
+        "view_brier": 0.06481827954532805,
+        "brier_improvement": -0.0026650875740046724,
+        "excluded_comments": 0,
+        "realized_pnl": -9.2897,
+        "n_fills": 1
+      },
+      {
+        "match_id": 9,
+        "n_intervals": 41,
+        "market_brier": 0.1821295760746013,
+        "view_brier": 0.18561235067393372,
+        "brier_improvement": -0.003482774599332412,
+        "excluded_comments": 0,
+        "realized_pnl": -9.372156,
+        "n_fills": 2
+      },
+      {
+        "match_id": 10,
+        "n_intervals": 39,
+        "market_brier": 0.14093795778345622,
+        "view_brier": 0.14029608289497428,
+        "brier_improvement": 0.000641874888481942,
+        "excluded_comments": 0,
+        "realized_pnl": -0.7015039999999999,
+        "n_fills": 2
+      },
+      {
+        "match_id": 11,
+        "n_intervals": 26,
+        "market_brier": 0.1029001355553027,
+        "view_brier": 0.1014714658670999,
+        "brier_improvement": 0.0014286696882028016,
+        "excluded_comments": 0,
+        "realized_pnl": -3.689581999999999,
+        "n_fills": 2
+      },
+      {
+        "match_id": 12,
+        "n_intervals": 31,
+        "market_brier": 0.13538783064743995,
+        "view_brier": 0.12467512771242302,
+        "brier_improvement": 0.010712702935016931,
+        "excluded_comments": 0,
+        "realized_pnl": 5.32788,
+        "n_fills": 1
+      },
+      {
+        "match_id": 13,
+        "n_intervals": 47,
+        "market_brier": 0.15062238307420914,
+        "view_brier": 0.16138425736719528,
+        "brier_improvement": -0.010761874292986138,
+        "excluded_comments": 0,
+        "realized_pnl": -1.1587999999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 14,
+        "n_intervals": 44,
+        "market_brier": 0.06469171659340872,
+        "view_brier": 0.06232192633611431,
+        "brier_improvement": 0.0023697902572944033,
+        "excluded_comments": 0,
+        "realized_pnl": 11.570480000000003,
+        "n_fills": 2
+      },
+      {
+        "match_id": 15,
+        "n_intervals": 45,
+        "market_brier": 0.17669641212048204,
+        "view_brier": 0.17927645690277214,
+        "brier_improvement": -0.002580044782290094,
+        "excluded_comments": 0,
+        "realized_pnl": -3.729068,
+        "n_fills": 2
+      },
+      {
+        "match_id": 16,
+        "n_intervals": 46,
+        "market_brier": 0.028363923296534473,
+        "view_brier": 0.028304018601400038,
+        "brier_improvement": 5.990469513443605e-05,
+        "excluded_comments": 2,
+        "realized_pnl": -16.53532,
+        "n_fills": 2
+      },
+      {
+        "match_id": 17,
+        "n_intervals": 29,
+        "market_brier": 0.5045997365236758,
+        "view_brier": 0.520208973107275,
+        "brier_improvement": -0.015609236583599102,
+        "excluded_comments": 0,
+        "realized_pnl": -2.7247,
+        "n_fills": 1
+      },
+      {
+        "match_id": 18,
+        "n_intervals": 41,
+        "market_brier": 0.11951381773455208,
+        "view_brier": 0.11866923494374584,
+        "brier_improvement": 0.0008445827908062569,
+        "excluded_comments": 0,
+        "realized_pnl": 6.631199999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 19,
+        "n_intervals": 45,
+        "market_brier": 0.19113444016348724,
+        "view_brier": 0.18416035903588823,
+        "brier_improvement": 0.006974081127598994,
+        "excluded_comments": 0,
+        "realized_pnl": 1.7060559999999994,
+        "n_fills": 2
+      },
+      {
+        "match_id": 20,
+        "n_intervals": 41,
+        "market_brier": 0.046062286118879185,
+        "view_brier": 0.04886154051564992,
+        "brier_improvement": -0.002799254396770734,
+        "excluded_comments": 0,
+        "realized_pnl": -10.1661,
+        "n_fills": 1
+      },
+      {
+        "match_id": 21,
+        "n_intervals": 24,
+        "market_brier": 0.1721235808658893,
+        "view_brier": 0.18509292452697754,
+        "brier_improvement": -0.012969343661088225,
+        "excluded_comments": 0,
+        "realized_pnl": -18.7108,
+        "n_fills": 1
+      },
+      {
+        "match_id": 22,
+        "n_intervals": 43,
+        "market_brier": 0.0751796958755761,
+        "view_brier": 0.06849086913028739,
+        "brier_improvement": 0.0066888267452887215,
+        "excluded_comments": 0,
+        "realized_pnl": 3.4478,
+        "n_fills": 2
+      },
+      {
+        "match_id": 23,
+        "n_intervals": 43,
+        "market_brier": 0.160265797006908,
+        "view_brier": 0.15580820256743316,
+        "brier_improvement": 0.004457594439474829,
+        "excluded_comments": 0,
+        "realized_pnl": 9.11448,
+        "n_fills": 1
+      },
+      {
+        "match_id": 24,
+        "n_intervals": 42,
+        "market_brier": 0.5081786337139063,
+        "view_brier": 0.4934977232512384,
+        "brier_improvement": 0.014680910462667734,
+        "excluded_comments": 0,
+        "realized_pnl": -1.7435469999999995,
+        "n_fills": 2
+      },
+      {
+        "match_id": 25,
+        "n_intervals": 48,
+        "market_brier": 0.0956526352415492,
+        "view_brier": 0.09657564160853967,
+        "brier_improvement": -0.0009230063669904654,
+        "excluded_comments": 0,
+        "realized_pnl": 8.183818000000002,
+        "n_fills": 2
+      },
+      {
+        "match_id": 26,
+        "n_intervals": 38,
+        "market_brier": 0.14592691740840796,
+        "view_brier": 0.1555127377801907,
+        "brier_improvement": -0.00958582037178275,
+        "excluded_comments": 0,
+        "realized_pnl": -3.111914000000006,
+        "n_fills": 2
+      },
+      {
+        "match_id": 27,
+        "n_intervals": 37,
+        "market_brier": 0.0658372973505461,
+        "view_brier": 0.06836259646551231,
+        "brier_improvement": -0.002525299114966206,
+        "excluded_comments": 0,
+        "realized_pnl": -6.497,
+        "n_fills": 1
+      },
+      {
+        "match_id": 28,
+        "n_intervals": 34,
+        "market_brier": 0.11055997985645452,
+        "view_brier": 0.11103968599658504,
+        "brier_improvement": -0.0004797061401305192,
+        "excluded_comments": 0,
+        "realized_pnl": -8.1241,
+        "n_fills": 1
+      },
+      {
+        "match_id": 29,
+        "n_intervals": 46,
+        "market_brier": 0.2379084141649398,
+        "view_brier": 0.2325058998637036,
+        "brier_improvement": 0.0054025143012362145,
+        "excluded_comments": 0,
+        "realized_pnl": 0.3492949999999988,
+        "n_fills": 2
+      },
+      {
+        "match_id": 30,
+        "n_intervals": 40,
+        "market_brier": 0.043783795434268594,
+        "view_brier": 0.04479246030160218,
+        "brier_improvement": -0.0010086648673335887,
+        "excluded_comments": 0,
+        "realized_pnl": -5.114,
+        "n_fills": 1
+      },
+      {
+        "match_id": 33,
+        "n_intervals": 46,
+        "market_brier": 0.10860101360201829,
+        "view_brier": 0.11679212572643492,
+        "brier_improvement": -0.00819111212441663,
+        "excluded_comments": 0,
+        "realized_pnl": -20.0396,
+        "n_fills": 1
+      },
+      {
+        "match_id": 34,
+        "n_intervals": 43,
+        "market_brier": 0.13167549035250936,
+        "view_brier": 0.1428146250446076,
+        "brier_improvement": -0.011139134692098245,
+        "excluded_comments": 0,
+        "realized_pnl": -5.4298,
+        "n_fills": 1
+      },
+      {
+        "match_id": 35,
+        "n_intervals": 44,
+        "market_brier": 0.03306543972178142,
+        "view_brier": 0.03206465994732735,
+        "brier_improvement": 0.0010007797744540708,
+        "excluded_comments": 0,
+        "realized_pnl": 5.261181,
+        "n_fills": 1
+      },
+      {
+        "match_id": 36,
+        "n_intervals": 50,
+        "market_brier": 0.12995780343126978,
+        "view_brier": 0.13627299892404546,
+        "brier_improvement": -0.00631519549277565,
+        "excluded_comments": 0,
+        "realized_pnl": -7.3037,
+        "n_fills": 1
+      },
+      {
+        "match_id": 37,
+        "n_intervals": 13,
+        "market_brier": 0.040965744928181294,
+        "view_brier": 0.033509322813013845,
+        "brier_improvement": 0.007456422115167454,
+        "excluded_comments": 0,
+        "realized_pnl": 1.6098659999999994,
+        "n_fills": 1
+      },
+      {
+        "match_id": 38,
+        "n_intervals": 46,
+        "market_brier": 0.1558114431520555,
+        "view_brier": 0.1533047642734625,
+        "brier_improvement": 0.0025066788785929983,
+        "excluded_comments": 0,
+        "realized_pnl": -3.084542,
+        "n_fills": 2
+      },
+      {
+        "match_id": 39,
+        "n_intervals": 47,
+        "market_brier": 0.5227763376789543,
+        "view_brier": 0.5252626758315363,
+        "brier_improvement": -0.0024863381525820874,
+        "excluded_comments": 0,
+        "realized_pnl": -12.772743,
+        "n_fills": 2
+      },
+      {
+        "match_id": 40,
+        "n_intervals": 38,
+        "market_brier": 0.17407063885786864,
+        "view_brier": 0.1847432939519402,
+        "brier_improvement": -0.010672655094071556,
+        "excluded_comments": 0,
+        "realized_pnl": -5.0061800000000005,
+        "n_fills": 2
+      },
+      {
+        "match_id": 41,
+        "n_intervals": 35,
+        "market_brier": 0.2462560706119497,
+        "view_brier": 0.2387890302094225,
+        "brier_improvement": 0.0074670404025272315,
+        "excluded_comments": 0,
+        "realized_pnl": 9.418278,
+        "n_fills": 1
+      },
+      {
+        "match_id": 42,
+        "n_intervals": 43,
+        "market_brier": 0.5220571915900714,
+        "view_brier": 0.5157649848424153,
+        "brier_improvement": 0.006292206747656121,
+        "excluded_comments": 0,
+        "realized_pnl": 26.87545,
+        "n_fills": 1
+      },
+      {
+        "match_id": 43,
+        "n_intervals": 47,
+        "market_brier": 0.07510075775505061,
+        "view_brier": 0.07309485535329822,
+        "brier_improvement": 0.0020059024017523817,
+        "excluded_comments": 0,
+        "realized_pnl": -1.3038800000000013,
+        "n_fills": 2
+      },
+      {
+        "match_id": 44,
+        "n_intervals": 26,
+        "market_brier": 0.27766760786964156,
+        "view_brier": 0.2780120935546291,
+        "brier_improvement": -0.00034448568498748926,
+        "excluded_comments": 0,
+        "realized_pnl": -6.099052,
+        "n_fills": 2
+      },
+      {
+        "match_id": 45,
+        "n_intervals": 36,
+        "market_brier": 0.24132710998322407,
+        "view_brier": 0.256674619655147,
+        "brier_improvement": -0.015347509671922895,
+        "excluded_comments": 0,
+        "realized_pnl": -3.2117999999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 46,
+        "n_intervals": 50,
+        "market_brier": 0.1173251672899172,
+        "view_brier": 0.11420111909417764,
+        "brier_improvement": 0.00312404819573954,
+        "excluded_comments": 0,
+        "realized_pnl": -9.9417,
+        "n_fills": 2
+      },
+      {
+        "match_id": 47,
+        "n_intervals": 37,
+        "market_brier": 0.049134438260287544,
+        "view_brier": 0.048838172401822005,
+        "brier_improvement": 0.0002962658584655389,
+        "excluded_comments": 0,
+        "realized_pnl": 0.0,
+        "n_fills": 0
+      },
+      {
+        "match_id": 48,
+        "n_intervals": 45,
+        "market_brier": 0.05281009885684459,
+        "view_brier": 0.05043668058198981,
+        "brier_improvement": 0.0023734182748547782,
+        "excluded_comments": 0,
+        "realized_pnl": -5.41123,
+        "n_fills": 2
+      },
+      {
+        "match_id": 49,
+        "n_intervals": 38,
+        "market_brier": 0.154293648596723,
+        "view_brier": 0.16170224445528938,
+        "brier_improvement": -0.007408595858566373,
+        "excluded_comments": 0,
+        "realized_pnl": -5.6603330000000005,
+        "n_fills": 2
+      },
+      {
+        "match_id": 50,
+        "n_intervals": 48,
+        "market_brier": 0.35139310164806625,
+        "view_brier": 0.35175546854093537,
+        "brier_improvement": -0.0003623668928690673,
+        "excluded_comments": 0,
+        "realized_pnl": 2.9229400000000005,
+        "n_fills": 2
+      },
+      {
+        "match_id": 51,
+        "n_intervals": 45,
+        "market_brier": 0.4330171683330276,
+        "view_brier": 0.43407448329990234,
+        "brier_improvement": -0.0010573149668746877,
+        "excluded_comments": 0,
+        "realized_pnl": 6.023,
+        "n_fills": 2
+      },
+      {
+        "match_id": 52,
+        "n_intervals": 29,
+        "market_brier": 0.048552868105458585,
+        "view_brier": 0.05277863689470988,
+        "brier_improvement": -0.004225768789251291,
+        "excluded_comments": 0,
+        "realized_pnl": -5.5975,
+        "n_fills": 1
+      },
+      {
+        "match_id": 53,
+        "n_intervals": 34,
+        "market_brier": 0.316851511765226,
+        "view_brier": 0.31391315975665535,
+        "brier_improvement": 0.0029383520085706884,
+        "excluded_comments": 0,
+        "realized_pnl": 15.771099999999997,
+        "n_fills": 2
+      },
+      {
+        "match_id": 54,
+        "n_intervals": 33,
+        "market_brier": 0.05236991399321489,
+        "view_brier": 0.05026383787617873,
+        "brier_improvement": 0.0021060761170361595,
+        "excluded_comments": 0,
+        "realized_pnl": -8.720075,
+        "n_fills": 2
+      },
+      {
+        "match_id": 55,
+        "n_intervals": 45,
+        "market_brier": 0.11731923623974987,
+        "view_brier": 0.12118674777667414,
+        "brier_improvement": -0.0038675115369242656,
+        "excluded_comments": 0,
+        "realized_pnl": 6.408440000000001,
+        "n_fills": 2
+      },
+      {
+        "match_id": 56,
+        "n_intervals": 45,
+        "market_brier": 0.1756539710696678,
+        "view_brier": 0.1743731785196444,
+        "brier_improvement": 0.0012807925500233721,
+        "excluded_comments": 0,
+        "realized_pnl": 2.020385000000001,
+        "n_fills": 2
+      },
+      {
+        "match_id": 57,
+        "n_intervals": 29,
+        "market_brier": 0.06332721863085328,
+        "view_brier": 0.06448276646527636,
+        "brier_improvement": -0.0011555478344230843,
+        "excluded_comments": 0,
+        "realized_pnl": 3.7539150000000006,
+        "n_fills": 2
+      },
+      {
+        "match_id": 58,
+        "n_intervals": 44,
+        "market_brier": 0.09922476320353532,
+        "view_brier": 0.09719673672532268,
+        "brier_improvement": 0.0020280264782126228,
+        "excluded_comments": 0,
+        "realized_pnl": -5.69481,
+        "n_fills": 2
+      },
+      {
+        "match_id": 59,
+        "n_intervals": 51,
+        "market_brier": 0.06544320702732814,
+        "view_brier": 0.062022368080143525,
+        "brier_improvement": 0.0034208389471846153,
+        "excluded_comments": 0,
+        "realized_pnl": 2.384438000000001,
+        "n_fills": 2
+      },
+      {
+        "match_id": 60,
+        "n_intervals": 35,
+        "market_brier": 0.35283928271128867,
+        "view_brier": 0.34755341591759137,
+        "brier_improvement": 0.005285866793697257,
+        "excluded_comments": 12,
+        "realized_pnl": 16.970719999999996,
+        "n_fills": 1
+      },
+      {
+        "match_id": 61,
+        "n_intervals": 43,
+        "market_brier": 0.07905670569838127,
+        "view_brier": 0.07662707620264272,
+        "brier_improvement": 0.0024296294957385596,
+        "excluded_comments": 0,
+        "realized_pnl": -9.996777,
+        "n_fills": 2
+      },
+      {
+        "match_id": 62,
+        "n_intervals": 41,
+        "market_brier": 0.142107826082857,
+        "view_brier": 0.13604618502880003,
+        "brier_improvement": 0.00606164105405696,
+        "excluded_comments": 0,
+        "realized_pnl": 9.623167,
+        "n_fills": 2
+      },
+      {
+        "match_id": 64,
+        "n_intervals": 41,
+        "market_brier": 0.1253720486443722,
+        "view_brier": 0.12250883158420384,
+        "brier_improvement": 0.0028632170601683615,
+        "excluded_comments": 0,
+        "realized_pnl": -0.4030359999999966,
+        "n_fills": 2
+      },
+      {
+        "match_id": 65,
+        "n_intervals": 36,
+        "market_brier": 0.10938253073531964,
+        "view_brier": 0.11021892200147713,
+        "brier_improvement": -0.0008363912661574831,
+        "excluded_comments": 0,
+        "realized_pnl": 6.346923999999999,
+        "n_fills": 2
+      },
+      {
+        "match_id": 67,
+        "n_intervals": 46,
+        "market_brier": 0.19890056941180087,
+        "view_brier": 0.2058109457335757,
+        "brier_improvement": -0.006910376321774838,
+        "excluded_comments": 10,
+        "realized_pnl": 4.809779999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 72,
+        "n_intervals": 50,
+        "market_brier": 0.10805965427810356,
+        "view_brier": 0.10677431271256693,
+        "brier_improvement": 0.0012853415655366236,
+        "excluded_comments": 0,
+        "realized_pnl": 3.4361049999999995,
+        "n_fills": 2
+      },
+      {
+        "match_id": 73,
+        "n_intervals": 48,
+        "market_brier": 0.24859573881843658,
+        "view_brier": 0.24603903573735517,
+        "brier_improvement": 0.002556703081081461,
+        "excluded_comments": 0,
+        "realized_pnl": -6.950417000000002,
+        "n_fills": 2
+      },
+      {
+        "match_id": 74,
+        "n_intervals": 38,
+        "market_brier": 0.04668781991714873,
+        "view_brier": 0.045006049888742364,
+        "brier_improvement": 0.001681770028406366,
+        "excluded_comments": 0,
+        "realized_pnl": -6.24941,
+        "n_fills": 2
+      }
+    ],
+    "matches_improved": 35,
+    "matches_worsened": 31
+  },
+  "legacy_upvotes": {
+    "use_upvotes": true,
+    "matches_available": 71,
+    "matches_scored": 66,
+    "errors": [],
+    "interval_rows": 2686,
+    "market_brier": 0.1661571570931135,
+    "view_brier": 0.16628500062042287,
+    "brier_improvement": -0.00012784352730937045,
+    "mean_abs_view_minus_market": 0.01845533963087513,
+    "excluded_comments": 24,
+    "zero_comment_rows": 0,
+    "paper": {
+      "ending_equity_sum_starting_1000_each": 65916.370261,
+      "realized_pnl_sum": -83.629739,
+      "fills": 110,
+      "profitable_matches": 26,
+      "losing_matches": 39
+    },
+    "per_match": [
+      {
+        "match_id": 1,
+        "n_intervals": 46,
+        "market_brier": 0.10716848935213318,
+        "view_brier": 0.09820934965526214,
+        "brier_improvement": 0.008959139696871031,
+        "excluded_comments": 0,
+        "realized_pnl": 6.479050000000001,
+        "n_fills": 2
+      },
+      {
+        "match_id": 2,
+        "n_intervals": 36,
+        "market_brier": 0.20235282011517747,
+        "view_brier": 0.2204366975918609,
+        "brier_improvement": -0.018083877476683455,
+        "excluded_comments": 0,
+        "realized_pnl": -9.770409999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 3,
+        "n_intervals": 50,
+        "market_brier": 0.15774310842835043,
+        "view_brier": 0.16666117409456824,
+        "brier_improvement": -0.008918065666217804,
+        "excluded_comments": 0,
+        "realized_pnl": -5.124511999999999,
+        "n_fills": 2
+      },
+      {
+        "match_id": 4,
+        "n_intervals": 40,
+        "market_brier": 0.10514351191862441,
+        "view_brier": 0.10696696032815815,
+        "brier_improvement": -0.0018234484095337503,
+        "excluded_comments": 0,
+        "realized_pnl": -11.3857,
+        "n_fills": 1
+      },
+      {
+        "match_id": 5,
+        "n_intervals": 46,
+        "market_brier": 0.4280651319671371,
+        "view_brier": 0.4032790423613558,
+        "brier_improvement": 0.024786089605781263,
+        "excluded_comments": 0,
+        "realized_pnl": 7.606964999999997,
+        "n_fills": 2
+      },
+      {
+        "match_id": 6,
+        "n_intervals": 42,
+        "market_brier": 0.15781235154172316,
+        "view_brier": 0.14908576893144218,
+        "brier_improvement": 0.008726582610280968,
+        "excluded_comments": 0,
+        "realized_pnl": -6.300354,
+        "n_fills": 2
+      },
+      {
+        "match_id": 7,
+        "n_intervals": 46,
+        "market_brier": 0.07362226272511924,
+        "view_brier": 0.07879534455568858,
+        "brier_improvement": -0.005173081830569351,
+        "excluded_comments": 0,
+        "realized_pnl": -5.5566,
+        "n_fills": 1
+      },
+      {
+        "match_id": 8,
+        "n_intervals": 45,
+        "market_brier": 0.06215319197132338,
+        "view_brier": 0.06481827954532805,
+        "brier_improvement": -0.0026650875740046724,
+        "excluded_comments": 0,
+        "realized_pnl": -9.2897,
+        "n_fills": 1
+      },
+      {
+        "match_id": 9,
+        "n_intervals": 41,
+        "market_brier": 0.1821295760746013,
+        "view_brier": 0.18561235067393372,
+        "brier_improvement": -0.003482774599332412,
+        "excluded_comments": 0,
+        "realized_pnl": -9.372156,
+        "n_fills": 2
+      },
+      {
+        "match_id": 10,
+        "n_intervals": 39,
+        "market_brier": 0.14093795778345622,
+        "view_brier": 0.14029608289497428,
+        "brier_improvement": 0.000641874888481942,
+        "excluded_comments": 0,
+        "realized_pnl": -0.7015039999999999,
+        "n_fills": 2
+      },
+      {
+        "match_id": 11,
+        "n_intervals": 26,
+        "market_brier": 0.1029001355553027,
+        "view_brier": 0.1014714658670999,
+        "brier_improvement": 0.0014286696882028016,
+        "excluded_comments": 0,
+        "realized_pnl": -3.689581999999999,
+        "n_fills": 2
+      },
+      {
+        "match_id": 12,
+        "n_intervals": 31,
+        "market_brier": 0.13538783064743995,
+        "view_brier": 0.12467512771242302,
+        "brier_improvement": 0.010712702935016931,
+        "excluded_comments": 0,
+        "realized_pnl": 5.32788,
+        "n_fills": 1
+      },
+      {
+        "match_id": 13,
+        "n_intervals": 47,
+        "market_brier": 0.15062238307420914,
+        "view_brier": 0.16138425736719528,
+        "brier_improvement": -0.010761874292986138,
+        "excluded_comments": 0,
+        "realized_pnl": -1.1587999999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 14,
+        "n_intervals": 44,
+        "market_brier": 0.06469171659340872,
+        "view_brier": 0.06232192633611431,
+        "brier_improvement": 0.0023697902572944033,
+        "excluded_comments": 0,
+        "realized_pnl": 11.570480000000003,
+        "n_fills": 2
+      },
+      {
+        "match_id": 15,
+        "n_intervals": 45,
+        "market_brier": 0.17669641212048204,
+        "view_brier": 0.17927645690277214,
+        "brier_improvement": -0.002580044782290094,
+        "excluded_comments": 0,
+        "realized_pnl": -3.729068,
+        "n_fills": 2
+      },
+      {
+        "match_id": 16,
+        "n_intervals": 46,
+        "market_brier": 0.028363923296534473,
+        "view_brier": 0.028304018601400038,
+        "brier_improvement": 5.990469513443605e-05,
+        "excluded_comments": 2,
+        "realized_pnl": -16.53532,
+        "n_fills": 2
+      },
+      {
+        "match_id": 17,
+        "n_intervals": 29,
+        "market_brier": 0.5045997365236758,
+        "view_brier": 0.520208973107275,
+        "brier_improvement": -0.015609236583599102,
+        "excluded_comments": 0,
+        "realized_pnl": -2.7247,
+        "n_fills": 1
+      },
+      {
+        "match_id": 18,
+        "n_intervals": 41,
+        "market_brier": 0.11951381773455208,
+        "view_brier": 0.11866923494374584,
+        "brier_improvement": 0.0008445827908062569,
+        "excluded_comments": 0,
+        "realized_pnl": 6.631199999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 19,
+        "n_intervals": 45,
+        "market_brier": 0.19113444016348724,
+        "view_brier": 0.18416035903588823,
+        "brier_improvement": 0.006974081127598994,
+        "excluded_comments": 0,
+        "realized_pnl": 1.7060559999999994,
+        "n_fills": 2
+      },
+      {
+        "match_id": 20,
+        "n_intervals": 41,
+        "market_brier": 0.046062286118879185,
+        "view_brier": 0.04886154051564992,
+        "brier_improvement": -0.002799254396770734,
+        "excluded_comments": 0,
+        "realized_pnl": -10.1661,
+        "n_fills": 1
+      },
+      {
+        "match_id": 21,
+        "n_intervals": 24,
+        "market_brier": 0.1721235808658893,
+        "view_brier": 0.18509292452697754,
+        "brier_improvement": -0.012969343661088225,
+        "excluded_comments": 0,
+        "realized_pnl": -18.7108,
+        "n_fills": 1
+      },
+      {
+        "match_id": 22,
+        "n_intervals": 43,
+        "market_brier": 0.0751796958755761,
+        "view_brier": 0.06849086913028739,
+        "brier_improvement": 0.0066888267452887215,
+        "excluded_comments": 0,
+        "realized_pnl": 3.4478,
+        "n_fills": 2
+      },
+      {
+        "match_id": 23,
+        "n_intervals": 43,
+        "market_brier": 0.160265797006908,
+        "view_brier": 0.15580820256743316,
+        "brier_improvement": 0.004457594439474829,
+        "excluded_comments": 0,
+        "realized_pnl": 9.11448,
+        "n_fills": 1
+      },
+      {
+        "match_id": 24,
+        "n_intervals": 42,
+        "market_brier": 0.5081786337139063,
+        "view_brier": 0.4934977232512384,
+        "brier_improvement": 0.014680910462667734,
+        "excluded_comments": 0,
+        "realized_pnl": -1.7435469999999995,
+        "n_fills": 2
+      },
+      {
+        "match_id": 25,
+        "n_intervals": 48,
+        "market_brier": 0.0956526352415492,
+        "view_brier": 0.09657564160853967,
+        "brier_improvement": -0.0009230063669904654,
+        "excluded_comments": 0,
+        "realized_pnl": 8.183818000000002,
+        "n_fills": 2
+      },
+      {
+        "match_id": 26,
+        "n_intervals": 38,
+        "market_brier": 0.14592691740840796,
+        "view_brier": 0.1555127377801907,
+        "brier_improvement": -0.00958582037178275,
+        "excluded_comments": 0,
+        "realized_pnl": -3.111914000000006,
+        "n_fills": 2
+      },
+      {
+        "match_id": 27,
+        "n_intervals": 37,
+        "market_brier": 0.0658372973505461,
+        "view_brier": 0.06836259646551231,
+        "brier_improvement": -0.002525299114966206,
+        "excluded_comments": 0,
+        "realized_pnl": -6.497,
+        "n_fills": 1
+      },
+      {
+        "match_id": 28,
+        "n_intervals": 34,
+        "market_brier": 0.11055997985645452,
+        "view_brier": 0.11103968599658504,
+        "brier_improvement": -0.0004797061401305192,
+        "excluded_comments": 0,
+        "realized_pnl": -8.1241,
+        "n_fills": 1
+      },
+      {
+        "match_id": 29,
+        "n_intervals": 46,
+        "market_brier": 0.2379084141649398,
+        "view_brier": 0.2325058998637036,
+        "brier_improvement": 0.0054025143012362145,
+        "excluded_comments": 0,
+        "realized_pnl": 0.3492949999999988,
+        "n_fills": 2
+      },
+      {
+        "match_id": 30,
+        "n_intervals": 40,
+        "market_brier": 0.043783795434268594,
+        "view_brier": 0.04479246030160218,
+        "brier_improvement": -0.0010086648673335887,
+        "excluded_comments": 0,
+        "realized_pnl": -5.114,
+        "n_fills": 1
+      },
+      {
+        "match_id": 33,
+        "n_intervals": 46,
+        "market_brier": 0.10860101360201829,
+        "view_brier": 0.11679212572643492,
+        "brier_improvement": -0.00819111212441663,
+        "excluded_comments": 0,
+        "realized_pnl": -20.0396,
+        "n_fills": 1
+      },
+      {
+        "match_id": 34,
+        "n_intervals": 43,
+        "market_brier": 0.13167549035250936,
+        "view_brier": 0.1428146250446076,
+        "brier_improvement": -0.011139134692098245,
+        "excluded_comments": 0,
+        "realized_pnl": -5.4298,
+        "n_fills": 1
+      },
+      {
+        "match_id": 35,
+        "n_intervals": 44,
+        "market_brier": 0.03306543972178142,
+        "view_brier": 0.03206465994732735,
+        "brier_improvement": 0.0010007797744540708,
+        "excluded_comments": 0,
+        "realized_pnl": 5.261181,
+        "n_fills": 1
+      },
+      {
+        "match_id": 36,
+        "n_intervals": 50,
+        "market_brier": 0.12995780343126978,
+        "view_brier": 0.13627299892404546,
+        "brier_improvement": -0.00631519549277565,
+        "excluded_comments": 0,
+        "realized_pnl": -7.3037,
+        "n_fills": 1
+      },
+      {
+        "match_id": 37,
+        "n_intervals": 13,
+        "market_brier": 0.040965744928181294,
+        "view_brier": 0.033509322813013845,
+        "brier_improvement": 0.007456422115167454,
+        "excluded_comments": 0,
+        "realized_pnl": 1.6098659999999994,
+        "n_fills": 1
+      },
+      {
+        "match_id": 38,
+        "n_intervals": 46,
+        "market_brier": 0.1558114431520555,
+        "view_brier": 0.1533047642734625,
+        "brier_improvement": 0.0025066788785929983,
+        "excluded_comments": 0,
+        "realized_pnl": -3.084542,
+        "n_fills": 2
+      },
+      {
+        "match_id": 39,
+        "n_intervals": 47,
+        "market_brier": 0.5227763376789543,
+        "view_brier": 0.5252626758315363,
+        "brier_improvement": -0.0024863381525820874,
+        "excluded_comments": 0,
+        "realized_pnl": -12.772743,
+        "n_fills": 2
+      },
+      {
+        "match_id": 40,
+        "n_intervals": 38,
+        "market_brier": 0.17407063885786864,
+        "view_brier": 0.1847432939519402,
+        "brier_improvement": -0.010672655094071556,
+        "excluded_comments": 0,
+        "realized_pnl": -5.0061800000000005,
+        "n_fills": 2
+      },
+      {
+        "match_id": 41,
+        "n_intervals": 35,
+        "market_brier": 0.2462560706119497,
+        "view_brier": 0.2387890302094225,
+        "brier_improvement": 0.0074670404025272315,
+        "excluded_comments": 0,
+        "realized_pnl": 9.418278,
+        "n_fills": 1
+      },
+      {
+        "match_id": 42,
+        "n_intervals": 43,
+        "market_brier": 0.5220571915900714,
+        "view_brier": 0.5157649848424153,
+        "brier_improvement": 0.006292206747656121,
+        "excluded_comments": 0,
+        "realized_pnl": 26.87545,
+        "n_fills": 1
+      },
+      {
+        "match_id": 43,
+        "n_intervals": 47,
+        "market_brier": 0.07510075775505061,
+        "view_brier": 0.07309485535329822,
+        "brier_improvement": 0.0020059024017523817,
+        "excluded_comments": 0,
+        "realized_pnl": -1.3038800000000013,
+        "n_fills": 2
+      },
+      {
+        "match_id": 44,
+        "n_intervals": 26,
+        "market_brier": 0.27766760786964156,
+        "view_brier": 0.2780120935546291,
+        "brier_improvement": -0.00034448568498748926,
+        "excluded_comments": 0,
+        "realized_pnl": -6.099052,
+        "n_fills": 2
+      },
+      {
+        "match_id": 45,
+        "n_intervals": 36,
+        "market_brier": 0.24132710998322407,
+        "view_brier": 0.256674619655147,
+        "brier_improvement": -0.015347509671922895,
+        "excluded_comments": 0,
+        "realized_pnl": -3.2117999999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 46,
+        "n_intervals": 50,
+        "market_brier": 0.1173251672899172,
+        "view_brier": 0.11420111909417764,
+        "brier_improvement": 0.00312404819573954,
+        "excluded_comments": 0,
+        "realized_pnl": -9.9417,
+        "n_fills": 2
+      },
+      {
+        "match_id": 47,
+        "n_intervals": 37,
+        "market_brier": 0.049134438260287544,
+        "view_brier": 0.048838172401822005,
+        "brier_improvement": 0.0002962658584655389,
+        "excluded_comments": 0,
+        "realized_pnl": 0.0,
+        "n_fills": 0
+      },
+      {
+        "match_id": 48,
+        "n_intervals": 45,
+        "market_brier": 0.05281009885684459,
+        "view_brier": 0.05043668058198981,
+        "brier_improvement": 0.0023734182748547782,
+        "excluded_comments": 0,
+        "realized_pnl": -5.41123,
+        "n_fills": 2
+      },
+      {
+        "match_id": 49,
+        "n_intervals": 38,
+        "market_brier": 0.154293648596723,
+        "view_brier": 0.16170224445528938,
+        "brier_improvement": -0.007408595858566373,
+        "excluded_comments": 0,
+        "realized_pnl": -5.6603330000000005,
+        "n_fills": 2
+      },
+      {
+        "match_id": 50,
+        "n_intervals": 48,
+        "market_brier": 0.35139310164806625,
+        "view_brier": 0.35175546854093537,
+        "brier_improvement": -0.0003623668928690673,
+        "excluded_comments": 0,
+        "realized_pnl": 2.9229400000000005,
+        "n_fills": 2
+      },
+      {
+        "match_id": 51,
+        "n_intervals": 45,
+        "market_brier": 0.4330171683330276,
+        "view_brier": 0.43407448329990234,
+        "brier_improvement": -0.0010573149668746877,
+        "excluded_comments": 0,
+        "realized_pnl": 6.023,
+        "n_fills": 2
+      },
+      {
+        "match_id": 52,
+        "n_intervals": 29,
+        "market_brier": 0.048552868105458585,
+        "view_brier": 0.05277863689470988,
+        "brier_improvement": -0.004225768789251291,
+        "excluded_comments": 0,
+        "realized_pnl": -5.5975,
+        "n_fills": 1
+      },
+      {
+        "match_id": 53,
+        "n_intervals": 34,
+        "market_brier": 0.316851511765226,
+        "view_brier": 0.31391315975665535,
+        "brier_improvement": 0.0029383520085706884,
+        "excluded_comments": 0,
+        "realized_pnl": 15.771099999999997,
+        "n_fills": 2
+      },
+      {
+        "match_id": 54,
+        "n_intervals": 33,
+        "market_brier": 0.05236991399321489,
+        "view_brier": 0.05026383787617873,
+        "brier_improvement": 0.0021060761170361595,
+        "excluded_comments": 0,
+        "realized_pnl": -8.720075,
+        "n_fills": 2
+      },
+      {
+        "match_id": 55,
+        "n_intervals": 45,
+        "market_brier": 0.11731923623974987,
+        "view_brier": 0.12118674777667414,
+        "brier_improvement": -0.0038675115369242656,
+        "excluded_comments": 0,
+        "realized_pnl": 6.408440000000001,
+        "n_fills": 2
+      },
+      {
+        "match_id": 56,
+        "n_intervals": 45,
+        "market_brier": 0.1756539710696678,
+        "view_brier": 0.1743731785196444,
+        "brier_improvement": 0.0012807925500233721,
+        "excluded_comments": 0,
+        "realized_pnl": 2.020385000000001,
+        "n_fills": 2
+      },
+      {
+        "match_id": 57,
+        "n_intervals": 29,
+        "market_brier": 0.06332721863085328,
+        "view_brier": 0.06448276646527636,
+        "brier_improvement": -0.0011555478344230843,
+        "excluded_comments": 0,
+        "realized_pnl": 3.7539150000000006,
+        "n_fills": 2
+      },
+      {
+        "match_id": 58,
+        "n_intervals": 44,
+        "market_brier": 0.09922476320353532,
+        "view_brier": 0.09719673672532268,
+        "brier_improvement": 0.0020280264782126228,
+        "excluded_comments": 0,
+        "realized_pnl": -5.69481,
+        "n_fills": 2
+      },
+      {
+        "match_id": 59,
+        "n_intervals": 51,
+        "market_brier": 0.06544320702732814,
+        "view_brier": 0.062022368080143525,
+        "brier_improvement": 0.0034208389471846153,
+        "excluded_comments": 0,
+        "realized_pnl": 2.384438000000001,
+        "n_fills": 2
+      },
+      {
+        "match_id": 60,
+        "n_intervals": 35,
+        "market_brier": 0.35283928271128867,
+        "view_brier": 0.34755341591759137,
+        "brier_improvement": 0.005285866793697257,
+        "excluded_comments": 12,
+        "realized_pnl": 16.970719999999996,
+        "n_fills": 1
+      },
+      {
+        "match_id": 61,
+        "n_intervals": 43,
+        "market_brier": 0.07905670569838127,
+        "view_brier": 0.07662707620264272,
+        "brier_improvement": 0.0024296294957385596,
+        "excluded_comments": 0,
+        "realized_pnl": -9.996777,
+        "n_fills": 2
+      },
+      {
+        "match_id": 62,
+        "n_intervals": 41,
+        "market_brier": 0.142107826082857,
+        "view_brier": 0.13604618502880003,
+        "brier_improvement": 0.00606164105405696,
+        "excluded_comments": 0,
+        "realized_pnl": 9.623167,
+        "n_fills": 2
+      },
+      {
+        "match_id": 64,
+        "n_intervals": 41,
+        "market_brier": 0.1253720486443722,
+        "view_brier": 0.12250883158420384,
+        "brier_improvement": 0.0028632170601683615,
+        "excluded_comments": 0,
+        "realized_pnl": -0.4030359999999966,
+        "n_fills": 2
+      },
+      {
+        "match_id": 65,
+        "n_intervals": 36,
+        "market_brier": 0.10938253073531964,
+        "view_brier": 0.11021892200147713,
+        "brier_improvement": -0.0008363912661574831,
+        "excluded_comments": 0,
+        "realized_pnl": 6.346923999999999,
+        "n_fills": 2
+      },
+      {
+        "match_id": 67,
+        "n_intervals": 46,
+        "market_brier": 0.19890056941180087,
+        "view_brier": 0.2058109457335757,
+        "brier_improvement": -0.006910376321774838,
+        "excluded_comments": 10,
+        "realized_pnl": 4.809779999999998,
+        "n_fills": 2
+      },
+      {
+        "match_id": 72,
+        "n_intervals": 50,
+        "market_brier": 0.10805965427810356,
+        "view_brier": 0.10677431271256693,
+        "brier_improvement": 0.0012853415655366236,
+        "excluded_comments": 0,
+        "realized_pnl": 3.4361049999999995,
+        "n_fills": 2
+      },
+      {
+        "match_id": 73,
+        "n_intervals": 48,
+        "market_brier": 0.24859573881843658,
+        "view_brier": 0.24603903573735517,
+        "brier_improvement": 0.002556703081081461,
+        "excluded_comments": 0,
+        "realized_pnl": -6.950417000000002,
+        "n_fills": 2
+      },
+      {
+        "match_id": 74,
+        "n_intervals": 38,
+        "market_brier": 0.04668781991714873,
+        "view_brier": 0.045006049888742364,
+        "brier_improvement": 0.001681770028406366,
+        "excluded_comments": 0,
+        "realized_pnl": -6.24941,
+        "n_fills": 2
+      }
+    ],
+    "matches_improved": 35,
+    "matches_worsened": 31
+  }
+}
