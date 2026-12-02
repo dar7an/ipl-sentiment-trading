@@ -27,7 +27,10 @@ TEAM_STRENGTH_FEATURE_ASSUMPTION = (
     "They are expanding franchise-level result and observed-run-rate proxies, not player-strength "
     "estimates; playing XIs are absent from the frozen corpus. Net run rate is a simple observed "
     "runs-per-six-legal-balls differential over balls actually faced/bowled, not official IPL NRR, "
-    "because official reduced-over allocations and all-out innings adjustments are absent."
+    "because official reduced-over allocations and all-out innings adjustments are absent. Null "
+    "early-season rates remain null at feature construction and are represented in logistic models "
+    "by explicit missing-indicator coefficients rather than zero-filled performance; prior-match "
+    "counts are observed counts."
 )
 
 @dataclass(frozen=True)
