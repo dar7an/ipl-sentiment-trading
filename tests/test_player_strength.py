@@ -465,3 +465,22 @@ def test_player_strength_logistic_baselines_fit_offline():
         prediction = model.predict_interval(rows[-1], rows[-1].intervals[0])
         assert prediction is not None
         assert 0.0 <= prediction <= 1.0
+
+
+def test_frozen_reference_reconciliation_reads_compressed_artifacts():
+    import json
+
+    from ipl_sentiment_trading.artifact_store import read_artifact_text
+    from ipl_sentiment_trading.eval.experiment import ExperimentResult
+    from ipl_sentiment_trading.eval.player_strength_experiment import reconcile_frozen_reference_results
+
+    payload = json.loads(
+        read_artifact_text("docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json")
+    )
+    result = ExperimentResult.model_validate(payload)
+    reconciliation = reconcile_frozen_reference_results(result)
+
+    assert reconciliation["missing_reference_artifacts"] == []
+    assert reconciliation["matched_rows"] > 0
+    assert reconciliation["mismatched_rows"] == 0
+    assert reconciliation["all_available_references_matched"] is True
