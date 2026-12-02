@@ -574,6 +574,19 @@ def build_parser() -> argparse.ArgumentParser:
     ll.add_argument("--min-team-volume", type=int, default=5)
     ll.set_defaults(func=_cmd_leadlag)
 
+    cv = sub.add_parser(
+        "construct-validity",
+        help="Offline construct-validity audit of aggregate VADER sentiment measurement",
+    )
+    cv.add_argument("--output-dir", type=Path, default=Path("docs/research/experiments"))
+    cv.add_argument("--stem", default="2026-12-02-vader-construct-validity")
+    cv.add_argument("--jobs", type=int, default=4)
+    cv.add_argument("--bootstrap-replicates", type=int, default=1000)
+    cv.add_argument("--min-interval-comments", type=int, default=5)
+    cv.add_argument("--min-window-comments", type=int, default=3)
+    cv.add_argument("--event-window-seconds", type=int, default=180)
+    cv.set_defaults(func=_cmd_construct_validity)
+
     phase = sub.add_parser(
         "phase-sensitivity",
         help="Offline causal phase-heterogeneity sensitivity analysis of walk-forward predictions",
@@ -984,6 +997,42 @@ def _cmd_leadlag(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_construct_validity(args: argparse.Namespace) -> int:
+    from ipl_sentiment_trading.research.construct_validity import (
+        ConstructValidityConfig,
+        build_construct_validity_report,
+        write_construct_validity_reports,
+    )
+
+    config = ConstructValidityConfig(
+        min_interval_comments=args.min_interval_comments,
+        min_window_comments=args.min_window_comments,
+        event_window_seconds=args.event_window_seconds,
+        bootstrap_replicates=args.bootstrap_replicates,
+    )
+    data_dir = args.data_dir or _data_root_from_env()
+    report = build_construct_validity_report(
+        data_dir=data_dir,
+        config=config,
+        jobs=args.jobs,
+    )
+    resolved_data = resolve_corpus_data_root(data_dir)
+    report["reproducibility"] = _git_reproducibility_metadata(
+        output_dir=args.output_dir,
+        data_dir=resolved_data,
+    )
+    paths = write_construct_validity_reports(report, args.output_dir, stem=args.stem)
+    print(f"Wrote {paths['markdown']}")
+    print(f"Wrote {paths['json']}")
+    print(
+        f"matches={report['corpus_summary']['matches_available']} "
+        f"stored_comments={report['corpus_summary']['stored_comments']} "
+        f"analysis_intervals={report['corpus_summary']['analysis_intervals_min_comments']} "
+        "offline_only=True"
+    )
+    return 0
+
+
 def _cmd_phase_sensitivity(args: argparse.Namespace) -> int:
     from ipl_sentiment_trading.cricket.context import (
         CAUSAL_CRICKET_FEATURE_ASSUMPTION,
@@ -1304,8 +1353,9 @@ def main(argv: list[str] | None = None) -> None:
         argv
         and argv[0] not in {
             "list", "analyze", "eval", "audit-data", "ingest-cricsheet", "fetch-cricsheet",
-            "walkforward", "player-xi-sensitivity", "leadlag", "phase-sensitivity",
-            "phase-sensitivity-from-artifact", "execution-experiment", "verify-artifact-index",
+            "walkforward", "player-xi-sensitivity", "leadlag", "construct-validity",
+            "phase-sensitivity", "phase-sensitivity-from-artifact", "execution-experiment",
+            "verify-artifact-index",
             "-h", "--help",
         }
         and not argv[0].startswith("-")
