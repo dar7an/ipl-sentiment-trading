@@ -222,3 +222,71 @@ def test_all_out_or_completed_chase_has_no_playable_nominal_balls_remaining():
     completed = derive_causal_cricket_context(CricketState(**won), team_a="A", team_b="B")
     assert completed["chase_legal_balls_remaining_upper_bound"] == 0
     assert completed["nominal_chase_required_run_rate_lower_bound"] == 0.0
+
+
+def test_started_chase_is_active_even_when_mixed_interval_keeps_break_flag():
+    state = CricketState(
+        innings=2,
+        batting_team="B",
+        bowling_team="A",
+        innings_runs=1,
+        innings_wickets=0,
+        innings_legal_balls=1,
+        run_rate=6.0,
+        team_a_runs=140,
+        team_a_wickets=7,
+        team_a_legal_balls=120,
+        team_b_runs=1,
+        team_b_wickets=0,
+        team_b_legal_balls=1,
+        is_innings_break=True,
+    )
+    context = derive_causal_cricket_context(state, team_a="A", team_b="B")
+    assert context["team_a_batting"] is False
+    assert context["team_a_innings_runs_signed"] == -1.0
+    assert context["innings_phase_opening"] is True
+    assert context["chase_legal_balls_remaining_upper_bound"] == 119
+
+
+def test_completed_first_innings_score_is_visible_before_break_flag():
+    state = CricketState(
+        innings=1,
+        batting_team="A",
+        bowling_team="B",
+        innings_runs=140,
+        innings_wickets=7,
+        innings_legal_balls=120,
+        run_rate=7.0,
+        team_a_runs=140,
+        team_a_wickets=7,
+        team_a_legal_balls=120,
+    )
+    context = derive_causal_cricket_context(state, team_a="A", team_b="B")
+    assert context["team_a_batting"] is True
+    assert context["team_a_innings_runs_signed"] == 140.0
+    assert context["team_a_run_rate_signed"] == 7.0
+    assert context["current_innings_completion_fraction_lower_bound"] == 1.0
+
+
+def test_target_completed_chase_is_complete_even_on_mixed_break_interval():
+    state = CricketState(
+        innings=2,
+        batting_team="B",
+        bowling_team="A",
+        innings_runs=141,
+        innings_wickets=2,
+        innings_legal_balls=100,
+        run_rate=8.46,
+        team_a_runs=140,
+        team_a_wickets=7,
+        team_a_legal_balls=120,
+        team_b_runs=141,
+        team_b_wickets=2,
+        team_b_legal_balls=100,
+        is_innings_break=True,
+    )
+    context = derive_causal_cricket_context(state, team_a="A", team_b="B")
+    assert context["team_a_innings_runs_signed"] == -141.0
+    assert context["current_innings_completion_fraction_lower_bound"] == 1.0
+    assert context["innings_phase_opening"] is False
+    assert context["chase_legal_balls_remaining_upper_bound"] == 0

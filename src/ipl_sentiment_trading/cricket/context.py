@@ -42,13 +42,17 @@ def _completed_regulation_innings(cricket: CricketState) -> bool:
     )
 
 
-def _active_innings(cricket: CricketState) -> bool:
+def _active_innings(cricket: CricketState, *, innings_complete: bool) -> bool:
+    # The frozen interval flag describes the first-innings break. It can remain
+    # set on a mixed boundary interval even after second-innings deliveries have
+    # been applied, so it must not suppress a chase that has observably started.
+    break_before_chase = cricket.is_innings_break and cricket.innings <= 1
     return bool(
         cricket.innings in (1, 2)
         and cricket.batting_team
         and not cricket.is_pregame
-        and not cricket.is_innings_break
-        and not _completed_regulation_innings(cricket)
+        and not break_before_chase
+        and not innings_complete
     )
 
 
@@ -105,18 +109,28 @@ def derive_causal_cricket_context(
         team_a: cricket.team_a_runs,
         team_b: cricket.team_b_runs,
     }
-    active = _active_innings(cricket)
+    chase_target_reached = False
+    if (
+        cricket.innings >= 2
+        and cricket.batting_team in scores
+        and cricket.bowling_team in scores
+    ):
+        chase_target_reached = (
+            scores[cricket.batting_team] >= scores[cricket.bowling_team] + 1
+        )
+    innings_complete = _completed_regulation_innings(cricket) or chase_target_reached
+    active = _active_innings(cricket, innings_complete=innings_complete)
     completed = (
         cricket.innings in (1, 2)
-        and _completed_regulation_innings(cricket)
-        and not cricket.is_innings_break
+        and innings_complete
+        and (cricket.innings == 2 or not cricket.is_innings_break)
     )
     current_innings_visible = active or completed
     balls = cricket.innings_legal_balls
     wickets_in_hand = max(WICKETS_PER_INNINGS - cricket.innings_wickets, 0)
 
     team_a_batting = None
-    if active and cricket.batting_team in (team_a, team_b):
+    if current_innings_visible and cricket.batting_team in (team_a, team_b):
         team_a_batting = cricket.batting_team == team_a
 
     if active:
