@@ -6,6 +6,12 @@ pure Python. They are not claimed to be state-of-the-art cricket models; they
 provide reproducible, trainable reference points that use only point-in-time
 features. Rows lacking a required modality are treated as abstentions rather
 than silently converting a cricket+market+text model into a smaller model.
+``calibrated-market-only`` is included because otherwise a combined model could
+appear valuable merely by recalibrating a mis-calibrated market price.
+
+Registry separation is feature-use separation, not proof of causal independence.
+If an upstream sentiment extractor was shown market or cricket context, that
+contamination must be controlled before interpreting text incremental value.
 
 Training weights each usable match equally in total, regardless of how many
 intervals it contributes. This reduces domination by longer matches, although it
@@ -37,6 +43,12 @@ BASELINE_REGISTRY: dict[str, BaselineSpec] = {
         label="Market only",
         feature_groups=("market",),
         description="De-vigged market probability for team A; no fitted parameters.",
+    ),
+    "calibrated-market-only": BaselineSpec(
+        key="calibrated-market-only",
+        label="Calibrated market only",
+        feature_groups=("market",),
+        description="Ridge logistic recalibration of the market logit using train matches only.",
     ),
     "cricket-state-only": BaselineSpec(
         key="cricket-state-only",

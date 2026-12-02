@@ -148,6 +148,8 @@ def _comparison_jobs(model_keys: list[str]) -> list[tuple[str, str]]:
         for key in model_keys
         if key != "market-only"
     ]
+    if "cricket+market" in model_keys and "calibrated-market-only" in model_keys:
+        jobs.append(("cricket+market", "calibrated-market-only"))
     if "cricket+market+text" in model_keys and "cricket+market" in model_keys:
         jobs.append(("cricket+market+text", "cricket+market"))
     return jobs

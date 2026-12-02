@@ -166,6 +166,7 @@ def test_input_validation_rejects_result_like_feature_keys():
 def test_baseline_registry_separates_input_modalities():
     assert list(BASELINE_REGISTRY) == [
         "market-only",
+        "calibrated-market-only",
         "cricket-state-only",
         "text-only",
         "cricket+market",
@@ -186,6 +187,12 @@ def test_market_baseline_uses_market_probability_and_abstains_when_missing():
     model = make_baseline("market-only").fit([present, missing])
     assert model.predict_interval(present, present.intervals[0]) == pytest.approx(0.68)
     assert model.predict_interval(missing, missing.intervals[0]) is None
+
+    negative_with_market = tiny_match(3, 0, market=True)
+    calibrated = make_baseline("calibrated-market-only").fit([present, negative_with_market])
+    assert calibrated.fit_diagnostics["fitted"] is True
+    assert calibrated.predict_interval(present, present.intervals[0]) is not None
+    assert calibrated.predict_interval(missing, missing.intervals[0]) is None
 
 
 def test_logistic_baseline_fits_offline_and_preserves_missing_modality_abstention():

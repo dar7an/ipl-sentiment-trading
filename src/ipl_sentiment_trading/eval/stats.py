@@ -35,6 +35,7 @@ BOOTSTRAP_ASSUMPTIONS = [
     "Match-level clusters are approximately independent across the held-out timeline.",
     "Bootstrap intervals resample held-out match statistics without refitting models.",
     "The sign-flip test assumes exchangeable signs of match-level differences under the null.",
+    "Paired comparisons condition on jointly scored intervals; coverage selection can be informative.",
 ]
 
 
