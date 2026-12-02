@@ -61,7 +61,8 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["reddit_denovo_census"]["coverage_state_counts"]["not-scanned"] == 345
     assert payload["reddit_comment_provenance_pilot"]["comparison"]["overlap_rows_clean_top_level_archive"] == 19
     assert payload["reddit_comment_provenance_pilot"]["comparison"]["frozen_rows_in_successful_sample_windows"] == 19
-    assert payload["reddit_comment_provenance_pilot"]["point_in_time_assessment"]["sampled_overlaps_can_be_treated_as_point_in_time_original_text"] is False
+    point_in_time = payload["reddit_comment_provenance_pilot"]["point_in_time_assessment"]
+    assert point_in_time["sampled_overlaps_can_be_treated_as_point_in_time_original_text"] is False
     assert payload["execution"]["instant_mean_pnl_per_match"] < 0
     assert payload["execution"]["conservative_fills"] == 0
     assert payload["execution"]["instant_order_level_rates"]["denominator_count"] == 550
