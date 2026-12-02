@@ -17,6 +17,7 @@ from ipl_sentiment_trading.corpus.loader import (
     CORPUS_GAPS,
     MissingMatchError,
     available_match_ids,
+    load_match,
 )
 from ipl_sentiment_trading.corpus.loader import (
     data_root as resolve_corpus_data_root,
@@ -532,6 +533,8 @@ def build_parser() -> argparse.ArgumentParser:
     wf.add_argument("--bootstrap-replicates", type=int, default=1000)
     wf.add_argument("--include-post-completion", action="store_true",
                     help="Legacy sensitivity mode: keep intervals at/after terminal-ball proxy")
+    wf.add_argument("--team-strength", action="store_true",
+                    help="Sensitivity mode: add causal expanding prior-result team-strength baselines")
     wf.set_defaults(func=_cmd_walkforward)
 
     ll = sub.add_parser("leadlag", help="Offline match-clustered lead/lag/placebo scan")
@@ -564,28 +567,72 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
         CAUSAL_CRICKET_FEATURE_ASSUMPTION,
         CAUSAL_CRICKET_FEATURE_VERSION,
     )
+    from ipl_sentiment_trading.eval.baselines import TEAM_STRENGTH_SENSITIVITY_MODEL_KEYS
     from ipl_sentiment_trading.eval.corpus import evaluation_matches_from_corpus
     from ipl_sentiment_trading.eval.experiment import run_walk_forward_experiment
     from ipl_sentiment_trading.eval.research_report import write_experiment_reports
+    from ipl_sentiment_trading.eval.team_strength import (
+        TEAM_STRENGTH_FEATURE_ASSUMPTION,
+        TEAM_STRENGTH_FEATURE_VERSION,
+        enrich_evaluation_matches_with_team_strength,
+    )
 
     data_root = args.data_dir or _data_root_from_env()
+    resolved_data = resolve_corpus_data_root(data_root)
     matches = evaluation_matches_from_corpus(
         data_root=data_root,
         sentiment=args.sentiment,
         censor_post_completion=not args.include_post_completion,
         jobs=args.jobs,
     )
-    resolved_data = resolve_corpus_data_root(data_root)
+    model_keys = None
+    team_strength_missingness = None
+    limitations: list[str] = []
+    if args.team_strength:
+        corpus_matches = [load_match(match.match_id, root=resolved_data) for match in matches]
+        enrichment = enrich_evaluation_matches_with_team_strength(matches, corpus_matches)
+        matches = enrichment.matches
+        model_keys = list(TEAM_STRENGTH_SENSITIVITY_MODEL_KEYS)
+        team_strength_missingness = enrichment.missingness
+        limitations = [
+            (
+                "Playing XIs are absent from the frozen corpus, so team strength is a franchise-level "
+                "proxy rather than player strength; injuries, selection, and individual form are unobserved."
+            ),
+            (
+                "The net-run-rate component is a simple observed runs-per-six-legal-balls differential "
+                "over balls actually faced or bowled, not official IPL net run rate; official reduced-over "
+                "allocations, DLS/revised targets, and all-out completion adjustments are absent."
+            ),
+            (
+                "Prior-result visibility uses the terminal canonical ball updated_at proxy, with exact "
+                "official completion time unverified; eligibility is censored at the first evaluated "
+                "interval, which is stricter than first-ball time when pregame intervals exist."
+            ),
+            (
+                "Team-strength rows are constant within a match and cannot represent in-match tactical "
+                "or personnel information beyond what cricket-state and market features already capture."
+            ),
+            (
+                "The evidence base is one 71-match IPL season with shared teams, venues, tournament stage, "
+                "and season drift, so match-cluster independence remains approximate and uncertainty is wide."
+            ),
+        ]
+    experiment_name = (
+        "frozen IPL 2024 walk-forward predictive baseline comparison "
+        f"({args.sentiment}, terminal-censored={not args.include_post_completion})"
+    )
+    if args.team_strength:
+        experiment_name += " — causal team-strength sensitivity"
     result = run_walk_forward_experiment(
         matches,
-        experiment_name=(
-            "frozen IPL 2024 walk-forward predictive baseline comparison "
-            f"({args.sentiment}, terminal-censored={not args.include_post_completion})"
-        ),
+        experiment_name=experiment_name,
+        model_keys=model_keys,
         min_train_matches=args.min_train_matches,
         validation_matches=args.validation_matches,
         test_matches=args.test_matches,
         bootstrap_replicates=args.bootstrap_replicates,
+        limitations=limitations,
     )
     result = result.model_copy(
         update={
@@ -606,8 +653,21 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
                     "120-ball regulation allocation used only as a causal upper bound; "
                     "official reduced-over allocations are absent"
                 ),
+                **(
+                    {
+                        "team_strength_sensitivity": True,
+                        "team_strength_feature_version": TEAM_STRENGTH_FEATURE_VERSION,
+                        "team_strength_missingness": team_strength_missingness,
+                    }
+                    if args.team_strength
+                    else {}
+                ),
             },
-            "assumptions": [*result.assumptions, CAUSAL_CRICKET_FEATURE_ASSUMPTION],
+            "assumptions": [
+                *result.assumptions,
+                CAUSAL_CRICKET_FEATURE_ASSUMPTION,
+                *([TEAM_STRENGTH_FEATURE_ASSUMPTION] if args.team_strength else []),
+            ],
         }
     )
     stem = args.stem

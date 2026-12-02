@@ -67,6 +67,7 @@ class EvaluationMatch(BaseModel):
     team_b: str
     outcome_a: Literal[0, 1] | None
     result_available_time: datetime | None = None
+    pregame_features: dict[str, Any] = Field(default_factory=dict)
     intervals: list[EvaluationInterval]
     source_notes: list[str] = Field(default_factory=list)
     terminal_intervals_censored: int = 0
@@ -123,6 +124,16 @@ def validate_leak_safe_matches(matches: list[EvaluationMatch]) -> list[str]:
         if match.match_id in seen_matches:
             raise ValueError(f"duplicate evaluation match id {match.match_id}")
         seen_matches.add(match.match_id)
+        pregame_key_blob = " ".join(match.pregame_features).lower()
+        pregame_value_blob = " ".join(
+            str(value).lower()
+            for value in match.pregame_features.values()
+            if isinstance(value, str)
+        )
+        if any(token in pregame_key_blob for token in FORBIDDEN_INPUT_TOKENS):
+            raise ValueError(f"match {match.match_id} contains a result-like pregame feature key")
+        if "won by" in pregame_value_blob or "forecast" in pregame_value_blob:
+            raise ValueError(f"match {match.match_id} contains result-like pregame text")
         seen_intervals: set[str] = set()
         previous_end: datetime | None = None
         monotonic = True

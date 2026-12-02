@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ipl_sentiment_trading.eval.baselines import (
     BASELINE_REGISTRY,
+    DEFAULT_MODEL_KEYS,
     make_baseline,
     predict_matches,
 )
@@ -105,6 +106,7 @@ class ExperimentResult(BaseModel):
     n_matches: int
     configuration: dict[str, Any]
     assumptions: list[str]
+    limitations: list[str] = Field(default_factory=list)
     warnings: list[str]
     data_quality: DataQualitySummary
     folds: list[FoldEvaluation]
@@ -162,10 +164,17 @@ def _comparison_jobs(model_keys: list[str]) -> list[tuple[str, str]]:
             for key in model_keys
             if key != "market-only"
         )
-    if "cricket+market" in model_keys and "calibrated-market-only" in model_keys:
-        jobs.append(("cricket+market", "calibrated-market-only"))
-    if "cricket+market+text" in model_keys and "cricket+market" in model_keys:
-        jobs.append(("cricket+market+text", "cricket+market"))
+    incremental_pairs = (
+        ("cricket+market", "calibrated-market-only"),
+        ("cricket+market+text", "cricket+market"),
+        ("team-strength+market", "calibrated-market-only"),
+        ("cricket+market+team-strength", "cricket+market"),
+        ("cricket+market+text+team-strength", "cricket+market+text"),
+    )
+    for candidate, reference in incremental_pairs:
+        pair = (candidate, reference)
+        if candidate in model_keys and reference in model_keys and pair not in jobs:
+            jobs.append(pair)
     return jobs
 
 
@@ -181,6 +190,7 @@ def run_walk_forward_experiment(
     confidence_level: float = 0.95,
     seed: int = 202412,
     calibration_bins: int = 10,
+    limitations: list[str] | None = None,
 ) -> ExperimentResult:
     """Fit and score registered baselines in expanding walk-forward folds.
 
@@ -189,7 +199,7 @@ def run_walk_forward_experiment(
     set while preserving the chronological ordering inside every fold.
     """
 
-    keys = model_keys or list(BASELINE_REGISTRY)
+    keys = list(model_keys or DEFAULT_MODEL_KEYS)
     unknown = sorted(set(keys) - set(BASELINE_REGISTRY))
     if unknown:
         raise KeyError(f"unknown baseline keys: {unknown}")
@@ -319,6 +329,7 @@ def run_walk_forward_experiment(
             "calibration_bins": calibration_bins,
         },
         assumptions=assumptions,
+        limitations=list(limitations or []),
         warnings=warnings,
         data_quality=quality,
         folds=fold_results,

@@ -12,6 +12,7 @@ import pytest
 
 from ipl_sentiment_trading.eval.baselines import (
     BASELINE_REGISTRY,
+    DEFAULT_MODEL_KEYS,
     extract_baseline_features,
     make_baseline,
     predict_matches,
@@ -268,8 +269,15 @@ def test_input_validation_rejects_result_like_feature_keys():
         validate_leak_safe_matches([match])
 
 
+def test_input_validation_rejects_result_like_pregame_feature_keys():
+    match = tiny_match(1, 1)
+    match.pregame_features["winner_team"] = "Alpha"
+    with pytest.raises(ValueError, match="result-like pregame feature key"):
+        validate_leak_safe_matches([match])
+
+
 def test_baseline_registry_separates_input_modalities():
-    assert list(BASELINE_REGISTRY) == [
+    assert list(DEFAULT_MODEL_KEYS) == [
         "market-only",
         "calibrated-market-only",
         "cricket-state-only",
@@ -277,6 +285,7 @@ def test_baseline_registry_separates_input_modalities():
         "cricket+market",
         "cricket+market+text",
     ]
+    assert all(key in BASELINE_REGISTRY for key in DEFAULT_MODEL_KEYS)
     assert BASELINE_REGISTRY["market-only"].feature_groups == ("market",)
     assert BASELINE_REGISTRY["text-only"].feature_groups == ("text",)
     assert BASELINE_REGISTRY["cricket+market+text"].feature_groups == (
@@ -438,7 +447,7 @@ def test_experiment_runner_schema_reports_and_quarantine_counts(tmp_path):
     )
     assert result.trading_metrics_included is False
     assert len(result.folds) == 5
-    assert [model.model_key for model in result.models] == list(BASELINE_REGISTRY)
+    assert [model.model_key for model in result.models] == list(DEFAULT_MODEL_KEYS)
     assert result.data_quality.comments_quarantined == 3
     assert result.data_quality.matches_with_quarantined_comments == 1
     assert result.comparisons
@@ -448,11 +457,30 @@ def test_experiment_runner_schema_reports_and_quarantine_counts(tmp_path):
 
     markdown = experiment_markdown(result)
     assert "Comments quarantined | 3" in markdown
+    assert "Negative and null results" in markdown
     assert "Null and negative-result policy" in markdown
     assert "Fold-level predictive stability" in markdown
     assert "Positive paired score differences" in markdown
     assert "Market only" in markdown
     assert "Cricket + market + text" in markdown
+
+    enriched_report = result.model_copy(
+        update={
+            "configuration": result.configuration
+            | {
+                "team_strength_missingness": {
+                    "matches_with_team_strength_features": 9,
+                    "matches_with_either_team_prior_rate_missing": 2,
+                }
+            },
+            "limitations": ["synthetic limitation"],
+        }
+    )
+    enriched_markdown = experiment_markdown(enriched_report)
+    assert "Team-strength missingness" in enriched_markdown
+    assert "Matches with either team's prior rate missing | 2" in enriched_markdown
+    assert "## Limitations" in enriched_markdown
+    assert "synthetic limitation" in enriched_markdown
 
     paths = write_experiment_reports(result, tmp_path, stem="tiny")
     loaded = load_experiment_json(paths["json"])
