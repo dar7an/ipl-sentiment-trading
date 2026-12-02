@@ -1,7 +1,7 @@
 {
   "schema_version": "leak-safe-eval/v1",
   "experiment_name": "frozen IPL 2024 walk-forward predictive baseline comparison (vader, terminal-censored=False)",
-  "generated_at": "2026-12-02T16:17:44.961602Z",
+  "generated_at": "2026-12-02T16:28:02.834204Z",
   "split_method": "expanding_match_level_walk_forward",
   "trading_metrics_included": false,
   "n_matches": 71,
@@ -25,7 +25,22 @@
     "sentiment": "vader",
     "terminal_censoring": false,
     "terminal_censoring_rule": "drop intervals ending at or after terminal canonical ball updated_at",
-    "corpus": "frozen IPL 2024 development/sabotage corpus"
+    "corpus": "frozen IPL 2024 development/sabotage corpus",
+    "reproducibility": {
+      "git_commit": "da15e6ad1b06d0c0cf833c1d4d70c9f67f7fefc3",
+      "git_dirty": true,
+      "cli_argv": [
+        ".venv/bin/ipl-analyze",
+        "walkforward",
+        "--output-dir",
+        "/tmp/wf-meta",
+        "--stem",
+        "sensitivity",
+        "--include-post-completion",
+        "--jobs",
+        "4"
+      ]
+    }
   },
   "assumptions": [
     "Only whole matches are assigned to train, validation, or test partitions.",

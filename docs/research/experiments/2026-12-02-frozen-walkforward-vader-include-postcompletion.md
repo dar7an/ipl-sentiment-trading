@@ -1,6 +1,6 @@
 # frozen IPL 2024 walk-forward predictive baseline comparison (vader, terminal-censored=False)
 
-Generated: 2026-12-02T16:17:44.961602+00:00
+Generated: 2026-12-02T16:28:02.834204+00:00
 Schema: `leak-safe-eval/v1`
 Split method: `expanding_match_level_walk_forward`
 

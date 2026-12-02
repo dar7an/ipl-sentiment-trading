@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -36,6 +37,28 @@ def _execution_from_args(args: argparse.Namespace) -> ExecutionAssumptions:
     if getattr(args, "execution", "conservative") == "instant":
         return ExecutionAssumptions.instant()
     return ExecutionAssumptions.conservative()
+
+
+
+def _git_reproducibility_metadata() -> dict[str, object]:
+    repo = Path(__file__).resolve().parents[2]
+    def git(*args: str) -> str | None:
+        try:
+            result = subprocess.run(
+                ["git", *args], cwd=repo, capture_output=True, text=True, timeout=2,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        return result.stdout.strip() if result.returncode == 0 else None
+
+    commit = git("rev-parse", "HEAD")
+    dirty = git("status", "--porcelain")
+    return {
+        "git_commit": commit,
+        "git_dirty": None if dirty is None else bool(dirty),
+        "cli_argv": sys.argv,
+    }
 
 
 def _cmd_audit_data(args: argparse.Namespace) -> int:
@@ -368,6 +391,7 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
                     "drop intervals ending at or after terminal canonical ball updated_at"
                 ),
                 "corpus": "frozen IPL 2024 development/sabotage corpus",
+                "reproducibility": _git_reproducibility_metadata(),
             }
         }
     )
