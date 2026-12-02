@@ -38,6 +38,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from ipl_sentiment_trading.artifact_store import write_artifact_text
 from ipl_sentiment_trading.corpus.teams import canonicalize_team
 from ipl_sentiment_trading.corpus.timeutil import parse_corpus_datetime
 from ipl_sentiment_trading.domain.models import CorpusMatch
@@ -999,6 +1000,9 @@ def write_linkage_reports(
     payload = linkage_payload(linkage, dataset, enrichment)
     json_path = output / f"{stem}.json"
     markdown_path = output / f"{stem}.md"
-    json_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    stored_json_path = write_artifact_text(
+        json_path,
+        json.dumps(payload, indent=2, sort_keys=True) + "\n",
+    )
     markdown_path.write_text(linkage_markdown(payload), encoding="utf-8")
-    return {"json": str(json_path), "markdown": str(markdown_path)}
+    return {"json": str(stored_json_path), "markdown": str(markdown_path)}
