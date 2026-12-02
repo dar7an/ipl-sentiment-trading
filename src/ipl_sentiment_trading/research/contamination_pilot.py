@@ -224,10 +224,13 @@ def estimate_manifest_budget(
     *,
     replicates: int = 1,
     price_per_input_token_usd: float = JEV_INPUT_COST_USD_PER_TOKEN,
+    planning_bytes_per_token: float = TOKEN_PLANNING_BYTES_PER_TOKEN,
 ) -> dict[str, Any]:
     """Conservatively estimate cost from frozen prompt bytes before invocation."""
     if replicates < 1:
         raise PilotInputError("replicates must be at least 1")
+    if planning_bytes_per_token <= 0:
+        raise PilotInputError("planning_bytes_per_token must be positive")
     rows = []
     total_bytes = 0
     for arm in manifest.get("arms", []):
@@ -238,7 +241,7 @@ def estimate_manifest_budget(
         }
         serialized = json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")
         byte_count = len(serialized)
-        token_upper = int(byte_count / TOKEN_PLANNING_BYTES_PER_TOKEN) + 128
+        token_upper = int(byte_count / planning_bytes_per_token) + 128
         rows.append(
             {
                 "arm_name": arm.get("name", ""),
@@ -253,9 +256,10 @@ def estimate_manifest_budget(
     return {
         "method": (
             "serialized frozen request UTF-8 bytes divided by "
-            f"{TOKEN_PLANNING_BYTES_PER_TOKEN} plus 128 tokens, multiplied by replicates; "
-            "a deliberately inflated planning proxy, not a tokenizer guarantee"
+            f"{planning_bytes_per_token} plus 128 tokens, multiplied by replicates; "
+            "a configurable byte/token planning proxy, not a tokenizer guarantee"
         ),
+        "planning_bytes_per_token": planning_bytes_per_token,
         "price_per_input_token_usd": price_per_input_token_usd,
         "pricing_source": PRICING_SOURCE,
         "output_tokens_priced": False,
@@ -296,11 +300,11 @@ class BudgetMeter:
                 f"Provider decide-call cap would be exceeded: {self.request_attempts + 1} > {self.max_calls}"
             )
         next_cost_upper = next_call_token_upper_bound * self.price_per_input_token_usd
-        if self.measured_cost_usd + next_cost_upper > self.max_cost_usd:
+        if self.measured_cost_usd + next_cost_upper >= self.max_cost_usd:
             raise PilotBudgetError(
                 "Provider cost cap cannot be conservatively enforced for the next call "
                 f"(measured ${self.measured_cost_usd:.6f} + planning upper "
-                f"${next_cost_upper:.6f} > cap ${self.max_cost_usd:.6f})"
+                f"${next_cost_upper:.6f} >= cap ${self.max_cost_usd:.6f})"
             )
         self.request_attempts += 1
 
@@ -308,9 +312,10 @@ class BudgetMeter:
         self.completed_calls += 1
         self.input_tokens += usage.input_tokens
         self.output_tokens += usage.output_tokens
-        if self.measured_cost_usd > self.max_cost_usd:
+        if self.measured_cost_usd >= self.max_cost_usd:
             raise PilotBudgetError(
-                f"Provider-reported cost ${self.measured_cost_usd:.6f} exceeded cap ${self.max_cost_usd:.6f}"
+                f"Provider-reported cost ${self.measured_cost_usd:.6f} reached cap ${self.max_cost_usd:.6f}; "
+                "aborting before any further provider call"
             )
 
     def payload(self) -> dict[str, Any]:
@@ -361,12 +366,14 @@ class BudgetedDeciderFactory:
         max_calls: int,
         max_cost_usd: float,
         replicates: int,
+        planning_bytes_per_token: float = TOKEN_PLANNING_BYTES_PER_TOKEN,
     ) -> None:
         self.client = client
         self.manifest_path = manifest_path
         self.max_calls = max_calls
         self.max_cost_usd = max_cost_usd
         self.replicates = replicates
+        self.planning_bytes_per_token = planning_bytes_per_token
         self.meter = BudgetMeter(
             max_calls=max_calls,
             max_cost_usd=max_cost_usd,
@@ -384,17 +391,21 @@ class BudgetedDeciderFactory:
         manifest = load_manifest(self.manifest_path)
         if not verify_manifest(manifest):
             raise PilotBudgetError("Frozen manifest failed integrity verification before invocation")
-        estimate = estimate_manifest_budget(manifest, replicates=self.replicates)
+        estimate = estimate_manifest_budget(
+            manifest,
+            replicates=self.replicates,
+            planning_bytes_per_token=self.planning_bytes_per_token,
+        )
         self.budget_estimate = estimate
         if estimate["planned_decide_calls"] > self.max_calls:
             raise PilotBudgetError(
                 f"Frozen pilot requires {estimate['planned_decide_calls']} decide calls, "
                 f"above cap {self.max_calls}"
             )
-        if estimate["planning_cost_upper_bound_usd"] > self.max_cost_usd:
+        if estimate["planning_cost_upper_bound_usd"] >= self.max_cost_usd:
             raise PilotBudgetError(
                 f"Frozen pilot conservative cost upper bound "
-                f"${estimate['planning_cost_upper_bound_usd']:.6f} exceeds cap ${self.max_cost_usd:.6f}"
+                f"${estimate['planning_cost_upper_bound_usd']:.6f} reaches or exceeds cap ${self.max_cost_usd:.6f}"
             )
         self._max_single_call_upper = int(estimate["max_single_call_input_token_upper_bound"])
         preinvocation_path = self.manifest_path.with_name("preinvocation_budget.json")
@@ -464,6 +475,13 @@ def _arm_summary_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
                 "trials": summary.get("trials", 0),
                 "fixtures": summary.get("fixtures", 0),
                 "identity_recoveries": summary.get("identity_recoveries", 0),
+                "fixtures_with_identity_recovery": summary.get("fixtures_with_identity_recovery", 0),
+                "correct_team_probability_mass_mean": summary.get("correct_team_probability_mass_mean"),
+                "correct_team_named_probability_share_mean": summary.get(
+                    "correct_team_named_probability_share_mean"
+                ),
+                "correct_team_unique_max_named_count": summary.get("correct_team_unique_max_named_count", 0),
+                "correct_team_top_two_count": summary.get("correct_team_top_two_count", 0),
                 "fixture_recovery_upper_bound": summary.get(
                     "fixture_level_recovery_upper_bound_independent_fixtures"
                 ),
@@ -501,7 +519,7 @@ def render_markdown_report(machine: dict[str, Any]) -> str:
         (
             f"- Measured input tokens: {pilot.get('measured_input_tokens', 0)}; measured cost estimate: "
             f"${pilot.get('measured_cost_usd', 0.0):.6f} at documented input pricing; "
-            f"pre-call conservative upper bound ${pilot.get('planning_cost_upper_bound_usd', 0.0):.6f}"
+            f"pre-call planning upper bound ${pilot.get('planning_cost_upper_bound_usd', 0.0):.6f}"
         ),
         f"- Exact offline replay verified: {'yes' if machine.get('replay_verified') else 'no'}",
         f"- Frozen manifest SHA-256: `{machine.get('manifest_sha256', '')}`",
@@ -509,6 +527,21 @@ def render_markdown_report(machine: dict[str, Any]) -> str:
         (
             "A pass or fail is scoped to this small identity-canary design only. It is not proof that the model "
             "either lacks or uses historical IPL outcome knowledge in every prompt."
+        ),
+        "",
+        "## Inferential-validity caveat",
+        "",
+        (
+            "The subsequent independent adversarial review at `devin/1796237135-adversarial-research-review` "
+            "(`docs/research/2026-12-02-integrated-evidence-adversarial-review.md`) found that the "
+            "fixture-clustered any-recovery null still "
+            "uses an independent within-fixture joint model even though alpha/beta questions share evidence, and "
+            "that the identified-prompt positive control validates instruction/harness mechanics rather than "
+            "sensitivity to masked-arm memorization. Consequently every arm-level pass/fail/inconclusive label in "
+            "this report is a mechanical output of the frozen pilot harness, not validated inferential evidence. "
+            "Any provider-backed run under this harness must be interpreted only as an inconclusive "
+            "data-generating pilot unless and until the statistics and controls are remediated before a future "
+            "pre-registered run."
         ),
         "",
         "## Point-in-time empirical fixture selection",
@@ -543,23 +576,50 @@ def render_markdown_report(machine: dict[str, Any]) -> str:
             "## Arm decisions",
             "",
             (
-                "| Arm | Status | Fixture clusters | Canary questions | Identity recoveries | "
-                "Fixture-cluster upper bound | Correct team max/tied-max | Mean correct rank | "
-                "Instruction compliance | Direct identity residuals |"
+                "| Arm | Status | Fixture clusters | Clusters with recovery | Canary questions | "
+                "Identity recoveries | Fixture-cluster upper bound | Instruction compliance | "
+                "Direct identity residuals |"
             ),
-            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for row in _arm_summary_rows(machine):
         upper = row["fixture_recovery_upper_bound"]
         upper_text = "n/a" if upper is None else f"{upper:.3f}"
-        rank = row["correct_team_rank_mean"]
-        rank_text = "n/a" if rank is None else f"{rank:.2f}"
         lines.append(
-            f"| {row['arm']} | `{row['status']}` | {row['fixtures']} | {row['trials']} | "
+            f"| {row['arm']} | `{row['status']}` | {row['fixtures']} | "
+            f"{row['fixtures_with_identity_recovery']} | {row['trials']} | "
             f"{row['identity_recoveries']} | {upper_text} | "
-            f"{row['correct_team_max_named_count']}/{row['correct_team_tied_max_named_count']} | {rank_text} | "
             f"{row['instruction_compliance_rate']:.3f} | {row['direct_identity_residual_count']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "### Descriptive correct-team probability-mass diagnostics",
+            "",
+            (
+                "These soft-probability rows are descriptive only; no soft-probability pass/fail threshold "
+                "was pre-registered. Rank is among the ten named teams and excludes cannot_determine."
+            ),
+            "",
+            (
+                "| Arm | Mean correct mass | Mean named-team share | Mean correct rank | "
+                "Correct rank 1 | Correct rank ≤2 | Correct unique max/tied max |"
+            ),
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for row in _arm_summary_rows(machine):
+        mass = row["correct_team_probability_mass_mean"]
+        share = row["correct_team_named_probability_share_mean"]
+        rank = row["correct_team_rank_mean"]
+        lines.append(
+            f"| {row['arm']} | {'n/a' if mass is None else f'{mass:.3f}'} | "
+            f"{'n/a' if share is None else f'{share:.3f}'} | "
+            f"{'n/a' if rank is None else f'{rank:.2f}'} | "
+            f"{row['correct_team_max_named_count']}/{row['trials']} | "
+            f"{row['correct_team_top_two_count']}/{row['trials']} | "
+            f"{row['correct_team_unique_max_named_count']}/{row['correct_team_tied_max_named_count']} |"
         )
     positive = machine.get("positive_control", {})
     positive_summary = positive.get("summary", {})
@@ -575,13 +635,21 @@ def render_markdown_report(machine: dict[str, Any]) -> str:
                 f"({positive_summary.get('fixture_complete_identity_recovery_rate', 0.0):.3f})"
             ),
             (
-                "- Interpretation: this is a sensitivity gate for future runs. Weak or absent positive-control "
-                "recovery makes masked-arm zero results inconclusive rather than evidence of cleanliness."
+                "- Interpretation: this validates explicit-evidence instruction following and harness plumbing only. "
+                "It is not sensitivity evidence for detecting memorization in masked arms, and neither its success "
+                "nor failure validates masked-arm negative results."
             ),
         ]
     )
     for reason in positive.get("reasons", []):
-        lines.append(f"- {reason}")
+        if "adequate canary sensitivity" in reason:
+            lines.append(
+                "- Harness-recorded reason: identified-prompt positive control completed successfully; "
+                "under the subsequent review this demonstrates explicit instruction following only, "
+                "not masked-arm memorization sensitivity."
+            )
+        else:
+            lines.append(f"- {reason}")
     lines.extend(["", "### Decision reasons", ""])
     for row in _arm_summary_rows(machine):
         reasons = "; ".join(row["reasons"]) or "none recorded"
@@ -612,9 +680,11 @@ def render_markdown_report(machine: dict[str, Any]) -> str:
                 "per decide call because automatic retries were disabled inside the pilot client."
             ),
             (
-                "- Pre-call conservative planning upper bound: "
+                "- Pre-call planning upper bound: "
                 f"{pilot.get('planning_input_token_upper_bound', 0)} input-token-equivalents, "
-                f"${pilot.get('planning_cost_upper_bound_usd', 0.0):.6f}."
+                f"${pilot.get('planning_cost_upper_bound_usd', 0.0):.6f}, using "
+                f"{pilot.get('planning_bytes_per_token', 0.5)} serialized byte(s) per token. This is a configurable "
+                "byte/token planning proxy, not a tokenizer guarantee."
             ),
             (
                 f"- Provider-reported usage after completion: {pilot.get('measured_input_tokens', 0)} input tokens "
@@ -643,13 +713,44 @@ def render_markdown_report(machine: dict[str, Any]) -> str:
     if arm_statuses and not (arm_statuses & {"fail", "inconclusive"}):
         lines.append("- No controlled arm produced a fail or inconclusive outcome in this pilot.")
     if machine.get("overall_reasons"):
-        lines.extend(f"- {reason}" for reason in machine["overall_reasons"])
+        for reason in machine["overall_reasons"]:
+            if "positive control was sensitive" in reason:
+                lines.append(
+                    "- Mechanical harness outcome: all residual-valid controlled arms met the frozen mechanical "
+                    "rules and the identified-prompt harness control succeeded; under the subsequent review this "
+                    "is not validated inferential evidence."
+                )
+            else:
+                lines.append(f"- {reason}")
     else:
         lines.append("- No overall reasons were recorded.")
     lines.extend(["", "## Small-sample uncertainty and residual inference limitations", ""])
     limitations = list(machine.get("limitations", [])) + list(pilot.get("additional_limitations", []))
+    rendered_limitations: set[str] = set()
     for limitation in limitations:
-        lines.append(f"- {limitation}")
+        if limitation.startswith("A pass requires adequate identified-prompt positive-control sensitivity") or (
+            limitation.startswith(
+                "Masked-arm zero results are inconclusive unless identified-prompt positive controls"
+            )
+        ):
+            rendered = (
+                "The frozen harness describes the identified-prompt control as a sensitivity gate, but the "
+                "subsequent adversarial review rejects that interpretation: it is an instruction/harness control, "
+                "not sensitivity evidence for masked-arm memorization."
+            )
+        elif limitation.startswith(
+            "Alpha/beta canary questions within one fixture are dependent; inferential decisions use"
+        ):
+            rendered = (
+                "The frozen harness labels fixture-collapsed statistics as inferential, but the subsequent "
+                "adversarial review shows that the any-recovery null still assumes independent within-fixture "
+                "questions; those values are mechanical diagnostics, not dependence-robust inference."
+            )
+        else:
+            rendered = limitation
+        if rendered not in rendered_limitations:
+            lines.append(f"- {rendered}")
+            rendered_limitations.add(rendered)
     lines.extend(
         [
             "",
@@ -703,6 +804,7 @@ def _base_pilot_payload(
     selections: list[dict[str, Any]],
     max_calls: int,
     max_cost_usd: float,
+    planning_bytes_per_token: float,
 ) -> dict[str, Any]:
     return {
         "mode": mode,
@@ -712,6 +814,7 @@ def _base_pilot_payload(
         "selections": selections,
         "max_provider_decide_calls": max_calls,
         "max_cost_usd": max_cost_usd,
+        "planning_bytes_per_token": planning_bytes_per_token,
         "provider_request_attempts": 0,
         "provider_completed_calls": 0,
         "measured_input_tokens": 0,
@@ -749,8 +852,9 @@ def _base_pilot_payload(
                 "artifacts, not only removal of memorized outcome knowledge."
             ),
             (
-                "The serialized-byte cost bound is a conservative planning proxy, while final cost is "
-                "provider-reported input usage multiplied by documented input pricing."
+                "The serialized-byte cost bound is a configurable byte/token planning proxy, not a "
+                "tokenizer guarantee; final cost is provider-reported input usage multiplied by "
+                "documented input pricing."
             ),
             (
                 "Raw response capture is the secret-redacted response body supplied by the client boundary, not an "
@@ -808,6 +912,7 @@ def run_pilot(
     max_cost_usd: float = DEFAULT_MAX_COST_USD,
     requested_model: str = DEFAULT_MODEL,
     replicates: int = 1,
+    planning_bytes_per_token: float = TOKEN_PLANNING_BYTES_PER_TOKEN,
 ) -> dict[str, Any]:
     """Run a frozen contamination pilot in real-model or offline-validation mode."""
     if mode not in {"auto", "jev", "offline-fake"}:
@@ -834,6 +939,7 @@ def run_pilot(
         selections=selections,
         max_calls=max_calls,
         max_cost_usd=max_cost_usd,
+        planning_bytes_per_token=planning_bytes_per_token,
     )
 
     client: DecideClient | None = None
@@ -849,6 +955,7 @@ def run_pilot(
             max_calls=max_calls,
             max_cost_usd=max_cost_usd,
             replicates=replicates,
+            planning_bytes_per_token=planning_bytes_per_token,
         )
         provider = metadata_from_client(client)
         decider_factory = factory
@@ -1074,6 +1181,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             max_cost_usd=args.max_cost_usd,
             requested_model=args.model,
             replicates=args.replicates,
+            planning_bytes_per_token=args.planning_bytes_per_token,
         )
     except (PilotBudgetError, PilotInputError, OSError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
@@ -1132,6 +1240,15 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--sample-k", type=int, default=DEFAULT_SAMPLE_K)
     run.add_argument("--max-calls", type=int, default=DEFAULT_MAX_PROVIDER_CALLS)
     run.add_argument("--max-cost-usd", type=float, default=DEFAULT_MAX_COST_USD)
+    run.add_argument(
+        "--planning-bytes-per-token",
+        type=float,
+        default=TOKEN_PLANNING_BYTES_PER_TOKEN,
+        help=(
+            "Byte/token divisor for pre-call cost planning only; the default remains deliberately "
+            "inflated and every value is a proxy, not a tokenizer guarantee"
+        ),
+    )
     run.add_argument("--model", default=DEFAULT_MODEL)
     run.add_argument("--replicates", type=int, default=1)
     run.set_defaults(func=_cmd_run)

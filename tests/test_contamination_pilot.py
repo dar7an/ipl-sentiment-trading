@@ -10,6 +10,7 @@ from ipl_sentiment_trading.research.contamination_pilot import (
     BudgetMeter,
     CappedDecide,
     PilotBudgetError,
+    PilotInputError,
     PilotSelection,
     build_pilot_fixture,
     estimate_manifest_budget,
@@ -54,6 +55,45 @@ def test_manifest_budget_counts_frozen_calls_and_conservative_cost():
     assert estimate["planned_unique_prompts"] == 2
     assert estimate["planning_cost_upper_bound_usd"] < 0.001
     assert estimate["max_single_call_input_token_upper_bound"] > 0
+    assert estimate["planning_bytes_per_token"] == 0.5
+
+
+def test_manifest_budget_accepts_configured_planning_proxy_and_validates_it():
+    manifest = {
+        "requested_model": "jev-1.14.0",
+        "arms": [{"name": "a", "state": "x" * 100, "questions": {}}],
+    }
+
+    default_estimate = estimate_manifest_budget(manifest)
+    byte_proportional_estimate = estimate_manifest_budget(manifest, planning_bytes_per_token=1.0)
+
+    assert byte_proportional_estimate["planning_bytes_per_token"] == 1.0
+    assert "not a tokenizer guarantee" in byte_proportional_estimate["method"]
+    assert (
+        byte_proportional_estimate["planning_input_token_upper_bound"]
+        < default_estimate["planning_input_token_upper_bound"]
+    )
+    with pytest.raises(PilotInputError, match="planning_bytes_per_token"):
+        estimate_manifest_budget(manifest, planning_bytes_per_token=0)
+
+
+def test_capped_decide_blocks_projected_cost_cap_before_provider_call():
+    class ExplodingClient:
+        calls = 0
+
+        def decide_with_raw(self, state, questions):
+            del state, questions
+            self.calls += 1
+            raise AssertionError("provider must not be called")
+
+    meter = BudgetMeter(max_calls=2, max_cost_usd=0.01, price_per_input_token_usd=0.001)
+    decide = CappedDecide(ExplodingClient(), meter, 10)
+
+    with pytest.raises(PilotBudgetError, match=">= cap"):
+        decide("state", {})
+
+    assert meter.request_attempts == 0
+    assert meter.completed_calls == 0
 
 
 def test_capped_decide_counts_attempts_and_blocks_call_cap():
@@ -143,6 +183,11 @@ def test_offline_pilot_run_is_replayable_and_not_real_model_evidence(tmp_path, m
     written = json.loads(report_prefix.with_suffix(".json").read_text())
     assert written["pilot"]["selections"][0]["upvotes_used"] is False
     assert written["pilot"]["selections"][0]["candidate_timestamps"]
+    markdown = report_prefix.with_suffix(".md").read_text()
+    assert "byte/token planning proxy, not a tokenizer guarantee" in markdown
+    assert "Descriptive correct-team probability-mass diagnostics" in markdown
+    assert "Clusters with recovery" in markdown
+    assert "not validated inferential evidence" in markdown
 
 
 def test_cli_report_prefix_defaults_to_fresh_output_dir(monkeypatch, tmp_path):
@@ -169,6 +214,7 @@ def test_cli_report_prefix_defaults_to_fresh_output_dir(monkeypatch, tmp_path):
         max_cost_usd=1.0,
         model="offline-injected-decider",
         replicates=1,
+        planning_bytes_per_token=0.5,
     )
 
     assert contamination_pilot._cmd_run(args) == 0
