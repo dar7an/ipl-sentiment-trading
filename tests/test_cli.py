@@ -28,3 +28,19 @@ def test_trade_gate_without_key_is_actionable_error(capsys):
         main(["analyze", "74", "--sentiment", "vader", "--trade-gate"])
     assert exc.value.code == 2
     assert "trade-gate requires" in capsys.readouterr().err
+
+
+def test_reproducibility_metadata_records_data_override(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    from ipl_sentiment_trading.cli import _git_reproducibility_metadata
+
+    monkeypatch.setenv("IPL_DATA_DIR", str(tmp_path))
+    metadata = _git_reproducibility_metadata(
+        output_dir=Path("research-output"),
+        data_dir=tmp_path,
+    )
+    assert metadata["data_dir"] == str(tmp_path)
+    assert metadata["data_dir_env"] == str(tmp_path)
+    assert metadata["output_dir"] == "research-output"
+    assert metadata["git_dirty_scope"] == "worktree excluding experiment output directory"

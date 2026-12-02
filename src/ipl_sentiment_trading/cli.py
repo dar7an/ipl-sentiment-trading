@@ -40,7 +40,9 @@ def _execution_from_args(args: argparse.Namespace) -> ExecutionAssumptions:
 
 
 
-def _git_reproducibility_metadata() -> dict[str, object]:
+def _git_reproducibility_metadata(
+    *, output_dir: Path | None = None, data_dir: Path | None = None
+) -> dict[str, object]:
     repo = Path(__file__).resolve().parents[2]
     def git(*args: str) -> str | None:
         try:
@@ -53,11 +55,28 @@ def _git_reproducibility_metadata() -> dict[str, object]:
         return result.stdout.strip() if result.returncode == 0 else None
 
     commit = git("rev-parse", "HEAD")
-    dirty = git("status", "--porcelain")
+    status_args = ["status", "--porcelain", "--", "."]
+    if output_dir is not None:
+        resolved_output = output_dir.resolve()
+        try:
+            relative_output = resolved_output.relative_to(repo.resolve())
+        except ValueError:
+            relative_output = None
+        if relative_output is not None and str(relative_output) != ".":
+            status_args.append(f":(exclude){relative_output.as_posix()}")
+    dirty = git(*status_args)
     return {
         "git_commit": commit,
         "git_dirty": None if dirty is None else bool(dirty),
+        "git_dirty_scope": (
+            "worktree excluding experiment output directory"
+            if output_dir is not None
+            else "worktree"
+        ),
         "cli_argv": sys.argv,
+        "data_dir": None if data_dir is None else str(data_dir),
+        "data_dir_env": os.getenv("IPL_DATA_DIR"),
+        "output_dir": None if output_dir is None else str(output_dir),
     }
 
 
@@ -398,7 +417,10 @@ def _cmd_walkforward(args: argparse.Namespace) -> int:
                     "drop intervals ending at or after terminal canonical ball updated_at"
                 ),
                 "corpus": "frozen IPL 2024 development/sabotage corpus",
-                "reproducibility": _git_reproducibility_metadata(),
+                "reproducibility": _git_reproducibility_metadata(
+                    output_dir=args.output_dir,
+                    data_dir=data_root,
+                ),
             }
         }
     )
