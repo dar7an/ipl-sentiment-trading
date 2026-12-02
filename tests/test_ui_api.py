@@ -87,4 +87,8 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["predictive"]["player_lagged_incremental_brier"]["mean_difference"] > 0
     assert payload["predictive"]["player_lagged_incremental_brier"]["p_value_holm"] > 0.05
     assert payload["predictive"]["player_firstball_incremental_brier"]["p_value_holm"] == 1.0
+    assert payload["pregame_strength"]["evaluation_scope"]["evaluated_decisive_matches"] == 1133
+    assert payload["pregame_strength"]["evaluation_scope"]["evaluated_no_result_matches_preserved_unscored"] == 9
+    assert payload["pregame_strength"]["team_plus_player_vs_intercept_brier"]["p_value_holm"] == 1.0
+    assert payload["pregame_strength"]["player_lagged_vs_intercept_brier"]["p_value_holm"] == 1.0
     assert payload["missing_artifacts"] == []

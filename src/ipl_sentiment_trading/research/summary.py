@@ -15,6 +15,7 @@ REDDIT_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-pilot/reddit
 TEAM_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-team-strength.json"
 PLAYER_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricsheet-player-strength-sensitivity.json"
 PLAYER_LINKAGE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-cricsheet-player-linkage.json"
+PREGAME_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-pregame-cricket-strength-baseline.json"
 EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
 PHASE_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-phase-heterogeneity-vader.json"
 PHASE_PREDICTIONS_ARTIFACT = (
@@ -121,6 +122,7 @@ def research_summary() -> dict[str, Any]:
     team_strength = _load_json(TEAM_STRENGTH_ARTIFACT) or {}
     player_strength = _load_json(PLAYER_STRENGTH_ARTIFACT) or {}
     player_linkage = _load_json(PLAYER_LINKAGE_ARTIFACT) or {}
+    pregame_strength = _load_json(PREGAME_STRENGTH_ARTIFACT) or {}
     execution = _load_json(EXECUTION_ARTIFACT) or {}
     phase = _load_json(PHASE_ARTIFACT) or {}
     phase_predictions = _load_json(PHASE_PREDICTIONS_ARTIFACT) or {}
@@ -154,6 +156,7 @@ def research_summary() -> dict[str, Any]:
             (TEAM_STRENGTH_ARTIFACT, team_strength),
             (PLAYER_STRENGTH_ARTIFACT, player_strength),
             (PLAYER_LINKAGE_ARTIFACT, player_linkage),
+            (PREGAME_STRENGTH_ARTIFACT, pregame_strength),
             (PHASE_ARTIFACT, phase),
             (PHASE_PREDICTIONS_ARTIFACT, phase_predictions),
             (DENOMINATOR_EVIDENCE_ARTIFACT, denominator_evidence),
@@ -330,8 +333,30 @@ def research_summary() -> dict[str, Any]:
             "point_in_time_assessment": reddit_comment.get("point_in_time_assessment"),
             "privacy": reddit_comment.get("privacy"),
         },
+        "pregame_strength": {
+            "artifact": str(PREGAME_STRENGTH_ARTIFACT.relative_to(ROOT)),
+            "evaluation_scope": pregame_strength.get("evaluation_scope"),
+            "causal_model_summaries": {
+                key: (value.get("test") or {})
+                for key, value in (pregame_strength.get("causal_model_summaries") or {}).items()
+            },
+            "team_plus_player_vs_intercept_brier": _comparison(
+                pregame_strength.get("causal_comparisons_holm_family", []),
+                "team_plus_player",
+                "intercept_prior_frequency",
+                "brier",
+            ),
+            "player_lagged_vs_intercept_brier": _comparison(
+                pregame_strength.get("causal_comparisons_holm_family", []),
+                "player_lagged",
+                "intercept_prior_frequency",
+                "brier",
+            ),
+        },
         "limitations": [
             "Frozen 2024 data are a development/sabotage corpus, not confirmatory evidence.",
+            ("Multi-season pregame structural cricket statistics are descriptive only: no causal model "
+                 "significantly beat the expanding intercept baseline after Holm correction."),
             "Multi-season odds and timestamped sentiment remain absent.",
             ("Quote receipt times, ball clocks, XI announcement instants, and official reduced-over/DLS "
                  "targets are unreliable or missing."),
