@@ -20,7 +20,9 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from ipl_sentiment_trading.config import TradingParams
-from ipl_sentiment_trading.corpus.loader import available_match_ids
+from ipl_sentiment_trading.corpus.audit import audit_match
+from ipl_sentiment_trading.corpus.loader import available_match_ids, load_match
+from ipl_sentiment_trading.execution import ExecutionAssumptions, analysis_payload
 from ipl_sentiment_trading.pipeline.analyze import analyze_match
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -31,6 +33,14 @@ app = FastAPI(title="ipl-sentiment-trading UI")
 
 def _team_name(v: Any) -> str:
     return v.get("name", "?") if isinstance(v, dict) else str(v)
+
+
+def _data_quality(match: int) -> dict[str, Any]:
+    corpus_match = load_match(match)
+    archive_path = (
+        ROOT / "archive" / "data_collection" / "the_odds_api" / "2024" / f"{match}.json"
+    )
+    return audit_match(corpus_match, archive_odds_path=archive_path)
 
 
 @app.get("/api/matches")
@@ -48,6 +58,11 @@ def matches() -> list[dict[str, Any]]:
     return rows
 
 
+@app.get("/api/data-quality")
+def data_quality(match: int) -> dict[str, Any]:
+    return _data_quality(match)
+
+
 @app.get("/api/analyze")
 def analyze(
     match: int,
@@ -55,6 +70,7 @@ def analyze(
     narrative: bool = False,
     bankroll: float = 1000.0,
     trace: bool = False,
+    execution: str = Query("conservative", pattern="^(conservative|instant)$"),
 ) -> JSONResponse:
     key_present = os.getenv("TYPESAFE_API_KEY") or os.getenv("JEV_API_KEY")
     if sentiment == "jev" and not key_present:
@@ -77,8 +93,14 @@ def analyze(
         sentiment=sentiment,
         narrate=narrative,
         decide=decide,
+        execution=(
+            ExecutionAssumptions.instant()
+            if execution == "instant"
+            else ExecutionAssumptions.conservative()
+        ),
     )
-    out = result.model_dump(mode="json")
+    out = analysis_payload(result)
+    out["_data_quality"] = _data_quality(match)
     if trace and trace_path and trace_path.exists():
         out["_trace"] = [
             json.loads(line)

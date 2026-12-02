@@ -15,6 +15,11 @@ from ipl_sentiment_trading.corpus.loader import (
     available_match_ids,
 )
 from ipl_sentiment_trading.corpus.schema import MatchLoadError
+from ipl_sentiment_trading.execution import (
+    ExecutionAssumptions,
+    analysis_payload,
+    summarize_execution,
+)
 from ipl_sentiment_trading.pipeline.analyze import analyze_match
 
 
@@ -25,6 +30,12 @@ def _data_root_from_env() -> Path | None:
 
 def _jev_key_present() -> bool:
     return bool(os.getenv("TYPESAFE_API_KEY") or os.getenv("JEV_API_KEY"))
+
+
+def _execution_from_args(args: argparse.Namespace) -> ExecutionAssumptions:
+    if getattr(args, "execution", "conservative") == "instant":
+        return ExecutionAssumptions.instant()
+    return ExecutionAssumptions.conservative()
 
 
 def _cmd_audit_data(args: argparse.Namespace) -> int:
@@ -80,7 +91,7 @@ def write_markdown(result, handle) -> None:
             f"~{u.get('input_tokens', 0)} input tokens, "
             f"{u.get('latency_ms', 0):.0f} ms total\n"
         )
-    handle.write("\nFees and slippage are 0 in this book.\n")
+    handle.write(f"\n{result.formula_notes.get('execution', 'Execution assumptions unavailable.')}\n")
     handle.write("\n## Intervals\n\n")
     for row in result.intervals:
         handle.write(f"### {row.name} · {row.start_time:%H:%M}–{row.end_time:%H:%M}\n\n")
@@ -140,12 +151,30 @@ def write_markdown(result, handle) -> None:
                 f"p_view={sig.p_view_a:.3%} edge={sig.edge_a:+.2%} alpha={sig.alpha:.2f}"
             )
         handle.write("\n")
+        execution_row = row.live_features.get("execution", {})
+        if execution_row:
+            handle.write(
+                f"- Execution ({execution_row.get('assumptions_profile', 'unknown')}): "
+                f"{execution_row.get('status', 'unknown')} — {execution_row.get('reason', 'unknown')}"
+            )
+            if execution_row.get("executable_decimal_odds") is not None:
+                handle.write(
+                    f"; quoted {execution_row.get('quoted_decimal_odds'):.2f} → executable "
+                    f"{execution_row.get('executable_decimal_odds'):.2f}"
+                )
+            if execution_row.get("effective_quote_age_seconds") is not None:
+                handle.write(
+                    f"; effective quote age {execution_row.get('effective_quote_age_seconds'):.0f}s"
+                )
+            handle.write("\n")
         if row.fill:
             f = row.fill
             gate = f" (gate p={f.gate.p_genuine:.2f})" if f.gate else ""
+            quoted = getattr(f, "quoted_decimal_odds", None)
+            quoted_text = f", quoted {quoted:.2f}" if quoted else ""
             handle.write(
-                f"- Fill: back {f.team} @ {f.decimal_odds:.2f} stake {f.stake:.2f} "
-                f"(Kelly* {f.kelly_raw:.3f}){gate}\n"
+                f"- Fill: back {f.team} @ executable {f.decimal_odds:.2f} stake {f.stake:.2f} "
+                f"(Kelly* {f.kelly_raw:.3f}{quoted_text}){gate}\n"
             )
         else:
             handle.write("- Fill: none\n")
@@ -206,11 +235,12 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
             decide=decide,
             use_upvotes=args.use_upvotes,
             trade_gate=args.trade_gate,
+            execution=_execution_from_args(args),
         )
     except (MissingMatchError, MatchLoadError, FileNotFoundError) as exc:
         print(exc, file=sys.stderr)
         return 1
-    payload = result.model_dump(mode="json")
+    payload = analysis_payload(result)
     if args.output:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -257,6 +287,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Legacy replication only: frozen-corpus upvotes are retrospective")
     an.add_argument("--trade-gate", action="store_true",
                     help="Ask Jev to veto proposed paper fills (disabled by default)")
+    an.add_argument("--execution", choices=("conservative", "instant"), default="conservative",
+                    help="Paper execution assumptions; instant is the legacy no-added-cost baseline")
     an.set_defaults(func=_cmd_analyze)
 
     ev = sub.add_parser("eval", help="A/B + cost + Brier report for one match")
@@ -271,6 +303,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Legacy replication only: frozen-corpus upvotes are retrospective")
     ev.add_argument("--trade-gate", action="store_true",
                     help="Ask Jev to veto proposed paper fills (disabled by default)")
+    ev.add_argument("--execution", choices=("conservative", "instant"), default="conservative",
+                    help="Paper execution assumptions; instant is the legacy no-added-cost baseline")
     ev.set_defaults(func=_cmd_eval)
 
     audit = sub.add_parser("audit-data", help="Audit frozen corpus integrity and coverage")
@@ -312,6 +346,7 @@ def _cmd_eval(args: argparse.Namespace) -> int:
             decide=decide,
             use_upvotes=args.use_upvotes,
             trade_gate=args.trade_gate,
+            execution=_execution_from_args(args),
         )
     except (MissingMatchError, MatchLoadError, FileNotFoundError) as exc:
         print(exc, file=sys.stderr)
@@ -326,6 +361,7 @@ def _cmd_eval(args: argparse.Namespace) -> int:
             "hit_rate": result.hit_rate,
             "max_drawdown": result.max_drawdown,
         },
+        "execution": summarize_execution(result),
         "brier": brier_report(result),
         "jev_usage": result.jev_usage,
     }
