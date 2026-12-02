@@ -5,11 +5,23 @@ import LineChart from './LineChart'
 import JevPanel from './JevPanel'
 import DataQualityPanel from './DataQualityPanel'
 
+async function jsonResponse(response, failureLabel) {
+  if (response.ok) return response.json()
+  let detail = ''
+  try {
+    const body = await response.json()
+    detail = body?.error || body?.detail || ''
+  } catch {
+    // Non-JSON error bodies keep the status-only fallback below.
+  }
+  throw new Error(detail ? `${failureLabel}: ${detail}` : `${failureLabel}: ${response.status}`)
+}
+
 const api = {
-  matches: () => fetch('/api/matches').then(r => r.json()),
+  matches: () => fetch('/api/matches').then(r => jsonResponse(r, 'matches failed')),
   analyze: (match, sentiment, narrative, bankroll, trace, execution) =>
     fetch(`/api/analyze?match=${match}&sentiment=${sentiment}&narrative=${narrative}&bankroll=${bankroll}&trace=${trace}&execution=${execution}`)
-      .then(r => { if (!r.ok) throw new Error(`analyze failed: ${r.status}`); return r.json() }),
+      .then(r => jsonResponse(r, 'analyze failed')),
 }
 
 function Metric({ label, value, sub, tone }) {
