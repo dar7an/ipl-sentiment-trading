@@ -20,6 +20,7 @@ export default function ResearchPanel({ summary }) {
   const predictive = summary.predictive ?? {}
   const incremental = predictive.incremental_text_brier ?? {}
   const cricketVsMarket = predictive.cricket_market_vs_market_brier ?? {}
+  const teamStrength = predictive.team_strength_incremental_brier ?? {}
   const timing = summary.timing ?? {}
   const reaction = timing.strongest_reaction ?? {}
   const reddit = summary.reddit_census ?? {}
@@ -42,6 +43,7 @@ export default function ResearchPanel({ summary }) {
           <Row label="cricket+market+text" value={full ? `${fmt(full.match_mean_brier)} / ${fmt(full.match_mean_log_loss)}` : '—'} />
           <Row label="incremental text ΔBrier (+ worse)" value={`${signed(incremental.mean_difference)} [${signed(incremental.ci_lower)}, ${signed(incremental.ci_upper)}]`} />
           <Row label="cricket+market vs market (+ worse)" value={`${signed(cricketVsMarket.mean_difference)} [${signed(cricketVsMarket.ci_lower)}, ${signed(cricketVsMarket.ci_upper)}]`} />
+          <Row label="team-strength increment (+ worse)" value={`${signed(teamStrength.mean_difference)} [${signed(teamStrength.ci_lower)}, ${signed(teamStrength.ci_upper)}]`} />
         </div>
         <div>
           <div {...stylex.props(st.section)}>Timing and contamination</div>

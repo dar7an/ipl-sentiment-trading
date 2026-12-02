@@ -58,4 +58,5 @@ def test_research_summary_endpoint_exposes_negative_and_inconclusive_evidence():
     assert payload["reddit_all_season_census"]["coverage_state_counts"]["not-scanned"] == 708
     assert payload["execution"]["instant_mean_pnl_per_match"] < 0
     assert payload["execution"]["conservative_fills"] == 0
+    assert payload["predictive"]["team_strength_incremental_brier"]["p_value_holm"] == 1.0
     assert payload["missing_artifacts"] == []

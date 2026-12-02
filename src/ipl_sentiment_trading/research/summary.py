@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 WALKFORWARD_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json"
 LEADLAG_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-leadlag-placebo-vader.json"
 REDDIT_CENSUS_ARTIFACT = ROOT / "docs/research/reddit-thread-census-pilot/reddit-thread-census-summary.json"
+TEAM_STRENGTH_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-frozen-walkforward-vader-team-strength.json"
 EXECUTION_ARTIFACT = ROOT / "docs/research/experiments/2026-12-02-simulated-execution-vader.json"
 REDDIT_ALL_SEASON_CENSUS_ARTIFACT = (
     ROOT / "docs/research/reddit-thread-census-all-season-benchmarks/reddit-thread-census-summary.json"
@@ -76,6 +77,7 @@ def research_summary() -> dict[str, Any]:
     leadlag = _load_json(LEADLAG_ARTIFACT) or {}
     reddit = _load_json(REDDIT_CENSUS_ARTIFACT) or {}
     reddit_all = _load_json(REDDIT_ALL_SEASON_CENSUS_ARTIFACT) or {}
+    team_strength = _load_json(TEAM_STRENGTH_ARTIFACT) or {}
     execution = _load_json(EXECUTION_ARTIFACT) or {}
     execution_profiles = execution.get("profiles", {})
     instant_profile = execution_profiles.get("instant", {})
@@ -101,6 +103,7 @@ def research_summary() -> dict[str, Any]:
             (REDDIT_CENSUS_ARTIFACT, reddit),
             (REDDIT_ALL_SEASON_CENSUS_ARTIFACT, reddit_all),
             (EXECUTION_ARTIFACT, execution),
+            (TEAM_STRENGTH_ARTIFACT, team_strength),
         )
         if not payload
     ]
@@ -122,6 +125,17 @@ def research_summary() -> dict[str, Any]:
             "cricket_market_vs_market_brier": _comparison(
                 comparisons, "cricket+market", "market-only", "brier"
             ),
+            "team_strength_incremental_brier": _comparison(
+                team_strength.get("comparisons", []),
+                "cricket+market+team-strength",
+                "cricket+market",
+                "brier",
+            ),
+            "team_strength_models": [
+                _model_row(row)
+                for row in team_strength.get("models", [])
+                if "team strength" in str(row.get("label", "")).lower()
+            ],
         },
         "timing": {
             "artifact": str(LEADLAG_ARTIFACT.relative_to(ROOT)),
