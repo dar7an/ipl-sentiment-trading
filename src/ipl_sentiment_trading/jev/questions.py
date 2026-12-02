@@ -159,10 +159,36 @@ def market_context_questions(
 
 
 def interval_questions(team_a: TeamRef, team_b: TeamRef) -> dict[str, Question]:
-    """Legacy joint question set retained for explicit replication runs."""
+    """Original legacy joint question set retained for explicit replication runs."""
     return {
-        **text_only_interval_questions(),
-        **market_context_questions(team_a, team_b),
+        "regime": ChoiceQ(
+            instructions=(
+                f"Classify the match regime in this window of "
+                f"{team_a.abbreviation} vs {team_b.abbreviation}."
+            ),
+            criteria=dict(_REGIMES),
+        ),
+        "signal_quality": ScoreQ(
+            instructions=(
+                "How informative is this window's comment sample for judging "
+                "which side the crowd believes will win?"
+            ),
+            criteria=list(_SIGNAL_LEVELS),
+        ),
+        "odds_stale": NoulQ(
+            instructions=(
+                "Do these odds look stale or erroneous for the cricket state "
+                "shown — e.g. unchanged prices through a collapse, implied "
+                "probabilities inconsistent with the match situation?"
+            )
+        ),
+        "narrate": NoulQ(
+            instructions=(
+                "Did anything narratively interesting happen in this window — "
+                "a collapse, a comeback, a milestone, a controversial moment — "
+                "worth a sentence of prose?"
+            )
+        ),
     }
 
 

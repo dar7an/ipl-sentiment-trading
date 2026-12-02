@@ -131,7 +131,7 @@ def context_question_availability(
     if has_window_evidence:
         available.update(("regime", "narrate"))
     history = _effective_market_history(market, market_history)
-    if has_window_evidence and len(history) >= 2:
+    if has_window_evidence and market is not None and len(history) >= 2:
         available.add("odds_stale")
     return tuple(key for key in CONTEXT_QUESTION_KEYS if key in available)
 
@@ -142,11 +142,16 @@ def _chase_context_lines(cricket: CricketState, team_a: TeamRef, team_b: TeamRef
     first_innings_team = team_b if cricket.batting_team == team_a.name else team_a
     first_runs = cricket.team_b_runs if first_innings_team is team_b else cricket.team_a_runs
     target = first_runs + 1
-    required = target - cricket.innings_runs
+    required = max(0, target - cricket.innings_runs)
+    requirement = (
+        "no further runs are required; the target has been reached in the supplied state"
+        if required == 0
+        else f"{required} more runs are required"
+    )
     return [
         (
             f"First-innings target context: {first_innings_team.name} scored {first_runs}; "
-            f"target is {target}; {required} more runs are required. "
+            f"target is {target}; {requirement}. "
             "This is derived only from the supplied cumulative state."
         )
     ]

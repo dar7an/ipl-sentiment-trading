@@ -217,3 +217,39 @@ def test_market_context_state_has_no_fan_comments():
     assert "No fan comments are included" in state
     assert "91/5" in state
     assert "76.2%" in state or "76.1%" in state
+
+
+def test_odds_staleness_requires_current_valid_quote():
+    from datetime import datetime
+
+    from ipl_sentiment_trading.domain.models import CricketState, MarketQuote, WindowStats
+    from ipl_sentiment_trading.sentiment.jev_engine import context_question_availability
+
+    old = MarketQuote(
+        as_of=datetime(2024, 1, 1, 12, 0),
+        decimal={"A": 2.0, "B": 1.8},
+        p_raw={"A": 0.5, "B": 1 / 1.8},
+        overround=0.05,
+        p_fair={"A": 0.47, "B": 0.53},
+    )
+    history = [old, old.model_copy(update={"as_of": datetime(2024, 1, 1, 12, 1)})]
+    window = WindowStats(legal_balls=6)
+    cricket = CricketState(is_pregame=True)
+    assert "odds_stale" not in context_question_availability(cricket, None, window, history)
+    assert "odds_stale" in context_question_availability(cricket, old, window, history)
+
+
+def test_completed_chase_context_does_not_report_negative_runs_required():
+    from ipl_sentiment_trading.domain.models import CricketState
+    from ipl_sentiment_trading.sentiment.jev_engine import _chase_context_lines
+
+    cricket = CricketState(
+        innings=2,
+        batting_team="Sunrisers Hyderabad",
+        innings_runs=115,
+        team_a_runs=115,
+        team_b_runs=113,
+    )
+    lines = _chase_context_lines(cricket, TEAM_A, TEAM_B)
+    assert "no further runs are required" in lines[0]
+    assert "-1 more runs" not in lines[0]
