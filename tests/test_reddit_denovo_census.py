@@ -194,6 +194,8 @@ def test_de_novo_discovery_validates_team_date_structure_and_preserves_raw_bodie
     assert summary["coverage_state_counts"]["not-scanned"] == 72
     lineage_rows = [json.loads(line) for line in read_artifact_text(paths["derivation_lineage"]).splitlines()]
     assert any(row["output_type"] == "coverage-record" and row["input_probe_ids"] for row in lineage_rows)
+    lineage_ids = {row["derivation_id"] for row in lineage_rows}
+    assert all(assessment.derivation_id in lineage_ids for assessment in result.assessments)
 
 
 def test_legacy_numeric_title_and_opening_author_selection_do_not_need_benchmark_input(tmp_path: Path):
