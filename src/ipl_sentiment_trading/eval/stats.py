@@ -104,6 +104,21 @@ class PairedComparison(BaseModel):
     assumptions: list[str] = Field(default_factory=lambda: list(BOOTSTRAP_ASSUMPTIONS))
 
 
+class ClusterInference(BaseModel):
+    """Match-cluster inference for a mean of precomputed cluster-level values."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    n_clusters: int
+    mean_difference: float
+    ci_lower: float | None
+    ci_upper: float | None
+    confidence_level: float
+    bootstrap_replicates: int
+    p_value: float
+    assumptions: list[str] = Field(default_factory=lambda: list(BOOTSTRAP_ASSUMPTIONS))
+
+
 def _clip_probability(probability: float) -> float:
     return min(max(probability, LOG_LOSS_EPSILON), 1.0 - LOG_LOSS_EPSILON)
 
@@ -234,27 +249,59 @@ def _sign_flip_pvalue(
     return (exceedances + 1) / (replicates + 1)
 
 
-def paired_comparison(
-    model_predictions: list[PredictionRecord],
-    reference_predictions: list[PredictionRecord],
+def cluster_mean_inference(
+    cluster_values: list[float],
     *,
-    metric: Literal["brier", "log_loss"] = "brier",
     bootstrap_replicates: int = 2000,
     confidence_level: float = 0.95,
     seed: int = 202412,
-) -> PairedComparison:
-    """Compare two models on their common scored intervals.
+) -> ClusterInference:
+    """Infer the mean of precomputed cluster-level differences.
 
-    Differences are first computed interval-by-interval, then averaged within
-    each match. Inference resamples or sign-flips those match-level means. This
-    pairing preserves honest coverage differences: intervals where either model
-    abstains are excluded and counted through ``n_interval_pairs``.
+    The input must already contain one value per approximately independent
+    cluster.  This helper is shared by proper-score comparisons and phase
+    contrasts so both use the same bootstrap and sign-flip machinery.
     """
 
+    if not cluster_values:
+        raise ValueError("cluster_values cannot be empty")
     if bootstrap_replicates < 100:
         raise ValueError("bootstrap_replicates must be at least 100")
     if not 0.5 < confidence_level < 1.0:
         raise ValueError("confidence_level must be in (0.5, 1)")
+    estimate = mean(cluster_values)
+    rng = random.Random(seed)
+    if len(cluster_values) == 1:
+        ci_lower = ci_upper = None
+    else:
+        bootstrapped = []
+        for _ in range(bootstrap_replicates):
+            sample = [rng.choice(cluster_values) for _ in cluster_values]
+            bootstrapped.append(mean(sample))
+        bootstrapped.sort()
+        alpha = 1.0 - confidence_level
+        ci_lower = _percentile(bootstrapped, alpha / 2.0)
+        ci_upper = _percentile(bootstrapped, 1.0 - alpha / 2.0)
+    p_value = _sign_flip_pvalue(cluster_values, seed=seed + 1)
+    return ClusterInference(
+        n_clusters=len(cluster_values),
+        mean_difference=estimate,
+        ci_lower=ci_lower,
+        ci_upper=ci_upper,
+        confidence_level=confidence_level,
+        bootstrap_replicates=bootstrap_replicates,
+        p_value=p_value,
+    )
+
+
+def paired_score_differences_by_match(
+    model_predictions: list[PredictionRecord],
+    reference_predictions: list[PredictionRecord],
+    *,
+    metric: Literal["brier", "log_loss"] = "brier",
+) -> tuple[dict[int, float], int]:
+    """Return one mean proper-score difference per match and the paired-row count."""
+
     score = brier_score if metric == "brier" else log_loss
     model_map = {
         (p.match_id, p.interval_name): p
@@ -281,23 +328,44 @@ def paired_comparison(
             reference_prediction.probability_a or 0.0, reference_prediction.outcome_a
         )
         differences_by_match.setdefault(key[0], []).append(difference)
-    cluster_values = [
-        mean(differences_by_match[match_id]) for match_id in sorted(differences_by_match)
-    ]
-    estimate = mean(cluster_values)
-    rng = random.Random(seed)
-    if len(cluster_values) == 1:
-        ci_lower = ci_upper = None
-    else:
-        bootstrapped = []
-        for _ in range(bootstrap_replicates):
-            sample = [rng.choice(cluster_values) for _ in cluster_values]
-            bootstrapped.append(mean(sample))
-        bootstrapped.sort()
-        alpha = 1.0 - confidence_level
-        ci_lower = _percentile(bootstrapped, alpha / 2.0)
-        ci_upper = _percentile(bootstrapped, 1.0 - alpha / 2.0)
-    p_value = _sign_flip_pvalue(cluster_values, seed=seed + 1)
+    return (
+        {
+            match_id: mean(differences_by_match[match_id])
+            for match_id in sorted(differences_by_match)
+        },
+        len(common_keys),
+    )
+
+
+def paired_comparison(
+    model_predictions: list[PredictionRecord],
+    reference_predictions: list[PredictionRecord],
+    *,
+    metric: Literal["brier", "log_loss"] = "brier",
+    bootstrap_replicates: int = 2000,
+    confidence_level: float = 0.95,
+    seed: int = 202412,
+) -> PairedComparison:
+    """Compare two models on their common scored intervals.
+
+    Differences are first computed interval-by-interval, then averaged within
+    each match. Inference resamples or sign-flips those match-level means. This
+    pairing preserves honest coverage differences: intervals where either model
+    abstains are excluded and counted through ``n_interval_pairs``.
+    """
+
+    cluster_map, n_interval_pairs = paired_score_differences_by_match(
+        model_predictions,
+        reference_predictions,
+        metric=metric,
+    )
+    cluster_values = [cluster_map[match_id] for match_id in sorted(cluster_map)]
+    inference = cluster_mean_inference(
+        cluster_values,
+        bootstrap_replicates=bootstrap_replicates,
+        confidence_level=confidence_level,
+        seed=seed,
+    )
     model_key = next(iter(model_predictions)).model_key if model_predictions else "model"
     reference_key = (
         next(iter(reference_predictions)).model_key if reference_predictions else "reference"
@@ -306,15 +374,15 @@ def paired_comparison(
         model_key=model_key,
         reference_key=reference_key,
         metric=metric,
-        n_matches=len(cluster_values),
-        n_interval_pairs=len(common_keys),
-        mean_difference=estimate,
-        ci_lower=ci_lower,
-        ci_upper=ci_upper,
-        confidence_level=confidence_level,
-        bootstrap_replicates=bootstrap_replicates,
-        p_value=p_value,
-        significant_at_0_05=p_value < 0.05,
+        n_matches=inference.n_clusters,
+        n_interval_pairs=n_interval_pairs,
+        mean_difference=inference.mean_difference,
+        ci_lower=inference.ci_lower,
+        ci_upper=inference.ci_upper,
+        confidence_level=inference.confidence_level,
+        bootstrap_replicates=inference.bootstrap_replicates,
+        p_value=inference.p_value,
+        significant_at_0_05=inference.p_value < 0.05,
     )
 
 
