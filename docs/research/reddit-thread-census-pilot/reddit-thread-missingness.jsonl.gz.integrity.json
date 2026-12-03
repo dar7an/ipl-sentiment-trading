@@ -1,0 +1,13 @@
+{
+  "compressed_file": "reddit-thread-missingness.jsonl.gz",
+  "compressed_sha256": "1b1199b88a14b952fbda7c7bf6087fcb90cb5d3565c865f3a78f2c496540cdc2",
+  "compressed_size_bytes": 10197,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "reddit-thread-missingness.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "80963cd4a0c07653636d5e56d362806809d81883b153df87f0cd3fd5b999ba94",
+  "uncompressed_size_bytes": 114024
+}

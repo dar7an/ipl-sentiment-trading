@@ -39,20 +39,9 @@ On the 2024 final (KKR vs SRH), the crowd leaned hard toward KKR — but the mar
 
 ![A fan comment gets read by Jev, 30 comments lean KKR, the market says 82% while the crowd implies ~88% — a +5.9% gap — but the gate asks "is it genuine?" and answers 0.40: no.](docs/img/one-decision.svg)
 
-That's the point of the gate: before any pretend bet, Jev is asked one last question — *"is this edge genuine?"* — and anything under 50% sure gets rejected. (If Jev gives no clear answer, nothing is vetoed — the bet goes through.) On this match it said **no all three times**, and it was right: KKR won big, and the flat book lost nothing.
+That's the point of the optional gate: before any pretend bet, Jev is asked one last question — *"is this edge genuine?"* — and anything under 50% sure gets rejected. (If Jev gives no clear answer, nothing is vetoed — the bet goes through.) The gate is now off by default because it is an intervention being tested, not part of the base measurement.
 
-## What actually happened on the final
-
-| Measured, not guessed | Value |
-|---|---|
-| Jev calls | 82 |
-| Typed answers | 3,648 |
-| Total cost | about **$0.40** |
-| Speed per call | ~100 ms |
-| Bets taken | **0** (all 3 proposals vetoed) |
-| Commentary written | 30 of 38 intervals |
-
-*Jev is slightly nondeterministic — re-running the same match can move small numbers a little.*
+The older final-match example was a specific gate-on exploratory run, not a current benchmark. Current reproducible offline results belong in versioned experiment reports rather than in this README, because data-integrity fixes can change them.
 
 ## What it looks like
 
@@ -73,6 +62,7 @@ export TYPESAFE_API_KEY=...   # turns on Jev
 export GEMINI_API_KEY=...     # turns on the commentary writer
 .venv/bin/ipl-analyze analyze 74 --sentiment jev --narrative
 .venv/bin/ipl-analyze eval 74 --sentiment jev      # Jev vs. baseline + cost report
+.venv/bin/ipl-analyze audit-data --format md       # measure frozen-data integrity
 
 cd web && npm ci && npm run build && cd ..        # build the locked UI
 .venv/bin/ipl-ui              # open http://localhost:8000
@@ -85,8 +75,8 @@ runs the app. Set `NLTK_DATA` to an existing private directory if the default
 user data directory is unsuitable; do not use a shared writable directory.
 For a replay without API calls, unset `TYPESAFE_API_KEY`, `JEV_API_KEY`,
 `GEMINI_API_KEY`, and `GOOGLE_API_KEY`, and set `PYTHON_DOTENV_DISABLED=1` so a
-local `.env` cannot restore them. VADER mode can still call the Jev trade gate
-when a key is present.
+local `.env` cannot restore them. VADER mode does not call the Jev trade gate unless `--trade-gate` is explicitly enabled
+and a key is present.
 
 After pulling dependency updates, run `.venv/bin/pip install -e ".[dev]"`
 again and rebuild with `npm ci && npm run build` in `web/`. The package requires
@@ -94,6 +84,34 @@ certifi 2026.10.19+ and NLTK 3.10.4+, so this also upgrades older pip installs.
 To reproduce the exact Python versions tested by CI, use `uv sync --locked`
 instead. A lockfile change alone does not update an existing environment.
 Restart the app only after the updated environment passes its checks.
+
+## Research integrity
+
+The saved 2024 data is useful for development, but it is **not yet clean enough to prove or disprove a predictive edge**. The audit shows wrong or unverifiable timestamps in parts of the corpus, retrospective Reddit upvotes, missing XI-publication times, mixed bookmakers, and prices whose exact availability time is not proven.
+
+The replay therefore makes conservative choices by default:
+
+- comments outside their assigned time window are quarantined and counted;
+- retrospective upvotes are ignored unless `--use-upvotes` is explicitly requested for a legacy replication run;
+- the optional Jev trade gate is off unless `--trade-gate` is explicitly requested.
+
+The dashboard also includes a research-evidence panel served from `/api/research-summary`. It summarizes the current exploratory forecast comparison, timing diagnostics, contamination-control status, multi-season source coverage, and limitations so negative or inconclusive evidence is visible beside the match replay.
+
+Reproduce the main offline experiment artifacts with:
+
+```bash
+.venv/bin/ipl-analyze walkforward --output-dir research-output --stem walkforward-vader
+.venv/bin/ipl-analyze walkforward --team-strength --output-dir research-output --stem walkforward-team-strength
+.venv/bin/ipl-analyze leadlag --output-dir research-output --stem leadlag-vader
+.venv/bin/ipl-analyze execution-experiment --output-dir research-output --stem simulated-execution-vader
+.venv/bin/ipl-analyze player-xi-sensitivity --output-dir research-output --stem cricsheet-player-strength-sensitivity --linkage-stem cricsheet-player-linkage
+.venv/bin/ipl-analyze phase-sensitivity-from-artifact --input docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json --reference-artifact docs/research/experiments/2026-12-02-frozen-walkforward-vader-causal-cricket.json --output-dir research-output --stem phase-heterogeneity-vader
+.venv/bin/ipl-analyze verify-artifact-index
+```
+
+Large machine-readable research artifacts may be stored as deterministic `.json.gz` or `.jsonl.gz` files with `.integrity.json` sidecars. The commands above use the logical uncompressed paths; repository readers transparently verify and decompress the compressed storage.
+
+Read `docs/research/SCIENTIFIC_FINDINGS_2026-12-02.md` for the current evidence synthesis, `docs/research/RESEARCH_LEDGER.md` for the running research record, `docs/research/DATA_INTEGRITY_BASELINE.md` for the measured baseline, and `research-output/provenance-evidence/denominator-20261202T181805Z/manifest.json` for hash-pinned season-denominator evidence.
 
 ## Words you might not know
 

@@ -1,0 +1,13 @@
+{
+  "compressed_file": "cricsheet-ipl-2016-2026-coverage.json.gz",
+  "compressed_sha256": "9ba23bf974634f4e433bef19ab435f9ad746e6a7a16088b69fa1edcff421c9ed",
+  "compressed_size_bytes": 3341,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "cricsheet-ipl-2016-2026-coverage.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "17715cd2140995d52c6ffd49936357a611848262d0b10f62e031d3f87657da7b",
+  "uncompressed_size_bytes": 30274
+}

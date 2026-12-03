@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-frozen-walkforward-vader-causal-cricket.json.gz",
+  "compressed_sha256": "332a32d21f77b00bce3bd65a8a1b566ef31fff842e9cef6a34b63d8e33ce3258",
+  "compressed_size_bytes": 24519,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-frozen-walkforward-vader-causal-cricket.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "7cccfbc4ec5bd17b1e20f37abae46260c8902a4c2c2bab2d5fdf3ecffba65444",
+  "uncompressed_size_bytes": 326425
+}

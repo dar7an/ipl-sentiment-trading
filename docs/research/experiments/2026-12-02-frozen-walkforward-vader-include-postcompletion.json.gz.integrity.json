@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-frozen-walkforward-vader-include-postcompletion.json.gz",
+  "compressed_sha256": "8406ed57775351be0a60502e87131982033ed19c368b7da291053e8b9db1acd2",
+  "compressed_size_bytes": 22627,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-frozen-walkforward-vader-include-postcompletion.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "e0bcb6a3d6d23878981a504b7f985ba2c29b896617206c1e7681c394ef121116",
+  "uncompressed_size_bytes": 299186
+}

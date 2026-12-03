@@ -195,7 +195,8 @@ class SentimentSnapshot(BaseModel):
     team_a: SentimentBucket = Field(default_factory=SentimentBucket)
     team_b: SentimentBucket = Field(default_factory=SentimentBucket)
     match_level: SentimentBucket = Field(default_factory=SentimentBucket)
-    total_comments: int = 0
+    total_comments: int = 0  # comments eligible at the decision cutoff
+    excluded_comments: int = 0  # stored comments outside the interval's point-in-time window
     source: Literal["jev", "vader", "none"] = "none"
     verdicts: list[CommentVerdict] = Field(default_factory=list)
     interval_verdict: IntervalVerdict | None = None
@@ -308,3 +309,6 @@ class AnalysisResult(BaseModel):
     corpus_gaps: list[int] = Field(default_factory=lambda: [63, 66, 70])
     jev_usage: dict[str, Any] = Field(default_factory=dict)  # calls, tokens, latency
     sentiment_source: str = "none"
+    ball_feed_rows_total: int = 0
+    ball_feed_rows_used: int = 0
+    ball_feed_rows_quarantined: int = 0

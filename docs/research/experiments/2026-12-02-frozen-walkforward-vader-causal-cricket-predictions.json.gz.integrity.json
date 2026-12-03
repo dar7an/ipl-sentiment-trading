@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json.gz",
+  "compressed_sha256": "a566aac9d5b4d0e1b8f371e7a168c31901636eb4c3978aed9a36801e089a8946",
+  "compressed_size_bytes": 132945,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-frozen-walkforward-vader-causal-cricket-predictions.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "ebcb2e1f1ef69f3dfcdffb9ef987c0fe9d740710199d944ecff13376c79b3be0",
+  "uncompressed_size_bytes": 1233282
+}

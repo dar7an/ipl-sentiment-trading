@@ -1,0 +1,13 @@
+{
+  "compressed_file": "derivation-lineage.jsonl.gz",
+  "compressed_sha256": "e37dd8cc4eb2f8fb6cf982ca9ea692cb22eb5af2dbdbefdf4cc55cf98a3c44aa",
+  "compressed_size_bytes": 403711,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "derivation-lineage.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "6d2fc147b8a61096de86817a3fc0c990c38dca39aa79cb4145e410ec47cdda96",
+  "uncompressed_size_bytes": 2426224
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T20:17:26.017265+00:00",
+  "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "request_budget_maximum": 55,
+  "requests_attempted": 56,
+  "reddit_requests_attempted": 54,
+  "spine_requests_attempted": 2,
+  "denominator_match_count": 730,
+  "fixture_spine_rows": 726,
+  "probe_count": 56,
+  "scan_unit_count": 47,
+  "candidate_count": 1279,
+  "assessment_count": 449,
+  "coverage_rows": 730,
+  "coverage_state_counts": {
+    "ambiguous-match-thread-candidates": 1,
+    "not-scanned": 345,
+    "partial-scan": 130,
+    "unvalidated-match-thread-candidates": 56,
+    "validated-thread-observed": 198
+  },
+  "season_state_counts": {
+    "2016": {
+      "partial-scan": 58,
+      "unvalidated-match-thread-candidates": 1,
+      "validated-thread-observed": 1
+    },
+    "2017": {
+      "not-scanned": 60
+    },
+    "2018": {
+      "not-scanned": 60
+    },
+    "2019": {
+      "ambiguous-match-thread-candidates": 1,
+      "unvalidated-match-thread-candidates": 4,
+      "validated-thread-observed": 55
+    },
+    "2020": {
+      "validated-thread-observed": 60
+    },
+    "2021": {
+      "partial-scan": 18,
+      "unvalidated-match-thread-candidates": 22,
+      "validated-thread-observed": 20
+    },
+    "2022": {
+      "not-scanned": 74
+    },
+    "2023": {
+      "not-scanned": 74
+    },
+    "2024": {
+      "not-scanned": 3,
+      "partial-scan": 22,
+      "unvalidated-match-thread-candidates": 13,
+      "validated-thread-observed": 36
+    },
+    "2025": {
+      "partial-scan": 32,
+      "unvalidated-match-thread-candidates": 16,
+      "validated-thread-observed": 26
+    },
+    "2026": {
+      "not-scanned": 74
+    }
+  },
+  "authors": {
+    "2016": "rCricketBot",
+    "2017": null,
+    "2018": null,
+    "2019": "CricketMatchBot",
+    "2020": "CricketMatchBot",
+    "2021": "CricketMatchBot",
+    "2022": null,
+    "2023": null,
+    "2024": "CricketMatchBot",
+    "2025": "cricket-match",
+    "2026": null
+  },
+  "benchmark_evaluation": {
+    "rows": 22,
+    "benchmark_observed": 11,
+    "benchmark_validated": 11,
+    "prior_benchmark_conditioned_rediscovered": 13,
+    "prior_benchmark_conditioned_rows": 22,
+    "comparison_caution": "Counts answer different questions. Prior 13/22 used benchmark IDs/windows as scan targets; this de novo count evaluates independent discovery afterward and is not a like-for-like completeness claim."
+  },
+  "limitations": [
+    "Discovery is bounded and author-scoped: opening-day listings derive one author per season, then only that author's month windows are scanned.",
+    "Negative rows mean no candidate was observed inside the explicit scan design; they do not prove absence from Reddit, r/Cricket, alternate authors, deleted/private content, or other subreddits.",
+    "Fixture dates are Cricsheet date-only values. Exact thread creation instants are validated only at UTC calendar-date granularity, not against official scheduled start instants.",
+    "Thread num_comments and score are mutable archive-time diagnostics used only as an opening-author discovery heuristic, never as validation evidence or point-in-time measurements.",
+    "Arctic Shift inherits heterogeneous historical Reddit/Pushshift retention and has no completeness guarantee; retrieval-time metadata is absent in later rows.",
+    "No comment endpoints were called, no comment bodies were ingested, and no sentiment observations were created.",
+    "Benchmark thread IDs are evaluation labels loaded after coverage derivation; they are not inputs to scan planning, author selection, parsing, or validation."
+  ]
+}

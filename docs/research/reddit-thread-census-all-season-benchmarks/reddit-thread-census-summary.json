@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T18:28:41.475941+00:00",
+  "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "requests_attempted": 22,
+  "request_budget_maximum": 30,
+  "api_reachable": true,
+  "denominator_match_count": 730,
+  "target_count": 22,
+  "probe_count": 22,
+  "candidate_count": 33,
+  "coverage_rows": 730,
+  "missingness_rows": 730,
+  "coverage_state_counts": {
+    "canonical-thread-observed": 13,
+    "not-scanned": 708,
+    "scan-failed": 2,
+    "unvalidated-match-thread-candidates": 7
+  },
+  "target_state_counts": {
+    "canonical-thread-observed": 13,
+    "scan-failed": 2,
+    "unvalidated-match-thread-candidates": 7
+  },
+  "benchmarks": {
+    "rows": 22,
+    "rediscovered": 13,
+    "not_rediscovered": 7,
+    "unresolved": 2
+  },
+  "retrieval_time_field_counts": {
+    "missing": 2,
+    "retrieved_on": 31
+  },
+  "probe_status_counts": {
+    "200": 20,
+    "422": 2
+  },
+  "limitations": [
+    "This pilot discovers thread containers only; it does not ingest comment bodies or construct sentiment.",
+    "No full fixture spine with independently verified teams/start instants is bundled; benchmark windows are scan parameters copied or derived from audit evidence.",
+    "Thread num_comments and score are mutable archive-time diagnostics, never denominator or point-in-time vote measurements.",
+    "Candidate discovery is limited to r/Cricket public posts visible to Arctic Shift in narrow windows; alternate communities and deleted/private content are outside coverage.",
+    "Arctic Shift inherits pre-2023-03 data from Pushshift and has no completeness guarantee; late retrieval creates survivorship/edit blind spots.",
+    "Reddit user-content licensing and deletion obligations are unresolved for long-term corpus retention; this output stores post metadata and response hashes, not raw response bodies."
+  ]
+}

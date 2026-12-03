@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-pregame-cricket-strength-baseline.json.gz",
+  "compressed_sha256": "11c69517459aaacfa46ea565ba55750f86271ddc1aa4a71439a731d3e814ccce",
+  "compressed_size_bytes": 15777,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-pregame-cricket-strength-baseline.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "3083e3cd09a09e11538efd06afc9a0b2ecca6817db19bb7c6d643638a9eb2061",
+  "uncompressed_size_bytes": 342406
+}

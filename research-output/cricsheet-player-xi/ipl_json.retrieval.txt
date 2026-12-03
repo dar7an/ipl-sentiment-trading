@@ -1,0 +1,11 @@
+Cricsheet IPL JSON zip retrieval metadata
+
+source_url: https://cricsheet.org/downloads/ipl_json.zip
+local_path_when_used: /home/ubuntu/repos/ipl-sentiment-trading/research-output/cricsheet-player-xi/ipl_json.zip
+retrieval_completed_at_utc: 2026-12-02T19:49:51.414984+00:00
+retrieval_timestamp_basis: filesystem mtime/ctime of the original downloaded local file; both timestamps are identical
+byte_count: 5214168
+sha256: 46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495
+retrieval_method: HTTPS download with a Python httpx script executed using the repository virtualenv interpreter (.venv/bin/python); the artifact was written directly to the local research-output path above
+offline_attachment_verification_at_utc: 2026-12-02T20:19:40.223042+00:00
+offline_attachment_verification: byte count and SHA-256 recomputed locally before attachment; no network call was made for this follow-up

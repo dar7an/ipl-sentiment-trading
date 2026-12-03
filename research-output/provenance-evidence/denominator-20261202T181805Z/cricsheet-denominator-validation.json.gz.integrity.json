@@ -1,0 +1,13 @@
+{
+  "compressed_file": "cricsheet-denominator-validation.json.gz",
+  "compressed_sha256": "e693ba1493a84521bdd06d414a54f4fecd00a1ba43e4a0aaee058dab7b32c4c8",
+  "compressed_size_bytes": 5359,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "cricsheet-denominator-validation.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "b80c12e4e3bdb89e15704d2b73f6b4d7ebb3f1ba8b31a0b17a35a97c5ddf14dd",
+  "uncompressed_size_bytes": 57429
+}

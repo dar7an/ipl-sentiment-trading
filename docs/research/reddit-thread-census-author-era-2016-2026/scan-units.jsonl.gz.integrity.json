@@ -1,0 +1,13 @@
+{
+  "compressed_file": "scan-units.jsonl.gz",
+  "compressed_sha256": "09d381827c12ccfdf2c3a0e543b6df5ec04dbf810f674d11c1d99ae8ee94126b",
+  "compressed_size_bytes": 10289,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "scan-units.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "b74451fcfc99562d5bc1c5488eda8ee4312634d104734e0014bcdac1fb909b77",
+  "uncompressed_size_bytes": 53517
+}

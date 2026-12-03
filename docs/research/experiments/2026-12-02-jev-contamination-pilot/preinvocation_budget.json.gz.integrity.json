@@ -1,0 +1,13 @@
+{
+  "compressed_file": "preinvocation_budget.json.gz",
+  "compressed_sha256": "2e321a51b1efbf40f4cc53992c9ad466ae72aeb4edff5373524a815008d727e9",
+  "compressed_size_bytes": 1671,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "preinvocation_budget.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "b7df19429fb64fde468c8b0d74a5b69ade98ee5ae83ac6305c128323344f5507",
+  "uncompressed_size_bytes": 17324
+}

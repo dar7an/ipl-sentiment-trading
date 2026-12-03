@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-phase-heterogeneity-vader.json.gz",
+  "compressed_sha256": "61bf954c5be618413feac7cdee47d0e7acdc3035ea82e41caf1ae40908010a05",
+  "compressed_size_bytes": 8201,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-phase-heterogeneity-vader.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "b4bb7076d064ab22de2d5d8b412b8376c20e3a5c4436682986500322b4e2d1dc",
+  "uncompressed_size_bytes": 71064
+}

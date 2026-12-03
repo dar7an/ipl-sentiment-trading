@@ -37,6 +37,8 @@ def test_comments_state_numbers_and_trims():
     state = comments_state(_comments(), A, B)
     assert "[0]" in state and "[1]" in state
     assert "Sunrisers Hyderabad" in state and "KKR" in state
+    assert "(+4)" not in state
+    assert "(+4)" in comments_state(_comments(), A, B, include_upvotes=True)
 
 
 def test_interval_questions_keys():

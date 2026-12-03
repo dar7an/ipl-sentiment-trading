@@ -1,0 +1,104 @@
+[
+  {
+    "schema_version": 1,
+    "season": 2016,
+    "match_key": "ipl-2016-league-01",
+    "target_label": "opening",
+    "match_number": 1,
+    "stage": null,
+    "teams": [],
+    "scan_after": "2016-04-09T12:00:00Z",
+    "scan_before": "2016-04-09T14:45:00Z",
+    "benchmark_thread_id": "4e1916",
+    "benchmark_author": "rCricketBot",
+    "benchmark_created_utc": "2016-04-09T13:30:31Z",
+    "evidence_refs": [
+      "docs/research/source_audits/2026-12-02-reddit-sentiment-provenance-audit.md"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "season": 2016,
+    "match_key": "ipl-2016-playoff-final",
+    "target_label": "final",
+    "match_number": null,
+    "stage": "final",
+    "teams": [],
+    "scan_after": "2016-05-29T12:00:00Z",
+    "scan_before": "2016-05-29T14:45:00Z",
+    "benchmark_thread_id": "4lkfmh",
+    "benchmark_author": "rCricketBot",
+    "benchmark_created_utc": "2016-05-29T13:30:43Z",
+    "evidence_refs": [
+      "docs/research/source_audits/2026-12-02-reddit-sentiment-provenance-audit.md"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "season": 2021,
+    "match_key": "ipl-2021-league-01",
+    "target_label": "opening",
+    "match_number": 1,
+    "stage": null,
+    "teams": [],
+    "scan_after": "2021-04-09T11:30:00Z",
+    "scan_before": "2021-04-09T14:10:00Z",
+    "benchmark_thread_id": "mng5mo",
+    "benchmark_author": "CricketMatchBot",
+    "benchmark_created_utc": "2021-04-09T12:30:35Z",
+    "evidence_refs": [
+      "docs/research/source_audits/2026-12-02-reddit-sentiment-provenance-audit.md"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "season": 2021,
+    "match_key": "ipl-2021-playoff-final",
+    "target_label": "final",
+    "match_number": null,
+    "stage": "final",
+    "teams": [],
+    "scan_after": "2021-10-15T11:30:00Z",
+    "scan_before": "2021-10-15T14:10:00Z",
+    "benchmark_thread_id": "q8on8c",
+    "benchmark_author": "CricketMatchBot",
+    "benchmark_created_utc": "2021-10-15T13:38:53Z",
+    "evidence_refs": [
+      "docs/research/source_audits/2026-12-02-reddit-sentiment-provenance-audit.md"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "season": 2024,
+    "match_key": "ipl-2024-league-01",
+    "target_label": "opening",
+    "match_number": 1,
+    "stage": null,
+    "teams": [],
+    "scan_after": "2024-03-22T11:30:00Z",
+    "scan_before": "2024-03-22T14:10:00Z",
+    "benchmark_thread_id": "1bkyp43",
+    "benchmark_author": "CricketMatchBot",
+    "benchmark_created_utc": "2024-03-22T13:02:06Z",
+    "evidence_refs": [
+      "docs/research/source_audits/2026-12-02-reddit-sentiment-provenance-audit.md"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "season": 2024,
+    "match_key": "ipl-2024-playoff-final",
+    "target_label": "final",
+    "match_number": null,
+    "stage": "final",
+    "teams": [],
+    "scan_after": "2024-05-26T11:30:00Z",
+    "scan_before": "2024-05-26T14:10:00Z",
+    "benchmark_thread_id": "1d10tre",
+    "benchmark_author": "CricketMatchBot",
+    "benchmark_created_utc": "2024-05-26T12:59:21Z",
+    "evidence_refs": [
+      "docs/research/source_audits/2026-12-02-reddit-sentiment-provenance-audit.md"
+    ]
+  }
+]

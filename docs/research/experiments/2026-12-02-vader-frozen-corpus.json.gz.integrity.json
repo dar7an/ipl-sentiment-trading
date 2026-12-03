@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-vader-frozen-corpus.json.gz",
+  "compressed_sha256": "5712692a43789aa6c968d96c15be238c6bd36b75b19c18e826de24cc30a7badc",
+  "compressed_size_bytes": 3852,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-vader-frozen-corpus.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "6d8c447fbed40e3248485d2e0de62c8f2cff2754f03d66eb4008052899378826",
+  "uncompressed_size_bytes": 40774
+}

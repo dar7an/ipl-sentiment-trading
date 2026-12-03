@@ -1,0 +1,13 @@
+{
+  "compressed_file": "manifest.json.gz",
+  "compressed_sha256": "d71fb6b74db80c54c937bc0e07e607d3605b11551c201cb70a31345de1dd7fca",
+  "compressed_size_bytes": 42803,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "manifest.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "f84a4a5260d05656f52624224354dd29f77da62e86076834fbef780105045a1a",
+  "uncompressed_size_bytes": 1479454
+}

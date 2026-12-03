@@ -1,0 +1,13 @@
+{
+  "compressed_file": "2026-12-02-frozen-walkforward-vader-team-strength.json.gz",
+  "compressed_sha256": "0de44c65c0fb9ffaaaa3486b899963eefa0f8d84a5c52f976cd21bbb60f04dfb",
+  "compressed_size_bytes": 37153,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "2026-12-02-frozen-walkforward-vader-team-strength.json",
+  "payload_format": "json",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "c3e977532a4abbc1f5cae5c7505f3d67f8a19d20c2b0755b8435b9d1a5a59863",
+  "uncompressed_size_bytes": 452192
+}

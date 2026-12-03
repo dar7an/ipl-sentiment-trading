@@ -1,0 +1,281 @@
+{
+  "ipl2016-m56-playoffs/league-m56-final": {
+    "claim_keys": [
+      "league-count:56"
+    ],
+    "end": "It is the final league fixture of VIVO IPL 2016 – but it is a virtual knockout.",
+    "start": "Preview: M56 - DD vs RCB",
+    "support_note": "The page labels the preview M56 and calls it the final league fixture; together these bound league-number cardinality at 56."
+  },
+  "ipl2016-m56-playoffs/playoff-schedule": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "Grand Final: Winner of Q1 v Winner of Q2 – May 29 at Bengaluru",
+    "start": "VIVO IPL 2016 Playoff Schedule:",
+    "support_note": "The official copy says Grand Final; the validation model normalizes that label to Final."
+  },
+  "ipl2017-60-matches/season-total-60": {
+    "claim_keys": [
+      "season-total:60"
+    ],
+    "end": "The T20 extravaganza with 60 matches will be available LIVE",
+    "start": "One of the marquee global sporting events, VIVO IPL 2017",
+    "support_note": "Explicit total-season count. Combined with four playoff stages it implies 56 league matches arithmetically."
+  },
+  "ipl2017-fixtures/fourteen-per-team": {
+    "claim_keys": [
+      "league-format:14-matches-per-team"
+    ],
+    "end": "The schedule has been designed with each team playing 14 matches – 7 of them at home venues.",
+    "start": "The tournament will be spread over 47 days across 10 venues.",
+    "support_note": "Per-team league-format evidence only; it is not needed when total-count plus playoff-count arithmetic is available."
+  },
+  "ipl2017-match29-official/match29-zero-ball": {
+    "claim_keys": [
+      "zero-ball:29"
+    ],
+    "end": "Match 29•Tue, 25 Apr 2017, 2:30 pm•M Chinnaswamy Stadium, Bangalore",
+    "start": "Royal Chal Bangalore vs Sunrisers Hyderabad at Bengaluru, Vivo Indian Premier League, 25 Apr 2017",
+    "support_note": "The official match centre binds Match 29 to 'Match Abandoned without a ball bowled'."
+  },
+  "ipl2017-playoffs/playoff-table": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "Final\nRajiv Gandhi Intl. Cricket Stadium, Hyderabad",
+    "start": "16-May\n8:00 PM IST\nQualifier 1",
+    "support_note": "The table rows enumerate Qualifier 1, Eliminator, Qualifier 2, and Final."
+  },
+  "ipl2018-60-matches/season-total-60": {
+    "claim_keys": [
+      "season-total:60"
+    ],
+    "end": "the 60 matches of this T20 extravaganza will be available LIVE",
+    "start": "One of the marquee global sporting events, VIVO IPL 2018",
+    "support_note": "Explicit total-season count. Combined with four playoff stages it implies 56 league matches arithmetically."
+  },
+  "ipl2018-m56/league-m56-final": {
+    "claim_keys": [
+      "league-count:56"
+    ],
+    "end": "will feature the Chennai Super Kings and Kings XI Punjab.",
+    "start": "Match 56 – the final league fixture of VIVO IPL 2018",
+    "support_note": "Explicitly identifies Match 56 as the final league fixture."
+  },
+  "ipl2018-playoffs/playoff-sequence": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "The final will be staged at Mumbai on 27th May.",
+    "start": "The Qualifier 1 will go ahead as scheduled",
+    "support_note": "The sentence enumerates Qualifier 1, Eliminator, Qualifier 2, and Final in order."
+  },
+  "ipl2019-league-schedule/home-away-arithmetic": {
+    "claim_keys": [
+      "league-count:56"
+    ],
+    "end": "This has ensured that the league sticks to the home and away format.",
+    "start": "The BCCI is pleased to announce",
+    "support_note": "Arithmetic inference: eight franchises, seven home games each, home-and-away pairs imply 56 league matches."
+  },
+  "ipl2019-playoffs/playoff-sequence": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "The final will be staged in Hyderabad on 12th May.",
+    "start": "Qualifier 1 will take place in Chennai",
+    "support_note": "The sentence enumerates Qualifier 1, Eliminator, Qualifier 2, and Final in order."
+  },
+  "ipl2020-league-schedule/venue-sum-56": {
+    "claim_keys": [
+      "league-count:56"
+    ],
+    "end": "20 in Abu Dhabi and 12 in Sharjah.",
+    "start": "In all, 24 matches will be held in Dubai,",
+    "support_note": "Arithmetic inference: 24 + 20 + 12 = 56 league matches."
+  },
+  "ipl2020-playoffs/playoff-sequence": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "The final will be held on 10th November in Dubai.",
+    "start": "The Dream11 Indian Premier League (IPL) Playoffs and Final",
+    "support_note": "The sentence enumerates Qualifier 1, Eliminator, Qualifier 2, and Final in order."
+  },
+  "ipl2021-remainder/playoff-sequence": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "hosting the Final of VIVO IPL 2021 on 15th October this year.",
+    "start": "The 1st Qualifier will be played in Dubai",
+    "support_note": "The sentence enumerates the first qualifier, Eliminator, Qualifier 2, and Final in order."
+  },
+  "ipl2021-schedule/explicit-56-league": {
+    "claim_keys": [
+      "league-count:56"
+    ],
+    "end": "Out of the 56 league matches,",
+    "start": "Each team is set to play at four venues during the league stage.",
+    "support_note": "Explicit official league-match count."
+  },
+  "ipl2022-playoffs/playoff-sequence": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "TATA IPL final on 27th and 29th May respectively.",
+    "start": "The TATA Indian Premier League (IPL) Playoffs and Final",
+    "support_note": "The sentence enumerates Qualifier 1, Eliminator, Qualifier 2, and Final in order."
+  },
+  "ipl2022-schedule/explicit-70-plus-4": {
+    "claim_keys": [
+      "league-count:70",
+      "playoff-count:4"
+    ],
+    "end": "will be played in the duration of 65 days.",
+    "start": "A total number of 70 league matches and 4 Playoff games",
+    "support_note": "Explicit official league-match and playoff-count evidence."
+  },
+  "ipl2023-playoffs/playoff-sequence": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "TATA IPL final on 26th and 28th May respectively.",
+    "start": "The Board of Control for Cricket in India (BCCI) on Friday announced",
+    "support_note": "Adjacent sentences enumerate Qualifier 1, Eliminator, Qualifier 2, and Final."
+  },
+  "ipl2023-schedule/explicit-70-league": {
+    "claim_keys": [
+      "league-count:70"
+    ],
+    "end": "over the course of 52 days.",
+    "start": "A total of 70 league stage matches",
+    "support_note": "Explicit official league-match count."
+  },
+  "ipl2024-match63-official/match63-zero-ball": {
+    "claim_keys": [
+      "zero-ball:63"
+    ],
+    "end": "without a ball being bowled.",
+    "start": "Persistent rain at the Narendra Modi Stadium",
+    "support_note": "The sentence explicitly binds Match 63 to abandonment without a ball bowled."
+  },
+  "ipl2024-match66-official/match66-zero-ball": {
+    "claim_keys": [
+      "zero-ball:66"
+    ],
+    "end": "as a toss too wasn’t feasible.",
+    "start": "TATA IPL 2024 Match 66 , SRH Vs GT - Match Report",
+    "support_note": "The page title binds Match 66 and the first paragraph says the match was washed out without a ball bowled."
+  },
+  "ipl2024-match70-official/match70-zero-ball": {
+    "claim_keys": [
+      "zero-ball:70"
+    ],
+    "end": "But the rains returned soon and forced abandonment.",
+    "start": "The Match 70 of the TATA Indian Premier League 2024",
+    "support_note": "The sentence explicitly binds Match 70 to abandonment without a ball bowled after a late toss/reduction."
+  },
+  "ipl2024-schedule-pdf/league-row-70": {
+    "claim_keys": [
+      "league-count:70"
+    ],
+    "end": "70 59 19-May-24 Sun 7:30PM Rajasthan Royals Kolkata Knight Riders",
+    "start": "70 59 19-May-24 Sun 7:30PM Rajasthan Royals Kolkata Knight Riders",
+    "support_note": "The schedule's match-number column reaches 70 immediately before playoff rows 71-74."
+  },
+  "ipl2024-schedule-pdf/playoff-rows-71-74": {
+    "claim_keys": [
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "74 66 26-May-24 Sun 7:30PM FINAL Chennai",
+    "start": "71 61 21-May-24 Tue 7:30PM Qualiﬁer 1 Ahmedabad",
+    "support_note": "Rows 71-74 enumerate Qualifier 1, Eliminator, Qualifier 2, and FINAL; PDF extraction preserves the ligature in Qualiﬁer."
+  },
+  "ipl2025-playoffs/league-70-playoff-sequence": {
+    "claim_keys": [
+      "league-count:70",
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "set to be played on Tuesday, June 3.",
+    "start": "After 70 action-packed league-stage matches",
+    "support_note": "The passage explicitly says 70 league-stage matches and enumerates Qualifier 1, Eliminator, Qualifier 2, and Final."
+  },
+  "ipl2025-schedule/season-total-74": {
+    "claim_keys": [
+      "season-total:74"
+    ],
+    "end": "will include 12 double-headers.",
+    "start": "The 74 matches of the season",
+    "support_note": "Explicit total-season count. The playoff article supplies the 70/4 split directly."
+  },
+  "ipl2026-first-phase/first-phase-20": {
+    "claim_keys": [
+      "league-phase-count:20"
+    ],
+    "end": "across 10 venues: Bengaluru, Mumbai, Guwahati, New Chandigarh, Lucknow, Kolkata, Chennai, Delhi, Ahmedabad and Hyderabad.",
+    "start": "A total of 20 matches",
+    "support_note": "First-phase component of the league-count arithmetic; not sufficient by itself."
+  },
+  "ipl2026-playoffs/league-70-playoff-sequence": {
+    "claim_keys": [
+      "league-count:70",
+      "playoff-count:4",
+      "playoff-stage:qualifier-1",
+      "playoff-stage:eliminator",
+      "playoff-stage:qualifier-2",
+      "playoff-stage:final"
+    ],
+    "end": "setting the stage for a spectacular finale.",
+    "start": "Following 70 high-intensity league-stage matches",
+    "support_note": "The passage explicitly says 70 league-stage matches and enumerates Qualifier 1, Eliminator, Qualifier 2, and Final."
+  },
+  "ipl2026-second-phase/second-phase-50": {
+    "claim_keys": [
+      "league-phase-count:50"
+    ],
+    "end": "across 12 venues in India.",
+    "start": "The remainder of the league stage, comprising 50 matches,",
+    "support_note": "Second-phase component of the league-count arithmetic; not sufficient by itself."
+  }
+}

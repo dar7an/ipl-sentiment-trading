@@ -1,0 +1,13 @@
+{
+  "compressed_file": "thread-candidates.jsonl.gz",
+  "compressed_sha256": "7f4a9a4a98d580bc83315fd12d43003e8d27d96d44d27e9703986c725333c136",
+  "compressed_size_bytes": 352164,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "thread-candidates.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "0065c8144832c666c18bf7cc2b1c89aec2c24aab8c9236c42df636f567923c60",
+  "uncompressed_size_bytes": 2760046
+}

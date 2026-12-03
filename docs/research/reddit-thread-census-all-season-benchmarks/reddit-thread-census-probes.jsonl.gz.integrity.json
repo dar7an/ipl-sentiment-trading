@@ -1,0 +1,13 @@
+{
+  "compressed_file": "reddit-thread-census-probes.jsonl.gz",
+  "compressed_sha256": "9d9eaf3fa1cf900274b6edd9a3976caf92aeba85a9019523c462388fd8d3db77",
+  "compressed_size_bytes": 4180,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "reddit-thread-census-probes.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "dc40686028174646fd811942517a1a8299acde9e072576b17ef319cf652f8592",
+  "uncompressed_size_bytes": 38170
+}

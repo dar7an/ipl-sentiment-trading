@@ -1,8 +1,8 @@
 """Candidate selection: which comments Jev should judge in an interval.
 
-Deterministic pre-filter so the Jev call stays small and informative:
-dedupe identical text, keep the highest-upvoted comments, then fill
-remaining slots evenly across the window so late moments count too.
+The default pre-filter is deliberately point-in-time safe: dedupe identical
+text and sample evenly through the window. Retrospective upvotes are only used
+when explicitly requested for a legacy replication run.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ _DELETED = {"", "[deleted]", "[removed]"}
 
 
 def select_candidates(
-    comments: list[Comment], k: int = 30
+    comments: list[Comment], k: int = 30, *, use_upvotes: bool = False
 ) -> list[tuple[int, Comment]]:
     """Return (original_index, comment) pairs, chronological order."""
     seen: set[str] = set()
@@ -31,11 +31,10 @@ def select_candidates(
 
     if len(viable) <= k:
         chosen = viable
-    else:
+    elif use_upvotes:
         by_votes = sorted(viable, key=lambda t: t[1].upvotes, reverse=True)[: k // 2]
         taken = {i for i, _ in by_votes}
         rest = [t for t in viable if t[0] not in taken]
-        # Even-time fill: pick roughly uniformly spaced survivors.
         need = k - len(by_votes)
         if rest and need > 0:
             step = len(rest) / need
@@ -43,6 +42,9 @@ def select_candidates(
             chosen = sorted(by_votes + fill, key=lambda t: t[0])
         else:
             chosen = by_votes
+    else:
+        step = len(viable) / k
+        chosen = [viable[int(j * step)] for j in range(k)]
 
     out: list[tuple[int, Comment]] = []
     for i, c in chosen:

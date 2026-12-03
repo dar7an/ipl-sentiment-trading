@@ -63,6 +63,8 @@ class VaderSentimentAnalyzer:
         team_a: str,
         team_b: str,
         player_team: dict[str, str] | None = None,
+        *,
+        use_upvotes: bool = False,
     ) -> SentimentSnapshot:
         buckets: dict[str, list[tuple[float, int, str]]] = {
             team_a: [], team_b: [], "match": [],
@@ -82,8 +84,11 @@ class VaderSentimentAnalyzer:
                 return SentimentBucket()
             scores = [r[0] for r in rows]
             mean = sum(scores) / len(scores)
-            weights = [1.0 + math.log1p(max(r[1], 0)) for r in rows]
-            wmean = sum(s * w for s, w in zip(scores, weights, strict=True)) / sum(weights)
+            if use_upvotes:
+                weights = [1.0 + math.log1p(max(r[1], 0)) for r in rows]
+                wmean = sum(s * w for s, w in zip(scores, weights, strict=True)) / sum(weights)
+            else:
+                wmean = mean
             ranked = sorted(rows, key=lambda r: r[0])
             neg = [r[2] for r in ranked if r[0] < -0.2 and _publishable_quote(r[2])][:2]
             pos = [r[2] for r in reversed(ranked) if r[0] > 0.2 and _publishable_quote(r[2])][:2]

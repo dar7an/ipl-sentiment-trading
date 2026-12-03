@@ -1,0 +1,13 @@
+{
+  "compressed_file": "http-request-ledger.jsonl.gz",
+  "compressed_sha256": "6ff6b358302a3d7f4cc659a6ecbb8adbe36c4dc027f7cc72055a3f932016949e",
+  "compressed_size_bytes": 4259,
+  "compression": "gzip",
+  "gzip_mtime": 0,
+  "logical_file": "http-request-ledger.jsonl",
+  "payload_format": "jsonl",
+  "roundtrip_verified": true,
+  "schema_version": "compressed-json-artifact/v1",
+  "uncompressed_sha256": "0b679e56e5f481fbcceed0cb251657b9427d55aef49319fde2e12a60085eb660",
+  "uncompressed_size_bytes": 30106
+}

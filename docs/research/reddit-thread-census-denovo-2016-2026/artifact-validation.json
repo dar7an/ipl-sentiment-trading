@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "artifact_directory": "docs/research/reddit-thread-census-denovo-2016-2026",
+  "raw_file_count": 43,
+  "referenced_unique_raw_artifact_count": 42,
+  "orphaned_raw_artifacts": [
+    "raw/5b481eb0683323a8189c419ce5b058cc6c9be69ff0b64517b93cd3117840305a.bin.gz"
+  ],
+  "probe_hash_checks": {
+    "checked": 56,
+    "failed": 0
+  },
+  "benchmark_ids_in_discovery_urls": {
+    "benchmark_id_count": 22,
+    "violations": []
+  },
+  "notes": [
+    "The orphan is the retained scripted Cricsheet access-verification response from the first failed spine acquisition attempt; it is preserved as a negative result and is not referenced as valid fixture-spine evidence.",
+    "Hash checks verify gzip round-trip integrity for every raw artifact referenced by retained probe records."
+  ],
+  "derived_compressed_artifact_checks": {
+    "checked": 9,
+    "failed": 0,
+    "files": [
+      "candidate-assessments.jsonl.gz",
+      "coverage.jsonl.gz",
+      "denominators.json.gz",
+      "derivation-lineage.jsonl.gz",
+      "fixture-spine.jsonl.gz",
+      "http-probes.jsonl.gz",
+      "missingness.jsonl.gz",
+      "scan-units.jsonl.gz",
+      "thread-candidates.jsonl.gz"
+    ]
+  },
+  "artifact_index_check": {
+    "entries": 49,
+    "valid_entries": 49,
+    "valid": true
+  }
+}

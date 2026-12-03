@@ -20,7 +20,7 @@ def cache_key(model: str, state: str, questions: dict[str, Question]) -> str:
         "state": state,
         "questions": {k: q.model_dump() for k, q in sorted(questions.items())},
     }
-    blob = json.dumps(payload, sort_keys=True, ensure_ascii=False)
+    blob = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
