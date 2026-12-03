@@ -36,6 +36,14 @@ export default function ResearchPanel({ summary }) {
   const redditDenovo = summary.reddit_denovo_census ?? {}
   const redditAuthorEra = summary.reddit_author_era_census ?? {}
   const constructValidity = summary.sentiment_construct_validity ?? {}
+  const teamConstruct = summary.team_attributed_construct ?? {}
+  const commentEra = summary.reddit_comment_era_pilot ?? {}
+  const teamConstructVerdict = teamConstruct.verdict?.team_attributed_construct ?? '—'
+  const teamConstructPredictive = teamConstruct.predictive_sensitivity?.implemented ? 'predictive test run' : 'no predictive test'
+  const aggregateVerdict = (constructValidity.verdicts?.product_consequence ?? '—').split('.')[0]
+  const retrievalMedianSeconds = commentEra.overall?.retrieval_lag_seconds_distribution?.median
+  const retrievalMedianDays = retrievalMedianSeconds == null ? '—' : `~${(retrievalMedianSeconds / 86400).toFixed(1)} days`
+  const causalAdequate = commentEra.causal_provenance_assessment?.adequate_for_causal_point_in_time_research_across_2016_2026
   const denovoBenchmarks = redditDenovo.benchmark_evaluation ?? {}
   const benchmarks = redditAll.benchmarks ?? reddit.benchmarks ?? {}
   const models = predictive.models ?? []
@@ -60,9 +68,9 @@ export default function ResearchPanel({ summary }) {
           <Row label="first-ball roster scenario" value={`${signed(playerFirstball.mean_difference)}, Holm p ${fmt(playerFirstball.p_value_holm, 2)}`} />
           <Row label="phase text effect" value={`second innings ${signed(phaseText.mean_difference)}, Holm p ${fmt(phaseText.p_value_holm, 2)}`} />
           <Row label="phase market effect" value={`second innings ${signed(phaseMarket.mean_difference)}, Holm p ${fmt(phaseMarket.p_value_holm, 2)}`} />
-          <Row label="team-attributed construct" value={`validation failed; control-only, no predictive test`} />
-          <Row label="sentiment construct attribution" value={`${pct(constructValidity.team_attributed_share)} team-attributed; verdict: retire aggregate VADER`} />
-          <Row label="cross-era comment retrieval lag" value={`median ~43 days; not causal point-in-time evidence`} />
+          <Row label="team-attributed construct" value={`validation ${teamConstruct.gate_passed ? 'passed' : 'failed'}; ${teamConstructVerdict}, ${teamConstructPredictive}`} />
+          <Row label="sentiment construct attribution" value={`${pct(constructValidity.team_attributed_share)} team-attributed; ${aggregateVerdict}`} />
+          <Row label="cross-era comment retrieval lag" value={`median ${retrievalMedianDays}; causal evidence ${causalAdequate ? 'yes' : 'no'}`} />
           <Row label="pregame structural vs intercept" value={`${signed(pregameFull.mean_difference)}, Holm p ${fmt(pregameFull.p_value_holm, 2)}`} />
           <Row label="pregame lagged-player vs intercept" value={`${signed(pregamePlayer.mean_difference)}, Holm p ${fmt(pregamePlayer.p_value_holm, 2)}`} />
           <Row label="pregame scored matches" value={String(pregame.evaluation_scope?.evaluated_decisive_matches ?? '—')} />

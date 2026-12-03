@@ -183,8 +183,8 @@ def research_summary() -> dict[str, Any]:
     return {
         "schema_version": 1,
         "headline": (
-            "No predictive advantage over the market has been demonstrated in the frozen "
-            "IPL 2024 development corpus. The evidence is unfavorable but not season-general."
+            "No predictive advantage over the market has been demonstrated in the frozen IPL 2024 corpus; "
+            "aggregate VADER is construct-invalid as team/outcome sentiment, and market baselines remain strongest."
         ),
         "predictive": {
             "artifact": str(WALKFORWARD_ARTIFACT.relative_to(ROOT)),
